@@ -10,6 +10,8 @@
 <p align="center">
   <a href="https://github.com/Two-Play/StashTube/releases"><img src="https://img.shields.io/github/v/release/Two-Play/StashTube?include_prereleases&sort=semver&label=release" alt="Latest release"></a>
   <a href="https://github.com/Two-Play/StashTube/actions/workflows/ci.yml"><img src="https://github.com/Two-Play/StashTube/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://app.codacy.com/gh/Two-Play/StashTube/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade"><img src="https://app.codacy.com/project/badge/Grade/d7469876bbf741928ebde6da72fa0543" alt="Codacy grade"></a>
+  <a href="https://app.codacy.com/gh/Two-Play/StashTube/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage"><img src="https://app.codacy.com/project/badge/Coverage/d7469876bbf741928ebde6da72fa0543" alt="Codacy coverage"></a>
   <a href="https://github.com/Two-Play/StashTube/releases"><img src="https://img.shields.io/github/downloads/Two-Play/StashTube/total?label=downloads" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/platform-Android%20%7C%20iOS-lightgrey" alt="Platforms: Android and iOS">
   <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter" alt="Flutter 3.47"></a>
