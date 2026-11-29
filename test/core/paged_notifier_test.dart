@@ -71,6 +71,18 @@ void main() {
     expect(repo.requestedPages, [1, 2, 3], reason: 'no request past the last page');
   });
 
+  test('changes and drops loaded items in place, without reloading', () async {
+    final notifier = container.read(sceneListProvider(query).notifier);
+    await container.read(sceneListProvider(query).future);
+    notifier.updateItems((s) => s.id == '1' ? Scene(id: '1', title: 'Renamed') : s);
+    notifier.removeWhere((s) => s.id == '0');
+    final state = container.read(sceneListProvider(query)).requireValue;
+    expect(state.items.take(2).map((s) => s.title), ['Renamed', 'Scene 2']);
+    expect(state.items, hasLength(23));
+    expect(state.totalCount, 49);
+    expect(repo.requestedPages, [1]);
+  });
+
   test('keeps loaded items and exposes the error when loading more fails', () async {
     final notifier = container.read(sceneListProvider(query).notifier);
     await container.read(sceneListProvider(query).future);

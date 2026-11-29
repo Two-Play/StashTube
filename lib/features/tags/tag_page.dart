@@ -29,7 +29,7 @@ class TagPage extends ConsumerWidget {
           IconButton(
             tooltip: context.l10n.edit,
             icon: const Icon(Icons.edit_outlined),
-            onPressed: () => openEditor(context, ref, TagEditPage(tag: value)),
+            onPressed: () => closeIfDeleted(context, openEditor(context, ref, TagEditPage(tag: value))),
           ),
       ],
       body: SceneFeedView(

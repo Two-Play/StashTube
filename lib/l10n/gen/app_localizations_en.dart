@@ -2819,4 +2819,542 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mediaOriginHide => 'Hide';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deleteFilesWarning =>
+      'The files are gone for good, not only from Stash.';
+
+  @override
+  String get deleteSceneTitle => 'Delete scene?';
+
+  @override
+  String deleteScenesTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count scenes?',
+      one: 'Delete 1 scene?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteSceneMessage(String title) {
+    return '\"$title\" will be removed from Stash, with its markers and generated previews.';
+  }
+
+  @override
+  String deleteScenesMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The $count scenes will be removed from Stash, with their markers and generated previews.',
+      one:
+          'The scene will be removed from Stash, with its markers and generated previews.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteSceneFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Also delete the video files from disk',
+      one: 'Also delete the video file from disk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteFailed(String error) {
+    return 'Couldn\'t delete: $error';
+  }
+
+  @override
+  String scenesDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scenes deleted',
+      one: 'Scene deleted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deletePerformerTitle => 'Delete performer?';
+
+  @override
+  String get deleteStudioTitle => 'Delete studio?';
+
+  @override
+  String get deleteTagTitle => 'Delete tag?';
+
+  @override
+  String get deleteGroupTitle => 'Delete group?';
+
+  @override
+  String get deleteGalleryTitle => 'Delete gallery?';
+
+  @override
+  String deleteItemMessage(String name) {
+    return '\"$name\" will be removed from Stash. Its scenes stay, without it.';
+  }
+
+  @override
+  String deleteGalleryMessage(String name) {
+    return '\"$name\" will be removed from Stash. Its images stay unless you delete the files too.';
+  }
+
+  @override
+  String get deleteGalleryFiles =>
+      'Also delete the zip, or the folder\'s images, from disk';
+
+  @override
+  String deleted(String name) {
+    return '\"$name\" deleted';
+  }
+
+  @override
+  String get mergeTitle => 'Merge?';
+
+  @override
+  String mergeMessage(String names, String into) {
+    return '$names will be merged into $into: everything they are on moves to $into, and they are deleted.';
+  }
+
+  @override
+  String get mergeAction => 'Merge';
+
+  @override
+  String mergeFailed(String error) {
+    return 'Couldn\'t merge: $error';
+  }
+
+  @override
+  String merged(int count, String into) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Merged $count into $into',
+      one: 'Merged 1 into $into',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mergePerformersInto => 'Merge other performers into this one';
+
+  @override
+  String get mergeTagsInto => 'Merge other tags into this one';
+
+  @override
+  String get deletePerformer => 'Delete performer';
+
+  @override
+  String get deleteStudio => 'Delete studio';
+
+  @override
+  String get deleteTag => 'Delete tag';
+
+  @override
+  String get deleteGroup => 'Delete group';
+
+  @override
+  String get deleteGallery => 'Delete gallery';
+
+  @override
+  String get deleteScene => 'Delete scene';
+
+  @override
+  String get deleteImage => 'Delete image';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get setCoverFromFrame => 'Use this frame as cover';
+
+  @override
+  String get setCoverJob => 'New cover';
+
+  @override
+  String get coverGenerating => 'Stash is making the new cover';
+
+  @override
+  String get selected => 'Selected';
+
+  @override
+  String get notSelected => 'Not selected';
+
+  @override
+  String get selectScenes => 'Select';
+
+  @override
+  String get selectScenesHint =>
+      'To change several scenes at once. Tip: hold a scene.';
+
+  @override
+  String get selectionClear => 'Clear selection';
+
+  @override
+  String selectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get selectAllLoaded => 'Select all loaded';
+
+  @override
+  String get bulkMoreActions => 'More actions';
+
+  @override
+  String get bulkRemoveTags => 'Remove tags';
+
+  @override
+  String get bulkAddPerformers => 'Add performers';
+
+  @override
+  String get bulkRemovePerformers => 'Remove performers';
+
+  @override
+  String get bulkSetStudio => 'Set studio';
+
+  @override
+  String get bulkRate => 'Rate';
+
+  @override
+  String bulkRateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rate $count scenes',
+      one: 'Rate 1 scene',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulkMarkOrganized => 'Mark as organized';
+
+  @override
+  String get bulkMarkUnorganized => 'Mark as not organized';
+
+  @override
+  String bulkSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scenes changed',
+      one: '1 scene changed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mergeScenes => 'Merge into one scene';
+
+  @override
+  String get mergeScenesHint =>
+      'For copies of the same video: one scene with all their files';
+
+  @override
+  String get mergeScenesTitle => 'Merge scenes';
+
+  @override
+  String get mergeScenesKeep =>
+      'Which one to keep? The others\' files, plays and O\'s move to it, and they are deleted.';
+
+  @override
+  String deleteScenesAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count scenes',
+      one: 'Delete scene',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get editImage => 'Edit image';
+
+  @override
+  String get rateThisImage => 'Rate this image';
+
+  @override
+  String get setGalleryCover => 'Use as gallery cover';
+
+  @override
+  String get galleryCoverSet => 'Gallery cover changed';
+
+  @override
+  String get galleryCoverReset => 'Reset cover';
+
+  @override
+  String get galleryChapterAddHere => 'Start a chapter here';
+
+  @override
+  String galleryChapterNew(int index) {
+    return 'New chapter at image $index';
+  }
+
+  @override
+  String get galleryChapterRename => 'Rename chapter';
+
+  @override
+  String get galleryChapters => 'Chapters';
+
+  @override
+  String get galleryChapterDelete => 'Delete chapter';
+
+  @override
+  String get galleryChapterDeleted => 'Chapter deleted';
+
+  @override
+  String galleryChapterAt(String title, int index) {
+    return '$title, image $index';
+  }
+
+  @override
+  String get galleryChaptersHint =>
+      'Open an image and choose \"Start a chapter here\" in its menu.';
+
+  @override
+  String get deleteImageTitle => 'Delete image?';
+
+  @override
+  String deleteImageMessage(String title) {
+    return '\"$title\" will be removed from Stash.';
+  }
+
+  @override
+  String get deleteImageFile => 'Also delete the file from disk';
+
+  @override
+  String get imageDeleted => 'Image deleted';
+
+  @override
+  String get imageMenu => 'Image options';
+
+  @override
+  String get saveFilter => 'Save filter';
+
+  @override
+  String get saveAsNew => 'Save as new';
+
+  @override
+  String replaceFilter(String name) {
+    return 'Replace \"$name\"';
+  }
+
+  @override
+  String filterSaved(String name) {
+    return 'Filter \"$name\" saved';
+  }
+
+  @override
+  String get renameFilter => 'Rename filter';
+
+  @override
+  String get deleteFilter => 'Delete filter';
+
+  @override
+  String get deleteFilterTitle => 'Delete filter?';
+
+  @override
+  String deleteFilterMessage(String name) {
+    return '\"$name\" will be removed, in the web UI too. The scenes stay.';
+  }
+
+  @override
+  String get savedFilterOptions => 'Rename or delete';
+
+  @override
+  String get duplicatesTitle => 'Duplicate scenes';
+
+  @override
+  String get duplicatesSubtitle =>
+      'Copies of the same video, to merge or delete';
+
+  @override
+  String get duplicatesExact => 'Exact';
+
+  @override
+  String get duplicatesHigh => 'High';
+
+  @override
+  String get duplicatesMedium => 'Medium';
+
+  @override
+  String get duplicatesLow => 'Low';
+
+  @override
+  String get duplicatesSameLength => 'Same length';
+
+  @override
+  String get duplicatesNone => 'No duplicates found';
+
+  @override
+  String get duplicatesNoneHint =>
+      'Stash compares the videos\' perceptual hashes (phashes). Generate them in the server tasks if they are missing, or lower the accuracy.';
+
+  @override
+  String duplicateGroupsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups of look-alike scenes',
+      one: '1 group of look-alike scenes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duplicatesBest => 'Best quality';
+
+  @override
+  String filesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String serverVersionLabel(String version) {
+    return 'Stash $version';
+  }
+
+  @override
+  String get serverVersionUnknown => 'Stash';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Update available: $version';
+  }
+
+  @override
+  String get updateNone => 'Up to date';
+
+  @override
+  String get updateUnknown => 'Couldn\'t check for updates';
+
+  @override
+  String get databaseLabel => 'Database';
+
+  @override
+  String databaseSchema(int version) {
+    return 'Schema version $version';
+  }
+
+  @override
+  String get migrateTitle => 'Migrate the database?';
+
+  @override
+  String get migrateMessage =>
+      'Stash was updated and its database needs migrating to the new version. Stash backs up the database first. This can take a while; keep Stash running meanwhile.';
+
+  @override
+  String migrateMessageSchemas(int from, int to) {
+    return 'Stash was updated and its database needs migrating from schema $from to $to. Stash backs up the database first. This can take a while; keep Stash running meanwhile.';
+  }
+
+  @override
+  String get migrateAction => 'Migrate';
+
+  @override
+  String get migrateRunning => 'Migrating the database…';
+
+  @override
+  String get migrateRunningHint =>
+      'Keep Stash running. The app goes on once the server is ready.';
+
+  @override
+  String get migrateDone => 'Database migrated';
+
+  @override
+  String migrateFailed(String error) {
+    return 'The migration failed: $error';
+  }
+
+  @override
+  String get migrateBannerTitle => 'The database needs migrating';
+
+  @override
+  String get migrateBannerBody =>
+      'Stash was updated. Until its database is migrated, the server shows nothing.';
+
+  @override
+  String get backupDatabase => 'Back up database';
+
+  @override
+  String get backupDatabaseSubtitle => 'A copy in Stash\'s backup folder';
+
+  @override
+  String get backupDatabaseConfirm =>
+      'Stash saves a copy of its database in its backup folder (by default next to the database).';
+
+  @override
+  String get backupAction => 'Back up';
+
+  @override
+  String get backupDone => 'Database backed up';
+
+  @override
+  String get optimiseDatabase => 'Optimize database';
+
+  @override
+  String get optimiseDatabaseSubtitle =>
+      'Compacts it and refreshes its statistics';
+
+  @override
+  String get optimiseDatabaseConfirm =>
+      'Stash compacts the database and refreshes its statistics. On a large library this takes a few minutes, during which Stash may be slow.';
+
+  @override
+  String get serverLog => 'Server log';
+
+  @override
+  String get serverLogSubtitle => 'Stash\'s recent messages';
+
+  @override
+  String get serverLogEmpty => 'No messages at this level';
+
+  @override
+  String get logDebug => 'Debug';
+
+  @override
+  String get logInfo => 'Info';
+
+  @override
+  String get logWarning => 'Warning';
+
+  @override
+  String get logError => 'Error';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get stopAllJobs => 'Stop all';
+
+  @override
+  String get whatsNew5Title => 'Manage your library';
+
+  @override
+  String get whatsNew5 =>
+      'Hold a scene to select several, then tag, rate, set the studio or delete them at once.\nDelete scenes, images, galleries, performers, studios, tags and groups, their files too if you like.\nRate images, count O\'s and edit their details from the image viewer\'s ⋮.\nSave the current filter as a chip (in the web UI too); hold a chip to rename or delete it.\nDuplicate scenes: find copies of the same video, then keep the best or merge them.\nAfter a Stash update, migrate its database right from the app.';
+
+  @override
+  String get whatsNew5More =>
+      'Use the frame on screen as the scene\'s cover (More in the player).\nGallery chapters, and any image as the gallery\'s cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs.';
 }

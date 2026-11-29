@@ -4681,6 +4681,810 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide'**
   String get mediaOriginHide;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteFilesWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The files are gone for good, not only from Stash.'**
+  String get deleteFilesWarning;
+
+  /// No description provided for @deleteSceneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete scene?'**
+  String get deleteSceneTitle;
+
+  /// No description provided for @deleteScenesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete 1 scene?} other{Delete {count} scenes?}}'**
+  String deleteScenesTitle(int count);
+
+  /// No description provided for @deleteSceneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" will be removed from Stash, with its markers and generated previews.'**
+  String deleteSceneMessage(String title);
+
+  /// No description provided for @deleteScenesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The scene will be removed from Stash, with its markers and generated previews.} other{The {count} scenes will be removed from Stash, with their markers and generated previews.}}'**
+  String deleteScenesMessage(int count);
+
+  /// No description provided for @deleteSceneFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Also delete the video file from disk} other{Also delete the video files from disk}}'**
+  String deleteSceneFiles(int count);
+
+  /// No description provided for @deleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete: {error}'**
+  String deleteFailed(String error);
+
+  /// No description provided for @scenesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Scene deleted} other{{count} scenes deleted}}'**
+  String scenesDeleted(int count);
+
+  /// No description provided for @deletePerformerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete performer?'**
+  String get deletePerformerTitle;
+
+  /// No description provided for @deleteStudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete studio?'**
+  String get deleteStudioTitle;
+
+  /// No description provided for @deleteTagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag?'**
+  String get deleteTagTitle;
+
+  /// No description provided for @deleteGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete group?'**
+  String get deleteGroupTitle;
+
+  /// No description provided for @deleteGalleryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete gallery?'**
+  String get deleteGalleryTitle;
+
+  /// No description provided for @deleteItemMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" will be removed from Stash. Its scenes stay, without it.'**
+  String deleteItemMessage(String name);
+
+  /// No description provided for @deleteGalleryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" will be removed from Stash. Its images stay unless you delete the files too.'**
+  String deleteGalleryMessage(String name);
+
+  /// No description provided for @deleteGalleryFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Also delete the zip, or the folder\'s images, from disk'**
+  String get deleteGalleryFiles;
+
+  /// No description provided for @deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" deleted'**
+  String deleted(String name);
+
+  /// No description provided for @mergeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge?'**
+  String get mergeTitle;
+
+  /// No description provided for @mergeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} will be merged into {into}: everything they are on moves to {into}, and they are deleted.'**
+  String mergeMessage(String names, String into);
+
+  /// No description provided for @mergeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get mergeAction;
+
+  /// No description provided for @mergeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t merge: {error}'**
+  String mergeFailed(String error);
+
+  /// No description provided for @merged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Merged 1 into {into}} other{Merged {count} into {into}}}'**
+  String merged(int count, String into);
+
+  /// No description provided for @mergePerformersInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge other performers into this one'**
+  String get mergePerformersInto;
+
+  /// No description provided for @mergeTagsInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge other tags into this one'**
+  String get mergeTagsInto;
+
+  /// No description provided for @deletePerformer.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete performer'**
+  String get deletePerformer;
+
+  /// No description provided for @deleteStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete studio'**
+  String get deleteStudio;
+
+  /// No description provided for @deleteTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag'**
+  String get deleteTag;
+
+  /// No description provided for @deleteGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete group'**
+  String get deleteGroup;
+
+  /// No description provided for @deleteGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete gallery'**
+  String get deleteGallery;
+
+  /// No description provided for @deleteScene.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete scene'**
+  String get deleteScene;
+
+  /// No description provided for @deleteImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete image'**
+  String get deleteImage;
+
+  /// No description provided for @moreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get moreOptions;
+
+  /// No description provided for @setCoverFromFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this frame as cover'**
+  String get setCoverFromFrame;
+
+  /// No description provided for @setCoverJob.
+  ///
+  /// In en, this message translates to:
+  /// **'New cover'**
+  String get setCoverJob;
+
+  /// No description provided for @coverGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash is making the new cover'**
+  String get coverGenerating;
+
+  /// No description provided for @selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get selected;
+
+  /// No description provided for @notSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selected'**
+  String get notSelected;
+
+  /// No description provided for @selectScenes.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get selectScenes;
+
+  /// No description provided for @selectScenesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To change several scenes at once. Tip: hold a scene.'**
+  String get selectScenesHint;
+
+  /// No description provided for @selectionClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get selectionClear;
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectedCount(int count);
+
+  /// No description provided for @selectAllLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all loaded'**
+  String get selectAllLoaded;
+
+  /// No description provided for @bulkMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get bulkMoreActions;
+
+  /// No description provided for @bulkRemoveTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tags'**
+  String get bulkRemoveTags;
+
+  /// No description provided for @bulkAddPerformers.
+  ///
+  /// In en, this message translates to:
+  /// **'Add performers'**
+  String get bulkAddPerformers;
+
+  /// No description provided for @bulkRemovePerformers.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove performers'**
+  String get bulkRemovePerformers;
+
+  /// No description provided for @bulkSetStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Set studio'**
+  String get bulkSetStudio;
+
+  /// No description provided for @bulkRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get bulkRate;
+
+  /// No description provided for @bulkRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Rate 1 scene} other{Rate {count} scenes}}'**
+  String bulkRateTitle(int count);
+
+  /// No description provided for @bulkMarkOrganized.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as organized'**
+  String get bulkMarkOrganized;
+
+  /// No description provided for @bulkMarkUnorganized.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not organized'**
+  String get bulkMarkUnorganized;
+
+  /// No description provided for @bulkSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 scene changed} other{{count} scenes changed}}'**
+  String bulkSaved(int count);
+
+  /// No description provided for @mergeScenes.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge into one scene'**
+  String get mergeScenes;
+
+  /// No description provided for @mergeScenesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For copies of the same video: one scene with all their files'**
+  String get mergeScenesHint;
+
+  /// No description provided for @mergeScenesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge scenes'**
+  String get mergeScenesTitle;
+
+  /// No description provided for @mergeScenesKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one to keep? The others\' files, plays and O\'s move to it, and they are deleted.'**
+  String get mergeScenesKeep;
+
+  /// No description provided for @deleteScenesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete scene} other{Delete {count} scenes}}'**
+  String deleteScenesAction(int count);
+
+  /// No description provided for @editImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit image'**
+  String get editImage;
+
+  /// No description provided for @rateThisImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this image'**
+  String get rateThisImage;
+
+  /// No description provided for @setGalleryCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as gallery cover'**
+  String get setGalleryCover;
+
+  /// No description provided for @galleryCoverSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery cover changed'**
+  String get galleryCoverSet;
+
+  /// No description provided for @galleryCoverReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset cover'**
+  String get galleryCoverReset;
+
+  /// No description provided for @galleryChapterAddHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a chapter here'**
+  String get galleryChapterAddHere;
+
+  /// No description provided for @galleryChapterNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New chapter at image {index}'**
+  String galleryChapterNew(int index);
+
+  /// No description provided for @galleryChapterRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename chapter'**
+  String get galleryChapterRename;
+
+  /// No description provided for @galleryChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get galleryChapters;
+
+  /// No description provided for @galleryChapterDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete chapter'**
+  String get galleryChapterDelete;
+
+  /// No description provided for @galleryChapterDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter deleted'**
+  String get galleryChapterDeleted;
+
+  /// No description provided for @galleryChapterAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, image {index}'**
+  String galleryChapterAt(String title, int index);
+
+  /// No description provided for @galleryChaptersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open an image and choose \"Start a chapter here\" in its menu.'**
+  String get galleryChaptersHint;
+
+  /// No description provided for @deleteImageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete image?'**
+  String get deleteImageTitle;
+
+  /// No description provided for @deleteImageMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" will be removed from Stash.'**
+  String deleteImageMessage(String title);
+
+  /// No description provided for @deleteImageFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Also delete the file from disk'**
+  String get deleteImageFile;
+
+  /// No description provided for @imageDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Image deleted'**
+  String get imageDeleted;
+
+  /// No description provided for @imageMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Image options'**
+  String get imageMenu;
+
+  /// No description provided for @saveFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Save filter'**
+  String get saveFilter;
+
+  /// No description provided for @saveAsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as new'**
+  String get saveAsNew;
+
+  /// No description provided for @replaceFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace \"{name}\"'**
+  String replaceFilter(String name);
+
+  /// No description provided for @filterSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter \"{name}\" saved'**
+  String filterSaved(String name);
+
+  /// No description provided for @renameFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename filter'**
+  String get renameFilter;
+
+  /// No description provided for @deleteFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete filter'**
+  String get deleteFilter;
+
+  /// No description provided for @deleteFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete filter?'**
+  String get deleteFilterTitle;
+
+  /// No description provided for @deleteFilterMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" will be removed, in the web UI too. The scenes stay.'**
+  String deleteFilterMessage(String name);
+
+  /// No description provided for @savedFilterOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename or delete'**
+  String get savedFilterOptions;
+
+  /// No description provided for @duplicatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate scenes'**
+  String get duplicatesTitle;
+
+  /// No description provided for @duplicatesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies of the same video, to merge or delete'**
+  String get duplicatesSubtitle;
+
+  /// No description provided for @duplicatesExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact'**
+  String get duplicatesExact;
+
+  /// No description provided for @duplicatesHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get duplicatesHigh;
+
+  /// No description provided for @duplicatesMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get duplicatesMedium;
+
+  /// No description provided for @duplicatesLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get duplicatesLow;
+
+  /// No description provided for @duplicatesSameLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Same length'**
+  String get duplicatesSameLength;
+
+  /// No description provided for @duplicatesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No duplicates found'**
+  String get duplicatesNone;
+
+  /// No description provided for @duplicatesNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash compares the videos\' perceptual hashes (phashes). Generate them in the server tasks if they are missing, or lower the accuracy.'**
+  String get duplicatesNoneHint;
+
+  /// No description provided for @duplicateGroupsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 group of look-alike scenes} other{{count} groups of look-alike scenes}}'**
+  String duplicateGroupsCount(int count);
+
+  /// No description provided for @duplicatesBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best quality'**
+  String get duplicatesBest;
+
+  /// No description provided for @filesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file} other{{count} files}}'**
+  String filesCount(int count);
+
+  /// No description provided for @serverVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash {version}'**
+  String serverVersionLabel(String version);
+
+  /// No description provided for @serverVersionUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash'**
+  String get serverVersionUnknown;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available: {version}'**
+  String updateAvailable(String version);
+
+  /// No description provided for @updateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get updateNone;
+
+  /// No description provided for @updateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check for updates'**
+  String get updateUnknown;
+
+  /// No description provided for @databaseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Database'**
+  String get databaseLabel;
+
+  /// No description provided for @databaseSchema.
+  ///
+  /// In en, this message translates to:
+  /// **'Schema version {version}'**
+  String databaseSchema(int version);
+
+  /// No description provided for @migrateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Migrate the database?'**
+  String get migrateTitle;
+
+  /// No description provided for @migrateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash was updated and its database needs migrating to the new version. Stash backs up the database first. This can take a while; keep Stash running meanwhile.'**
+  String get migrateMessage;
+
+  /// No description provided for @migrateMessageSchemas.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash was updated and its database needs migrating from schema {from} to {to}. Stash backs up the database first. This can take a while; keep Stash running meanwhile.'**
+  String migrateMessageSchemas(int from, int to);
+
+  /// No description provided for @migrateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Migrate'**
+  String get migrateAction;
+
+  /// No description provided for @migrateRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Migrating the database…'**
+  String get migrateRunning;
+
+  /// No description provided for @migrateRunningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Stash running. The app goes on once the server is ready.'**
+  String get migrateRunningHint;
+
+  /// No description provided for @migrateDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Database migrated'**
+  String get migrateDone;
+
+  /// No description provided for @migrateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The migration failed: {error}'**
+  String migrateFailed(String error);
+
+  /// No description provided for @migrateBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The database needs migrating'**
+  String get migrateBannerTitle;
+
+  /// No description provided for @migrateBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash was updated. Until its database is migrated, the server shows nothing.'**
+  String get migrateBannerBody;
+
+  /// No description provided for @backupDatabase.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up database'**
+  String get backupDatabase;
+
+  /// No description provided for @backupDatabaseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy in Stash\'s backup folder'**
+  String get backupDatabaseSubtitle;
+
+  /// No description provided for @backupDatabaseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash saves a copy of its database in its backup folder (by default next to the database).'**
+  String get backupDatabaseConfirm;
+
+  /// No description provided for @backupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up'**
+  String get backupAction;
+
+  /// No description provided for @backupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Database backed up'**
+  String get backupDone;
+
+  /// No description provided for @optimiseDatabase.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimize database'**
+  String get optimiseDatabase;
+
+  /// No description provided for @optimiseDatabaseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compacts it and refreshes its statistics'**
+  String get optimiseDatabaseSubtitle;
+
+  /// No description provided for @optimiseDatabaseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash compacts the database and refreshes its statistics. On a large library this takes a few minutes, during which Stash may be slow.'**
+  String get optimiseDatabaseConfirm;
+
+  /// No description provided for @serverLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Server log'**
+  String get serverLog;
+
+  /// No description provided for @serverLogSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash\'s recent messages'**
+  String get serverLogSubtitle;
+
+  /// No description provided for @serverLogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages at this level'**
+  String get serverLogEmpty;
+
+  /// No description provided for @logDebug.
+  ///
+  /// In en, this message translates to:
+  /// **'Debug'**
+  String get logDebug;
+
+  /// No description provided for @logInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get logInfo;
+
+  /// No description provided for @logWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get logWarning;
+
+  /// No description provided for @logError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get logError;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @stopAllJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop all'**
+  String get stopAllJobs;
+
+  /// No description provided for @whatsNew5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your library'**
+  String get whatsNew5Title;
+
+  /// No description provided for @whatsNew5.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a scene to select several, then tag, rate, set the studio or delete them at once.\nDelete scenes, images, galleries, performers, studios, tags and groups, their files too if you like.\nRate images, count O\'s and edit their details from the image viewer\'s ⋮.\nSave the current filter as a chip (in the web UI too); hold a chip to rename or delete it.\nDuplicate scenes: find copies of the same video, then keep the best or merge them.\nAfter a Stash update, migrate its database right from the app.'**
+  String get whatsNew5;
+
+  /// No description provided for @whatsNew5More.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the frame on screen as the scene\'s cover (More in the player).\nGallery chapters, and any image as the gallery\'s cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs.'**
+  String get whatsNew5More;
 }
 
 class _AppLocalizationsDelegate

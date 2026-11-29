@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/config/haptics.dart';
 import '../../l10n/l10n.dart';
 import '../../data/models/gallery.dart';
+import '../../data/models/image_details.dart';
 import '../../data/models/performer.dart';
 import '../../data/models/scene.dart';
 import '../../data/models/studio.dart';
@@ -13,6 +14,7 @@ import '../../data/repositories/stash_repository.dart';
 import '../player/player_providers.dart';
 import '../player/scene_edits.dart';
 import 'edit_common.dart';
+import 'manage_actions.dart';
 import 'media_fields.dart';
 
 /// Adds `key: value` to [changes] when it differs from [original].
@@ -107,6 +109,8 @@ class _SceneEditPageState extends ConsumerState<SceneEditPage> with _UrlsLoader 
   Widget build(BuildContext context) => EditScaffold(
         title: context.l10n.editScene,
         onSave: _save,
+        onDelete: () => deleteScenesAsked(context, [widget.scene]),
+        deleteLabel: context.l10n.deleteScene,
         children: [
           ImageEditField(
             label: context.l10n.fieldCover,
@@ -222,6 +226,15 @@ class _PerformerEditPageState extends ConsumerState<PerformerEditPage> with _Url
   Widget build(BuildContext context) => EditScaffold(
         title: context.l10n.editPerformer,
         onSave: _save,
+        onDelete: () => deleteAsked(context, DeletableKind.performer, id: widget.performer.id, name: widget.performer.name),
+        deleteLabel: context.l10n.deletePerformer,
+        extraActions: [
+          OutlinedButton.icon(
+            icon: const Icon(Icons.merge),
+            label: Text(context.l10n.mergePerformersInto),
+            onPressed: () => mergePerformersAsked(context, widget.performer),
+          ),
+        ],
         children: [
           ImageEditField(
             label: context.l10n.fieldImage,
@@ -315,6 +328,8 @@ class _StudioEditPageState extends ConsumerState<StudioEditPage> {
   Widget build(BuildContext context) => EditScaffold(
         title: context.l10n.editStudio,
         onSave: _save,
+        onDelete: () => deleteAsked(context, DeletableKind.studio, id: widget.studio.id, name: widget.studio.name),
+        deleteLabel: context.l10n.deleteStudio,
         children: [
           ImageEditField(
             label: context.l10n.fieldLogo,
@@ -399,6 +414,15 @@ class _TagEditPageState extends ConsumerState<TagEditPage> {
   Widget build(BuildContext context) => EditScaffold(
         title: context.l10n.editTag,
         onSave: _save,
+        onDelete: () => deleteAsked(context, DeletableKind.tag, id: widget.tag.id, name: widget.tag.name),
+        deleteLabel: context.l10n.deleteTag,
+        extraActions: [
+          OutlinedButton.icon(
+            icon: const Icon(Icons.merge),
+            label: Text(context.l10n.mergeTagsInto),
+            onPressed: () => mergeTagsAsked(context, widget.tag),
+          ),
+        ],
         children: [
           ImageEditField(
             label: context.l10n.fieldImage,
@@ -468,6 +492,8 @@ class _GalleryEditPageState extends ConsumerState<GalleryEditPage> with _UrlsLoa
   Widget build(BuildContext context) => EditScaffold(
         title: context.l10n.editGallery,
         onSave: _save,
+        onDelete: () => deleteAsked(context, DeletableKind.gallery, id: widget.gallery.id, name: widget.gallery.title),
+        deleteLabel: context.l10n.deleteGallery,
         children: [
           TextField(controller: _title, decoration: InputDecoration(labelText: context.l10n.fieldTitle, border: const OutlineInputBorder())),
           DateField(label: context.l10n.fieldDate, value: _date, onChanged: (d) => setState(() => _date = d)),
@@ -480,4 +506,116 @@ class _GalleryEditPageState extends ConsumerState<GalleryEditPage> with _UrlsLoa
           ?urlsField(),
         ],
       );
+}
+
+// ---------------------------------------------------------------- Image
+
+/// Edits an image's details (from the viewer); [onDelete] and [onSaved]
+/// are the viewer's, which updates its list in place.
+class ImageEditPage extends ConsumerStatefulWidget {
+  const ImageEditPage({super.key, required this.image, this.onSaved, this.onDelete});
+
+  final ImageDetails image;
+  final VoidCallback? onSaved;
+  final Future<bool> Function()? onDelete;
+
+  @override
+  ConsumerState<ImageEditPage> createState() => _ImageEditPageState();
+}
+
+class _ImageEditPageState extends ConsumerState<ImageEditPage> {
+  late final _title = TextEditingController(text: widget.image.title ?? '');
+  late final _details = TextEditingController(text: widget.image.details ?? '');
+  late final _photographer = TextEditingController(text: widget.image.photographer ?? '');
+  late DateTime? _date = widget.image.date;
+  late Studio? _studio = widget.image.studio;
+  late List<Performer> _performers = widget.image.performers;
+  late List<Tag> _tags = widget.image.tags;
+  late bool _organized = widget.image.organized;
+
+  @override
+  void dispose() {
+    for (final c in [_title, _details, _photographer]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<bool> _save() async {
+    final i = widget.image;
+    final changes = <String, dynamic>{};
+    _diff(changes, 'title', i.title ?? '', _title.text.trim());
+    _diff(changes, 'details', i.details, _blankToNull(_details.text));
+    _diff(changes, 'photographer', i.photographer, _blankToNull(_photographer.text));
+    _diff(changes, 'date', stashDate(i.date), stashDate(_date));
+    _diff(changes, 'studio_id', i.studio?.id, _studio?.id);
+    _diff(changes, 'performer_ids', [for (final p in i.performers) p.id], [for (final p in _performers) p.id]);
+    _diff(changes, 'tag_ids', [for (final t in i.tags) t.id], [for (final t in _tags) t.id]);
+    _diff(changes, 'organized', i.organized, _organized);
+    if (changes.isEmpty) return false;
+
+    // The page may be gone once the server answers: no `ref` after it.
+    final container = ProviderScope.containerOf(context, listen: false);
+    await container.read(stashRepositoryProvider).updateImage(i.id, changes);
+    container.invalidate(imageDetailsProvider(i.id));
+    widget.onSaved?.call();
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return EditScaffold(
+      title: l.editImage,
+      onSave: _save,
+      onDelete: widget.onDelete,
+      deleteLabel: l.deleteImage,
+      children: [
+        TextField(controller: _title, decoration: InputDecoration(labelText: l.fieldTitle, border: const OutlineInputBorder())),
+        DateField(label: l.fieldDate, value: _date, onChanged: (d) => setState(() => _date = d)),
+        TextField(
+          controller: _photographer,
+          decoration: InputDecoration(labelText: l.imagePhotographer, border: const OutlineInputBorder()),
+        ),
+        PickerField(
+          label: l.fieldStudio,
+          text: _studio?.name,
+          onTap: () async {
+            final picked = await showStudioPicker(context);
+            if (picked != null) setState(() => _studio = picked);
+          },
+          onClear: () => setState(() => _studio = null),
+        ),
+        PickerField(
+          label: l.fieldPerformers,
+          text: _performers.isEmpty ? null : _performers.map((p) => p.name).join(', '),
+          onTap: () async {
+            final picked = await showPerformerPicker(context, _performers);
+            if (picked != null) setState(() => _performers = picked);
+          },
+        ),
+        PickerField(
+          label: l.imageTags,
+          text: _tags.isEmpty ? null : _tags.map((t) => '#${t.name}').join(' '),
+          onTap: () async {
+            final picked = await showTagPicker(context, _tags);
+            if (picked != null) setState(() => _tags = picked);
+          },
+        ),
+        TextField(
+          controller: _details,
+          minLines: 3,
+          maxLines: 8,
+          decoration: InputDecoration(labelText: l.fieldDetails, border: const OutlineInputBorder()),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.organized),
+          subtitle: Text(l.organizedSubtitle),
+          value: _organized,
+          onChanged: withHaptic((v) => setState(() => _organized = v)),
+        ),
+      ],
+    );
+  }
 }

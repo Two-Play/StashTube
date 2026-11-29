@@ -8,7 +8,9 @@ import '../data/media_origin_check.dart';
 import '../data/providers.dart';
 import '../data/repositories/stash_repository.dart';
 import '../features/auth/server_switcher.dart';
+import '../data/models/server_info.dart';
 import '../features/library/watch_later.dart';
+import '../features/server_tasks/server_admin.dart';
 import '../l10n/l10n.dart';
 
 /// Puts a banner above [child] while the active server can't be reached
@@ -71,7 +73,9 @@ class _ConnectionBannerScopeState extends ConsumerState<ConnectionBannerScope> w
   @override
   Widget build(BuildContext context) {
     ref.listen(connectionStatusProvider, _onStatus);
-    final mismatch = _bannerShown ? null : ref.watch(mediaOriginWarningProvider);
+    final status = _bannerShown ? null : ref.watch(serverStatusProvider).value;
+    final migrate = status?.state == ServerState.needsMigration ? status : null;
+    final mismatch = _bannerShown || migrate != null ? null : ref.watch(mediaOriginWarningProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -80,11 +84,12 @@ class _ConnectionBannerScopeState extends ConsumerState<ConnectionBannerScope> w
           alignment: Alignment.topCenter,
           child: _bannerShown ? const ConnectionBanner() : const SizedBox.shrink(),
         ),
+        ?migrate == null ? null : MigrationBanner(status: migrate),
         ?mismatch == null ? null : MediaOriginBanner(mismatch: mismatch),
         Expanded(
           child: MediaQuery.removePadding(
             context: context,
-            removeTop: _bannerShown || mismatch != null,
+            removeTop: _bannerShown || mismatch != null || migrate != null,
             child: widget.child,
           ),
         ),
@@ -114,7 +119,8 @@ void reloadLists(WidgetRef ref) {
     ..invalidate(libraryStatsProvider)
     ..invalidate(activityStatsProvider)
     ..invalidate(savedSceneFiltersProvider)
-    ..invalidate(watchLaterScenesProvider);
+    ..invalidate(watchLaterScenesProvider)
+    ..invalidate(serverStatusProvider);
 }
 
 /// Material 3 banner: "Server not reachable", the server's name, and the

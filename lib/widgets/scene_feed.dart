@@ -6,12 +6,16 @@ import '../data/models/list_queries.dart';
 import '../data/models/scene.dart';
 import '../data/models/saved_filter.dart';
 import '../data/providers.dart';
+import '../data/repositories/stash_repository.dart';
+import '../features/edit/manage_actions.dart' show confirmDelete;
+import '../features/edit/bulk_edit.dart';
 import 'animated_previews.dart';
 import 'auto_preview.dart';
 import 'chip_bar.dart';
 import 'paged_sliver.dart';
 import 'scene_card.dart';
 import 'scene_filter_sheet.dart';
+import 'scene_selection.dart';
 import 'skeleton.dart';
 import '../l10n/l10n.dart';
 
@@ -51,6 +55,7 @@ class SceneFeedView extends ConsumerStatefulWidget {
     this.chipsTopSpace = 0,
     this.keepChipsTopSpace = false,
     this.unfilteredEmptyView,
+    this.selectable = true,
   });
 
   final SceneQuery initialQuery;
@@ -102,6 +107,10 @@ class SceneFeedView extends ConsumerStatefulWidget {
   /// no filter, no search term (e.g. a library Stash hasn't scanned yet).
   final Widget? unfilteredEmptyView;
 
+  /// A long press on a scene selects it, for changing several at once
+  /// ([SceneSelectionBar]).
+  final bool selectable;
+
   @override
   ConsumerState<SceneFeedView> createState() => _SceneFeedViewState();
 }
@@ -109,6 +118,13 @@ class SceneFeedView extends ConsumerStatefulWidget {
 class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
   late SceneQuery _query = widget.initialQuery;
   String? _savedFilterId;
+  final _selection = SceneSelection();
+
+  @override
+  void dispose() {
+    _selection.dispose();
+    super.dispose();
+  }
 
   Future<void> _openFilters() async {
     final next = await showSceneFilterSheet(context, _query.filter);
@@ -146,6 +162,81 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
     }
   }
 
+  bool get _canSaveFilter =>
+      _query.filter.activeCount > 0 || (_query.search ?? '').isNotEmpty || _savedFilterId != null;
+
+  /// Saves the filter, search and sort as a Stash filter (shown as a chip
+  /// here and in the web UI); with a saved filter on, it can replace that.
+  Future<void> _saveFilter() async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final saved = ref.read(savedSceneFiltersProvider).value ?? const <SavedFilter>[];
+    final active = saved.where((f) => f.id == _savedFilterId).firstOrNull;
+    final result = await _askFilterName(context, title: l.saveFilter, initialName: active?.name ?? '', replaceName: active?.name);
+    if (result == null || !mounted) return;
+    try {
+      await ref
+          .read(stashRepositoryProvider)
+          .saveSceneFilter(id: result.replace ? active?.id : null, name: result.name, query: _query);
+      Haptics.medium();
+      ref.invalidate(savedSceneFiltersProvider);
+      messenger.showSnackBar(SnackBar(content: Text(l.filterSaved(result.name))));
+    } catch (e) {
+      Haptics.error();
+      messenger.showSnackBar(SnackBar(content: Text(l.saveFailed(errorText(l, e)))));
+    }
+  }
+
+  /// A saved filter's long press: rename or delete it.
+  Future<void> _savedFilterMenu(SavedFilter filter) async {
+    Haptics.heavy();
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final repo = ref.read(stashRepositoryProvider);
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      useRootNavigator: true,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(title: Text(filter.name)),
+            const Divider(height: 1),
+            ListTile(
+              leading: const Icon(Icons.edit_outlined),
+              title: Text(l.renameFilter),
+              onTap: () => Navigator.pop(sheetContext, 'rename'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.delete_outline),
+              title: Text(l.deleteFilter),
+              onTap: () => Navigator.pop(sheetContext, 'delete'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || action == null) return;
+    try {
+      if (action == 'rename') {
+        final result = await _askFilterName(context, title: l.renameFilter, initialName: filter.name);
+        if (result == null || !mounted) return;
+        await repo.renameSavedFilter(filter, result.name);
+      } else {
+        final ok = await confirmDelete(context, title: l.deleteFilterTitle, message: l.deleteFilterMessage(filter.name));
+        if (ok == null || !mounted) return;
+        await repo.deleteSavedFilter(filter.id);
+        if (_savedFilterId == filter.id) _toggleSavedFilter(filter);
+        messenger.showSnackBar(SnackBar(content: Text(l.deleted(filter.name))));
+      }
+      Haptics.light();
+      ref.invalidate(savedSceneFiltersProvider);
+    } catch (e) {
+      Haptics.error();
+      messenger.showSnackBar(SnackBar(content: Text(l.saveFailed(errorText(l, e)))));
+    }
+  }
+
   @override
   void didUpdateWidget(SceneFeedView oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -178,6 +269,12 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
                 ),
               ),
             ),
+          if (widget.showSavedFilters && _canSaveFilter)
+            IconButton(
+              tooltip: context.l10n.saveFilter,
+              onPressed: _saveFilter,
+              icon: const Icon(Icons.bookmark_add_outlined),
+            ),
           Expanded(
             child: ChipBar<SceneSort>(
               values: widget.sorts,
@@ -198,7 +295,7 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (hasSortRow) SizedBox(height: ChipBar.height, child: _sortRow(context)),
-        if (saved) _SavedFilterChips(activeId: _savedFilterId, onSelected: _toggleSavedFilter),
+        if (saved) _SavedFilterChips(activeId: _savedFilterId, onSelected: _toggleSavedFilter, onLongPress: _savedFilterMenu),
       ],
     );
     final height = (hasSortRow ? ChipBar.height : 0.0) + (saved ? _SavedFilterChips.height : 0.0);
@@ -240,7 +337,7 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
               if (hasSortRow) SliverToBoxAdapter(child: _sortRow(context)),
               if (widget.showSavedFilters)
                 SliverToBoxAdapter(
-                  child: _SavedFilterChips(activeId: _savedFilterId, onSelected: _toggleSavedFilter),
+                  child: _SavedFilterChips(activeId: _savedFilterId, onSelected: _toggleSavedFilter, onLongPress: _savedFilterMenu),
                 ),
             ],
             ...widget.belowChipsSlivers,
@@ -288,30 +385,72 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
                 SceneFeedLayout.grid => SceneGridTile(scene: scene),
               },
             ),
+            // Room for the selection bar, so it doesn't cover the last scenes.
+            if (widget.selectable)
+              SliverToBoxAdapter(
+                child: ListenableBuilder(
+                  listenable: _selection,
+                  builder: (_, _) => SizedBox(height: _selection.active ? 80 : 0),
+                ),
+              ),
           ],
         ),
     ),
     );
-    if (!widget.refreshable) return list;
-    return RefreshIndicator(
-      edgeOffset: 80,
-      onRefresh: () {
-        widget.onRefresh?.call();
-        return refreshFuture(ref, provider.future);
-      },
-      child: list,
+    final feed = widget.refreshable
+        ? RefreshIndicator(
+            edgeOffset: 80,
+            onRefresh: () {
+              widget.onRefresh?.call();
+              return refreshFuture(ref, provider.future);
+            },
+            child: list,
+          )
+        : list;
+    if (!widget.selectable) return feed;
+    return SceneSelectionScope(
+      selection: _selection,
+      child: ListenableBuilder(
+        listenable: _selection,
+        builder: (context, child) => PopScope(
+          // Back ends the selection first.
+          canPop: !_selection.active,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) _selection.clear();
+          },
+          child: Stack(
+            children: [
+              child!,
+              if (_selection.active)
+                Positioned(
+                  left: 8,
+                  right: 8,
+                  bottom: 8,
+                  child: SafeArea(
+                    top: false,
+                    child: SceneSelectionBar(selection: _selection, loaded: value.current?.items ?? const []),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        child: feed,
+      ),
     );
   }
 }
 
 /// Saved Stash scene filters (5.5) as a chip row; hidden when there are none.
 class _SavedFilterChips extends ConsumerWidget {
-  const _SavedFilterChips({required this.activeId, required this.onSelected});
+  const _SavedFilterChips({required this.activeId, required this.onSelected, required this.onLongPress});
 
   static const double height = 44;
 
   final String? activeId;
   final ValueChanged<SavedFilter> onSelected;
+
+  /// Renames or deletes the filter.
+  final ValueChanged<SavedFilter> onLongPress;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -328,11 +467,17 @@ class _SavedFilterChips extends ConsumerWidget {
           final filter = filters[i];
           final selected = filter.id == activeId;
           final colors = Theme.of(context).colorScheme;
-          return FilterChip(
-            avatar: Icon(Icons.bookmark_outline, size: 16, color: selected ? colors.surface : colors.onSurface),
-            label: Text(filter.name),
-            selected: selected,
-            onSelected: (_) => onSelected(filter),
+          return Semantics(
+            onLongPressHint: context.l10n.savedFilterOptions,
+            child: GestureDetector(
+              onLongPress: () => onLongPress(filter),
+              child: FilterChip(
+                avatar: Icon(Icons.bookmark_outline, size: 16, color: selected ? colors.surface : colors.onSurface),
+                label: Text(filter.name),
+                selected: selected,
+                onSelected: (_) => onSelected(filter),
+              ),
+            ),
           );
         },
       ),
@@ -340,3 +485,43 @@ class _SavedFilterChips extends ConsumerWidget {
   }
 }
 
+
+/// Asks for a saved filter's name; with [replaceName] it also offers to
+/// replace that filter instead of saving a new one.
+Future<({String name, bool replace})?> _askFilterName(
+  BuildContext context, {
+  required String title,
+  required String initialName,
+  String? replaceName,
+}) async {
+  final controller = TextEditingController(text: initialName);
+  final result = await showDialog<({String name, bool replace})>(
+    context: context,
+    useRootNavigator: true,
+    builder: (dialogContext) {
+      final l = dialogContext.l10n;
+      void done(bool replace) {
+        final name = controller.text.trim();
+        if (name.isNotEmpty) Navigator.pop(dialogContext, (name: name, replace: replace));
+      }
+
+      return AlertDialog(
+        title: Text(title),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(labelText: l.fieldName, border: const OutlineInputBorder()),
+          onSubmitted: (_) => done(false),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l.cancel)),
+          if (replaceName != null) TextButton(onPressed: () => done(true), child: Text(l.replaceFilter(replaceName))),
+          FilledButton(onPressed: () => done(false), child: Text(replaceName == null ? l.save : l.saveAsNew)),
+        ],
+      );
+    },
+  );
+  controller.dispose();
+  return result;
+}

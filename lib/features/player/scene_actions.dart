@@ -15,8 +15,10 @@ import '../../data/providers.dart';
 import '../../data/repositories/stash_repository.dart';
 import '../edit/edit_common.dart';
 import '../edit/edit_pages.dart';
+import '../edit/manage_actions.dart';
 import '../library/add_to_group.dart';
 import '../library/watch_later.dart';
+import '../server_tasks/server_tasks_page.dart' show startedJobsProvider;
 import '../tags/tag_editor.dart';
 import 'file_info.dart';
 import 'player_controls.dart' show markerTimeLabel;
@@ -415,12 +417,22 @@ class _SceneMoreSheet extends ConsumerWidget {
             title: Text(l.saveStill),
             onTap: () => then((below) => unawaited(_saveStill(below, ref, scene))),
           ),
+          ListTile(
+            leading: const Icon(Icons.wallpaper_outlined),
+            title: Text(l.setCoverFromFrame),
+            onTap: () => then((below) => unawaited(_setCoverFromFrame(below, ref, scene))),
+          ),
           if (files.isNotEmpty)
             ListTile(
               leading: const Icon(Icons.info_outline),
               title: Text(l.fileInfo),
               onTap: () => then((below) => showFileInfoSheet(below, files)),
             ),
+          ListTile(
+            leading: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.error),
+            title: Text(l.deleteScene, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            onTap: () => then((below) => unawaited(deleteScenesAsked(below, [scene]))),
+          ),
         ],
       ),
     );
@@ -789,5 +801,23 @@ Future<void> _saveStill(BuildContext context, WidgetRef ref, Scene scene) async 
     messenger.showSnackBar(SnackBar(content: Text(l.stillSaved)));
   } catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(l.stillNotSaved)));
+  }
+}
+
+/// Makes the frame on screen the scene's cover. Stash does it as a job; its
+/// end is reported like the server tasks' ([startedJobsProvider]).
+Future<void> _setCoverFromFrame(BuildContext context, WidgetRef ref, Scene scene) async {
+  final l = context.l10n;
+  final messenger = ScaffoldMessenger.of(context);
+  final container = ProviderScope.containerOf(context, listen: false);
+  final seconds = container.read(playerProvider).state.position.inMilliseconds / 1000;
+  try {
+    final job = await container.read(stashRepositoryProvider).generateSceneCover(scene.id, seconds);
+    container.read(startedJobsProvider.notifier).add(job, l.setCoverJob);
+    Haptics.light();
+    messenger.showSnackBar(SnackBar(content: Text(l.coverGenerating)));
+  } catch (e) {
+    Haptics.error();
+    messenger.showSnackBar(SnackBar(content: Text(l.saveFailed(errorText(l, e)))));
   }
 }

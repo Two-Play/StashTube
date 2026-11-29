@@ -7,7 +7,9 @@ import 'package:http/testing.dart';
 import 'package:stash_app_mobile/core/config/server_config.dart';
 import 'package:stash_app_mobile/data/models/list_queries.dart';
 import 'package:stash_app_mobile/data/models/scene_filter.dart';
+import 'package:stash_app_mobile/data/models/server_info.dart';
 import 'package:stash_app_mobile/data/models/server_task.dart';
+import 'package:stash_app_mobile/data/models/tag.dart';
 import 'package:stash_app_mobile/data/repositories/stash_repository.dart';
 import 'package:stash_app_mobile/features/demo/demo_library.dart';
 import 'package:stash_app_mobile/features/demo/demo_server.dart';
@@ -354,6 +356,112 @@ void main() {
     final played = await repo.findScenesByIds(['2']);
     expect(played.single.playCount, 1);
     expect(played.single.resumeTime, 3);
+  });
+
+  test('managing the library: delete, bulk edit, merge, saved filters', () async {
+    // Several scenes at once: tags added and removed, a rating, a studio.
+    await repo.bulkUpdateScenes(['1', '2'], {
+      'tag_ids': {'ids': ['6'], 'mode': 'ADD'},
+      'rating100': 40,
+      'studio_id': '1',
+    });
+    var scenes = await repo.findScenesByIds(['1', '2']);
+    expect(scenes.map((s) => s.tags.any((t) => t.id == '6')), [true, true]);
+    expect(scenes.map((s) => s.rating100), [40, 40]);
+    expect(scenes.map((s) => s.studio?.id), ['1', '1']);
+    await repo.bulkUpdateScenes(['1'], {
+      'tag_ids': {'ids': ['6'], 'mode': 'REMOVE'},
+    });
+    expect((await repo.findScenesByIds(['1'])).single.tags.any((t) => t.id == '6'), isFalse);
+
+    // Merging: the plays add up, the source is gone.
+    await repo.addPlay('2');
+    await repo.mergeScenes(['2'], '1');
+    scenes = await repo.findScenesByIds(['1', '2']);
+    expect(scenes.map((s) => s.id), ['1']);
+    expect(scenes.single.playCount, 1);
+
+    await repo.deleteScenes(['3'], deleteFiles: false);
+    expect(await repo.findScenesByIds(['3']), isEmpty);
+    expect((await repo.findScenes(SceneQuery())).totalCount, 10);
+
+    final tag = await repo.createTag('Sky');
+    await repo.setSceneTags('4', [tag.id]);
+    await repo.mergeTags([tag.id], '1');
+    expect((await repo.findScenesByIds(['4'])).single.tags.map((t) => t.id), contains('1'));
+    final performer = await repo.createPerformer('Proog');
+    await repo.mergePerformers([performer.id], '1');
+    await repo.deletePerformer('3');
+    await repo.deleteStudio('3');
+    await repo.deleteTag('5');
+    expect((await repo.findTags(const TagQuery(search: 'Wildlife'))).items, isEmpty);
+    final group = await repo.createGroup('Later');
+    await repo.deleteGroup(group.id);
+
+    // A filter saved here comes back as a chip, converted like the web UI's.
+    final query = SceneQuery(
+      sort: SceneSort.title,
+      filter: const SceneFilter(tags: [Tag(id: '1', name: 'Animation')], minStars: 3),
+    );
+    final id = await repo.saveSceneFilter(name: 'Animated', query: query);
+    final saved = (await repo.savedSceneFilters()).firstWhere((f) => f.id == id);
+    expect(saved.name, 'Animated');
+    expect(saved.sort, 'title');
+    expect(saved.unsupportedCriteria, isEmpty);
+    expect(saved.sceneFilter, query.filter.toCriteria());
+    await repo.renameSavedFilter(saved, 'Cartoons');
+    expect((await repo.savedSceneFilters()).firstWhere((f) => f.id == id).name, 'Cartoons');
+    await repo.deleteSavedFilter(id);
+    expect((await repo.savedSceneFilters()).map((f) => f.id), isNot(contains(id)));
+
+    expect(await repo.findDuplicateScenes(distance: 0), isEmpty);
+    expect(await repo.generateSceneCover('1', 4), isNotEmpty);
+  });
+
+  test('images and galleries: rate, O-counter, edit, chapters, cover, delete', () async {
+    final gallery = (await repo.findGalleries(GalleryQuery())).items.firstWhere((g) => g.title == 'Stills');
+    final images = (await repo.findImages(ImageQuery(galleryId: gallery.id, sort: ImageSort.path))).items;
+    final image = images.first;
+
+    await repo.updateImage(image.id, {'rating100': 60, 'title': 'Sunrise', 'tag_ids': ['1']});
+    var details = await repo.findImageDetails(image.id);
+    expect([details.rating100, details.title], [60, 'Sunrise']);
+    expect(details.tags.single.id, '1');
+    expect(await repo.addImageO(image.id), 1);
+    expect(await repo.removeImageO(image.id), 0);
+
+    expect(await repo.galleryChapters(gallery.id), isEmpty);
+    await repo.createGalleryChapter(galleryId: gallery.id, title: 'Morning', imageIndex: 2);
+    var chapters = await repo.galleryChapters(gallery.id);
+    expect([chapters.single.title, chapters.single.imageIndex], ['Morning', 2]);
+    await repo.updateGalleryChapter(chapters.single.id, title: 'Dawn');
+    chapters = await repo.galleryChapters(gallery.id);
+    expect(chapters.single.title, 'Dawn');
+    await repo.deleteGalleryChapter(chapters.single.id);
+    expect(await repo.galleryChapters(gallery.id), isEmpty);
+
+    final before = (await repo.findGallery(gallery.id)).coverUrl;
+    await repo.setGalleryCover(gallery.id, images.last.id);
+    expect((await repo.findGallery(gallery.id)).coverUrl, isNot(before));
+    await repo.resetGalleryCover(gallery.id);
+    expect((await repo.findGallery(gallery.id)).coverUrl, before);
+
+    await repo.deleteImages([image.id], deleteFiles: false);
+    expect((await repo.findGallery(gallery.id)).imageCount, images.length - 1);
+    await repo.deleteGallery(gallery.id, deleteFiles: false);
+    expect((await repo.findGalleries(GalleryQuery())).items.map((g) => g.id), isNot(contains(gallery.id)));
+  });
+
+  test('the server: status, release, log and maintenance', () async {
+    final status = await repo.systemStatus();
+    expect(status.state, ServerState.ok);
+    expect(await repo.systemStatusQuietly(), isNotNull);
+    expect((await repo.latestRelease())?.version, 'demo');
+    expect((await repo.serverLogs()).single.level, LogLevel.info);
+    await repo.backupDatabase();
+    expect(await repo.optimiseDatabase(), isNotEmpty);
+    expect(await repo.migrateDatabase(), isNotEmpty);
+    await repo.stopAllJobs();
   });
 
   test('add to group and new groups (PL-1)', () async {

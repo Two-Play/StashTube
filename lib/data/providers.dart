@@ -178,6 +178,11 @@ final galleryProvider = FutureProvider.autoDispose.family<Gallery, String>(
   (ref, id) => ref.watch(stashRepositoryProvider).findGallery(id),
 );
 
+/// A gallery's chapters, by position.
+final galleryChaptersProvider = FutureProvider.autoDispose.family<List<GalleryChapter>, String>(
+  (ref, id) => ref.watch(stashRepositoryProvider).galleryChapters(id),
+);
+
 class TagListNotifier extends PagedNotifier<Tag, TagQuery> {
   TagListNotifier(super.arg);
 

@@ -2023,3 +2023,2201 @@ extension ClientExtension$Mutation$GalleryEdit on graphql.GraphQLClient {
     WatchOptions$Mutation$GalleryEdit options,
   ) => this.watchMutation(options);
 }
+
+class Variables$Query$GalleryChapters {
+  factory Variables$Query$GalleryChapters({required String id}) =>
+      Variables$Query$GalleryChapters._({r'id': id});
+
+  Variables$Query$GalleryChapters._(this._$data);
+
+  factory Variables$Query$GalleryChapters.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$id = data['id'];
+    result$data['id'] = (l$id as String);
+    return Variables$Query$GalleryChapters._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get id => (_$data['id'] as String);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$id = id;
+    result$data['id'] = l$id;
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Query$GalleryChapters ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([l$id]);
+  }
+}
+
+class Query$GalleryChapters {
+  Query$GalleryChapters({this.findGallery, this.$__typename = 'Query'});
+
+  factory Query$GalleryChapters.fromJson(Map<String, dynamic> json) {
+    final l$findGallery = json['findGallery'];
+    final l$$__typename = json['__typename'];
+    return Query$GalleryChapters(
+      findGallery: l$findGallery == null
+          ? null
+          : Query$GalleryChapters$findGallery.fromJson(
+              (l$findGallery as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Query$GalleryChapters$findGallery? findGallery;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$findGallery = findGallery;
+    _resultData['findGallery'] = l$findGallery?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$findGallery = findGallery;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$findGallery, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GalleryChapters || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$findGallery = findGallery;
+    final lOther$findGallery = other.findGallery;
+    if (l$findGallery != lOther$findGallery) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeQueryGalleryChapters = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.query,
+      name: NameNode(value: 'GalleryChapters'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'ID'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'findGallery'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'id'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'chapters'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FieldNode(
+                        name: NameNode(value: 'id'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'title'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'image_index'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Query$GalleryChapters _parserFn$Query$GalleryChapters(
+  Map<String, dynamic> data,
+) => Query$GalleryChapters.fromJson(data);
+typedef OnQueryComplete$Query$GalleryChapters = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GalleryChapters?,
+);
+
+class Options$Query$GalleryChapters
+    extends graphql.QueryOptions<Query$GalleryChapters> {
+  Options$Query$GalleryChapters({
+    String? operationName,
+    required Variables$Query$GalleryChapters variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$GalleryChapters? typedOptimisticResult,
+    Duration? pollInterval,
+    graphql.Context? context,
+    OnQueryComplete$Query$GalleryChapters? onComplete,
+    graphql.OnQueryError? onError,
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'GalleryChapters',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null ? null : _parserFn$Query$GalleryChapters(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryGalleryChapters,
+         parserFn: _parserFn$Query$GalleryChapters,
+       );
+
+  final OnQueryComplete$Query$GalleryChapters? onCompleteWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
+}
+
+class WatchOptions$Query$GalleryChapters
+    extends graphql.WatchQueryOptions<Query$GalleryChapters> {
+  WatchOptions$Query$GalleryChapters({
+    String? operationName,
+    required Variables$Query$GalleryChapters variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$GalleryChapters? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'GalleryChapters',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryGalleryChapters,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$GalleryChapters,
+       );
+}
+
+class FetchMoreOptions$Query$GalleryChapters extends graphql.FetchMoreOptions {
+  FetchMoreOptions$Query$GalleryChapters({
+    required graphql.UpdateQuery updateQuery,
+    required Variables$Query$GalleryChapters variables,
+  }) : super(
+         updateQuery: updateQuery,
+         variables: variables.toJson(),
+         document: documentNodeQueryGalleryChapters,
+       );
+}
+
+extension ClientExtension$Query$GalleryChapters on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Query$GalleryChapters>> query$GalleryChapters(
+    Options$Query$GalleryChapters options,
+  ) async => await this.query(options);
+
+  graphql.ObservableQuery<Query$GalleryChapters> watchQuery$GalleryChapters(
+    WatchOptions$Query$GalleryChapters options,
+  ) => this.watchQuery(options);
+
+  void writeQuery$GalleryChapters({
+    required Query$GalleryChapters data,
+    required Variables$Query$GalleryChapters variables,
+    bool broadcast = true,
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(document: documentNodeQueryGalleryChapters),
+      variables: variables.toJson(),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Query$GalleryChapters? readQuery$GalleryChapters({
+    required Variables$Query$GalleryChapters variables,
+    bool optimistic = true,
+  }) {
+    final result = this.readQuery(
+      graphql.Request(
+        operation: graphql.Operation(
+          document: documentNodeQueryGalleryChapters,
+        ),
+        variables: variables.toJson(),
+      ),
+      optimistic: optimistic,
+    );
+    return result == null ? null : Query$GalleryChapters.fromJson(result);
+  }
+}
+
+class Query$GalleryChapters$findGallery {
+  Query$GalleryChapters$findGallery({
+    required this.id,
+    required this.chapters,
+    this.$__typename = 'Gallery',
+  });
+
+  factory Query$GalleryChapters$findGallery.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$chapters = json['chapters'];
+    final l$$__typename = json['__typename'];
+    return Query$GalleryChapters$findGallery(
+      id: (l$id as String),
+      chapters: (l$chapters as List<dynamic>)
+          .map(
+            (e) => Query$GalleryChapters$findGallery$chapters.fromJson(
+              (e as Map<String, dynamic>),
+            ),
+          )
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final List<Query$GalleryChapters$findGallery$chapters> chapters;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$chapters = chapters;
+    _resultData['chapters'] = l$chapters.map((e) => e.toJson()).toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$chapters = chapters;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$id,
+      Object.hashAll(l$chapters.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GalleryChapters$findGallery ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$chapters = chapters;
+    final lOther$chapters = other.chapters;
+    if (l$chapters.length != lOther$chapters.length) {
+      return false;
+    }
+    for (int i = 0; i < l$chapters.length; i++) {
+      final l$chapters$entry = l$chapters[i];
+      final lOther$chapters$entry = lOther$chapters[i];
+      if (l$chapters$entry != lOther$chapters$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Query$GalleryChapters$findGallery$chapters {
+  Query$GalleryChapters$findGallery$chapters({
+    required this.id,
+    required this.title,
+    required this.image_index,
+    this.$__typename = 'GalleryChapter',
+  });
+
+  factory Query$GalleryChapters$findGallery$chapters.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$image_index = json['image_index'];
+    final l$$__typename = json['__typename'];
+    return Query$GalleryChapters$findGallery$chapters(
+      id: (l$id as String),
+      title: (l$title as String),
+      image_index: (l$image_index as int),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String title;
+
+  final int image_index;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$image_index = image_index;
+    _resultData['image_index'] = l$image_index;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$image_index = image_index;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$title, l$image_index, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$GalleryChapters$findGallery$chapters ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$image_index = image_index;
+    final lOther$image_index = other.image_index;
+    if (l$image_index != lOther$image_index) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Variables$Mutation$GalleryChapterCreate {
+  factory Variables$Mutation$GalleryChapterCreate({
+    required Input$GalleryChapterCreateInput input,
+  }) => Variables$Mutation$GalleryChapterCreate._({r'input': input});
+
+  Variables$Mutation$GalleryChapterCreate._(this._$data);
+
+  factory Variables$Mutation$GalleryChapterCreate.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$GalleryChapterCreateInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$GalleryChapterCreate._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$GalleryChapterCreateInput get input =>
+      (_$data['input'] as Input$GalleryChapterCreateInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$GalleryChapterCreate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$GalleryChapterCreate {
+  Mutation$GalleryChapterCreate({
+    this.galleryChapterCreate,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$GalleryChapterCreate.fromJson(Map<String, dynamic> json) {
+    final l$galleryChapterCreate = json['galleryChapterCreate'];
+    final l$$__typename = json['__typename'];
+    return Mutation$GalleryChapterCreate(
+      galleryChapterCreate: l$galleryChapterCreate == null
+          ? null
+          : Mutation$GalleryChapterCreate$galleryChapterCreate.fromJson(
+              (l$galleryChapterCreate as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$GalleryChapterCreate$galleryChapterCreate?
+  galleryChapterCreate;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$galleryChapterCreate = galleryChapterCreate;
+    _resultData['galleryChapterCreate'] = l$galleryChapterCreate?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$galleryChapterCreate = galleryChapterCreate;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$galleryChapterCreate, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$GalleryChapterCreate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$galleryChapterCreate = galleryChapterCreate;
+    final lOther$galleryChapterCreate = other.galleryChapterCreate;
+    if (l$galleryChapterCreate != lOther$galleryChapterCreate) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationGalleryChapterCreate = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'GalleryChapterCreate'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'GalleryChapterCreateInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'galleryChapterCreate'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$GalleryChapterCreate _parserFn$Mutation$GalleryChapterCreate(
+  Map<String, dynamic> data,
+) => Mutation$GalleryChapterCreate.fromJson(data);
+typedef OnMutationCompleted$Mutation$GalleryChapterCreate =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$GalleryChapterCreate?,
+    );
+
+class Options$Mutation$GalleryChapterCreate
+    extends graphql.MutationOptions<Mutation$GalleryChapterCreate> {
+  Options$Mutation$GalleryChapterCreate({
+    String? operationName,
+    required Variables$Mutation$GalleryChapterCreate variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$GalleryChapterCreate? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$GalleryChapterCreate? onCompleted,
+    graphql.OnMutationUpdate<Mutation$GalleryChapterCreate>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'GalleryChapterCreate',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$GalleryChapterCreate(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationGalleryChapterCreate,
+         parserFn: _parserFn$Mutation$GalleryChapterCreate,
+       );
+
+  final OnMutationCompleted$Mutation$GalleryChapterCreate?
+  onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$GalleryChapterCreate
+    extends graphql.WatchQueryOptions<Mutation$GalleryChapterCreate> {
+  WatchOptions$Mutation$GalleryChapterCreate({
+    String? operationName,
+    required Variables$Mutation$GalleryChapterCreate variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$GalleryChapterCreate? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'GalleryChapterCreate',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationGalleryChapterCreate,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$GalleryChapterCreate,
+       );
+}
+
+extension ClientExtension$Mutation$GalleryChapterCreate
+    on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$GalleryChapterCreate>>
+  mutate$GalleryChapterCreate(
+    Options$Mutation$GalleryChapterCreate options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$GalleryChapterCreate>
+  watchMutation$GalleryChapterCreate(
+    WatchOptions$Mutation$GalleryChapterCreate options,
+  ) => this.watchMutation(options);
+}
+
+class Mutation$GalleryChapterCreate$galleryChapterCreate {
+  Mutation$GalleryChapterCreate$galleryChapterCreate({
+    required this.id,
+    this.$__typename = 'GalleryChapter',
+  });
+
+  factory Mutation$GalleryChapterCreate$galleryChapterCreate.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$$__typename = json['__typename'];
+    return Mutation$GalleryChapterCreate$galleryChapterCreate(
+      id: (l$id as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$GalleryChapterCreate$galleryChapterCreate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Variables$Mutation$GalleryChapterUpdate {
+  factory Variables$Mutation$GalleryChapterUpdate({
+    required Input$GalleryChapterUpdateInput input,
+  }) => Variables$Mutation$GalleryChapterUpdate._({r'input': input});
+
+  Variables$Mutation$GalleryChapterUpdate._(this._$data);
+
+  factory Variables$Mutation$GalleryChapterUpdate.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$GalleryChapterUpdateInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$GalleryChapterUpdate._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$GalleryChapterUpdateInput get input =>
+      (_$data['input'] as Input$GalleryChapterUpdateInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$GalleryChapterUpdate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$GalleryChapterUpdate {
+  Mutation$GalleryChapterUpdate({
+    this.galleryChapterUpdate,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$GalleryChapterUpdate.fromJson(Map<String, dynamic> json) {
+    final l$galleryChapterUpdate = json['galleryChapterUpdate'];
+    final l$$__typename = json['__typename'];
+    return Mutation$GalleryChapterUpdate(
+      galleryChapterUpdate: l$galleryChapterUpdate == null
+          ? null
+          : Mutation$GalleryChapterUpdate$galleryChapterUpdate.fromJson(
+              (l$galleryChapterUpdate as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$GalleryChapterUpdate$galleryChapterUpdate?
+  galleryChapterUpdate;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$galleryChapterUpdate = galleryChapterUpdate;
+    _resultData['galleryChapterUpdate'] = l$galleryChapterUpdate?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$galleryChapterUpdate = galleryChapterUpdate;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$galleryChapterUpdate, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$GalleryChapterUpdate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$galleryChapterUpdate = galleryChapterUpdate;
+    final lOther$galleryChapterUpdate = other.galleryChapterUpdate;
+    if (l$galleryChapterUpdate != lOther$galleryChapterUpdate) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationGalleryChapterUpdate = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'GalleryChapterUpdate'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'GalleryChapterUpdateInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'galleryChapterUpdate'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$GalleryChapterUpdate _parserFn$Mutation$GalleryChapterUpdate(
+  Map<String, dynamic> data,
+) => Mutation$GalleryChapterUpdate.fromJson(data);
+typedef OnMutationCompleted$Mutation$GalleryChapterUpdate =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$GalleryChapterUpdate?,
+    );
+
+class Options$Mutation$GalleryChapterUpdate
+    extends graphql.MutationOptions<Mutation$GalleryChapterUpdate> {
+  Options$Mutation$GalleryChapterUpdate({
+    String? operationName,
+    required Variables$Mutation$GalleryChapterUpdate variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$GalleryChapterUpdate? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$GalleryChapterUpdate? onCompleted,
+    graphql.OnMutationUpdate<Mutation$GalleryChapterUpdate>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'GalleryChapterUpdate',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$GalleryChapterUpdate(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationGalleryChapterUpdate,
+         parserFn: _parserFn$Mutation$GalleryChapterUpdate,
+       );
+
+  final OnMutationCompleted$Mutation$GalleryChapterUpdate?
+  onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$GalleryChapterUpdate
+    extends graphql.WatchQueryOptions<Mutation$GalleryChapterUpdate> {
+  WatchOptions$Mutation$GalleryChapterUpdate({
+    String? operationName,
+    required Variables$Mutation$GalleryChapterUpdate variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$GalleryChapterUpdate? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'GalleryChapterUpdate',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationGalleryChapterUpdate,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$GalleryChapterUpdate,
+       );
+}
+
+extension ClientExtension$Mutation$GalleryChapterUpdate
+    on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$GalleryChapterUpdate>>
+  mutate$GalleryChapterUpdate(
+    Options$Mutation$GalleryChapterUpdate options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$GalleryChapterUpdate>
+  watchMutation$GalleryChapterUpdate(
+    WatchOptions$Mutation$GalleryChapterUpdate options,
+  ) => this.watchMutation(options);
+}
+
+class Mutation$GalleryChapterUpdate$galleryChapterUpdate {
+  Mutation$GalleryChapterUpdate$galleryChapterUpdate({
+    required this.id,
+    this.$__typename = 'GalleryChapter',
+  });
+
+  factory Mutation$GalleryChapterUpdate$galleryChapterUpdate.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$$__typename = json['__typename'];
+    return Mutation$GalleryChapterUpdate$galleryChapterUpdate(
+      id: (l$id as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$GalleryChapterUpdate$galleryChapterUpdate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Variables$Mutation$GalleryChapterDestroy {
+  factory Variables$Mutation$GalleryChapterDestroy({required String id}) =>
+      Variables$Mutation$GalleryChapterDestroy._({r'id': id});
+
+  Variables$Mutation$GalleryChapterDestroy._(this._$data);
+
+  factory Variables$Mutation$GalleryChapterDestroy.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$id = data['id'];
+    result$data['id'] = (l$id as String);
+    return Variables$Mutation$GalleryChapterDestroy._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get id => (_$data['id'] as String);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$id = id;
+    result$data['id'] = l$id;
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$GalleryChapterDestroy ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([l$id]);
+  }
+}
+
+class Mutation$GalleryChapterDestroy {
+  Mutation$GalleryChapterDestroy({
+    required this.galleryChapterDestroy,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$GalleryChapterDestroy.fromJson(Map<String, dynamic> json) {
+    final l$galleryChapterDestroy = json['galleryChapterDestroy'];
+    final l$$__typename = json['__typename'];
+    return Mutation$GalleryChapterDestroy(
+      galleryChapterDestroy: (l$galleryChapterDestroy as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool galleryChapterDestroy;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$galleryChapterDestroy = galleryChapterDestroy;
+    _resultData['galleryChapterDestroy'] = l$galleryChapterDestroy;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$galleryChapterDestroy = galleryChapterDestroy;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$galleryChapterDestroy, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$GalleryChapterDestroy ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$galleryChapterDestroy = galleryChapterDestroy;
+    final lOther$galleryChapterDestroy = other.galleryChapterDestroy;
+    if (l$galleryChapterDestroy != lOther$galleryChapterDestroy) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationGalleryChapterDestroy = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'GalleryChapterDestroy'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'ID'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'galleryChapterDestroy'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'id'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$GalleryChapterDestroy _parserFn$Mutation$GalleryChapterDestroy(
+  Map<String, dynamic> data,
+) => Mutation$GalleryChapterDestroy.fromJson(data);
+typedef OnMutationCompleted$Mutation$GalleryChapterDestroy =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$GalleryChapterDestroy?,
+    );
+
+class Options$Mutation$GalleryChapterDestroy
+    extends graphql.MutationOptions<Mutation$GalleryChapterDestroy> {
+  Options$Mutation$GalleryChapterDestroy({
+    String? operationName,
+    required Variables$Mutation$GalleryChapterDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$GalleryChapterDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$GalleryChapterDestroy? onCompleted,
+    graphql.OnMutationUpdate<Mutation$GalleryChapterDestroy>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'GalleryChapterDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$GalleryChapterDestroy(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationGalleryChapterDestroy,
+         parserFn: _parserFn$Mutation$GalleryChapterDestroy,
+       );
+
+  final OnMutationCompleted$Mutation$GalleryChapterDestroy?
+  onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$GalleryChapterDestroy
+    extends graphql.WatchQueryOptions<Mutation$GalleryChapterDestroy> {
+  WatchOptions$Mutation$GalleryChapterDestroy({
+    String? operationName,
+    required Variables$Mutation$GalleryChapterDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$GalleryChapterDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'GalleryChapterDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationGalleryChapterDestroy,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$GalleryChapterDestroy,
+       );
+}
+
+extension ClientExtension$Mutation$GalleryChapterDestroy
+    on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$GalleryChapterDestroy>>
+  mutate$GalleryChapterDestroy(
+    Options$Mutation$GalleryChapterDestroy options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$GalleryChapterDestroy>
+  watchMutation$GalleryChapterDestroy(
+    WatchOptions$Mutation$GalleryChapterDestroy options,
+  ) => this.watchMutation(options);
+}
+
+class Variables$Mutation$SetGalleryCover {
+  factory Variables$Mutation$SetGalleryCover({
+    required Input$GallerySetCoverInput input,
+  }) => Variables$Mutation$SetGalleryCover._({r'input': input});
+
+  Variables$Mutation$SetGalleryCover._(this._$data);
+
+  factory Variables$Mutation$SetGalleryCover.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$GallerySetCoverInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$SetGalleryCover._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$GallerySetCoverInput get input =>
+      (_$data['input'] as Input$GallerySetCoverInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$SetGalleryCover ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$SetGalleryCover {
+  Mutation$SetGalleryCover({
+    required this.setGalleryCover,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$SetGalleryCover.fromJson(Map<String, dynamic> json) {
+    final l$setGalleryCover = json['setGalleryCover'];
+    final l$$__typename = json['__typename'];
+    return Mutation$SetGalleryCover(
+      setGalleryCover: (l$setGalleryCover as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool setGalleryCover;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$setGalleryCover = setGalleryCover;
+    _resultData['setGalleryCover'] = l$setGalleryCover;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$setGalleryCover = setGalleryCover;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$setGalleryCover, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$SetGalleryCover ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$setGalleryCover = setGalleryCover;
+    final lOther$setGalleryCover = other.setGalleryCover;
+    if (l$setGalleryCover != lOther$setGalleryCover) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationSetGalleryCover = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'SetGalleryCover'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'GallerySetCoverInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'setGalleryCover'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$SetGalleryCover _parserFn$Mutation$SetGalleryCover(
+  Map<String, dynamic> data,
+) => Mutation$SetGalleryCover.fromJson(data);
+typedef OnMutationCompleted$Mutation$SetGalleryCover = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$SetGalleryCover?,
+);
+
+class Options$Mutation$SetGalleryCover
+    extends graphql.MutationOptions<Mutation$SetGalleryCover> {
+  Options$Mutation$SetGalleryCover({
+    String? operationName,
+    required Variables$Mutation$SetGalleryCover variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$SetGalleryCover? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$SetGalleryCover? onCompleted,
+    graphql.OnMutationUpdate<Mutation$SetGalleryCover>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'SetGalleryCover',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$SetGalleryCover(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationSetGalleryCover,
+         parserFn: _parserFn$Mutation$SetGalleryCover,
+       );
+
+  final OnMutationCompleted$Mutation$SetGalleryCover? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$SetGalleryCover
+    extends graphql.WatchQueryOptions<Mutation$SetGalleryCover> {
+  WatchOptions$Mutation$SetGalleryCover({
+    String? operationName,
+    required Variables$Mutation$SetGalleryCover variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$SetGalleryCover? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'SetGalleryCover',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationSetGalleryCover,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$SetGalleryCover,
+       );
+}
+
+extension ClientExtension$Mutation$SetGalleryCover on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$SetGalleryCover>> mutate$SetGalleryCover(
+    Options$Mutation$SetGalleryCover options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$SetGalleryCover>
+  watchMutation$SetGalleryCover(
+    WatchOptions$Mutation$SetGalleryCover options,
+  ) => this.watchMutation(options);
+}
+
+class Variables$Mutation$ResetGalleryCover {
+  factory Variables$Mutation$ResetGalleryCover({
+    required Input$GalleryResetCoverInput input,
+  }) => Variables$Mutation$ResetGalleryCover._({r'input': input});
+
+  Variables$Mutation$ResetGalleryCover._(this._$data);
+
+  factory Variables$Mutation$ResetGalleryCover.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$GalleryResetCoverInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$ResetGalleryCover._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$GalleryResetCoverInput get input =>
+      (_$data['input'] as Input$GalleryResetCoverInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$ResetGalleryCover ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$ResetGalleryCover {
+  Mutation$ResetGalleryCover({
+    required this.resetGalleryCover,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$ResetGalleryCover.fromJson(Map<String, dynamic> json) {
+    final l$resetGalleryCover = json['resetGalleryCover'];
+    final l$$__typename = json['__typename'];
+    return Mutation$ResetGalleryCover(
+      resetGalleryCover: (l$resetGalleryCover as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool resetGalleryCover;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$resetGalleryCover = resetGalleryCover;
+    _resultData['resetGalleryCover'] = l$resetGalleryCover;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$resetGalleryCover = resetGalleryCover;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$resetGalleryCover, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$ResetGalleryCover ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$resetGalleryCover = resetGalleryCover;
+    final lOther$resetGalleryCover = other.resetGalleryCover;
+    if (l$resetGalleryCover != lOther$resetGalleryCover) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationResetGalleryCover = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'ResetGalleryCover'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'GalleryResetCoverInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'resetGalleryCover'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$ResetGalleryCover _parserFn$Mutation$ResetGalleryCover(
+  Map<String, dynamic> data,
+) => Mutation$ResetGalleryCover.fromJson(data);
+typedef OnMutationCompleted$Mutation$ResetGalleryCover =
+    FutureOr<void> Function(Map<String, dynamic>?, Mutation$ResetGalleryCover?);
+
+class Options$Mutation$ResetGalleryCover
+    extends graphql.MutationOptions<Mutation$ResetGalleryCover> {
+  Options$Mutation$ResetGalleryCover({
+    String? operationName,
+    required Variables$Mutation$ResetGalleryCover variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ResetGalleryCover? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$ResetGalleryCover? onCompleted,
+    graphql.OnMutationUpdate<Mutation$ResetGalleryCover>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ResetGalleryCover',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$ResetGalleryCover(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationResetGalleryCover,
+         parserFn: _parserFn$Mutation$ResetGalleryCover,
+       );
+
+  final OnMutationCompleted$Mutation$ResetGalleryCover? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$ResetGalleryCover
+    extends graphql.WatchQueryOptions<Mutation$ResetGalleryCover> {
+  WatchOptions$Mutation$ResetGalleryCover({
+    String? operationName,
+    required Variables$Mutation$ResetGalleryCover variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ResetGalleryCover? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ResetGalleryCover',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationResetGalleryCover,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$ResetGalleryCover,
+       );
+}
+
+extension ClientExtension$Mutation$ResetGalleryCover on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$ResetGalleryCover>>
+  mutate$ResetGalleryCover(Options$Mutation$ResetGalleryCover options) async =>
+      await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$ResetGalleryCover>
+  watchMutation$ResetGalleryCover(
+    WatchOptions$Mutation$ResetGalleryCover options,
+  ) => this.watchMutation(options);
+}
+
+class Variables$Mutation$GalleryDestroy {
+  factory Variables$Mutation$GalleryDestroy({
+    required Input$GalleryDestroyInput input,
+  }) => Variables$Mutation$GalleryDestroy._({r'input': input});
+
+  Variables$Mutation$GalleryDestroy._(this._$data);
+
+  factory Variables$Mutation$GalleryDestroy.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$GalleryDestroyInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$GalleryDestroy._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$GalleryDestroyInput get input =>
+      (_$data['input'] as Input$GalleryDestroyInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$GalleryDestroy ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$GalleryDestroy {
+  Mutation$GalleryDestroy({
+    required this.galleryDestroy,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$GalleryDestroy.fromJson(Map<String, dynamic> json) {
+    final l$galleryDestroy = json['galleryDestroy'];
+    final l$$__typename = json['__typename'];
+    return Mutation$GalleryDestroy(
+      galleryDestroy: (l$galleryDestroy as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool galleryDestroy;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$galleryDestroy = galleryDestroy;
+    _resultData['galleryDestroy'] = l$galleryDestroy;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$galleryDestroy = galleryDestroy;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$galleryDestroy, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$GalleryDestroy || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$galleryDestroy = galleryDestroy;
+    final lOther$galleryDestroy = other.galleryDestroy;
+    if (l$galleryDestroy != lOther$galleryDestroy) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationGalleryDestroy = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'GalleryDestroy'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'GalleryDestroyInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'galleryDestroy'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$GalleryDestroy _parserFn$Mutation$GalleryDestroy(
+  Map<String, dynamic> data,
+) => Mutation$GalleryDestroy.fromJson(data);
+typedef OnMutationCompleted$Mutation$GalleryDestroy = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$GalleryDestroy?,
+);
+
+class Options$Mutation$GalleryDestroy
+    extends graphql.MutationOptions<Mutation$GalleryDestroy> {
+  Options$Mutation$GalleryDestroy({
+    String? operationName,
+    required Variables$Mutation$GalleryDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$GalleryDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$GalleryDestroy? onCompleted,
+    graphql.OnMutationUpdate<Mutation$GalleryDestroy>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'GalleryDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$GalleryDestroy(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationGalleryDestroy,
+         parserFn: _parserFn$Mutation$GalleryDestroy,
+       );
+
+  final OnMutationCompleted$Mutation$GalleryDestroy? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$GalleryDestroy
+    extends graphql.WatchQueryOptions<Mutation$GalleryDestroy> {
+  WatchOptions$Mutation$GalleryDestroy({
+    String? operationName,
+    required Variables$Mutation$GalleryDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$GalleryDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'GalleryDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationGalleryDestroy,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$GalleryDestroy,
+       );
+}
+
+extension ClientExtension$Mutation$GalleryDestroy on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$GalleryDestroy>> mutate$GalleryDestroy(
+    Options$Mutation$GalleryDestroy options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$GalleryDestroy> watchMutation$GalleryDestroy(
+    WatchOptions$Mutation$GalleryDestroy options,
+  ) => this.watchMutation(options);
+}

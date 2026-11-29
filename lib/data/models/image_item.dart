@@ -46,6 +46,29 @@ class ImageItem {
     return w == null || h == null || w <= 0 || h <= 0 ? null : w / h;
   }
 
+  ImageItem copyWith({
+    String? title,
+    int? rating100,
+    bool clearRating = false,
+    Studio? studio,
+    bool clearStudio = false,
+    List<Performer>? performers,
+    DateTime? date,
+    bool clearDate = false,
+  }) => ImageItem(
+    id: id,
+    title: title ?? this.title,
+    date: clearDate ? null : date ?? this.date,
+    rating100: clearRating ? null : rating100 ?? this.rating100,
+    thumbnailUrl: thumbnailUrl,
+    imageUrl: imageUrl,
+    studio: clearStudio ? null : studio ?? this.studio,
+    performers: performers ?? this.performers,
+    videoDuration: videoDuration,
+    width: width,
+    height: height,
+  );
+
   factory ImageItem.fromGraphql(Query$FindImages$findImages$images i) {
     final studio = i.studio;
     final video = i.visual_files.whereType<Query$FindImages$findImages$images$visual_files$$VideoFile>().firstOrNull;

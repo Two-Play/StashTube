@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stash_app_mobile/data/models/saved_filter.dart';
+import 'package:stash_app_mobile/data/models/scene_filter.dart';
+import 'package:stash_app_mobile/data/models/tag.dart';
 import '../fixtures.dart';
 
 void main() {
@@ -99,5 +101,39 @@ void main() {
     expect(filter.sort, 'rating');
     expect(filter.direction, 'DESC');
     expect(filter.sceneFilter.keys, ['rating100']);
+  });
+
+  test('a filter saved by the app is in the web UI format and reads back the same', () {
+    const filter = SceneFilter(
+      tags: [Tag(id: '1', name: 'Outdoor'), Tag(id: '2', name: 'Morning')],
+      minStars: 4,
+      duration: DurationFilter.medium,
+      resolution: ResolutionFilter.hd,
+    );
+    final saved = toSavedSceneFilter(filter.toCriteria(), labels: {for (final t in filter.tags) t.id: t.name});
+    expect(saved['tags'], {
+      'modifier': 'INCLUDES_ALL',
+      'value': {
+        'items': [
+          {'id': '1', 'label': 'Outdoor'},
+          {'id': '2', 'label': 'Morning'},
+        ],
+        'excluded': <Object>[],
+        'depth': 0,
+      },
+    });
+    expect(saved['rating100'], {
+      'modifier': 'GREATER_THAN',
+      'value': {'value': 79},
+    });
+    expect(saved['duration'], {
+      'modifier': 'BETWEEN',
+      'value': {'value': 600, 'value2': 1800},
+    });
+    expect(saved['resolution'], {'modifier': 'GREATER_THAN', 'value': '540p'});
+
+    final back = convertSavedSceneFilter(saved);
+    expect(back.unsupported, isEmpty);
+    expect(back.filter, filter.toCriteria());
   });
 }

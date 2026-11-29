@@ -18,6 +18,7 @@ import '../../widgets/layout_freeze.dart';
 import '../player/player_providers.dart';
 import '../shell/navigation.dart';
 import 'gallery_page.dart';
+import 'image_actions.dart';
 import 'image_info.dart';
 import 'image_video.dart';
 import '../../widgets/stash_image.dart';
@@ -41,6 +42,22 @@ class ImageViewerPage extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<ImageViewerPage> createState() => _ImageViewerPageState();
+}
+
+/// Opens the viewer on [query]'s image at [index] (0-based), loading the
+/// list's pages up to it first (a gallery chapter far down the list).
+Future<void> openImageViewerAt(BuildContext context, WidgetRef ref, ImageQuery query, int index) async {
+  final provider = imageListProvider(query);
+  var state = await ref.read(provider.future);
+  while (state.items.length <= index && state.hasMore) {
+    await ref.read(provider.notifier).loadMore(retry: true);
+    final next = ref.read(provider).value;
+    if (next == null || next.items.length == state.items.length) break;
+    state = next;
+  }
+  if (!context.mounted || state.items.isEmpty) return;
+  await Navigator.of(context, rootNavigator: true)
+      .push(ImageViewerPage.route(query: query, initialIndex: index.clamp(0, state.items.length - 1)));
 }
 
 class _ImageViewerPageState extends ConsumerState<ImageViewerPage> with SingleTickerProviderStateMixin {
@@ -234,6 +251,28 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> with SingleTi
     Navigator.of(context).pop();
   }
 
+  /// The current image's menu; after a delete the next image takes its
+  /// place, and the viewer closes with the last one.
+  void _showMenu(ImageItem image) => showImageMenu(
+    context,
+    ref,
+    image: image,
+    query: widget.query,
+    index: _index,
+    onDeleted: () {
+      if (!mounted) return;
+      final items = ref.read(imageListProvider(widget.query)).current?.items ?? const <ImageItem>[];
+      if (items.isEmpty) {
+        Navigator.of(context).pop();
+      } else if (_index >= items.length) {
+        setState(() => _index = items.length - 1);
+        _pageController.jumpToPage(_index);
+      } else {
+        setState(() {});
+      }
+    },
+  );
+
   @override
   Widget build(BuildContext context) {
     final items = ref.watch(imageListProvider(widget.query)).current?.items ?? const <ImageItem>[];
@@ -277,6 +316,7 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> with SingleTi
           total: items.length,
           video: current != null && current.id == _videoId ? _videoPlayer : null,
           onInfo: current == null ? null : () => _showInfo(current),
+          onMenu: current == null ? null : () => _showMenu(current),
           onPlayAsShorts: current == null || !current.isVideo ? null : () => _playAsShorts(current),
         ),
       ),
@@ -436,6 +476,7 @@ class _Overlay extends ConsumerWidget {
     required this.total,
     this.video,
     this.onInfo,
+    this.onMenu,
     this.onPlayAsShorts,
   });
 
@@ -449,6 +490,9 @@ class _Overlay extends ConsumerWidget {
   /// For a video: the list's clips as shorts.
   final VoidCallback? onPlayAsShorts;
   final VoidCallback? onInfo;
+
+  /// Rate, edit, delete, ... ([showImageMenu]).
+  final VoidCallback? onMenu;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -493,6 +537,12 @@ class _Overlay extends ConsumerWidget {
                     icon: const Icon(Icons.info_outline, color: Colors.white),
                     tooltip: l.imageInfo,
                     onPressed: onInfo,
+                  ),
+                if (onMenu != null)
+                  IconButton(
+                    icon: const Icon(Icons.more_vert, color: Colors.white),
+                    tooltip: l.imageMenu,
+                    onPressed: onMenu,
                   ),
               ],
             ),

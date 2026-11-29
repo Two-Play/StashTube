@@ -10,6 +10,7 @@ import '../../data/repositories/stash_repository.dart';
 import '../../l10n/l10n.dart';
 import '../notifications/notifications.dart';
 import '../settings/settings_button.dart';
+import 'server_admin.dart';
 
 /// Stash's task queue, polled while someone watches it.
 class JobQueueNotifier extends AsyncNotifier<List<ServerJob>> {
@@ -197,6 +198,8 @@ class _ServerTasksView extends ConsumerWidget {
       appBar: AppBar(title: Text(l.serverTasks)),
       body: ListView(
         children: [
+          _SectionTitle(l.sectionServer),
+          ServerAdminTiles(startJob: (name, task) => _start(context, ref, name, task)),
           _SectionTitle(
             l.sectionPreviewCheck,
             trailing: IconButton(
@@ -262,7 +265,24 @@ class _ServerTasksView extends ConsumerWidget {
               }
             },
           ),
-          _SectionTitle(l.sectionJobs),
+          _SectionTitle(
+            l.sectionJobs,
+            trailing: (ref.watch(jobQueueProvider).value ?? const <ServerJob>[]).where((j) => j.isActive).length > 1
+                ? TextButton.icon(
+                    icon: const Icon(Icons.stop_circle_outlined),
+                    label: Text(l.stopAllJobs),
+                    onPressed: () async {
+                      Haptics.light();
+                      try {
+                        await ref.read(stashRepositoryProvider).stopAllJobs();
+                      } catch (_) {
+                        // The queue shows whether they stopped.
+                      }
+                      await ref.read(jobQueueProvider.notifier).refresh();
+                    },
+                  )
+                : null,
+          ),
           const _JobList(),
           const SizedBox(height: 16),
         ],

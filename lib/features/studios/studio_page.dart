@@ -75,7 +75,7 @@ class _StudioPageState extends ConsumerState<StudioPage> {
           IconButton(
             tooltip: context.l10n.edit,
             icon: const Icon(Icons.edit_outlined),
-            onPressed: () => openEditor(context, ref, StudioEditPage(studio: value)),
+            onPressed: () => closeIfDeleted(context, openEditor(context, ref, StudioEditPage(studio: value))),
           ),
       ],
       body: ChannelTabsView(

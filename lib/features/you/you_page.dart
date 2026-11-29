@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../duplicates/duplicates_page.dart';
+
 import '../../core/config/haptics.dart';
 import '../../core/config/theme.dart';
 import '../../data/models/list_queries.dart';
@@ -113,6 +115,13 @@ class YouPage extends ConsumerWidget {
                   for (final tab in moreViews) tile(tab),
                 ],
                 const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.content_copy_outlined),
+                  title: Text(l.duplicatesTitle),
+                  subtitle: Text(l.duplicatesSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => open(const DuplicatesPage()),
+                ),
                 ListTile(
                   leading: const Icon(Icons.task_alt),
                   title: Text(l.serverTasks),

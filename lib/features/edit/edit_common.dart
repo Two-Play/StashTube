@@ -9,6 +9,7 @@ import '../../core/utils/format.dart';
 import '../../data/models/list_queries.dart';
 import '../../data/models/performer.dart';
 import '../../data/models/studio.dart';
+import '../../data/models/tag.dart';
 import '../../data/providers.dart';
 import '../../widgets/stash_image.dart';
 import '../../l10n/l10n.dart';
@@ -19,9 +20,13 @@ import '../settings/settings_button.dart' show settingsOpenProvider;
 /// Opens an edit form ([EditScaffold]) as a sheet over the whole app, like
 /// the settings: closed with its X, by swiping it down or by saving. Works
 /// from the player too, which it covers.
-Future<void> openEditor(BuildContext context, WidgetRef ref, Widget form) async {
+///
+/// Resolves to true when the form deleted what it edits ([EditScaffold]'s
+/// `onDelete`), so the page showing it can close.
+Future<bool> openEditor(BuildContext context, WidgetRef ref, Widget form) async {
   // The shorts pause while a sheet covers them.
   final covered = ref.read(settingsOpenProvider.notifier);
+  final result = _EditorResult();
   covered.set(true);
   try {
     await showCupertinoSheet<void>(
@@ -29,19 +34,55 @@ Future<void> openEditor(BuildContext context, WidgetRef ref, Widget form) async 
       useNestedNavigation: true,
       // The form's list scrolls with the sheet, so swiping down at its top
       // closes the sheet.
-      scrollableBuilder: (_, controller) => PrimaryScrollController(controller: controller, child: form),
+      scrollableBuilder: (_, controller) => _EditorResultScope(
+        result: result,
+        child: PrimaryScrollController(controller: controller, child: form),
+      ),
     );
   } finally {
     covered.set(false);
   }
+  return result.deleted;
+}
+
+/// Whether the form in [openEditor]'s sheet deleted its object.
+class _EditorResult {
+  bool deleted = false;
+}
+
+class _EditorResultScope extends InheritedWidget {
+  const _EditorResultScope({required this.result, required super.child});
+
+  final _EditorResult result;
+
+  @override
+  bool updateShouldNotify(_EditorResultScope oldWidget) => false;
 }
 
 class EditScaffold extends StatefulWidget {
-  const EditScaffold({super.key, required this.title, required this.onSave, required this.children});
+  const EditScaffold({
+    super.key,
+    required this.title,
+    required this.onSave,
+    required this.children,
+    this.onDelete,
+    this.deleteLabel,
+    this.extraActions = const [],
+  });
 
   final String title;
   final Future<bool> Function() onSave;
   final List<Widget> children;
+
+  /// Asks and deletes the edited object; true when it is gone. Shown as a
+  /// button at the end of the form, labelled [deleteLabel]. The sheet
+  /// closes after it, and [openEditor] resolves to true.
+  final Future<bool> Function()? onDelete;
+  final String? deleteLabel;
+
+  /// More actions at the end of the form, above the delete button (e.g.
+  /// merging others into this one).
+  final List<Widget> extraActions;
 
   @override
   State<EditScaffold> createState() => _EditScaffoldState();
@@ -65,6 +106,22 @@ class _EditScaffoldState extends State<EditScaffold> {
       if (mounted) setState(() => _saving = false);
       messenger.showSnackBar(SnackBar(content: Text(l.saveFailed(errorText(l, e)))));
     }
+  }
+
+  Future<void> _delete() async {
+    final delete = widget.onDelete;
+    if (delete == null) return;
+    // The scope is above the sheet's navigator: read it before anything closes.
+    final result = context.getInheritedWidgetOfExactType<_EditorResultScope>()?.result;
+    final inSheet = CupertinoSheetRoute.hasParentSheet(context);
+    final navigator = Navigator.of(context);
+    setState(() => _saving = true);
+    final deleted = await delete();
+    if (!mounted) return;
+    setState(() => _saving = false);
+    if (!deleted) return;
+    result?.deleted = true;
+    inSheet ? CupertinoSheetRoute.popSheet(context) : navigator.pop();
   }
 
   @override
@@ -101,6 +158,18 @@ class _EditScaffoldState extends State<EditScaffold> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
             for (final child in widget.children) Padding(padding: const EdgeInsets.only(bottom: 16), child: child),
+            if (widget.extraActions.isNotEmpty || widget.onDelete != null) const Divider(height: 24),
+            for (final action in widget.extraActions) Padding(padding: const EdgeInsets.only(bottom: 8), child: action),
+            if (widget.onDelete != null)
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.error,
+                  side: BorderSide(color: Theme.of(context).colorScheme.error),
+                ),
+                icon: const Icon(Icons.delete_outline),
+                label: Text(widget.deleteLabel ?? context.l10n.delete),
+                onPressed: _saving ? null : _delete,
+              ),
           ],
         ),
       );
@@ -187,19 +256,25 @@ Future<Studio?> showStudioPicker(BuildContext context) => showModalBottomSheet<S
     );
 
 /// Searchable multiple choice of performers; returns the new selection.
-Future<List<Performer>?> showPerformerPicker(BuildContext context, List<Performer> selected) =>
+/// [exclude] leaves performers out of the results.
+Future<List<Performer>?> showPerformerPicker(
+  BuildContext context,
+  List<Performer> selected, {
+  Set<String> exclude = const {},
+}) =>
     showModalBottomSheet<List<Performer>>(
       context: context,
       useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => _PerformerPicker(initial: selected),
+      builder: (_) => _PerformerPicker(initial: selected, exclude: exclude),
     );
 
 class _PerformerPicker extends StatefulWidget {
-  const _PerformerPicker({required this.initial});
+  const _PerformerPicker({required this.initial, this.exclude = const {}});
 
   final List<Performer> initial;
+  final Set<String> exclude;
 
   @override
   State<_PerformerPicker> createState() => _PerformerPickerState();
@@ -222,9 +297,12 @@ class _PerformerPickerState extends State<_PerformerPicker> {
               ),
           ],
         ),
-        results: (ref, term) =>
-            ref.watch(performerListProvider(PerformerQuery(search: term.isEmpty ? null : term))).current?.items ??
-            const [],
+        results: (ref, term) => [
+          for (final p
+              in ref.watch(performerListProvider(PerformerQuery(search: term.isEmpty ? null : term))).current?.items ??
+                  const <Performer>[])
+            if (!widget.exclude.contains(p.id)) p,
+        ],
         tile: (context, performer, _) {
           final isSelected = _selected.any((p) => p.id == performer.id);
           return CheckboxListTile(
@@ -234,6 +312,64 @@ class _PerformerPickerState extends State<_PerformerPicker> {
             onChanged: withHaptic((_) => setState(() => _selected = isSelected
                 ? _selected.where((p) => p.id != performer.id).toList()
                 : [..._selected, performer])),
+          );
+        },
+        footer: FilledButton(onPressed: () => Navigator.pop(context, _selected), child: Text(context.l10n.done)),
+      );
+}
+
+/// Searchable multiple choice of tags; returns the new selection. [exclude]
+/// leaves tags out of the results (e.g. the one being merged into).
+Future<List<Tag>?> showTagPicker(BuildContext context, List<Tag> selected, {Set<String> exclude = const {}}) =>
+    showModalBottomSheet<List<Tag>>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _TagPicker(initial: selected, exclude: exclude),
+    );
+
+class _TagPicker extends StatefulWidget {
+  const _TagPicker({required this.initial, required this.exclude});
+
+  final List<Tag> initial;
+  final Set<String> exclude;
+
+  @override
+  State<_TagPicker> createState() => _TagPickerState();
+}
+
+class _TagPickerState extends State<_TagPicker> {
+  late List<Tag> _selected = [...widget.initial];
+
+  @override
+  Widget build(BuildContext context) => _SearchSheet<Tag>(
+        hint: context.l10n.searchTags,
+        header: Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final t in _selected)
+              InputChip(
+                label: Text('#${t.name}'),
+                onDeleted: () => setState(() => _selected = _selected.where((s) => s.id != t.id).toList()),
+              ),
+          ],
+        ),
+        results: (ref, term) => [
+          for (final tag
+              in ref.watch(tagListProvider(term.isEmpty ? const TagQuery() : TagQuery(search: term, sort: TagSort.name))).current?.items ??
+                  const <Tag>[])
+            if (!widget.exclude.contains(tag.id)) tag,
+        ],
+        tile: (context, tag, _) {
+          final isSelected = _selected.any((t) => t.id == tag.id);
+          return CheckboxListTile(
+            value: isSelected,
+            title: Text('#${tag.name}', maxLines: 1, overflow: TextOverflow.ellipsis),
+            onChanged: withHaptic((_) => setState(() => _selected = isSelected
+                ? _selected.where((t) => t.id != tag.id).toList()
+                : [..._selected, tag])),
           );
         },
         footer: FilledButton(onPressed: () => Navigator.pop(context, _selected), child: Text(context.l10n.done)),
@@ -306,4 +442,9 @@ class _SearchSheetState<T> extends ConsumerState<_SearchSheet<T>> {
       ),
     );
   }
+}
+
+/// Pops [context]'s page once [editor] ([openEditor]) deleted what it shows.
+Future<void> closeIfDeleted(BuildContext context, Future<bool> editor) async {
+  if (await editor && context.mounted) Navigator.of(context).maybePop();
 }

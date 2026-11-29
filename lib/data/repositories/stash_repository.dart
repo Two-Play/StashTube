@@ -22,6 +22,7 @@ import '../../core/config/server_config.dart';
 import '../../core/network/origin_guard.dart';
 import '../../features/player/playback_tracker.dart';
 import '../connection_status.dart';
+import '../models/duplicates.dart';
 import '../models/gallery.dart';
 import '../models/group.dart';
 import '../models/image_details.dart';
@@ -36,6 +37,7 @@ import '../models/scene.dart';
 import '../models/saved_filter.dart';
 import '../models/scene_details.dart';
 import '../models/scrub_thumbnails.dart';
+import '../models/server_info.dart';
 import '../models/server_task.dart';
 import '../models/stats.dart';
 import '../models/studio.dart';
@@ -191,7 +193,9 @@ class StashRepository implements PlaybackActivityApi {
     final repo = StashRepository(createGraphQLClient(config, session: session));
     final data = await repo._query(Options$Query$SystemStatus());
     final status = toJson$Enum$SystemStatusEnum(data.systemStatus.status);
-    if (status != 'OK') {
+    // After a Stash update the database needs migrating: the app can still
+    // be added and offers the migration ([ServerState.needsMigration]).
+    if (status != 'OK' && status != 'NEEDS_MIGRATION') {
       throw StashApiException(
         'Server is reachable but not ready (status: $status).',
         kind: StashErrorKind.notReady,
@@ -963,6 +967,334 @@ class StashRepository implements PlaybackActivityApi {
   }
 
   static const _existsTimeout = Duration(seconds: 15);
+
+  // --- Deleting ---------------------------------------------------------------
+
+  /// Deletes scenes with their generated files (previews, sprites); with
+  /// [deleteFiles] also their video files on the server's disk.
+  Future<void> deleteScenes(List<String> ids, {required bool deleteFiles}) async {
+    final data = await _mutate(
+      Options$Mutation$ScenesDestroy(
+        variables: Variables$Mutation$ScenesDestroy(
+          input: Input$ScenesDestroyInput(ids: ids, delete_file: deleteFiles, delete_generated: true),
+        ),
+      ),
+    );
+    if (!data.scenesDestroy) _notSaved();
+  }
+
+  /// Deletes images; with [deleteFiles] also their files on disk.
+  Future<void> deleteImages(List<String> ids, {required bool deleteFiles}) async {
+    final data = await _mutate(
+      Options$Mutation$ImagesDestroy(
+        variables: Variables$Mutation$ImagesDestroy(
+          input: Input$ImagesDestroyInput(ids: ids, delete_file: deleteFiles, delete_generated: true),
+        ),
+      ),
+    );
+    if (!data.imagesDestroy) _notSaved();
+  }
+
+  /// Deletes a gallery; with [deleteFiles] also its zip, or the folder's
+  /// images that belong to no other gallery.
+  Future<void> deleteGallery(String id, {required bool deleteFiles}) async {
+    final data = await _mutate(
+      Options$Mutation$GalleryDestroy(
+        variables: Variables$Mutation$GalleryDestroy(
+          input: Input$GalleryDestroyInput(ids: [id], delete_file: deleteFiles, delete_generated: true),
+        ),
+      ),
+    );
+    if (!data.galleryDestroy) _notSaved();
+  }
+
+  Future<void> deletePerformer(String id) async {
+    final data =
+        await _mutate(Options$Mutation$PerformerDestroy(variables: Variables$Mutation$PerformerDestroy(id: id)));
+    if (!data.performerDestroy) _notSaved();
+  }
+
+  Future<void> deleteStudio(String id) async {
+    final data = await _mutate(Options$Mutation$StudioDestroy(variables: Variables$Mutation$StudioDestroy(id: id)));
+    if (!data.studioDestroy) _notSaved();
+  }
+
+  Future<void> deleteTag(String id) async {
+    final data = await _mutate(Options$Mutation$TagDestroy(variables: Variables$Mutation$TagDestroy(id: id)));
+    if (!data.tagDestroy) _notSaved();
+  }
+
+  Future<void> deleteGroup(String id) async {
+    final data = await _mutate(Options$Mutation$GroupDestroy(variables: Variables$Mutation$GroupDestroy(id: id)));
+    if (!data.groupDestroy) _notSaved();
+  }
+
+  // --- Images -----------------------------------------------------------------
+
+  /// Saves [changes] to an image (`title`, `rating100`, `tag_ids`, ...).
+  Future<void> updateImage(String id, Map<String, dynamic> changes) async {
+    final data = await _mutate(
+      Options$Mutation$ImageEdit(
+        variables: Variables$Mutation$ImageEdit(
+          input: _updateInput(id, changes, Input$ImageUpdateInput.fromJson, (i) => i.toJson()),
+        ),
+      ),
+    );
+    if (data.imageUpdate == null) _notSaved();
+  }
+
+  /// Increments the image's O-counter; returns the new count.
+  Future<int> addImageO(String id) async =>
+      (await _mutate(Options$Mutation$ImageIncrementO(variables: Variables$Mutation$ImageIncrementO(id: id))))
+          .imageIncrementO;
+
+  /// Decrements the image's O-counter; returns the new count.
+  Future<int> removeImageO(String id) async =>
+      (await _mutate(Options$Mutation$ImageDecrementO(variables: Variables$Mutation$ImageDecrementO(id: id))))
+          .imageDecrementO;
+
+  // --- Galleries --------------------------------------------------------------
+
+  /// The gallery's chapters by position; empty when the server has none.
+  Future<List<GalleryChapter>> galleryChapters(String galleryId) async {
+    final data =
+        await _query(Options$Query$GalleryChapters(variables: Variables$Query$GalleryChapters(id: galleryId)));
+    return [for (final c in data.findGallery?.chapters ?? const <Query$GalleryChapters$findGallery$chapters>[]) GalleryChapter.fromGraphql(c)]
+      ..sort((a, b) => a.imageIndex.compareTo(b.imageIndex));
+  }
+
+  Future<void> createGalleryChapter({required String galleryId, required String title, required int imageIndex}) async {
+    final data = await _mutate(
+      Options$Mutation$GalleryChapterCreate(
+        variables: Variables$Mutation$GalleryChapterCreate(
+          input: Input$GalleryChapterCreateInput(gallery_id: galleryId, title: title, image_index: imageIndex),
+        ),
+      ),
+    );
+    if (data.galleryChapterCreate == null) _notSaved();
+  }
+
+  Future<void> updateGalleryChapter(String id, {String? title, int? imageIndex}) async {
+    final data = await _mutate(
+      Options$Mutation$GalleryChapterUpdate(
+        variables: Variables$Mutation$GalleryChapterUpdate(
+          input: Input$GalleryChapterUpdateInput(id: id, title: title, image_index: imageIndex),
+        ),
+      ),
+    );
+    if (data.galleryChapterUpdate == null) _notSaved();
+  }
+
+  Future<void> deleteGalleryChapter(String id) async {
+    final data = await _mutate(
+      Options$Mutation$GalleryChapterDestroy(variables: Variables$Mutation$GalleryChapterDestroy(id: id)),
+    );
+    if (!data.galleryChapterDestroy) _notSaved();
+  }
+
+  /// Makes [imageId] the gallery's cover; [resetGalleryCover] goes back to
+  /// Stash's choice.
+  Future<void> setGalleryCover(String galleryId, String imageId) async {
+    final data = await _mutate(
+      Options$Mutation$SetGalleryCover(
+        variables: Variables$Mutation$SetGalleryCover(
+          input: Input$GallerySetCoverInput(gallery_id: galleryId, cover_image_id: imageId),
+        ),
+      ),
+    );
+    if (!data.setGalleryCover) _notSaved();
+  }
+
+  Future<void> resetGalleryCover(String galleryId) async {
+    final data = await _mutate(
+      Options$Mutation$ResetGalleryCover(
+        variables: Variables$Mutation$ResetGalleryCover(input: Input$GalleryResetCoverInput(gallery_id: galleryId)),
+      ),
+    );
+    if (!data.resetGalleryCover) _notSaved();
+  }
+
+  // --- Scenes in bulk, merging, duplicates ------------------------------------
+
+  /// Makes the frame at [seconds] the scene's cover; Stash does it as a job,
+  /// whose id is returned.
+  Future<String> generateSceneCover(String sceneId, double seconds) async => (await _mutate(
+    Options$Mutation$SceneGenerateScreenshot(
+      variables: Variables$Mutation$SceneGenerateScreenshot(id: sceneId, at: seconds),
+    ),
+  )).sceneGenerateScreenshot;
+
+  /// Applies [changes] to all of [ids]: `rating100`, `organized`,
+  /// `studio_id`, or `tag_ids`/`performer_ids`/`group_ids` as
+  /// `{'ids': [...], 'mode': 'ADD' | 'REMOVE' | 'SET'}`.
+  Future<void> bulkUpdateScenes(List<String> ids, Map<String, dynamic> changes) async {
+    final data = await _mutate(
+      Options$Mutation$BulkSceneUpdate(
+        variables: Variables$Mutation$BulkSceneUpdate(
+          input: _input({'ids': ids, ...changes}, Input$BulkSceneUpdateInput.fromJson, (i) => i.toJson())!,
+        ),
+      ),
+    );
+    if (data.bulkSceneUpdate == null) _notSaved();
+  }
+
+  /// Merges [sources] into [destination] (files, plays and O-history move
+  /// over; the sources are deleted).
+  Future<void> mergeScenes(List<String> sources, String destination) async {
+    final data = await _mutate(
+      Options$Mutation$SceneMerge(
+        variables: Variables$Mutation$SceneMerge(
+          input: Input$SceneMergeInput(
+            source: sources,
+            destination: destination,
+            play_history: true,
+            o_history: true,
+          ),
+        ),
+      ),
+    );
+    if (data.sceneMerge == null) _notSaved();
+  }
+
+  /// Moves everything of [sources] to [destination] and deletes them.
+  Future<void> mergePerformers(List<String> sources, String destination) => _mutate(
+    Options$Mutation$PerformerMerge(
+      variables: Variables$Mutation$PerformerMerge(
+        input: Input$PerformerMergeInput(source: sources, destination: destination),
+      ),
+    ),
+  );
+
+  Future<void> mergeTags(List<String> sources, String destination) async {
+    final data = await _mutate(
+      Options$Mutation$TagsMerge(
+        variables: Variables$Mutation$TagsMerge(input: Input$TagsMergeInput(source: sources, destination: destination)),
+      ),
+    );
+    if (data.tagsMerge == null) _notSaved();
+  }
+
+  /// Groups of scenes whose videos look alike; needs Stash's perceptual
+  /// hashes (generated by a scan or "Generate"). [durationDiff] in seconds
+  /// limits how far their lengths may differ (null: any).
+  Future<List<List<DuplicateScene>>> findDuplicateScenes({required int distance, double? durationDiff}) async {
+    final data = await _query(
+      Options$Query$FindDuplicateScenes(
+        variables: Variables$Query$FindDuplicateScenes(distance: distance, duration_diff: durationDiff ?? -1),
+      ),
+    );
+    return [
+      for (final group in data.findDuplicateScenes)
+        if (group.length > 1) [for (final s in group) DuplicateScene.fromGraphql(s)],
+    ];
+  }
+
+  // --- Saved filters ----------------------------------------------------------
+
+  /// Saves [query]'s filter, search and sort as a scene filter named [name],
+  /// in the web UI's format so both can use it; with [id] it replaces that
+  /// filter. Returns the saved filter's id.
+  Future<String> saveSceneFilter({String? id, required String name, required SceneQuery query}) async {
+    final filter = query.filter;
+    final data = await _mutate(
+      Options$Mutation$SaveFilter(
+        variables: Variables$Mutation$SaveFilter(
+          input: Input$SaveFilterInput(
+            id: id,
+            mode: Enum$FilterMode.SCENES,
+            name: name,
+            find_filter: Input$FindFilterType(
+              q: query.search == null || query.search!.isEmpty ? null : query.search,
+              sort: query.sortField,
+              direction: fromJson$Enum$SortDirectionEnum(query.direction),
+            ),
+            object_filter: toSavedSceneFilter(
+              filter.toCriteria(),
+              labels: {for (final t in filter.tags) t.id: t.name},
+            ),
+          ),
+        ),
+      ),
+    );
+    return data.saveFilter.id;
+  }
+
+  /// Renames a saved scene filter, keeping what it filters as saved.
+  Future<void> renameSavedFilter(SavedFilter filter, String name) => _mutate(
+    Options$Mutation$SaveFilter(
+      variables: Variables$Mutation$SaveFilter(
+        input: Input$SaveFilterInput(
+          id: filter.id,
+          mode: Enum$FilterMode.SCENES,
+          name: name,
+          find_filter: Input$FindFilterType(
+            q: filter.search,
+            sort: filter.sort,
+            direction: filter.direction == null ? null : fromJson$Enum$SortDirectionEnum(filter.direction!),
+          ),
+          object_filter: filter.objectFilter,
+        ),
+      ),
+    ),
+  );
+
+  Future<void> deleteSavedFilter(String id) async {
+    final data =
+        await _mutate(Options$Mutation$DestroySavedFilter(variables: Variables$Mutation$DestroySavedFilter(id: id)));
+    if (!data.destroySavedFilter) _notSaved();
+  }
+
+  // --- The server -------------------------------------------------------------
+
+  Future<ServerStatus> systemStatus() async =>
+      ServerStatus.fromGraphql((await _query(Options$Query$SystemStatus())).systemStatus);
+
+  /// [systemStatus] in the background (the migration banner): null on any
+  /// error, which isn't reported as the server being unreachable either.
+  Future<ServerStatus?> systemStatusQuietly() async {
+    try {
+      return ServerStatus.fromGraphql((await _send(() => _client.query(Options$Query$SystemStatus()))).systemStatus);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// The newest Stash release; null when the server can't tell (no internet
+  /// there, or GitHub's limit).
+  Future<StashRelease?> latestRelease() async {
+    try {
+      return StashRelease.fromGraphql((await _query(Options$Query$LatestVersion())).latestversion);
+    } on StashApiException catch (e) {
+      if (e.isNetworkError) rethrow;
+      return null;
+    }
+  }
+
+  /// The server's recent log lines, newest first.
+  Future<List<ServerLogEntry>> serverLogs() async {
+    final entries = [for (final e in (await _query(Options$Query$ServerLogs())).logs) ServerLogEntry.fromGraphql(e)];
+    // Stable, so lines of the same second keep the server's order.
+    final indexed = entries.indexed.toList()
+      ..sort((a, b) {
+        final ta = a.$2.time, tb = b.$2.time;
+        final c = ta == null || tb == null ? 0 : tb.compareTo(ta);
+        return c != 0 ? c : a.$1.compareTo(b.$1);
+      });
+    return [for (final (_, e) in indexed) e];
+  }
+
+  /// Migrates the database after a Stash update, backing it up first to
+  /// Stash's backup location. Returns the job's id.
+  Future<String> migrateDatabase() async =>
+      (await _mutate(Options$Mutation$Migrate(variables: Variables$Mutation$Migrate(backupPath: '')))).migrate;
+
+  /// Backs up the database on the server (its backup directory).
+  Future<void> backupDatabase() => _mutate(Options$Mutation$BackupDatabase());
+
+  /// Stash's database maintenance (`VACUUM`, `ANALYZE`) as a job.
+  Future<String> optimiseDatabase() async => (await _mutate(Options$Mutation$OptimiseDatabase())).optimiseDatabase;
+
+  Future<void> stopAllJobs() => _mutate(Options$Mutation$StopAllJobs());
 
   static Input$FindFilterType _findFilter({
     String? search,
