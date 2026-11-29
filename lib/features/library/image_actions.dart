@@ -13,6 +13,7 @@ import '../channel/channel_rating.dart' show starsOf;
 import '../edit/edit_common.dart';
 import '../edit/edit_pages.dart';
 import '../edit/manage_actions.dart';
+import '../../widgets/text_input_dialog.dart';
 import '../player/scene_actions.dart' show showStarsSheet;
 
 /// Stars and O-counts given to images in this session, by image id; they
@@ -327,33 +328,21 @@ Future<void> editGalleryChapter(
   final l = context.l10n;
   final messenger = ScaffoldMessenger.maybeOf(context);
   final container = ProviderScope.containerOf(context, listen: false);
-  final controller = TextEditingController(text: initialTitle);
-  final title = await showDialog<String>(
-    context: context,
-    useRootNavigator: true,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(chapterId == null ? l.galleryChapterNew(imageIndex) : l.galleryChapterRename),
-      content: TextField(
-        controller: controller,
-        autofocus: true,
-        textCapitalization: TextCapitalization.sentences,
-        decoration: InputDecoration(labelText: l.fieldTitle, border: const OutlineInputBorder()),
-        onSubmitted: (v) => Navigator.pop(dialogContext, v),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l.cancel)),
-        FilledButton(onPressed: () => Navigator.pop(dialogContext, controller.text), child: Text(l.save)),
-      ],
-    ),
+  final result = await showTextInputDialog(
+    context,
+    title: chapterId == null ? l.galleryChapterNew(imageIndex) : l.galleryChapterRename,
+    label: l.fieldTitle,
+    initialText: initialTitle,
+    actions: [(label: l.save, value: true)],
   );
-  controller.dispose();
-  if (title == null || title.trim().isEmpty) return;
+  final title = result?.text;
+  if (title == null) return;
   final repo = container.read(stashRepositoryProvider);
   try {
     if (chapterId == null) {
-      await repo.createGalleryChapter(galleryId: galleryId, title: title.trim(), imageIndex: imageIndex);
+      await repo.createGalleryChapter(galleryId: galleryId, title: title, imageIndex: imageIndex);
     } else {
-      await repo.updateGalleryChapter(chapterId, title: title.trim());
+      await repo.updateGalleryChapter(chapterId, title: title);
     }
     Haptics.light();
     container.invalidate(galleryChaptersProvider(galleryId));

@@ -91,6 +91,10 @@ class EditScaffold extends StatefulWidget {
 class _EditScaffoldState extends State<EditScaffold> {
   bool _saving = false;
 
+  /// While deleting (its confirmation included) the buttons are off, without
+  /// the save button's spinner.
+  bool _deleting = false;
+
   Future<void> _save() async {
     setState(() => _saving = true);
     final messenger = ScaffoldMessenger.of(context);
@@ -115,10 +119,10 @@ class _EditScaffoldState extends State<EditScaffold> {
     final result = context.getInheritedWidgetOfExactType<_EditorResultScope>()?.result;
     final inSheet = CupertinoSheetRoute.hasParentSheet(context);
     final navigator = Navigator.of(context);
-    setState(() => _saving = true);
+    setState(() => _deleting = true);
     final deleted = await delete();
     if (!mounted) return;
-    setState(() => _saving = false);
+    setState(() => _deleting = false);
     if (!deleted) return;
     result?.deleted = true;
     inSheet ? CupertinoSheetRoute.popSheet(context) : navigator.pop();
@@ -127,7 +131,7 @@ class _EditScaffoldState extends State<EditScaffold> {
   @override
   Widget build(BuildContext context) => PopScope(
         // Stay until the save is through, so its result isn't lost.
-        canPop: !_saving,
+        canPop: !_saving && !_deleting,
         child: _buildPage(context),
       );
 
@@ -146,7 +150,7 @@ class _EditScaffoldState extends State<EditScaffold> {
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: FilledButton(
-                onPressed: _saving ? null : _save,
+                onPressed: _saving || _deleting ? null : _save,
                 child: _saving
                     ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
                     : Text(context.l10n.save),
@@ -168,7 +172,7 @@ class _EditScaffoldState extends State<EditScaffold> {
                 ),
                 icon: const Icon(Icons.delete_outline),
                 label: Text(widget.deleteLabel ?? context.l10n.delete),
-                onPressed: _saving ? null : _delete,
+                onPressed: _saving || _deleting ? null : _delete,
               ),
           ],
         ),

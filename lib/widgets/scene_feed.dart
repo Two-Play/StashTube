@@ -16,6 +16,7 @@ import 'paged_sliver.dart';
 import 'scene_card.dart';
 import 'scene_filter_sheet.dart';
 import 'scene_selection.dart';
+import 'text_input_dialog.dart';
 import 'skeleton.dart';
 import '../l10n/l10n.dart';
 
@@ -494,34 +495,16 @@ Future<({String name, bool replace})?> _askFilterName(
   required String initialName,
   String? replaceName,
 }) async {
-  final controller = TextEditingController(text: initialName);
-  final result = await showDialog<({String name, bool replace})>(
-    context: context,
-    useRootNavigator: true,
-    builder: (dialogContext) {
-      final l = dialogContext.l10n;
-      void done(bool replace) {
-        final name = controller.text.trim();
-        if (name.isNotEmpty) Navigator.pop(dialogContext, (name: name, replace: replace));
-      }
-
-      return AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(labelText: l.fieldName, border: const OutlineInputBorder()),
-          onSubmitted: (_) => done(false),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l.cancel)),
-          if (replaceName != null) TextButton(onPressed: () => done(true), child: Text(l.replaceFilter(replaceName))),
-          FilledButton(onPressed: () => done(false), child: Text(replaceName == null ? l.save : l.saveAsNew)),
-        ],
-      );
-    },
+  final l = context.l10n;
+  final result = await showTextInputDialog(
+    context,
+    title: title,
+    label: l.fieldName,
+    initialText: initialName,
+    actions: [
+      if (replaceName != null) (label: l.replaceFilter(replaceName), value: true),
+      (label: replaceName == null ? l.save : l.saveAsNew, value: false),
+    ],
   );
-  controller.dispose();
-  return result;
+  return result == null ? null : (name: result.text, replace: result.value);
 }
