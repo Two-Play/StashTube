@@ -1,0 +1,59 @@
+---
+title: Install on iOS
+description: Install StashTube on iPhone and iPad through TestFlight, AltStore or SideStore.
+sidebar:
+  order: 3
+---
+
+import { Steps, Tabs, TabItem, LinkButton } from '@astrojs/starlight/components';
+
+StashTube isn't in the App Store. You can get it in two ways.
+
+<Tabs syncKey="ios-install">
+<TabItem label="TestFlight (easiest)">
+
+<Steps>
+
+1. Open the public TestFlight link on your iPhone or iPad:
+
+   <LinkButton href="https://testflight.apple.com/join/aG5H5Byb" icon="external">Join the beta</LinkButton>
+
+2. Install Apple's TestFlight app when asked.
+3. Tap **Accept** and **Install**.
+
+</Steps>
+
+TestFlight keeps StashTube up to date. Each beta build runs for 90 days, and a newer one arrives long before that. The number of testers is limited, so the link may be full now and then.
+
+</TabItem>
+<TabItem label="AltStore / SideStore">
+
+AltStore and SideStore sign the app with your own Apple ID.
+
+<Steps>
+
+1. Install [AltStore](https://altstore.io) (with AltServer on a computer) or [SideStore](https://sidestore.io).
+2. Add the StashTube source: in AltStore under *Browse → Sources*, in SideStore under *Sources*:
+
+   ```
+   https://two-play.github.io/StashTube/altstore.json
+   ```
+
+   <LinkButton href="https://altstore.io/source/two-play.github.io/StashTube/altstore.json?app=io.github.twoplay.stashtube" icon="external" variant="secondary">Open in AltStore</LinkButton>
+
+3. Install StashTube from the source. Updates show up under *My Apps*.
+
+</Steps>
+
+:::note
+With a free Apple ID, sideloaded apps have to be refreshed every 7 days (AltStore and SideStore do this in the background), and only three can be installed at a time.
+:::
+
+</TabItem>
+</Tabs>
+
+You can also download the `.ipa` from the [releases](https://github.com/Two-Play/StashTube/releases) and open it in AltStore or SideStore, or [build StashTube yourself](../../developers/building/) and install it with Xcode.
+
+## Local network permission
+
+On the first connection iOS asks whether StashTube may find devices on your local network. Allow it, or the app can't reach a server at home. If you declined, turn it on again under *iOS Settings → Privacy & Security → Local Network → StashTube*. StashTube recognizes this case and tells you so instead of reporting a generic connection error.

@@ -1,0 +1,41 @@
+---
+title: Bearbeiten und verwalten
+description: Szenen, Darsteller, Studios, Tags, Galerien und Bilder bearbeiten, viele Szenen auf einmal auswählen, zusammenführen und Duplikate finden.
+sidebar:
+  order: 7
+---
+
+StashTube kann deine Bibliothek ändern, nicht nur zeigen. Jede Änderung geht direkt an deinen Stash-Server.
+
+## Bearbeiten
+
+- **Szenen**: über die Beschreibung oder das Menü *Mehr* im Player, oder das ⋮-Menü einer Karte. Titel, Details, Datum, Bewertung, Studio, Darsteller, Tags, Gruppen, URLs und das Cover (auch ein Bild aus dem Video).
+- **Darsteller, Studios, Tags, Gruppen und Galerien**: das ⋮ auf ihrer Seite. Mit Bild und URLs.
+- **Bilder**: das ⋮ im Betrachter, um zu bewerten, O's zu zählen, zu bearbeiten, als Galerie-Cover zu setzen oder ein Galerie-Kapitel zu beginnen.
+
+Formulare öffnen sich als Blatt über der App. Wische nach unten oder tippe auf ✕, um zu verwerfen, auf *Speichern*, um zu behalten; nur die Felder, die du geändert hast, werden gesendet.
+
+Neue Darsteller, Studios, Tags und Gruppen brauchen nur einen Namen (der Button + in ihren Listen); danach öffnet sich ihre Seite für alles Weitere.
+
+## Bewertung, O-Zähler und Marker
+
+Direkt im Player: Sterne, der O-Zähler (mit − und +) und **Marker setzen** an der aktuellen Position. Marker lassen sich mit langem Drücken in der Markerliste bearbeiten und löschen.
+
+## Viele Szenen auswählen
+
+**Halte eine Szene** in einer Liste **gedrückt**, um mit dem Auswählen zu beginnen, und tippe dann weitere an. Die Leiste unten kann:
+
+- **Tags** und **Darsteller** hinzufügen oder entfernen, das **Studio** oder die **Bewertung** setzen
+- sie zu einer **zusammenführen** (du wählst, welche bleibt)
+- sie **löschen**
+
+Zurück beendet die Auswahl.
+
+## Löschen
+
+Szenen, Bilder, Galerien, Darsteller, Studios, Tags und Gruppen lassen sich löschen. StashTube fragt immer vorher. Bei Szenen, Bildern und Galerien kannst du auch ihre **Dateien** auf dem Server löschen; dieses Häkchen ist standardmäßig aus.
+
+## Duplikate und Zusammenführen
+
+- **Duplikate** auf der Seite *Du* findet Szenen, die sich ähneln (über den Wahrnehmungs-Hash von Stash), und markiert die beste Kopie.
+- Darsteller und Tags lassen sich in ihrem Bearbeitungsformular **zusammenführen** („andere in diesen zusammenführen“).

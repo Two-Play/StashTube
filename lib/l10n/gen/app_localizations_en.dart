@@ -2416,6 +2416,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackSubtitle => 'Report a bug or share an idea on GitHub';
 
   @override
+  String get helpGuideTitle => 'Help and guide';
+
+  @override
+  String get helpGuideSubtitle => 'How to use StashTube, on the website';
+
+  @override
+  String get websiteTitle => 'Website';
+
+  @override
+  String get websiteSubtitle => 'Downloads and documentation';
+
+  @override
   String get pinTooManyAttempts => 'Too many wrong PINs.';
 
   @override

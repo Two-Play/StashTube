@@ -24,6 +24,8 @@
   <a href="https://altstore.io/source/two-play.github.io/StashTube/altstore.json?app=io.github.twoplay.stashtube"><img src="docs/images/badges/altstore.png" height="54" alt="Download on AltStore"></a>
 </p>
 
+**Website and documentation: [two-play.github.io/StashTube](https://two-play.github.io/StashTube/)** (English and German)
+
 StashTube feels like the YouTube app: a feed with large thumbnails, a miniplayer that keeps playing while you browse, performers and studios as "channels", short portrait videos in a vertical Shorts feed and scene markers as looping "Loops". It talks to your own Stash server through its GraphQL API and plays the streams directly.
 
 > [!NOTE]

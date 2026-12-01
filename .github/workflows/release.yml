@@ -6,8 +6,8 @@ name: Release
 # tool/fdroid_prepare.sh, same key), an unsigned IPA for AltStore/SideStore
 # and SHA256SUMS as a GitHub release, plus a TestFlight upload
 # (testflight.yml). Obtainium and IzzyOnDroid pick the APKs up from there;
-# afterwards altstore.yml updates the AltStore source. Betas become
-# pre-releases.
+# afterwards pages.yml publishes the website with the updated AltStore
+# source. Betas become pre-releases.
 #
 # The pipeline sets the version: tool/release/next_version.py counts on from
 # the highest tag, steered by the pull request's labels (release:stable,
@@ -202,7 +202,8 @@ jobs:
             --title "StashTube $TAG" --generate-notes "${flags[@]}"
 
   # Tags and releases made with the workflow token don't trigger other
-  # workflows, so TestFlight and the AltStore source run from here.
+  # workflows, so TestFlight and the website with the AltStore source run
+  # from here.
   testflight:
     name: TestFlight
     needs: version
@@ -215,11 +216,11 @@ jobs:
       build-number: ${{ github.run_number }}
     secrets: inherit
 
-  altstore:
-    name: AltStore source
+  pages:
+    name: Website and AltStore source
     needs: publish
     permissions:
       contents: read
       pages: write
       id-token: write
-    uses: ./.github/workflows/altstore.yml
+    uses: ./.github/workflows/pages.yml

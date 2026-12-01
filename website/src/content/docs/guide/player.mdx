@@ -1,0 +1,60 @@
+---
+title: The player
+description: Miniplayer, gestures, quality, subtitles, zoom, fullscreen, queues and history in StashTube's player.
+sidebar:
+  order: 2
+---
+
+import Phone from '../../../components/Phone.astro';
+
+<Phone shot="player" alt="The player with controls, rating, chapters and details" />
+
+## Miniplayer
+
+A scene you open plays in the expanded player. **Swipe down** (or press back) to shrink it into the miniplayer above the tab bar and keep browsing; **tap or drag it up** to expand it again. Swipe the miniplayer down to close it.
+
+On tablets from about 840 dp wide, the video sits beside *Up next* instead of across the whole width.
+
+## Gestures
+
+| Gesture | Does |
+| --- | --- |
+| Tap | show or hide the controls |
+| Double tap left / right | skip back / forward; keep tapping to skip further (5, 10, 20, 30, 40 s) |
+| Hold | play at 2× while you hold |
+| Pinch | zoom 1–4×; it snaps to *Original* and *Fill* |
+| Swipe down | minimize the player |
+| Turn the phone | wide videos go fullscreen sideways; upright leaves fullscreen |
+
+Under *Settings → Playback* you can turn double-tap seeking off (single taps then react without delay), choose the step (5, 10, 15 or 30 s) and whether further taps add up or count one step each.
+
+The first time you use the player, StashTube shows a few gesture tips. *Settings → Playback* shows them again.
+
+## Controls
+
+- **Seek bar** with sprite thumbnails while you scrub, and gaps where markers are
+- **Speed** menu, and previous/next while a queue plays
+- **Quality** (HD): the original file or one of Stash's transcodes. Your choice is remembered; set a default under *Settings → Playback → Preferred quality*.
+- **Subtitles**, if the scene has caption files. The language you pick switches on automatically for later scenes.
+- **Fullscreen**, with a **lock** that ignores all touches until you hold its pill for a second
+
+## Below the video
+
+Title and details (tap for the description, tags and file info), the channel with a favorite heart, then the action bar:
+
+- **Rating** in stars and the **O-counter**
+- **Watch later**
+- **Add marker** at the current position, optionally with an end on newer Stash
+- **More**: add to group, edit, cast, share and more
+
+Then performers, tags, **Markers** (Stash's chapters; long-press one to edit or delete it) and **Up next**.
+
+## Queues and history
+
+Watch later and groups play as a **queue** with autoplay. Without a queue, StashTube keeps a **history** of the scenes you opened in the player: back (and the ← button beside play) returns to the previous scene at the position you left it, like in a browser.
+
+Your position is saved to Stash as you watch, and a play is counted, so the web UI and other devices continue where you stopped.
+
+## When a video won't play
+
+If a stream fails, the player shows the error with **Retry** and the quality menu. Picking a transcode often helps with files your device can't decode. See [Troubleshooting](../../help/troubleshooting/).

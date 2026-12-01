@@ -1,0 +1,60 @@
+---
+title: Der Player
+description: Miniplayer, Gesten, Qualität, Untertitel, Zoom, Vollbild, Warteschlangen und Verlauf im Player von StashTube.
+sidebar:
+  order: 2
+---
+
+import Phone from '../../../../components/Phone.astro';
+
+<Phone shot="player" alt="Der Player mit Steuerung, Bewertung, Kapiteln und Details" />
+
+## Miniplayer
+
+Eine Szene, die du öffnest, spielt im großen Player. **Wische nach unten** (oder drücke Zurück), um ihn zum Miniplayer über der Tab-Leiste zu verkleinern und weiterzustöbern; **tippe darauf oder zieh ihn hoch**, um ihn wieder zu vergrößern. Wische den Miniplayer nach unten, um ihn zu schließen.
+
+Auf Tablets ab etwa 840 dp Breite steht das Video neben *Als Nächstes* statt über die ganze Breite.
+
+## Gesten
+
+| Geste | Wirkung |
+| --- | --- |
+| Tippen | Steuerung ein- oder ausblenden |
+| Doppeltippen links / rechts | zurück / vor springen; weitertippen springt weiter (5, 10, 20, 30, 40 s) |
+| Halten | spielt mit 2× Tempo, solange du hältst |
+| Zwei Finger auseinander | Zoom 1–4×; rastet bei *Original* und *Füllen* ein |
+| Nach unten wischen | Player verkleinern |
+| Handy drehen | breite Videos gehen quer ins Vollbild; aufrecht verlässt das Vollbild |
+
+Unter *Einstellungen → Wiedergabe* kannst du das Spulen per Doppeltippen ausschalten (einfaches Tippen reagiert dann ohne Verzögerung), die Sprungweite wählen (5, 10, 15 oder 30 s) und ob weitere Tipps sich aufaddieren oder jeweils einen Schritt zählen.
+
+Beim ersten Mal im Player zeigt StashTube ein paar Gesten-Tipps. *Einstellungen → Wiedergabe* zeigt sie wieder.
+
+## Steuerung
+
+- **Zeitleiste** mit Sprite-Vorschaubildern beim Spulen und Lücken, wo Marker sind
+- Menü fürs **Wiedergabetempo**, und vorheriges/nächstes Video, während eine Warteschlange läuft
+- **Qualität** (HD): die Originaldatei oder einer der Transcodes von Stash. Deine Wahl wird gespeichert; einen Standard legst du unter *Einstellungen → Wiedergabe → Bevorzugte Qualität* fest.
+- **Untertitel**, wenn die Szene Untertiteldateien hat. Die Sprache, die du wählst, schaltet sich bei späteren Szenen automatisch ein.
+- **Vollbild**, mit einer **Sperre**, die alle Berührungen ignoriert, bis du ihre Pille eine Sekunde lang hältst
+
+## Unter dem Video
+
+Titel und Details (tippe für Beschreibung, Tags und Dateiinfos), der Kanal mit einem Favoriten-Herz, dann die Aktionsleiste:
+
+- **Bewertung** in Sternen und der **O-Zähler**
+- **Später ansehen**
+- **Marker setzen** an der aktuellen Position, auf neuerem Stash optional mit Ende
+- **Mehr**: zu Gruppe hinzufügen, bearbeiten, streamen, teilen und mehr
+
+Danach Darsteller, Tags, **Marker** (die Kapitel von Stash; halte einen gedrückt, um ihn zu bearbeiten oder zu löschen) und **Als Nächstes**.
+
+## Warteschlangen und Verlauf
+
+Später ansehen und Gruppen spielen als **Warteschlange** mit Autoplay. Ohne Warteschlange führt StashTube einen **Verlauf** der Szenen, die du im Player geöffnet hast: Zurück (und der Button ← neben Play) kehrt zur vorherigen Szene an die Stelle zurück, an der du sie verlassen hast, wie in einem Browser.
+
+Deine Position wird beim Schauen in Stash gespeichert und eine Wiedergabe gezählt, sodass die Weboberfläche und andere Geräte dort weitermachen, wo du aufgehört hast.
+
+## Wenn ein Video nicht abspielt
+
+Scheitert ein Stream, zeigt der Player den Fehler mit **Erneut versuchen** und dem Qualitätsmenü. Ein Transcode hilft oft bei Dateien, die dein Gerät nicht dekodieren kann. Siehe [Fehlerbehebung](../../help/troubleshooting/).

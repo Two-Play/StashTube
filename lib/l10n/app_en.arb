@@ -1449,6 +1449,10 @@
   "aboutLegalese": "A client for Stash servers. Not affiliated with the Stash project.",
   "feedbackTitle": "Feedback and bugs",
   "feedbackSubtitle": "Report a bug or share an idea on GitHub",
+  "helpGuideTitle": "Help and guide",
+  "helpGuideSubtitle": "How to use StashTube, on the website",
+  "websiteTitle": "Website",
+  "websiteSubtitle": "Downloads and documentation",
   "pinTooManyAttempts": "Too many wrong PINs.",
   "pinTryAgainIn": "Try again in {time}.",
   "@pinTryAgainIn": {

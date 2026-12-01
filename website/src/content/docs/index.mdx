@@ -1,0 +1,113 @@
+---
+title: StashTube
+description: A YouTube-style app for your own Stash server, for Android and iOS. Free, open source, no account and no tracking.
+template: splash
+hero:
+  title: Watch Stash <span class="hero-accent">the way you know</span>
+  tagline: StashTube is a free, open-source app for Android and iOS that turns your own Stash server into a familiar video app, with a feed, a miniplayer, channels, Shorts and Loops.
+  image:
+    file: ../../assets/logo.svg
+    alt: ''
+  actions:
+    - text: Get the app
+      link: getting-started/android/
+      icon: right-arrow
+    - text: Read the docs
+      link: getting-started/introduction/
+      variant: minimal
+    - text: GitHub
+      link: https://github.com/Two-Play/StashTube
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
+import Screenshots from '../../components/Screenshots.astro';
+
+<Screenshots
+  captions={{
+    home: 'Home feed',
+    player: 'Player',
+    shorts: 'Shorts',
+    channel: 'Channels',
+    markers: 'Markers',
+    theme: 'Your colors',
+  }}
+/>
+
+## Everything you know from YouTube
+
+<p class="landing-lead">
+  StashTube talks straight to your server's GraphQL API and plays its streams. Nothing in between: no account, no
+  analytics, no other services.
+</p>
+
+<CardGrid>
+  <Card title="A feed that feels familiar" icon="list-format">
+    Large thumbnails, sort chips, filters and Stash's saved filters. The first fully visible video plays its preview
+    after a moment.
+  </Card>
+  <Card title="Miniplayer and full player" icon="seti:video">
+    Keep watching while you browse. Drag the player up or down, double tap to skip, hold for 2×, pinch to zoom, and see
+    sprite thumbnails while you scrub.
+  </Card>
+  <Card title="Shorts and Loops" icon="phone">
+    Portrait videos in a vertical feed, and scene markers repeating like GIFs. "Full video" continues the scene right
+    where you were.
+  </Card>
+  <Card title="Channels" icon="star">
+    Performers and studios become channels with videos, shorts, images, galleries and markers. Favorite them and see
+    what's new.
+  </Card>
+  <Card title="Cast, PiP and background" icon="laptop">
+    Chromecast, AirPlay on iOS, picture-in-picture and background playback. Resume positions and play counts go back to
+    Stash.
+  </Card>
+  <Card title="Manage your library" icon="pencil">
+    Edit scenes, performers, studios, tags and galleries, tag many scenes at once, find duplicates and run server tasks
+    from your phone.
+  </Card>
+</CardGrid>
+
+## Private by design
+
+<CardGrid>
+  <Card title="Only your server" icon="approve-check">
+    StashTube connects to the Stash server you enter and nowhere else. API keys and passwords stay in the system's
+    secure storage and are only ever sent to your server.
+  </Card>
+  <Card title="App lock and discretion" icon="warning">
+    PIN with Face ID or fingerprint, a cover in the app switcher, a disguised icon, and lock screen controls that are off
+    unless you want them.
+  </Card>
+</CardGrid>
+
+<Aside type="note">
+  StashTube is an independent project. It is not affiliated with or endorsed by the Stash project; "Stash" only names
+  the server software it connects to.
+</Aside>
+
+## Get StashTube
+
+<CardGrid>
+  <LinkCard
+    title="Android"
+    description="Signed APKs from GitHub, updated automatically with Obtainium. A build without Google services is available too."
+    href="getting-started/android/"
+  />
+  <LinkCard
+    title="iOS and iPadOS"
+    description="Public beta on TestFlight, or AltStore and SideStore with the StashTube source."
+    href="getting-started/ios/"
+  />
+  <LinkCard
+    title="First start"
+    description="Connect your server with an address, API key or username and password, or try the built-in demo."
+    href="getting-started/first-start/"
+  />
+  <LinkCard
+    title="Build it yourself"
+    description="StashTube is a Flutter app under the AGPL-3.0. Bug reports, ideas and pull requests are welcome."
+    href="developers/building/"
+  />
+</CardGrid>
