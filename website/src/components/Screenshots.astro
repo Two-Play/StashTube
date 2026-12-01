@@ -1,0 +1,72 @@
+---
+// A row of phone screenshots (docs/images/screenshots, shared with the README
+// and retaken by tool/screenshots/). Scrolls sideways on narrow screens.
+import { Image } from 'astro:assets';
+import home from '../../../docs/images/screenshots/home.png';
+import player from '../../../docs/images/screenshots/player.png';
+import shorts from '../../../docs/images/screenshots/shorts.png';
+import channel from '../../../docs/images/screenshots/channel.png';
+import markers from '../../../docs/images/screenshots/markers.png';
+import theme from '../../../docs/images/screenshots/theme.png';
+
+const images = { home, player, shorts, channel, markers, theme };
+
+interface Props {
+  /** Captions by screenshot, in the page's language. Only these are shown, in this order. */
+  captions: Partial<Record<keyof typeof images, string>>;
+}
+
+const { captions } = Astro.props;
+const shots = Object.entries(captions) as [keyof typeof images, string][];
+---
+
+<div class="not-content shots" role="list">
+  {
+    shots.map(([key, caption]) => (
+      <figure role="listitem">
+        <Image src={images[key]} alt={caption} widths={[300, 600]} sizes="15rem" loading="lazy" />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .shots {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.5rem 0.25rem 1rem;
+    margin-block: 2rem 0;
+  }
+  figure {
+    flex: 0 0 auto;
+    width: 13rem;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    box-shadow: 0 1rem 2.5rem -1.25rem rgb(0 0 0 / 0.5);
+    background: #111;
+  }
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    text-align: center;
+  }
+  @media (min-width: 72rem) {
+    .shots {
+      justify-content: center;
+      overflow-x: visible;
+    }
+    figure {
+      width: 11.5rem;
+    }
+  }
+</style>

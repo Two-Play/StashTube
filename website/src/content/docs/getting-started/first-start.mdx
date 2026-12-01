@@ -1,0 +1,42 @@
+---
+title: Connect your server
+description: Add your Stash server to StashTube with its address and an API key or username and password.
+sidebar:
+  order: 4
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Phone from '../../../components/Phone.astro';
+
+<Phone shot="theme" alt="Choosing the theme and accent color after the first login" />
+
+<Steps>
+
+1. **Enter the server's address**, for example `192.168.1.10` or `stash.example.com`. Stash listens on port **9999** by default; without a port StashTube tries that one as well, so you only add a port if yours differs. The app finds the GraphQL API (`/graphql`) itself. Optionally give the server a name.
+
+2. **Sign in, if your Stash asks for it.** Only when the server answers that it needs credentials does StashTube ask for them. Choose either:
+   - an **API key**, which you create in Stash under *Settings → Security*, or
+   - your **username and password**. StashTube then signs in like the web UI and renews the session by itself.
+
+3. **Pick a theme and an accent color.** A short tour of the app follows. You can change everything later in the settings.
+
+</Steps>
+
+:::tip
+Plain `http://` works on your home network: Android allows it, and iOS has an exception for local servers. Before connecting over plain HTTP to a host outside your home network, StashTube asks you to confirm.
+:::
+
+## Several servers
+
+StashTube keeps as many servers as you like. Open the account sheet with the round initial at the top right of every tab, or double tap the **You** tab, and choose *Switch server*. Each server has its own lists, history and watch later; switching rebuilds the app for that server.
+
+Under *Settings → Server* you can change the address and access (*API key or login*) or remove the server. Removing it also deletes its stored secrets, lists and cached images.
+
+## Try the demo
+
+The login screen's **Try the demo** adds a server called *Demo*: a small Stash look-alike running inside the app on your phone, with sample scenes, performers, markers, galleries and subtitles. Edits last until the app restarts. Casting doesn't work with the demo, because your TV can't reach your phone's internal server.
+
+## Next steps
+
+- Away from home? Read [Remote access](../remote-access/).
+- Learn your way around in [Home and navigation](../../guide/navigation/).

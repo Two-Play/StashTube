@@ -1,0 +1,41 @@
+---
+title: Editing and managing
+description: Edit scenes, performers, studios, tags, galleries and images, select many scenes at once, merge and find duplicates.
+sidebar:
+  order: 7
+---
+
+StashTube can change your library, not just show it. Every change goes straight to your Stash server.
+
+## Editing
+
+- **Scenes**: from the player's description or *More* menu, or a card's ⋮ menu. Title, details, date, rating, studio, performers, tags, groups, URLs and the cover (including a frame from the video).
+- **Performers, studios, tags, groups and galleries**: the ⋮ on their page. Including image and URLs.
+- **Images**: the viewer's ⋮ to rate, count O's, edit, set as gallery cover or start a gallery chapter.
+
+Forms open as a sheet over the app. Swipe down or tap ✕ to discard, *Save* to keep; only the fields you changed are sent.
+
+New performers, studios, tags and groups take just a name (the + button on their lists); their page then opens for everything else.
+
+## Rating, O-counter and markers
+
+Right from the player: stars, the O-counter (with − and +) and **Add marker** at the current position. Markers can be edited and deleted with a long press in the marker list.
+
+## Selecting many scenes
+
+**Long-press** a scene in a list to start selecting, then tap more. The bar at the bottom can:
+
+- add or remove **tags** and **performers**, set the **studio** or **rating**
+- **merge** them into one (you pick which to keep)
+- **delete** them
+
+Back ends the selection.
+
+## Deleting
+
+Scenes, images, galleries, performers, studios, tags and groups can be deleted. StashTube always asks first. For scenes, images and galleries you can also delete their **files** on the server; that box is off by default.
+
+## Duplicates and merging
+
+- **Duplicates** on the *You* page finds scenes that look alike (by Stash's perceptual hash) and marks the best copy.
+- Performers and tags can be **merged** from their edit form ("merge others into this one").

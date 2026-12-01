@@ -1,0 +1,35 @@
+---
+title: Search and filters
+description: One search for scenes, images, galleries, performers and studios, plus filters, sorting and saved filters.
+sidebar:
+  order: 5
+---
+
+## Search
+
+The **Search** tab searches everything with one field. Chips below it switch between **scenes**, **images**, **galleries**, **performers** and **studios**; the term stays when you switch.
+
+While you type, suggestions appear: your recent searches first, then matching performers, tags, studios and scene titles. Tap a suggestion to search for it, or the ↖ arrow to put it into the field and keep typing. *Go to* chips jump straight to a performer, studio or tag.
+
+The search button in the library opens the search on the section you're in.
+
+## Sorting
+
+Lists have sort chips at the top: newest, title, rating, most played, duration, random and more. The random order stays stable while you scroll; pull down to shuffle again.
+
+## Filters
+
+The filter button in scene lists opens a sheet with:
+
+- **Tags** (any or all of them)
+- **Minimum rating**
+- **Duration**
+- **Resolution**
+
+On a tag's page the tag always applies; the filter adds to it.
+
+## Saved filters
+
+Stash's saved filters appear as chips next to the sort. They're shared with Stash's web UI: a filter you save in StashTube shows up there too, and the other way round. Long-press a chip to rename or delete it.
+
+If a saved filter uses criteria StashTube doesn't support, the app tells you which ones it ignores.

@@ -1,0 +1,55 @@
+name: Website
+
+# Publishes StashTube's website (website/, Astro Starlight) and, next to it,
+# the AltStore/SideStore source on GitHub Pages:
+#   https://two-play.github.io/StashTube/
+#   https://two-play.github.io/StashTube/altstore.json
+# A repository has one Pages site, so both go into the same artifact. The
+# source is built from the GitHub releases that have an IPA
+# (tool/altstore/make_source.py). release.yml runs this after each release;
+# run it by hand after editing a release or the website.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Website
+        working-directory: website
+        run: |
+          npm ci
+          npm run build
+      - name: AltStore source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --slurp > "$RUNNER_TEMP/releases.json"
+          python3 tool/altstore/make_source.py "$RUNNER_TEMP/releases.json" > website/dist/altstore.json
+          python3 -c "import json; s = json.load(open('website/dist/altstore.json')); print(len(s['apps']), 'app(s)', [len(a['versions']) for a in s['apps']], 'version(s)')"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: website/dist
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -3974,6 +3974,30 @@ abstract class AppLocalizations {
   /// **'Report a bug or share an idea on GitHub'**
   String get feedbackSubtitle;
 
+  /// No description provided for @helpGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and guide'**
+  String get helpGuideTitle;
+
+  /// No description provided for @helpGuideSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use StashTube, on the website'**
+  String get helpGuideSubtitle;
+
+  /// No description provided for @websiteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get websiteTitle;
+
+  /// No description provided for @websiteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads and documentation'**
+  String get websiteSubtitle;
+
   /// No description provided for @pinTooManyAttempts.
   ///
   /// In en, this message translates to:

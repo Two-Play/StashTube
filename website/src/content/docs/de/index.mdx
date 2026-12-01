@@ -1,0 +1,113 @@
+---
+title: StashTube
+description: Eine App im Stil von YouTube für deinen eigenen Stash-Server, für Android und iOS. Kostenlos, Open Source, ohne Konto und ohne Tracking.
+template: splash
+hero:
+  title: Schau Stash, <span class="hero-accent">wie du es kennst</span>
+  tagline: StashTube ist eine kostenlose Open-Source-App für Android und iOS, die deinen eigenen Stash-Server in eine vertraute Video-App verwandelt, mit Feed, Miniplayer, Kanälen, Shorts und Loops.
+  image:
+    file: ../../../assets/logo.svg
+    alt: ''
+  actions:
+    - text: App holen
+      link: getting-started/android/
+      icon: right-arrow
+    - text: Zur Doku
+      link: getting-started/introduction/
+      variant: minimal
+    - text: GitHub
+      link: https://github.com/Two-Play/StashTube
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
+import Screenshots from '../../../components/Screenshots.astro';
+
+<Screenshots
+  captions={{
+    home: 'Startseite',
+    player: 'Player',
+    shorts: 'Shorts',
+    channel: 'Kanäle',
+    markers: 'Marker',
+    theme: 'Deine Farben',
+  }}
+/>
+
+## Alles, was du von YouTube kennst
+
+<p class="landing-lead">
+  StashTube spricht direkt mit der GraphQL-API deines Servers und spielt seine Streams ab. Nichts dazwischen: kein
+  Konto, keine Analyse, keine anderen Dienste.
+</p>
+
+<CardGrid>
+  <Card title="Ein vertrauter Feed" icon="list-format">
+    Große Vorschaubilder, Sortier-Chips, Filter und die gespeicherten Filter aus Stash. Das erste ganz sichtbare Video
+    spielt nach einem Moment seine Vorschau.
+  </Card>
+  <Card title="Miniplayer und großer Player" icon="seti:video">
+    Weiterschauen, während du stöberst. Player hoch- und runterziehen, doppelt tippen zum Springen, halten für 2×,
+    zoomen mit zwei Fingern und Vorschaubilder beim Spulen.
+  </Card>
+  <Card title="Shorts und Loops" icon="phone">
+    Hochkant-Videos in einem senkrechten Feed und Szenen-Marker, die sich wie GIFs wiederholen. „Ganzes Video“ spielt
+    die Szene genau dort weiter.
+  </Card>
+  <Card title="Kanäle" icon="star">
+    Darsteller und Studios werden zu Kanälen mit Videos, Shorts, Bildern, Galerien und Markern. Markiere Favoriten und
+    sieh, was neu ist.
+  </Card>
+  <Card title="Cast, Bild-in-Bild, Hintergrund" icon="laptop">
+    Chromecast, AirPlay unter iOS, Bild-in-Bild und Wiedergabe im Hintergrund. Fortschritt und Wiedergaben gehen
+    zurück an Stash.
+  </Card>
+  <Card title="Bibliothek verwalten" icon="pencil">
+    Szenen, Darsteller, Studios, Tags und Galerien bearbeiten, viele Szenen auf einmal taggen, Duplikate finden und
+    Server-Aufgaben vom Handy aus starten.
+  </Card>
+</CardGrid>
+
+## Privatsphäre eingebaut
+
+<CardGrid>
+  <Card title="Nur dein Server" icon="approve-check">
+    StashTube verbindet sich mit dem Stash-Server, den du einträgst, und mit nichts sonst. API-Keys und Passwörter
+    liegen im sicheren Speicher des Systems und gehen nur an deinen Server.
+  </Card>
+  <Card title="App-Sperre und Diskretion" icon="warning">
+    PIN mit Face ID oder Fingerabdruck, eine Abdeckung im App-Umschalter, ein getarntes Icon und
+    Sperrbildschirm-Steuerung nur, wenn du sie willst.
+  </Card>
+</CardGrid>
+
+<Aside type="note">
+  StashTube ist ein unabhängiges Projekt. Es gehört nicht zum Stash-Projekt und wird nicht von ihm unterstützt;
+  „Stash“ bezeichnet nur die Server-Software, mit der es sich verbindet.
+</Aside>
+
+## StashTube holen
+
+<CardGrid>
+  <LinkCard
+    title="Android"
+    description="Signierte APKs von GitHub, automatisch aktualisiert mit Obtainium. Auch als Build ohne Google-Dienste."
+    href="getting-started/android/"
+  />
+  <LinkCard
+    title="iOS und iPadOS"
+    description="Öffentliche Beta über TestFlight, oder AltStore und SideStore mit der StashTube-Quelle."
+    href="getting-started/ios/"
+  />
+  <LinkCard
+    title="Erster Start"
+    description="Server mit Adresse, API-Key oder Benutzername und Passwort verbinden, oder die eingebaute Demo ausprobieren."
+    href="getting-started/first-start/"
+  />
+  <LinkCard
+    title="Selbst bauen"
+    description="StashTube ist eine Flutter-App unter der AGPL-3.0. Fehlerberichte, Ideen und Pull Requests sind willkommen."
+    href="developers/building/"
+  />
+</CardGrid>

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../core/utils/external_links.dart';
 import '../../l10n/l10n.dart';
 
 /// The app's version and build number; null where the platform doesn't
@@ -73,6 +74,24 @@ void registerAppLicenses() {
     );
   });
 }
+
+/// StashTube's website (`website/` in the repository): downloads and the
+/// documentation.
+const websiteUrl = 'https://two-play.github.io/StashTube/';
+
+/// The guide's first page ("Using StashTube" on the website).
+const guidePath = 'guide/navigation/';
+
+/// [path] (relative, e.g. `guide/player/`) on the website in the app's
+/// language: German pages live under `de/`, every other language gets the
+/// English ones.
+String websitePageUrl(BuildContext context, [String path = '']) {
+  final german = Localizations.maybeLocaleOf(context)?.languageCode == 'de';
+  return '$websiteUrl${german ? 'de/' : ''}$path';
+}
+
+/// Opens the guide on the website, in the app's language.
+Future<bool> openGuide(BuildContext context) => openExternalUrl(context, websitePageUrl(context, guidePath));
 
 /// Where feedback goes: GitHub's issue forms (bug report and feature
 /// request; security reports stay private, see SECURITY.md).

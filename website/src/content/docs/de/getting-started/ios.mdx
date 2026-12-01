@@ -1,0 +1,59 @@
+---
+title: Auf iOS installieren
+description: StashTube auf iPhone und iPad über TestFlight, AltStore oder SideStore installieren.
+sidebar:
+  order: 3
+---
+
+import { Steps, Tabs, TabItem, LinkButton } from '@astrojs/starlight/components';
+
+StashTube ist nicht im App Store. Du bekommst es auf zwei Wegen.
+
+<Tabs syncKey="ios-install">
+<TabItem label="TestFlight (am einfachsten)">
+
+<Steps>
+
+1. Öffne den öffentlichen TestFlight-Link auf deinem iPhone oder iPad:
+
+   <LinkButton href="https://testflight.apple.com/join/aG5H5Byb" icon="external">Bei der Beta mitmachen</LinkButton>
+
+2. Installiere Apples TestFlight-App, wenn du dazu aufgefordert wirst.
+3. Tippe auf **Akzeptieren** und **Installieren**.
+
+</Steps>
+
+TestFlight hält StashTube aktuell. Jeder Beta-Build läuft 90 Tage, und ein neuerer kommt lange vorher. Die Zahl der Tester ist begrenzt, deshalb kann der Link ab und zu voll sein.
+
+</TabItem>
+<TabItem label="AltStore / SideStore">
+
+AltStore und SideStore signieren die App mit deiner eigenen Apple-ID.
+
+<Steps>
+
+1. Installiere [AltStore](https://altstore.io) (mit AltServer auf einem Computer) oder [SideStore](https://sidestore.io).
+2. Füge die StashTube-Quelle hinzu: in AltStore unter *Browse → Sources*, in SideStore unter *Sources*:
+
+   ```
+   https://two-play.github.io/StashTube/altstore.json
+   ```
+
+   <LinkButton href="https://altstore.io/source/two-play.github.io/StashTube/altstore.json?app=io.github.twoplay.stashtube" icon="external" variant="secondary">In AltStore öffnen</LinkButton>
+
+3. Installiere StashTube aus der Quelle. Updates erscheinen unter *My Apps*.
+
+</Steps>
+
+:::note
+Mit einer kostenlosen Apple-ID müssen per Sideloading installierte Apps alle 7 Tage erneuert werden (AltStore und SideStore machen das im Hintergrund), und es können nur drei gleichzeitig installiert sein.
+:::
+
+</TabItem>
+</Tabs>
+
+Du kannst die `.ipa` auch aus den [Releases](https://github.com/Two-Play/StashTube/releases) herunterladen und in AltStore oder SideStore öffnen, oder [StashTube selbst bauen](../../developers/building/) und mit Xcode installieren.
+
+## Berechtigung fürs lokale Netzwerk
+
+Bei der ersten Verbindung fragt iOS, ob StashTube Geräte in deinem lokalen Netzwerk finden darf. Erlaube es, sonst erreicht die App keinen Server bei dir zu Hause. Falls du abgelehnt hast, schalte es unter *iOS-Einstellungen → Datenschutz & Sicherheit → Lokales Netzwerk → StashTube* wieder ein. StashTube erkennt diesen Fall und sagt es dir, statt einen allgemeinen Verbindungsfehler zu melden.

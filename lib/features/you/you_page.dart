@@ -16,6 +16,7 @@ import '../library/watch_later.dart';
 import '../library/watch_later_tab.dart';
 import '../player/player_providers.dart';
 import '../server_tasks/server_tasks_page.dart';
+import '../settings/about.dart';
 import '../settings/settings_button.dart';
 import '../shell/app_shell.dart';
 import '../shell/nav_bar_config.dart';
@@ -125,6 +126,13 @@ class YouPage extends ConsumerWidget {
                   title: Text(l.settingsTitle),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => openSettings(context, ref),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.menu_book_outlined),
+                  title: Text(l.helpGuideTitle),
+                  subtitle: Text(l.helpGuideSubtitle),
+                  trailing: const Icon(Icons.open_in_new),
+                  onTap: () => openGuide(context),
                 ),
                 const SizedBox(height: AppSpacing.l),
               ],
