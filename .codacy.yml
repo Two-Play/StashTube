@@ -1,5 +1,13 @@
 # Codacy: generated code is committed but neither analyzed nor counted in the
 # coverage (CI also drops it from coverage/lcov.info).
+#
+# The website (Astro Starlight) is left out too: Codacy's default JS/CSS
+# linters don't know the project (no node_modules, so every import is
+# "missing" and every type "unsafe"; Node and Vue rules for an ESM Astro
+# config; TSLint on the generated package-lock.json; no hex colors in the
+# stylesheet that defines the color tokens). CI's Website job builds it, and
+# Astro fails on broken config, frontmatter and MDX.
 exclude_paths:
   - 'lib/**/*.graphql.dart'
   - 'lib/l10n/gen/**'
+  - 'website/**'
