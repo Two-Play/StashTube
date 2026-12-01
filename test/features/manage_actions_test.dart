@@ -27,13 +27,20 @@ class _Repository implements StashRepository {
   final calls = <String>[];
   final bulk = <Map<String, dynamic>>[];
   final merged = <(List<String>, String)>[];
-  final savedFilters = [
+  final savedFilters = <SavedFilter>[
     const SavedFilter(id: 'f1', name: 'Favorites', sceneFilter: {}, objectFilter: {'organized': {'value': 'true'}}),
   ];
   var chapters = [const GalleryChapter(id: 'c1', title: 'Start', imageIndex: 1)];
 
+  final queries = <SceneQuery>[];
+
   @override
-  Future<PageResult<Scene>> findScenes(SceneQuery query, {int page = 1, int perPage = 24}) async => PageResult(
+  Future<PageResult<Scene>> findScenes(SceneQuery query, {int page = 1, int perPage = 24}) async {
+    queries.add(query);
+    return _scenes;
+  }
+
+  static final _scenes = PageResult(
     items: [for (var i = 0; i < 3; i++) Scene(id: '$i', title: 'Scene $i', tags: const [Tag(id: 't1', name: 'Red')])],
     totalCount: 3,
   );
@@ -116,6 +123,13 @@ class _Repository implements StashRepository {
   @override
   Future<String> saveSceneFilter({String? id, required String name, required SceneQuery query}) async {
     calls.add('saveFilter ${id ?? 'new'} $name');
+    savedFilters.add(
+      SavedFilter(
+        id: 'f2',
+        name: name,
+        sceneFilter: const {'rating100': {'value': 79, 'modifier': 'GREATER_THAN'}},
+      ),
+    );
     return 'f2';
   }
 
@@ -393,6 +407,11 @@ void main() {
       await _settle(tester);
       expect(repo.calls.last, 'saveFilter new Best');
       expect(find.text('Filter "Best" saved'), findsOneWidget);
+      // The list now shows the saved filter alone, nothing unsaved on top.
+      final selected = tester.widgetList<FilterChip>(find.byType(FilterChip)).where((c) => c.selected);
+      expect(selected.map((c) => (c.label as Text).data), ['Best']);
+      expect(repo.queries.last.filter.savedFilter, {'rating100': {'value': 79, 'modifier': 'GREATER_THAN'}});
+      expect(repo.queries.last.filter.activeCount, 0);
 
       await tester.longPress(find.text('Favorites'));
       await tester.pumpAndSettle();

@@ -208,8 +208,8 @@ class ServerAdminTiles extends ConsumerWidget {
             _ when update => l.updateAvailable(release.version),
             _ => l.updateNone,
           }),
-          trailing: update && release.url != null ? const Icon(Icons.open_in_new) : null,
-          onTap: update && release.url != null ? () => openExternalUrl(context, release.url!) : null,
+          trailing: update ? const Icon(Icons.open_in_new) : null,
+          onTap: update ? () => openExternalUrl(context, release.pageUrl) : null,
         ),
         if (status?.state == ServerState.needsMigration)
           ListTile(

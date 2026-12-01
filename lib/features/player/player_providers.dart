@@ -222,6 +222,12 @@ class PlayerHistoryNotifier extends Notifier<PlayerHistory> {
   void clear() {
     if (!state.isEmpty) state = const PlayerHistory();
   }
+
+  /// Drops deleted scenes.
+  void remove(Set<String> sceneIds) {
+    bool keep(PlayerHistoryEntry e) => !sceneIds.contains(e.scene.id);
+    state = PlayerHistory(back: state.back.where(keep).toList(), forward: state.forward.where(keep).toList());
+  }
 }
 
 final playerHistoryProvider = NotifierProvider<PlayerHistoryNotifier, PlayerHistory>(PlayerHistoryNotifier.new);
@@ -678,6 +684,36 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     if (state == null) return;
     ref.read(playerProvider).pause();
     ref.read(playerClosingProvider.notifier).set(true);
+  }
+
+  /// Deleted scenes leave the queue and the history at once; when the one
+  /// playing is among them, the queue goes on with the scene that took its
+  /// place (or the one before at the end), and without a queue the player
+  /// closes.
+  void forgetScenes(Set<String> ids) {
+    ref.read(playerHistoryProvider.notifier).remove(ids);
+    final current = state;
+    final queue = ref.read(playQueueProvider);
+    if (queue != null) {
+      final left = [
+        for (final s in queue.scenes)
+          if (!ids.contains(s.id)) s,
+      ];
+      if (left.isEmpty) {
+        ref.read(playQueueProvider.notifier).set(null);
+      } else if (current != null && ids.contains(current.id)) {
+        final next = queue.index.clamp(0, left.length - 1);
+        ref.read(playQueueProvider.notifier).set(PlayQueue(title: queue.title, scenes: left, index: next));
+        play(left[next], remember: false);
+        return;
+      } else {
+        final index = left.indexWhere((s) => s.id == current?.id);
+        ref
+            .read(playQueueProvider.notifier)
+            .set(index < 0 ? null : PlayQueue(title: queue.title, scenes: left, index: index));
+      }
+    }
+    if (current != null && ids.contains(current.id)) close();
   }
 
   void close() {

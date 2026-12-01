@@ -30,4 +30,10 @@ void main() {
     // All equal: the first one.
     expect(bestOf([copy('a'), copy('b')]).scene.id, 'a');
   });
+
+  test('the update opens the release page, never the download', () {
+    expect(const StashRelease(version: 'v0.31.2').pageUrl, 'https://github.com/stashapp/stash/releases/tag/v0.31.2');
+    expect(const StashRelease(version: '0.31.2').pageUrl, 'https://github.com/stashapp/stash/releases/tag/v0.31.2');
+    expect(const StashRelease(version: 'latest').pageUrl, 'https://github.com/stashapp/stash/releases/latest');
+  });
 }

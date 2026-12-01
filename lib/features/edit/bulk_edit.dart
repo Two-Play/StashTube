@@ -259,7 +259,7 @@ Future<void> _merge(BuildContext context, SceneSelection selection) async {
     return;
   }
   Haptics.medium();
-  container.invalidate(sceneListProvider);
+  await scenesGone(container, sources);
   selection.clear();
   messenger?.showSnackBar(SnackBar(content: Text(l.merged(sources.length, keep.title))));
 }

@@ -291,7 +291,8 @@ Future<bool> deleteImageAsked(BuildContext context, ImageItem image, ImageQuery 
     return false;
   }
   Haptics.medium();
-  container.read(imageListProvider(query).notifier).removeWhere((i) => i.id == image.id);
+  // Every loaded image list drops it at once, the viewer's too.
+  container.read(deletedItemsProvider.notifier).images([image.id]);
   container
     ..invalidate(galleryListProvider)
     ..invalidate(libraryStatsProvider);
@@ -349,5 +350,53 @@ Future<void> editGalleryChapter(
     messenger?.showSnackBar(SnackBar(content: Text(l.saved)));
   } catch (e) {
     messenger?.showSnackBar(SnackBar(content: Text(l.saveFailed(errorText(l, e)))));
+  }
+}
+
+/// The image's stars, O's and "Edit" as a row of buttons, on top of its
+/// info sheet (swiped up in the viewer); the same actions as its ⋮.
+class ImageQuickActions extends ConsumerWidget {
+  const ImageQuickActions({
+    super.key,
+    required this.image,
+    required this.query,
+    required this.viewerRef,
+    required this.onDeleted,
+  });
+
+  final ImageItem image;
+  final ImageQuery query;
+  final WidgetRef viewerRef;
+  final VoidCallback onDeleted;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    // The sheet loaded the details: fresher than the list's item.
+    final details = ref.watch(imageDetailsProvider(image.id)).value;
+    final changed = ref.watch(imageEditsProvider.select((m) => m[image.id]));
+    final stars = changed?.stars ?? starsOf(details?.rating100 ?? image.rating100);
+    final oCount = changed?.oCounter ?? details?.oCounter ?? 0;
+    return Wrap(
+      spacing: AppSpacing.s,
+      runSpacing: AppSpacing.s,
+      children: [
+        FilledButton.tonalIcon(
+          icon: Icon(stars > 0 ? Icons.star_rounded : Icons.star_outline_rounded),
+          label: Text(stars > 0 ? '$stars' : l.bulkRate),
+          onPressed: () => _rate(context, image, query),
+        ),
+        FilledButton.tonalIcon(
+          icon: const Icon(Icons.water_drop_outlined),
+          label: Text('$oCount'),
+          onPressed: () => showImageOCounterSheet(context, image.id),
+        ),
+        FilledButton.tonalIcon(
+          icon: const Icon(Icons.edit_outlined),
+          label: Text(l.edit),
+          onPressed: () => _edit(context, viewerRef, image, query, onDeleted),
+        ),
+      ],
+    );
   }
 }

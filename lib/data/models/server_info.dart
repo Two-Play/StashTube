@@ -38,15 +38,20 @@ class ServerStatus {
 
 /// The newest Stash release, as the server learns it from GitHub.
 class StashRelease {
-  const StashRelease({required this.version, this.url, this.releaseDate});
+  const StashRelease({required this.version, this.releaseDate});
 
   /// E.g. "v0.31.1".
   final String version;
-  final String? url;
   final DateTime? releaseDate;
 
   factory StashRelease.fromGraphql(Query$LatestVersion$latestversion v) =>
-      StashRelease(version: v.version, url: nonEmpty(v.url), releaseDate: parseDate(v.release_date));
+      StashRelease(version: v.version, releaseDate: parseDate(v.release_date));
+
+  /// The release's page on GitHub, with its notes. Not the server's `url`:
+  /// that downloads the release's file for the server's platform.
+  String get pageUrl => _parts(version) == null
+      ? 'https://github.com/stashapp/stash/releases/latest'
+      : 'https://github.com/stashapp/stash/releases/tag/${version.startsWith('v') ? version : 'v$version'}';
 
   /// Whether this release is newer than [current] (e.g. "v0.31.0" or
   /// "0.31.0-12-gabc"); false when either can't be read.

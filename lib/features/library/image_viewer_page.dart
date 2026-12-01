@@ -205,7 +205,11 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> with SingleTi
   /// closes and the page opens in the current tab, where back leads to
   /// the grid the viewer came from.
   Future<void> _showInfo(ImageItem image) async {
-    final link = await showImageInfoSheet(context, image.id);
+    final link = await showImageInfoSheet(
+      context,
+      image.id,
+      actions: ImageQuickActions(image: image, query: widget.query, viewerRef: ref, onDeleted: _onDeleted),
+    );
     if (link == null || !mounted) return;
     switch (link.target) {
       case ImageInfoTarget.performer:
@@ -251,27 +255,24 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> with SingleTi
     Navigator.of(context).pop();
   }
 
-  /// The current image's menu; after a delete the next image takes its
-  /// place, and the viewer closes with the last one.
-  void _showMenu(ImageItem image) => showImageMenu(
-    context,
-    ref,
-    image: image,
-    query: widget.query,
-    index: _index,
-    onDeleted: () {
-      if (!mounted) return;
-      final items = ref.read(imageListProvider(widget.query)).current?.items ?? const <ImageItem>[];
-      if (items.isEmpty) {
-        Navigator.of(context).pop();
-      } else if (_index >= items.length) {
-        setState(() => _index = items.length - 1);
-        _pageController.jumpToPage(_index);
-      } else {
-        setState(() {});
-      }
-    },
-  );
+  /// The current image's menu.
+  void _showMenu(ImageItem image) =>
+      showImageMenu(context, ref, image: image, query: widget.query, index: _index, onDeleted: _onDeleted);
+
+  /// After a delete the next image takes its place; the viewer closes with
+  /// the last one.
+  void _onDeleted() {
+    if (!mounted) return;
+    final items = ref.read(imageListProvider(widget.query)).current?.items ?? const <ImageItem>[];
+    if (items.isEmpty) {
+      Navigator.of(context).pop();
+    } else if (_index >= items.length) {
+      setState(() => _index = items.length - 1);
+      _pageController.jumpToPage(_index);
+    } else {
+      setState(() {});
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

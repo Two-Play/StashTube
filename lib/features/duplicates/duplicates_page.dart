@@ -6,7 +6,6 @@ import '../../core/config/theme.dart';
 import '../../core/utils/format.dart';
 import '../../data/models/duplicates.dart';
 import '../../data/models/scene.dart';
-import '../../data/providers.dart';
 import '../../data/repositories/stash_repository.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/stash_image.dart';
@@ -153,6 +152,7 @@ class _GroupCard extends ConsumerWidget {
   Future<void> _merge(BuildContext context, WidgetRef ref) async {
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
+    final container = ProviderScope.containerOf(context, listen: false);
     final keep = await pickSceneToKeep(context, [for (final d in group) d.scene]);
     if (keep == null) return;
     final sources = [
@@ -162,7 +162,7 @@ class _GroupCard extends ConsumerWidget {
     try {
       await ref.read(stashRepositoryProvider).mergeScenes(sources, keep.id);
       Haptics.medium();
-      ref.invalidate(sceneListProvider);
+      await scenesGone(container, sources);
       onChanged();
       messenger.showSnackBar(SnackBar(content: Text(l.merged(sources.length, keep.title))));
     } catch (e) {

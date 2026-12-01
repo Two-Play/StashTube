@@ -86,18 +86,25 @@ Future<bool> deleteScenesAsked(BuildContext context, List<Scene> scenes) async {
     return false;
   }
   Haptics.medium();
-  if (ids.contains(container.read(nowPlayingProvider)?.id)) container.read(nowPlayingProvider.notifier).close();
+  await scenesGone(container, ids);
+  messenger?.showSnackBar(SnackBar(content: Text(l.scenesDeleted(ids.length))));
+  return true;
+}
+
+/// Scenes that are gone from the server (deleted, merged into another)
+/// leave the app at once: the loaded lists and their markers drop them
+/// without reloading, the queue and the player's history forget them (the
+/// queue goes on with the next one), and "Watch later" too.
+Future<void> scenesGone(ProviderContainer container, List<String> ids) async {
+  container.read(deletedItemsProvider.notifier).scenes(ids);
+  container.read(nowPlayingProvider.notifier).forgetScenes(ids.toSet());
   final watchLater = container.read(watchLaterProvider.notifier);
   for (final id in ids) {
     if (watchLater.contains(id)) await watchLater.remove(id);
   }
   container
-    ..invalidate(sceneListProvider)
-    ..invalidate(markerListProvider)
     ..invalidate(markerCountProvider)
     ..invalidate(libraryStatsProvider);
-  messenger?.showSnackBar(SnackBar(content: Text(l.scenesDeleted(ids.length))));
-  return true;
 }
 
 /// What else can be deleted, for [deleteAsked].

@@ -83,6 +83,22 @@ void main() {
     expect(repo.requestedPages, [1]);
   });
 
+  test('deleted scenes leave every loaded list at once, without reloading', () async {
+    final other = SceneQuery(sort: SceneSort.title);
+    container.listen(sceneListProvider(other), (_, _) {});
+    await container.read(sceneListProvider(query).future);
+    await container.read(sceneListProvider(other).future);
+    repo.requestedPages.clear();
+
+    container.read(deletedItemsProvider.notifier).scenes(['0', '3']);
+    for (final q in [query, other]) {
+      final state = container.read(sceneListProvider(q)).requireValue;
+      expect(state.items.map((s) => s.id), isNot(anyOf(contains('0'), contains('3'))));
+      expect(state.totalCount, 48);
+    }
+    expect(repo.requestedPages, isEmpty);
+  });
+
   test('keeps loaded items and exposes the error when loading more fails', () async {
     final notifier = container.read(sceneListProvider(query).notifier);
     await container.read(sceneListProvider(query).future);

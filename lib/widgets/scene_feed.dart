@@ -168,6 +168,8 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
 
   /// Saves the filter, search and sort as a Stash filter (shown as a chip
   /// here and in the web UI); with a saved filter on, it can replace that.
+  /// The list then shows the saved filter alone: its chip is on and the
+  /// criteria picked here go, so nothing unsaved applies on top of it.
   Future<void> _saveFilter() async {
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
@@ -176,11 +178,19 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
     final result = await _askFilterName(context, title: l.saveFilter, initialName: active?.name ?? '', replaceName: active?.name);
     if (result == null || !mounted) return;
     try {
-      await ref
+      final id = await ref
           .read(stashRepositoryProvider)
           .saveSceneFilter(id: result.replace ? active?.id : null, name: result.name, query: _query);
       Haptics.medium();
-      ref.invalidate(savedSceneFiltersProvider);
+      final filters = await ref.refresh(savedSceneFiltersProvider.future);
+      final savedNow = filters.where((f) => f.id == id).firstOrNull;
+      if (mounted && savedNow != null) {
+        setState(() {
+          _savedFilterId = null;
+          _query = _query.copyWith(filter: widget.initialQuery.filter, clearSearch: true);
+        });
+        _toggleSavedFilter(savedNow);
+      }
       messenger.showSnackBar(SnackBar(content: Text(l.filterSaved(result.name))));
     } catch (e) {
       Haptics.error();

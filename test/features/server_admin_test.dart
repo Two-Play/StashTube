@@ -19,7 +19,7 @@ class _Repository implements StashRepository {
 
   @override
   Future<StashRelease?> latestRelease() async =>
-      const StashRelease(version: 'v0.31.2', url: 'https://github.com/stashapp/stash/releases/tag/v0.31.2');
+      const StashRelease(version: 'v0.31.2');
 
   @override
   Future<ServerStatus?> systemStatusQuietly() async => status;
