@@ -70,7 +70,7 @@ jobs:
         with:
           project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
           coverage-reports: coverage/lcov.info
-      # The release's version numbering (tool/release/next_version.py).
+      # The release tools (tool/release: version numbering, certificate cleanup).
       - run: python3 -m unittest discover -s tool/release
 
   website:

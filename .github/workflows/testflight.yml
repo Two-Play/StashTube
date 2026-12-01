@@ -10,6 +10,12 @@ name: TestFlight
 # base64), APPLE_TEAM_ID. The key needs the Admin role, which lets Xcode
 # create the cloud-managed distribution certificate.
 #
+# Archiving still signs with an Apple Development certificate, which Xcode
+# creates anew on every runner (it has no private key from earlier runs).
+# Left behind, they reach Apple's limit and archiving fails, so
+# tool/release/dev_certificates.py revokes the one this run created, and
+# before archiving the ones earlier runs left.
+#
 # The release passes its version and build number (its run number). By
 # hand, the version is the "version" input or else the highest tag's, and
 # the build number <last release run>.<this run>, which stays above the
@@ -100,6 +106,17 @@ jobs:
           fi
           echo "KEY_PATH=$key" >> "$GITHUB_ENV"
 
+      # Not fatal: the upload doesn't depend on it, and a failed archive
+      # because of the limit shows the reason anyway.
+      - name: Development certificates
+        continue-on-error: true
+        env:
+          APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+        run: |
+          python3 tool/release/dev_certificates.py revoke-api
+          python3 tool/release/dev_certificates.py snapshot "$RUNNER_TEMP/dev_certificates.json"
+
       - run: flutter pub get --enforce-lockfile
 
       # Generates the Flutter build settings (version, build number) and the
@@ -156,6 +173,17 @@ jobs:
                 grep -iE 'error|fail|status|reason|message' "$log" \
                   | grep -viE 'authorization|bearer|token' | tail -60
               done
+
+      - name: Revoke this run's development certificate
+        if: always()
+        continue-on-error: true
+        env:
+          APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+        run: |
+          if [ -f "$RUNNER_TEMP/dev_certificates.json" ] && [ -n "${KEY_PATH:-}" ]; then
+            python3 tool/release/dev_certificates.py revoke-new "$RUNNER_TEMP/dev_certificates.json"
+          fi
 
       - name: Remove the key
         if: always()
