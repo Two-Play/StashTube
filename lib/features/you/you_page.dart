@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../duplicates/duplicates_page.dart';
+
 import '../../core/config/haptics.dart';
 import '../../core/config/theme.dart';
 import '../../data/models/list_queries.dart';
@@ -16,6 +18,7 @@ import '../library/watch_later.dart';
 import '../library/watch_later_tab.dart';
 import '../player/player_providers.dart';
 import '../server_tasks/server_tasks_page.dart';
+import '../settings/about.dart';
 import '../settings/settings_button.dart';
 import '../shell/app_shell.dart';
 import '../shell/nav_bar_config.dart';
@@ -114,6 +117,13 @@ class YouPage extends ConsumerWidget {
                 ],
                 const Divider(),
                 ListTile(
+                  leading: const Icon(Icons.content_copy_outlined),
+                  title: Text(l.duplicatesTitle),
+                  subtitle: Text(l.duplicatesSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => open(const DuplicatesPage()),
+                ),
+                ListTile(
                   leading: const Icon(Icons.task_alt),
                   title: Text(l.serverTasks),
                   subtitle: Text(l.serverTasksSubtitle),
@@ -125,6 +135,13 @@ class YouPage extends ConsumerWidget {
                   title: Text(l.settingsTitle),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => openSettings(context, ref),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.menu_book_outlined),
+                  title: Text(l.helpGuideTitle),
+                  subtitle: Text(l.helpGuideSubtitle),
+                  trailing: const Icon(Icons.open_in_new),
+                  onTap: () => openGuide(context),
                 ),
                 const SizedBox(height: AppSpacing.l),
               ],

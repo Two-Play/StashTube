@@ -1,0 +1,45 @@
+---
+title: Einstellungen
+description: Ein Überblick über die Einstellungen von StashTube.
+sidebar:
+  order: 9
+---
+
+Die Einstellungen öffnest du über das Kontomenü (der Anfangsbuchstabe oben rechts) oder die Seite **Du**. Wische nach unten oder tippe auf ✕, um sie zu schließen.
+
+## Server
+
+Server wechseln, Adresse und Zugang ändern (*API-Schlüssel oder Login*), [Server-Aufgaben](../server-tasks/) öffnen, den Server entfernen.
+
+## Darstellung
+
+- **Design**: hell, dunkel oder System, und eine **Akzentfarbe**
+- **Navigationsleiste**: welche Tabs, in welcher Reihenfolge
+- **Sprache**: Englisch oder Deutsch, oder die Sprache des Geräts
+- **Lange Listen**: beim Scrollen nachladen, oder Seiten
+- **„Nach oben“-Button**
+- **Haptisches Feedback**: aus, wenig oder normal
+
+## Wiedergabe
+
+- **Bevorzugte Qualität**: Original oder ein Transcode
+- **Spulen per Doppeltippen**, Sprungweite und ob sich Tipps aufaddieren
+- **Bild-in-Bild beim Verlassen der App**, **Hintergrundwiedergabe**, **Auf dem Sperrbildschirm anzeigen**
+- **Vor dem Abspielen vollständig puffern**, für langsame Verbindungen
+- Gesten-Tipps erneut zeigen
+
+## Vorschauen & Karten
+
+- **Vorschauen in Listen abspielen**, das Format (Video oder animiertes Bild) und die Verzögerung
+- **Marker-Vorschauen abspielen**
+- **Nur im WLAN**
+- Was Karten zeigen: den **Kanal** (Studio oder Darsteller), **Wiedergaben** und **Bewertung**
+- **Vorschaubilder**: Hochkant-Videos ganz zeigen, oder die Karte füllen
+
+## Privatsphäre & Sicherheit
+
+App-Sperre, Entsperren mit Face ID oder Fingerabdruck, *Im App-Umschalter verbergen*, das App-Symbol und Benachrichtigungen. Siehe [App-Sperre und Diskretion](../../privacy/app-lock/).
+
+## Über
+
+Version, Neu in StashTube, die Einführung und die Open-Source-Lizenzen.

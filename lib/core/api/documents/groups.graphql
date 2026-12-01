@@ -56,3 +56,7 @@ mutation SceneSetGroups($id: ID!, $groups: [SceneGroupInput!]) {
 mutation GroupCreate($name: String!) {
   groupCreate(input: {name: $name}) { ...GroupFields }
 }
+
+mutation GroupDestroy($id: ID!) {
+  groupDestroy(input: { id: $id })
+}

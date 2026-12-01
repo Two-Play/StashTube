@@ -1,0 +1,69 @@
+---
+title: Auf Android installieren
+description: StashTube auf Android mit Obtainium oder einer signierten APK von GitHub installieren.
+sidebar:
+  order: 2
+---
+
+import { Steps, Tabs, TabItem, LinkButton } from '@astrojs/starlight/components';
+
+StashTube für Android kommt aus den [GitHub-Releases](https://github.com/Two-Play/StashTube/releases) des Projekts. Jedes Release ist mit demselben Schlüssel signiert, deshalb installieren sich Updates über die vorherige Version und behalten deine Server und Einstellungen.
+
+<Tabs syncKey="android-install">
+<TabItem label="Obtainium (empfohlen)">
+
+[Obtainium](https://github.com/ImranR98/Obtainium) installiert Apps direkt aus ihren GitHub-Releases und sagt dir Bescheid, wenn es Updates gibt.
+
+<Steps>
+
+1. Installiere Obtainium.
+2. Öffne diesen Link auf deinem Handy, oder füge die App in Obtainium über ihre URL `https://github.com/Two-Play/StashTube` hinzu:
+
+   <LinkButton href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Two-Play/StashTube" icon="external">Zu Obtainium hinzufügen</LinkButton>
+
+3. Solange StashTube in der Beta ist, schalte in Obtainium in den Einstellungen der App ***Include prereleases*** ein.
+4. Installieren. Obtainium wählt die passende APK für dein Handy und zeigt die Versionshinweise jedes Updates.
+
+</Steps>
+
+</TabItem>
+<TabItem label="APK">
+
+<Steps>
+
+1. Öffne das [neueste Release](https://github.com/Two-Play/StashTube/releases) auf deinem Handy.
+2. Lade die APK herunter, die zu deinem Gerät passt:
+
+   | Datei | Für |
+   | --- | --- |
+   | `stashtube-…-arm64-v8a.apk` | fast alle Handys der letzten Jahre |
+   | `stashtube-…-armeabi-v7a.apk` | ältere 32-Bit-Handys |
+   | `stashtube-…-x86_64.apk` | Emulatoren und x86-Geräte |
+   | `stashtube-…-universal.apk` | jedes Gerät, aber größer |
+   | `stashtube-…-foss.apk` | jedes Gerät, ohne Google Cast |
+
+3. Öffne die Datei und erlaube deinem Browser oder Dateimanager, Apps zu installieren, wenn Android fragt.
+4. Für ein Update installierst du die neuere APK über die alte.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+:::caution
+Installiere nur APKs aus den Releases von StashTube. Android lehnt ein Update ab, das mit einem anderen Schlüssel signiert ist, also kann nichts anderes die App ersetzen, aber ein anderer Download könnte alles Mögliche sein.
+:::
+
+## Ohne Google-Dienste
+
+Die `-foss`-APK lässt Google Cast weg und braucht deshalb keine Google Play-Dienste. Sonst ist es dieselbe App. Sie ist mit demselben Schlüssel signiert, du kannst also ohne Deinstallieren zwischen ihr und der normalen APK wechseln. Ein Rezept für einen F-Droid-Build liegt in [`tool/fdroid`](https://github.com/Two-Play/StashTube/tree/develop/tool/fdroid).
+
+## Download prüfen
+
+Jedes Release hat eine Datei `SHA256SUMS`. Auf einem Computer:
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+Der SHA-256-Fingerabdruck des Signaturzertifikats beginnt mit `F0:19:71:FF:8A:13:80:A8`.

@@ -183,9 +183,6 @@ void main() {
       'JPEG',
       'File',
       'sunset.jpg',
-      'Rating',
-      'O-counter',
-      '3',
       'Organized',
       'Added',
       'Updated',
@@ -202,7 +199,11 @@ void main() {
     ]) {
       expect(inSheet(text), findsOneWidget, reason: text);
     }
-    expect(find.bySemanticsLabel(RegExp('Rating.*4 of 5 stars', dotAll: true)), findsOneWidget);
+    // In the viewer, stars and O's are buttons on top (rate, count, edit).
+    expect(find.descendant(of: sheet, matching: find.byIcon(Icons.star_rounded)), findsOneWidget);
+    expect(inSheet('4'), findsOneWidget, reason: 'the stars');
+    expect(inSheet('3'), findsOneWidget, reason: 'the O-counter');
+    expect(inSheet('Edit'), findsOneWidget);
     await finish(tester);
   });
 

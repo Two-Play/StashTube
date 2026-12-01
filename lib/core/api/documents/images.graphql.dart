@@ -2427,3 +2427,1064 @@ class Query$FindImageDetails$findImage$visual_files$$VideoFile
     return true;
   }
 }
+
+class Variables$Mutation$ImageEdit {
+  factory Variables$Mutation$ImageEdit({
+    required Input$ImageUpdateInput input,
+  }) => Variables$Mutation$ImageEdit._({r'input': input});
+
+  Variables$Mutation$ImageEdit._(this._$data);
+
+  factory Variables$Mutation$ImageEdit.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$ImageUpdateInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$ImageEdit._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$ImageUpdateInput get input =>
+      (_$data['input'] as Input$ImageUpdateInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$ImageEdit ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$ImageEdit {
+  Mutation$ImageEdit({this.imageUpdate, this.$__typename = 'Mutation'});
+
+  factory Mutation$ImageEdit.fromJson(Map<String, dynamic> json) {
+    final l$imageUpdate = json['imageUpdate'];
+    final l$$__typename = json['__typename'];
+    return Mutation$ImageEdit(
+      imageUpdate: l$imageUpdate == null
+          ? null
+          : Mutation$ImageEdit$imageUpdate.fromJson(
+              (l$imageUpdate as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$ImageEdit$imageUpdate? imageUpdate;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$imageUpdate = imageUpdate;
+    _resultData['imageUpdate'] = l$imageUpdate?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$imageUpdate = imageUpdate;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$imageUpdate, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$ImageEdit || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$imageUpdate = imageUpdate;
+    final lOther$imageUpdate = other.imageUpdate;
+    if (l$imageUpdate != lOther$imageUpdate) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationImageEdit = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'ImageEdit'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'ImageUpdateInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'imageUpdate'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$ImageEdit _parserFn$Mutation$ImageEdit(Map<String, dynamic> data) =>
+    Mutation$ImageEdit.fromJson(data);
+typedef OnMutationCompleted$Mutation$ImageEdit = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$ImageEdit?,
+);
+
+class Options$Mutation$ImageEdit
+    extends graphql.MutationOptions<Mutation$ImageEdit> {
+  Options$Mutation$ImageEdit({
+    String? operationName,
+    required Variables$Mutation$ImageEdit variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ImageEdit? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$ImageEdit? onCompleted,
+    graphql.OnMutationUpdate<Mutation$ImageEdit>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ImageEdit',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$ImageEdit(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationImageEdit,
+         parserFn: _parserFn$Mutation$ImageEdit,
+       );
+
+  final OnMutationCompleted$Mutation$ImageEdit? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$ImageEdit
+    extends graphql.WatchQueryOptions<Mutation$ImageEdit> {
+  WatchOptions$Mutation$ImageEdit({
+    String? operationName,
+    required Variables$Mutation$ImageEdit variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ImageEdit? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ImageEdit',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationImageEdit,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$ImageEdit,
+       );
+}
+
+extension ClientExtension$Mutation$ImageEdit on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$ImageEdit>> mutate$ImageEdit(
+    Options$Mutation$ImageEdit options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$ImageEdit> watchMutation$ImageEdit(
+    WatchOptions$Mutation$ImageEdit options,
+  ) => this.watchMutation(options);
+}
+
+class Mutation$ImageEdit$imageUpdate {
+  Mutation$ImageEdit$imageUpdate({
+    required this.id,
+    this.$__typename = 'Image',
+  });
+
+  factory Mutation$ImageEdit$imageUpdate.fromJson(Map<String, dynamic> json) {
+    final l$id = json['id'];
+    final l$$__typename = json['__typename'];
+    return Mutation$ImageEdit$imageUpdate(
+      id: (l$id as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$ImageEdit$imageUpdate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Variables$Mutation$ImageIncrementO {
+  factory Variables$Mutation$ImageIncrementO({required String id}) =>
+      Variables$Mutation$ImageIncrementO._({r'id': id});
+
+  Variables$Mutation$ImageIncrementO._(this._$data);
+
+  factory Variables$Mutation$ImageIncrementO.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$id = data['id'];
+    result$data['id'] = (l$id as String);
+    return Variables$Mutation$ImageIncrementO._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get id => (_$data['id'] as String);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$id = id;
+    result$data['id'] = l$id;
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$ImageIncrementO ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([l$id]);
+  }
+}
+
+class Mutation$ImageIncrementO {
+  Mutation$ImageIncrementO({
+    required this.imageIncrementO,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$ImageIncrementO.fromJson(Map<String, dynamic> json) {
+    final l$imageIncrementO = json['imageIncrementO'];
+    final l$$__typename = json['__typename'];
+    return Mutation$ImageIncrementO(
+      imageIncrementO: (l$imageIncrementO as int),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int imageIncrementO;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$imageIncrementO = imageIncrementO;
+    _resultData['imageIncrementO'] = l$imageIncrementO;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$imageIncrementO = imageIncrementO;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$imageIncrementO, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$ImageIncrementO ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$imageIncrementO = imageIncrementO;
+    final lOther$imageIncrementO = other.imageIncrementO;
+    if (l$imageIncrementO != lOther$imageIncrementO) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationImageIncrementO = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'ImageIncrementO'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'ID'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'imageIncrementO'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'id'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$ImageIncrementO _parserFn$Mutation$ImageIncrementO(
+  Map<String, dynamic> data,
+) => Mutation$ImageIncrementO.fromJson(data);
+typedef OnMutationCompleted$Mutation$ImageIncrementO = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$ImageIncrementO?,
+);
+
+class Options$Mutation$ImageIncrementO
+    extends graphql.MutationOptions<Mutation$ImageIncrementO> {
+  Options$Mutation$ImageIncrementO({
+    String? operationName,
+    required Variables$Mutation$ImageIncrementO variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ImageIncrementO? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$ImageIncrementO? onCompleted,
+    graphql.OnMutationUpdate<Mutation$ImageIncrementO>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ImageIncrementO',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$ImageIncrementO(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationImageIncrementO,
+         parserFn: _parserFn$Mutation$ImageIncrementO,
+       );
+
+  final OnMutationCompleted$Mutation$ImageIncrementO? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$ImageIncrementO
+    extends graphql.WatchQueryOptions<Mutation$ImageIncrementO> {
+  WatchOptions$Mutation$ImageIncrementO({
+    String? operationName,
+    required Variables$Mutation$ImageIncrementO variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ImageIncrementO? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ImageIncrementO',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationImageIncrementO,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$ImageIncrementO,
+       );
+}
+
+extension ClientExtension$Mutation$ImageIncrementO on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$ImageIncrementO>> mutate$ImageIncrementO(
+    Options$Mutation$ImageIncrementO options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$ImageIncrementO>
+  watchMutation$ImageIncrementO(
+    WatchOptions$Mutation$ImageIncrementO options,
+  ) => this.watchMutation(options);
+}
+
+class Variables$Mutation$ImageDecrementO {
+  factory Variables$Mutation$ImageDecrementO({required String id}) =>
+      Variables$Mutation$ImageDecrementO._({r'id': id});
+
+  Variables$Mutation$ImageDecrementO._(this._$data);
+
+  factory Variables$Mutation$ImageDecrementO.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$id = data['id'];
+    result$data['id'] = (l$id as String);
+    return Variables$Mutation$ImageDecrementO._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get id => (_$data['id'] as String);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$id = id;
+    result$data['id'] = l$id;
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$ImageDecrementO ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([l$id]);
+  }
+}
+
+class Mutation$ImageDecrementO {
+  Mutation$ImageDecrementO({
+    required this.imageDecrementO,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$ImageDecrementO.fromJson(Map<String, dynamic> json) {
+    final l$imageDecrementO = json['imageDecrementO'];
+    final l$$__typename = json['__typename'];
+    return Mutation$ImageDecrementO(
+      imageDecrementO: (l$imageDecrementO as int),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int imageDecrementO;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$imageDecrementO = imageDecrementO;
+    _resultData['imageDecrementO'] = l$imageDecrementO;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$imageDecrementO = imageDecrementO;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$imageDecrementO, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$ImageDecrementO ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$imageDecrementO = imageDecrementO;
+    final lOther$imageDecrementO = other.imageDecrementO;
+    if (l$imageDecrementO != lOther$imageDecrementO) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationImageDecrementO = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'ImageDecrementO'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'ID'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'imageDecrementO'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'id'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$ImageDecrementO _parserFn$Mutation$ImageDecrementO(
+  Map<String, dynamic> data,
+) => Mutation$ImageDecrementO.fromJson(data);
+typedef OnMutationCompleted$Mutation$ImageDecrementO = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$ImageDecrementO?,
+);
+
+class Options$Mutation$ImageDecrementO
+    extends graphql.MutationOptions<Mutation$ImageDecrementO> {
+  Options$Mutation$ImageDecrementO({
+    String? operationName,
+    required Variables$Mutation$ImageDecrementO variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ImageDecrementO? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$ImageDecrementO? onCompleted,
+    graphql.OnMutationUpdate<Mutation$ImageDecrementO>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ImageDecrementO',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$ImageDecrementO(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationImageDecrementO,
+         parserFn: _parserFn$Mutation$ImageDecrementO,
+       );
+
+  final OnMutationCompleted$Mutation$ImageDecrementO? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$ImageDecrementO
+    extends graphql.WatchQueryOptions<Mutation$ImageDecrementO> {
+  WatchOptions$Mutation$ImageDecrementO({
+    String? operationName,
+    required Variables$Mutation$ImageDecrementO variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ImageDecrementO? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ImageDecrementO',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationImageDecrementO,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$ImageDecrementO,
+       );
+}
+
+extension ClientExtension$Mutation$ImageDecrementO on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$ImageDecrementO>> mutate$ImageDecrementO(
+    Options$Mutation$ImageDecrementO options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$ImageDecrementO>
+  watchMutation$ImageDecrementO(
+    WatchOptions$Mutation$ImageDecrementO options,
+  ) => this.watchMutation(options);
+}
+
+class Variables$Mutation$ImagesDestroy {
+  factory Variables$Mutation$ImagesDestroy({
+    required Input$ImagesDestroyInput input,
+  }) => Variables$Mutation$ImagesDestroy._({r'input': input});
+
+  Variables$Mutation$ImagesDestroy._(this._$data);
+
+  factory Variables$Mutation$ImagesDestroy.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$ImagesDestroyInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$ImagesDestroy._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$ImagesDestroyInput get input =>
+      (_$data['input'] as Input$ImagesDestroyInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$ImagesDestroy ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$ImagesDestroy {
+  Mutation$ImagesDestroy({
+    required this.imagesDestroy,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$ImagesDestroy.fromJson(Map<String, dynamic> json) {
+    final l$imagesDestroy = json['imagesDestroy'];
+    final l$$__typename = json['__typename'];
+    return Mutation$ImagesDestroy(
+      imagesDestroy: (l$imagesDestroy as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool imagesDestroy;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$imagesDestroy = imagesDestroy;
+    _resultData['imagesDestroy'] = l$imagesDestroy;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$imagesDestroy = imagesDestroy;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$imagesDestroy, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$ImagesDestroy || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$imagesDestroy = imagesDestroy;
+    final lOther$imagesDestroy = other.imagesDestroy;
+    if (l$imagesDestroy != lOther$imagesDestroy) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationImagesDestroy = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'ImagesDestroy'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'ImagesDestroyInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'imagesDestroy'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$ImagesDestroy _parserFn$Mutation$ImagesDestroy(
+  Map<String, dynamic> data,
+) => Mutation$ImagesDestroy.fromJson(data);
+typedef OnMutationCompleted$Mutation$ImagesDestroy = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$ImagesDestroy?,
+);
+
+class Options$Mutation$ImagesDestroy
+    extends graphql.MutationOptions<Mutation$ImagesDestroy> {
+  Options$Mutation$ImagesDestroy({
+    String? operationName,
+    required Variables$Mutation$ImagesDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ImagesDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$ImagesDestroy? onCompleted,
+    graphql.OnMutationUpdate<Mutation$ImagesDestroy>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ImagesDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$ImagesDestroy(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationImagesDestroy,
+         parserFn: _parserFn$Mutation$ImagesDestroy,
+       );
+
+  final OnMutationCompleted$Mutation$ImagesDestroy? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$ImagesDestroy
+    extends graphql.WatchQueryOptions<Mutation$ImagesDestroy> {
+  WatchOptions$Mutation$ImagesDestroy({
+    String? operationName,
+    required Variables$Mutation$ImagesDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ImagesDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ImagesDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationImagesDestroy,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$ImagesDestroy,
+       );
+}
+
+extension ClientExtension$Mutation$ImagesDestroy on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$ImagesDestroy>> mutate$ImagesDestroy(
+    Options$Mutation$ImagesDestroy options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$ImagesDestroy> watchMutation$ImagesDestroy(
+    WatchOptions$Mutation$ImagesDestroy options,
+  ) => this.watchMutation(options);
+}

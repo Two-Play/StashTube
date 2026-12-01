@@ -58,3 +58,7 @@ mutation StudioSetRating($id: ID!, $rating100: Int) {
 mutation StudioCreate($name: String!) {
   studioCreate(input: { name: $name }) { ...StudioDetails }
 }
+
+mutation StudioDestroy($id: ID!) {
+  studioDestroy(input: { id: $id })
+}

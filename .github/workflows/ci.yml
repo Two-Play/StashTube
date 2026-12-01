@@ -26,6 +26,9 @@ jobs:
     # The builds need this job, so they are skipped with it.
     if: github.event_name != 'pull_request' || github.head_ref != 'develop' || github.base_ref != 'main'
     runs-on: ubuntu-latest
+    env:
+      # Read by the Codacy step's condition (secrets can't be used in `if`).
+      CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
@@ -49,9 +52,45 @@ jobs:
             || { echo "::error::Generated GraphQL code is out of date; run build_runner and commit it."; exit 1; }
       # dart analyze, not flutter analyze: only it runs riverpod_lint.
       - run: dart analyze
-      - run: flutter test
+      # --coverage writes coverage/lcov.info for Codacy. Generated code (GraphQL
+      # types, l10n) is dropped from it, as Codacy ignores it too (.codacy.yml).
+      - run: flutter test --coverage
+      - name: Drop generated code from the coverage
+        run: |
+          awk '/^SF:/ { skip = ($0 ~ /\.graphql\.dart$/ || $0 ~ /^SF:lib\/l10n\/gen\//) }
+               !skip { print }
+               /^end_of_record/ { skip = 0 }' coverage/lcov.info > coverage/lcov.filtered.info
+          mv coverage/lcov.filtered.info coverage/lcov.info
+      # Needs the repository secret CODACY_PROJECT_TOKEN (Codacy → the
+      # repository → Settings → Coverage). Pull requests from forks and
+      # Dependabot get no secrets, so they skip the upload.
+      - name: Upload coverage to Codacy
+        if: env.CODACY_PROJECT_TOKEN != ''
+        uses: codacy/codacy-coverage-reporter-action@v1
+        with:
+          project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
+          coverage-reports: coverage/lcov.info
       # The release's version numbering (tool/release/next_version.py).
       - run: python3 -m unittest discover -s tool/release
+
+  website:
+    name: Website
+    if: github.event_name != 'pull_request' || github.head_ref != 'develop' || github.base_ref != 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      # Starlight fails on broken frontmatter, MDX and config; pages.yml
+      # deploys the same build.
+      - name: Build
+        working-directory: website
+        run: |
+          npm ci
+          npm run build
 
   build-android:
     name: Build Android

@@ -1,5 +1,5 @@
 query SystemStatus {
-  systemStatus { status }
+  systemStatus { status databaseSchema appSchema }
 }
 
 query Version {
@@ -40,4 +40,39 @@ query SavedSceneFilters {
     find_filter { q sort direction }
     object_filter
   }
+}
+
+# Saves a scene filter for the web UI and the app; with an id it overwrites
+# that one.
+mutation SaveFilter($input: SaveFilterInput!) {
+  saveFilter(input: $input) { id }
+}
+
+mutation DestroySavedFilter($id: ID!) {
+  destroySavedFilter(input: { id: $id })
+}
+
+# Newest Stash release (asks GitHub through the server).
+query LatestVersion {
+  latestversion { version shorthash release_date url }
+}
+
+query ServerLogs {
+  logs { time level message }
+}
+
+# Migrates the database to the server's schema after a Stash update; an
+# empty backupPath backs it up to Stash's default backup location first.
+mutation Migrate($backupPath: String!) {
+  migrate(input: { backupPath: $backupPath })
+}
+
+# Backs up the database next to it (or in the backup directory); returns
+# nothing without download.
+mutation BackupDatabase {
+  backupDatabase(input: { download: false })
+}
+
+mutation OptimiseDatabase {
+  optimiseDatabase
 }

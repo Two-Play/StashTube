@@ -24,10 +24,42 @@ import 'models/stats.dart';
 import 'models/studio.dart';
 import 'models/tag.dart';
 import 'models/watch_history.dart';
+import '../core/config/server_config.dart';
 import 'repositories/stash_repository.dart';
+
+/// Ids deleted in this session ([DeletedItems.scenes], [DeletedItems.images]):
+/// the loaded lists drop them at once instead of reloading.
+class DeletedItems {
+  const DeletedItems({this.scenes = const {}, this.images = const {}});
+
+  final Set<String> scenes;
+  final Set<String> images;
+}
+
+class DeletedItemsNotifier extends Notifier<DeletedItems> {
+  @override
+  DeletedItems build() {
+    ref.watch(activeServerIdProvider); // ids are per server
+    return const DeletedItems();
+  }
+
+  void scenes(Iterable<String> ids) =>
+      state = DeletedItems(scenes: {...state.scenes, ...ids}, images: state.images);
+
+  void images(Iterable<String> ids) =>
+      state = DeletedItems(scenes: state.scenes, images: {...state.images, ...ids});
+}
+
+final deletedItemsProvider = NotifierProvider<DeletedItemsNotifier, DeletedItems>(DeletedItemsNotifier.new);
 
 class SceneListNotifier extends PagedNotifier<Scene, SceneQuery> {
   SceneListNotifier(super.arg);
+
+  @override
+  Future<PagedState<Scene>> build() {
+    ref.listen(deletedItemsProvider.select((d) => d.scenes), (_, ids) => removeWhere((s) => ids.contains(s.id)));
+    return super.build();
+  }
 
   @override
   Future<PageResult<Scene>> fetchPage(SceneQuery arg, int page, int perPage) =>
@@ -119,6 +151,12 @@ class ImageListNotifier extends PagedNotifier<ImageItem, ImageQuery> {
   ImageListNotifier(super.arg);
 
   @override
+  Future<PagedState<ImageItem>> build() {
+    ref.listen(deletedItemsProvider.select((d) => d.images), (_, ids) => removeWhere((i) => ids.contains(i.id)));
+    return super.build();
+  }
+
+  @override
   Future<PageResult<ImageItem>> fetchPage(ImageQuery arg, int page, int perPage) =>
       ref.read(stashRepositoryProvider).findImages(arg, page: page, perPage: perPage);
 }
@@ -178,6 +216,11 @@ final galleryProvider = FutureProvider.autoDispose.family<Gallery, String>(
   (ref, id) => ref.watch(stashRepositoryProvider).findGallery(id),
 );
 
+/// A gallery's chapters, by position.
+final galleryChaptersProvider = FutureProvider.autoDispose.family<List<GalleryChapter>, String>(
+  (ref, id) => ref.watch(stashRepositoryProvider).galleryChapters(id),
+);
+
 class TagListNotifier extends PagedNotifier<Tag, TagQuery> {
   TagListNotifier(super.arg);
 
@@ -199,6 +242,16 @@ final savedSceneFiltersProvider = FutureProvider.autoDispose<List<SavedFilter>>(
 
 class MarkerListNotifier extends PagedNotifier<Marker, MarkerQuery> {
   MarkerListNotifier(super.arg);
+
+  /// A deleted scene's markers go with it.
+  @override
+  Future<PagedState<Marker>> build() {
+    ref.listen(
+      deletedItemsProvider.select((d) => d.scenes),
+      (_, ids) => removeWhere((m) => ids.contains(m.scene.id)),
+    );
+    return super.build();
+  }
 
   @override
   Future<PageResult<Marker>> fetchPage(MarkerQuery arg, int page, int perPage) =>

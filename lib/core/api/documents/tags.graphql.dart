@@ -1522,3 +1522,568 @@ class Mutation$TagEdit$tagUpdate implements Fragment$TagFields {
     return true;
   }
 }
+
+class Variables$Mutation$TagDestroy {
+  factory Variables$Mutation$TagDestroy({required String id}) =>
+      Variables$Mutation$TagDestroy._({r'id': id});
+
+  Variables$Mutation$TagDestroy._(this._$data);
+
+  factory Variables$Mutation$TagDestroy.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$id = data['id'];
+    result$data['id'] = (l$id as String);
+    return Variables$Mutation$TagDestroy._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get id => (_$data['id'] as String);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$id = id;
+    result$data['id'] = l$id;
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$TagDestroy ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([l$id]);
+  }
+}
+
+class Mutation$TagDestroy {
+  Mutation$TagDestroy({
+    required this.tagDestroy,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$TagDestroy.fromJson(Map<String, dynamic> json) {
+    final l$tagDestroy = json['tagDestroy'];
+    final l$$__typename = json['__typename'];
+    return Mutation$TagDestroy(
+      tagDestroy: (l$tagDestroy as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool tagDestroy;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$tagDestroy = tagDestroy;
+    _resultData['tagDestroy'] = l$tagDestroy;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$tagDestroy = tagDestroy;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$tagDestroy, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$TagDestroy || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$tagDestroy = tagDestroy;
+    final lOther$tagDestroy = other.tagDestroy;
+    if (l$tagDestroy != lOther$tagDestroy) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationTagDestroy = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'TagDestroy'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'ID'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'tagDestroy'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: ObjectValueNode(
+                  fields: [
+                    ObjectFieldNode(
+                      name: NameNode(value: 'id'),
+                      value: VariableNode(name: NameNode(value: 'id')),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$TagDestroy _parserFn$Mutation$TagDestroy(Map<String, dynamic> data) =>
+    Mutation$TagDestroy.fromJson(data);
+typedef OnMutationCompleted$Mutation$TagDestroy = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$TagDestroy?,
+);
+
+class Options$Mutation$TagDestroy
+    extends graphql.MutationOptions<Mutation$TagDestroy> {
+  Options$Mutation$TagDestroy({
+    String? operationName,
+    required Variables$Mutation$TagDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$TagDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$TagDestroy? onCompleted,
+    graphql.OnMutationUpdate<Mutation$TagDestroy>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'TagDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$TagDestroy(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationTagDestroy,
+         parserFn: _parserFn$Mutation$TagDestroy,
+       );
+
+  final OnMutationCompleted$Mutation$TagDestroy? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$TagDestroy
+    extends graphql.WatchQueryOptions<Mutation$TagDestroy> {
+  WatchOptions$Mutation$TagDestroy({
+    String? operationName,
+    required Variables$Mutation$TagDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$TagDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'TagDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationTagDestroy,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$TagDestroy,
+       );
+}
+
+extension ClientExtension$Mutation$TagDestroy on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$TagDestroy>> mutate$TagDestroy(
+    Options$Mutation$TagDestroy options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$TagDestroy> watchMutation$TagDestroy(
+    WatchOptions$Mutation$TagDestroy options,
+  ) => this.watchMutation(options);
+}
+
+class Variables$Mutation$TagsMerge {
+  factory Variables$Mutation$TagsMerge({required Input$TagsMergeInput input}) =>
+      Variables$Mutation$TagsMerge._({r'input': input});
+
+  Variables$Mutation$TagsMerge._(this._$data);
+
+  factory Variables$Mutation$TagsMerge.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$TagsMergeInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$TagsMerge._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$TagsMergeInput get input => (_$data['input'] as Input$TagsMergeInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$TagsMerge ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$TagsMerge {
+  Mutation$TagsMerge({this.tagsMerge, this.$__typename = 'Mutation'});
+
+  factory Mutation$TagsMerge.fromJson(Map<String, dynamic> json) {
+    final l$tagsMerge = json['tagsMerge'];
+    final l$$__typename = json['__typename'];
+    return Mutation$TagsMerge(
+      tagsMerge: l$tagsMerge == null
+          ? null
+          : Mutation$TagsMerge$tagsMerge.fromJson(
+              (l$tagsMerge as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$TagsMerge$tagsMerge? tagsMerge;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$tagsMerge = tagsMerge;
+    _resultData['tagsMerge'] = l$tagsMerge?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$tagsMerge = tagsMerge;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$tagsMerge, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$TagsMerge || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$tagsMerge = tagsMerge;
+    final lOther$tagsMerge = other.tagsMerge;
+    if (l$tagsMerge != lOther$tagsMerge) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationTagsMerge = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'TagsMerge'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'TagsMergeInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'tagsMerge'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$TagsMerge _parserFn$Mutation$TagsMerge(Map<String, dynamic> data) =>
+    Mutation$TagsMerge.fromJson(data);
+typedef OnMutationCompleted$Mutation$TagsMerge = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$TagsMerge?,
+);
+
+class Options$Mutation$TagsMerge
+    extends graphql.MutationOptions<Mutation$TagsMerge> {
+  Options$Mutation$TagsMerge({
+    String? operationName,
+    required Variables$Mutation$TagsMerge variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$TagsMerge? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$TagsMerge? onCompleted,
+    graphql.OnMutationUpdate<Mutation$TagsMerge>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'TagsMerge',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$TagsMerge(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationTagsMerge,
+         parserFn: _parserFn$Mutation$TagsMerge,
+       );
+
+  final OnMutationCompleted$Mutation$TagsMerge? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$TagsMerge
+    extends graphql.WatchQueryOptions<Mutation$TagsMerge> {
+  WatchOptions$Mutation$TagsMerge({
+    String? operationName,
+    required Variables$Mutation$TagsMerge variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$TagsMerge? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'TagsMerge',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationTagsMerge,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$TagsMerge,
+       );
+}
+
+extension ClientExtension$Mutation$TagsMerge on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$TagsMerge>> mutate$TagsMerge(
+    Options$Mutation$TagsMerge options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$TagsMerge> watchMutation$TagsMerge(
+    WatchOptions$Mutation$TagsMerge options,
+  ) => this.watchMutation(options);
+}
+
+class Mutation$TagsMerge$tagsMerge {
+  Mutation$TagsMerge$tagsMerge({required this.id, this.$__typename = 'Tag'});
+
+  factory Mutation$TagsMerge$tagsMerge.fromJson(Map<String, dynamic> json) {
+    final l$id = json['id'];
+    final l$$__typename = json['__typename'];
+    return Mutation$TagsMerge$tagsMerge(
+      id: (l$id as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$TagsMerge$tagsMerge ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}

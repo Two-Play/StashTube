@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stash_app_mobile/core/utils/external_links.dart';
 import 'package:stash_app_mobile/features/settings/about.dart';
 import 'package:stash_app_mobile/features/settings/settings_categories.dart';
+import 'package:stash_app_mobile/l10n/gen/app_localizations.dart';
 
 void main() {
   testWidgets('feedback opens GitHub\'s issue forms', (tester) async {
@@ -22,12 +23,58 @@ void main() {
     expect(opened.single.toString(), startsWith('https://github.com/Two-Play/StashTube/'));
   });
 
+  Future<List<Uri>> tapOnAbout(WidgetTester tester, String title, {Locale locale = const Locale('en')}) async {
+    final opened = <Uri>[];
+    urlOpener = (uri) async {
+      opened.add(uri);
+      return true;
+    };
+    addTearDown(() => urlOpener = (uri) async => false);
+    await tester.binding.setSurfaceSize(const Size(800, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(body: AboutSettingsPage()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(title));
+    await tester.pumpAndSettle();
+    return opened;
+  }
+
+  testWidgets('the guide and the website open in English', (tester) async {
+    expect(await tapOnAbout(tester, 'Help and guide'), [Uri.parse('${websiteUrl}guide/navigation/')]);
+    expect(await tapOnAbout(tester, 'Website'), [Uri.parse(websiteUrl)]);
+  });
+
+  testWidgets('the guide and the website open in German for a German app', (tester) async {
+    const de = Locale('de');
+    expect(await tapOnAbout(tester, 'Hilfe und Anleitung', locale: de), [
+      Uri.parse('${websiteUrl}de/guide/navigation/'),
+    ]);
+    expect(await tapOnAbout(tester, 'Website', locale: de), [Uri.parse('${websiteUrl}de/')]);
+  });
+
+  test('the website is StashTube\'s GitHub Pages site', () {
+    expect(websiteUrl, 'https://two-play.github.io/StashTube/');
+  });
+
   testWidgets('the licenses include StashTube\'s own and the native video libraries', (tester) async {
     registerAppLicenses();
     // Tall enough for the whole list.
     await tester.binding.setSurfaceSize(const Size(800, 2400));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const ProviderScope(child: MaterialApp(home: Scaffold(body: AboutSettings()))));
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: MaterialApp(home: Scaffold(body: AboutSettings())),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Version'), findsOneWidget);
 

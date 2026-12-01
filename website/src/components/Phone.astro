@@ -1,0 +1,44 @@
+---
+// One screenshot in the docs, floated beside the text on wide screens.
+import { Image } from 'astro:assets';
+import home from '../../../docs/images/screenshots/home.png';
+import player from '../../../docs/images/screenshots/player.png';
+import shorts from '../../../docs/images/screenshots/shorts.png';
+import channel from '../../../docs/images/screenshots/channel.png';
+import markers from '../../../docs/images/screenshots/markers.png';
+import theme from '../../../docs/images/screenshots/theme.png';
+
+const images = { home, player, shorts, channel, markers, theme };
+
+interface Props {
+  shot: keyof typeof images;
+  alt: string;
+}
+
+const { shot, alt } = Astro.props;
+---
+
+<figure class="phone">
+  <Image src={images[shot]} alt={alt} widths={[260, 520]} sizes="13rem" />
+</figure>
+
+<style>
+  .phone {
+    margin: 0 auto 1.5rem;
+    width: 13rem;
+  }
+  .phone img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    background: #111;
+  }
+  @media (min-width: 50rem) {
+    .phone {
+      float: right;
+      margin: 0 0 1rem 1.5rem;
+      width: 11rem;
+    }
+  }
+</style>

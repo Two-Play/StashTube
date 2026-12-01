@@ -10,6 +10,8 @@
 <p align="center">
   <a href="https://github.com/Two-Play/StashTube/releases"><img src="https://img.shields.io/github/v/release/Two-Play/StashTube?include_prereleases&sort=semver&label=release" alt="Latest release"></a>
   <a href="https://github.com/Two-Play/StashTube/actions/workflows/ci.yml"><img src="https://github.com/Two-Play/StashTube/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://app.codacy.com/gh/Two-Play/StashTube/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade"><img src="https://app.codacy.com/project/badge/Grade/d7469876bbf741928ebde6da72fa0543" alt="Codacy grade"></a>
+  <a href="https://app.codacy.com/gh/Two-Play/StashTube/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage"><img src="https://app.codacy.com/project/badge/Coverage/d7469876bbf741928ebde6da72fa0543" alt="Codacy coverage"></a>
   <a href="https://github.com/Two-Play/StashTube/releases"><img src="https://img.shields.io/github/downloads/Two-Play/StashTube/total?label=downloads" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/platform-Android%20%7C%20iOS-lightgrey" alt="Platforms: Android and iOS">
   <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter" alt="Flutter 3.47"></a>
@@ -21,6 +23,8 @@
   <a href="https://testflight.apple.com/join/aG5H5Byb"><img src="docs/images/badges/testflight.png" height="54" alt="Join the beta on TestFlight"></a>
   <a href="https://altstore.io/source/two-play.github.io/StashTube/altstore.json?app=io.github.twoplay.stashtube"><img src="docs/images/badges/altstore.png" height="54" alt="Download on AltStore"></a>
 </p>
+
+**Website and documentation: [two-play.github.io/StashTube](https://two-play.github.io/StashTube/)** (English and German)
 
 StashTube feels like the YouTube app: a feed with large thumbnails, a miniplayer that keeps playing while you browse, performers and studios as "channels", short portrait videos in a vertical Shorts feed and scene markers as looping "Loops". It talks to your own Stash server through its GraphQL API and plays the streams directly.
 
@@ -100,9 +104,12 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 
 ### Editing
 
-- Edit scenes, performers, studios, tags and galleries, including images and URLs
-- Create performers, studios, tags and groups
-- Rate scenes, count O's and add markers right from the player
+- Edit scenes, performers, studios, tags, galleries and images, including images and URLs
+- Create performers, studios, tags and groups; delete them, and scenes, images and galleries (their files too if you like)
+- Select several scenes to tag, rate, set the studio, merge or delete them at once
+- Rate scenes and images, count O's and add markers right from the player or the image viewer
+- Save filters (shared with Stash's web UI), find duplicate scenes, merge performers and tags
+- Use a frame as the scene's cover, add chapters to galleries and pick their cover
 
 ### App
 
@@ -110,7 +117,7 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 - Configurable bottom bar, plus a "You" tab for everything else
 - A short tour after the first login, and "What's new" after updates (both again under Settings → About)
 - Thumbnails show portrait scenes whole, or filled if you prefer
-- Server tasks (scan, generate, auto tag, clean) with a check for missing previews
+- Server tasks (scan, generate, auto tag, clean) with a check for missing previews, the server's version and log, database backup and optimization, and the database migration after a Stash update
 - Light and dark mode and accent colors
 - Layouts with several columns on tablets and in landscape
 - Haptic feedback (off, light, normal)

@@ -43,3 +43,20 @@ query FindImageDetails($id: ID!) {
     galleries { ...GalleryFields }
   }
 }
+
+# Saves the image's fields; returns only what the viewer shows again.
+mutation ImageEdit($input: ImageUpdateInput!) {
+  imageUpdate(input: $input) { id }
+}
+
+mutation ImageIncrementO($id: ID!) {
+  imageIncrementO(id: $id)
+}
+
+mutation ImageDecrementO($id: ID!) {
+  imageDecrementO(id: $id)
+}
+
+mutation ImagesDestroy($input: ImagesDestroyInput!) {
+  imagesDestroy(input: $input)
+}

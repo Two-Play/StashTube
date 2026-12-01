@@ -1,0 +1,69 @@
+---
+title: Install on Android
+description: Install StashTube on Android with Obtainium or a signed APK from GitHub.
+sidebar:
+  order: 2
+---
+
+import { Steps, Tabs, TabItem, LinkButton } from '@astrojs/starlight/components';
+
+StashTube for Android comes from the project's [GitHub releases](https://github.com/Two-Play/StashTube/releases). Every release is signed with the same key, so updates install over the previous version and keep your servers and settings.
+
+<Tabs syncKey="android-install">
+<TabItem label="Obtainium (recommended)">
+
+[Obtainium](https://github.com/ImranR98/Obtainium) installs apps straight from their GitHub releases and tells you about updates.
+
+<Steps>
+
+1. Install Obtainium.
+2. Open this link on your phone, or add the app in Obtainium by its URL `https://github.com/Two-Play/StashTube`:
+
+   <LinkButton href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Two-Play/StashTube" icon="external">Add to Obtainium</LinkButton>
+
+3. While StashTube is in beta, turn on **Include prereleases** in the app's settings in Obtainium.
+4. Install. Obtainium picks the right APK for your phone and shows the release notes of every update.
+
+</Steps>
+
+</TabItem>
+<TabItem label="APK">
+
+<Steps>
+
+1. Open the [latest release](https://github.com/Two-Play/StashTube/releases) on your phone.
+2. Download the APK that fits your device:
+
+   | File | For |
+   | --- | --- |
+   | `stashtube-…-arm64-v8a.apk` | almost all phones of the last years |
+   | `stashtube-…-armeabi-v7a.apk` | older 32-bit phones |
+   | `stashtube-…-x86_64.apk` | emulators and x86 devices |
+   | `stashtube-…-universal.apk` | any device, but larger |
+   | `stashtube-…-foss.apk` | any device, without Google Cast |
+
+3. Open the file and allow your browser or file manager to install apps when Android asks.
+4. To update, install the newer APK over the old one.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+:::caution
+Only install APKs from StashTube's own releases. Android refuses an update signed with another key, so nothing else can replace the app, but a different download could be anything.
+:::
+
+## Without Google services
+
+The `-foss` APK leaves out Google Cast and therefore needs no Google Play Services. Everything else is the same app. It's signed with the same key, so you can switch between it and the normal APK without uninstalling. A recipe for an F-Droid build is in [`tool/fdroid`](https://github.com/Two-Play/StashTube/tree/develop/tool/fdroid).
+
+## Checking a download
+
+Every release has a `SHA256SUMS` file. On a computer:
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+The SHA-256 fingerprint of the signing certificate starts with `F0:19:71:FF:8A:13:80:A8`.

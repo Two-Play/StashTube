@@ -530,6 +530,13 @@ class AboutSettingsPage extends StatelessWidget {
       SettingsSubPage(
         title: context.l10n.sectionAbout,
         children: [
+          ListTile(
+            leading: const Icon(Icons.menu_book_outlined),
+            title: Text(context.l10n.helpGuideTitle),
+            subtitle: Text(context.l10n.helpGuideSubtitle),
+            trailing: const Icon(Icons.open_in_new),
+            onTap: () => openGuide(context),
+          ),
           // The tour from the first login, again.
           ListTile(
             leading: const Icon(Icons.tour_outlined),
@@ -548,6 +555,13 @@ class AboutSettingsPage extends StatelessWidget {
             title: Text(context.l10n.feedbackTitle),
             subtitle: Text(context.l10n.feedbackSubtitle),
             onTap: () => openExternalUrl(context, githubIssuesUrl),
+          ),
+          ListTile(
+            leading: const Icon(Icons.public),
+            title: Text(context.l10n.websiteTitle),
+            subtitle: Text(context.l10n.websiteSubtitle),
+            trailing: const Icon(Icons.open_in_new),
+            onTap: () => openExternalUrl(context, websitePageUrl(context)),
           ),
           const AboutSettings(),
         ],

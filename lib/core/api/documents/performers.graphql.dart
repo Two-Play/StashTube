@@ -3868,3 +3868,586 @@ extension ClientExtension$Mutation$PerformerCreate on graphql.GraphQLClient {
     WatchOptions$Mutation$PerformerCreate options,
   ) => this.watchMutation(options);
 }
+
+class Variables$Mutation$PerformerDestroy {
+  factory Variables$Mutation$PerformerDestroy({required String id}) =>
+      Variables$Mutation$PerformerDestroy._({r'id': id});
+
+  Variables$Mutation$PerformerDestroy._(this._$data);
+
+  factory Variables$Mutation$PerformerDestroy.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$id = data['id'];
+    result$data['id'] = (l$id as String);
+    return Variables$Mutation$PerformerDestroy._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get id => (_$data['id'] as String);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$id = id;
+    result$data['id'] = l$id;
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$PerformerDestroy ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([l$id]);
+  }
+}
+
+class Mutation$PerformerDestroy {
+  Mutation$PerformerDestroy({
+    required this.performerDestroy,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$PerformerDestroy.fromJson(Map<String, dynamic> json) {
+    final l$performerDestroy = json['performerDestroy'];
+    final l$$__typename = json['__typename'];
+    return Mutation$PerformerDestroy(
+      performerDestroy: (l$performerDestroy as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool performerDestroy;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$performerDestroy = performerDestroy;
+    _resultData['performerDestroy'] = l$performerDestroy;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$performerDestroy = performerDestroy;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$performerDestroy, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$PerformerDestroy ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$performerDestroy = performerDestroy;
+    final lOther$performerDestroy = other.performerDestroy;
+    if (l$performerDestroy != lOther$performerDestroy) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationPerformerDestroy = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'PerformerDestroy'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'ID'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'performerDestroy'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: ObjectValueNode(
+                  fields: [
+                    ObjectFieldNode(
+                      name: NameNode(value: 'id'),
+                      value: VariableNode(name: NameNode(value: 'id')),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$PerformerDestroy _parserFn$Mutation$PerformerDestroy(
+  Map<String, dynamic> data,
+) => Mutation$PerformerDestroy.fromJson(data);
+typedef OnMutationCompleted$Mutation$PerformerDestroy = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$PerformerDestroy?,
+);
+
+class Options$Mutation$PerformerDestroy
+    extends graphql.MutationOptions<Mutation$PerformerDestroy> {
+  Options$Mutation$PerformerDestroy({
+    String? operationName,
+    required Variables$Mutation$PerformerDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$PerformerDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$PerformerDestroy? onCompleted,
+    graphql.OnMutationUpdate<Mutation$PerformerDestroy>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'PerformerDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$PerformerDestroy(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationPerformerDestroy,
+         parserFn: _parserFn$Mutation$PerformerDestroy,
+       );
+
+  final OnMutationCompleted$Mutation$PerformerDestroy? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$PerformerDestroy
+    extends graphql.WatchQueryOptions<Mutation$PerformerDestroy> {
+  WatchOptions$Mutation$PerformerDestroy({
+    String? operationName,
+    required Variables$Mutation$PerformerDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$PerformerDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'PerformerDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationPerformerDestroy,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$PerformerDestroy,
+       );
+}
+
+extension ClientExtension$Mutation$PerformerDestroy on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$PerformerDestroy>>
+  mutate$PerformerDestroy(Options$Mutation$PerformerDestroy options) async =>
+      await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$PerformerDestroy>
+  watchMutation$PerformerDestroy(
+    WatchOptions$Mutation$PerformerDestroy options,
+  ) => this.watchMutation(options);
+}
+
+class Variables$Mutation$PerformerMerge {
+  factory Variables$Mutation$PerformerMerge({
+    required Input$PerformerMergeInput input,
+  }) => Variables$Mutation$PerformerMerge._({r'input': input});
+
+  Variables$Mutation$PerformerMerge._(this._$data);
+
+  factory Variables$Mutation$PerformerMerge.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$PerformerMergeInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$PerformerMerge._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$PerformerMergeInput get input =>
+      (_$data['input'] as Input$PerformerMergeInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$PerformerMerge ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$PerformerMerge {
+  Mutation$PerformerMerge({
+    required this.performerMerge,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$PerformerMerge.fromJson(Map<String, dynamic> json) {
+    final l$performerMerge = json['performerMerge'];
+    final l$$__typename = json['__typename'];
+    return Mutation$PerformerMerge(
+      performerMerge: Mutation$PerformerMerge$performerMerge.fromJson(
+        (l$performerMerge as Map<String, dynamic>),
+      ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$PerformerMerge$performerMerge performerMerge;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$performerMerge = performerMerge;
+    _resultData['performerMerge'] = l$performerMerge.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$performerMerge = performerMerge;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$performerMerge, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$PerformerMerge || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$performerMerge = performerMerge;
+    final lOther$performerMerge = other.performerMerge;
+    if (l$performerMerge != lOther$performerMerge) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationPerformerMerge = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'PerformerMerge'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'PerformerMergeInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'performerMerge'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$PerformerMerge _parserFn$Mutation$PerformerMerge(
+  Map<String, dynamic> data,
+) => Mutation$PerformerMerge.fromJson(data);
+typedef OnMutationCompleted$Mutation$PerformerMerge = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$PerformerMerge?,
+);
+
+class Options$Mutation$PerformerMerge
+    extends graphql.MutationOptions<Mutation$PerformerMerge> {
+  Options$Mutation$PerformerMerge({
+    String? operationName,
+    required Variables$Mutation$PerformerMerge variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$PerformerMerge? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$PerformerMerge? onCompleted,
+    graphql.OnMutationUpdate<Mutation$PerformerMerge>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'PerformerMerge',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$PerformerMerge(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationPerformerMerge,
+         parserFn: _parserFn$Mutation$PerformerMerge,
+       );
+
+  final OnMutationCompleted$Mutation$PerformerMerge? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$PerformerMerge
+    extends graphql.WatchQueryOptions<Mutation$PerformerMerge> {
+  WatchOptions$Mutation$PerformerMerge({
+    String? operationName,
+    required Variables$Mutation$PerformerMerge variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$PerformerMerge? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'PerformerMerge',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationPerformerMerge,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$PerformerMerge,
+       );
+}
+
+extension ClientExtension$Mutation$PerformerMerge on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$PerformerMerge>> mutate$PerformerMerge(
+    Options$Mutation$PerformerMerge options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$PerformerMerge> watchMutation$PerformerMerge(
+    WatchOptions$Mutation$PerformerMerge options,
+  ) => this.watchMutation(options);
+}
+
+class Mutation$PerformerMerge$performerMerge {
+  Mutation$PerformerMerge$performerMerge({
+    required this.id,
+    this.$__typename = 'Performer',
+  });
+
+  factory Mutation$PerformerMerge$performerMerge.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$$__typename = json['__typename'];
+    return Mutation$PerformerMerge$performerMerge(
+      id: (l$id as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$PerformerMerge$performerMerge ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}

@@ -51,3 +51,6 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 .claude/
+
+# flutter test --coverage
+/coverage/

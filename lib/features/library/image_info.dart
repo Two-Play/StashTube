@@ -17,7 +17,10 @@ typedef ImageInfoLink = ({ImageInfoTarget target, String id});
 /// The info sheet for one image. It is modal, so the viewer can't page
 /// underneath it: it always describes the image it was opened on. Resolves
 /// to the page the user tapped (a performer, ...), or null when dismissed.
-Future<ImageInfoLink?> showImageInfoSheet(BuildContext context, String imageId) =>
+///
+/// [actions] (the viewer's rating, O-counter and edit buttons) show under
+/// the title.
+Future<ImageInfoLink?> showImageInfoSheet(BuildContext context, String imageId, {Widget? actions}) =>
     showModalBottomSheet<ImageInfoLink>(
       context: context,
       useRootNavigator: true,
@@ -27,22 +30,23 @@ Future<ImageInfoLink?> showImageInfoSheet(BuildContext context, String imageId) 
         expand: false,
         initialChildSize: 0.6,
         maxChildSize: 0.95,
-        builder: (_, controller) => ImageInfoSheet(imageId: imageId, scrollController: controller),
+        builder: (_, controller) => ImageInfoSheet(imageId: imageId, scrollController: controller, actions: actions),
       ),
     );
 
 class ImageInfoSheet extends ConsumerWidget {
-  const ImageInfoSheet({super.key, required this.imageId, this.scrollController});
+  const ImageInfoSheet({super.key, required this.imageId, this.scrollController, this.actions});
 
   final String imageId;
   final ScrollController? scrollController;
+  final Widget? actions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final details = ref.watch(imageDetailsProvider(imageId));
     return SafeArea(
       child: switch (details) {
-        AsyncValue(:final value?) => _Details(details: value, scrollController: scrollController),
+        AsyncValue(:final value?) => _Details(details: value, scrollController: scrollController, actions: actions),
         AsyncValue(:final error?) => SingleChildScrollView(
           controller: scrollController,
           child: ErrorView(error: error, onRetry: () => ref.invalidate(imageDetailsProvider(imageId))),
@@ -54,10 +58,11 @@ class ImageInfoSheet extends ConsumerWidget {
 }
 
 class _Details extends StatelessWidget {
-  const _Details({required this.details, this.scrollController});
+  const _Details({required this.details, this.scrollController, this.actions});
 
   final ImageDetails details;
   final ScrollController? scrollController;
+  final Widget? actions;
 
   @override
   Widget build(BuildContext context) {
@@ -77,8 +82,8 @@ class _Details extends StatelessWidget {
       if (file?.size != null) (l.fileSize, _value(context, formatBytes(file!.size!.toDouble()))),
       if (file?.format != null) (l.fileFormat, _value(context, file!.format!.toUpperCase())),
       if (file != null) (l.fileName, SelectableText(file.name, style: theme.textTheme.bodyMedium)),
-      if (stars > 0) (l.ratingLabel, _Stars(stars: stars)),
-      if (d.oCounter > 0) (l.imageOCounter, _value(context, formatNumber(d.oCounter))),
+      if (stars > 0 && actions == null) (l.ratingLabel, _Stars(stars: stars)),
+      if (d.oCounter > 0 && actions == null) (l.imageOCounter, _value(context, formatNumber(d.oCounter))),
       if (d.organized) (l.organized, Icon(Icons.check_circle, size: 20, color: theme.colorScheme.primary, semanticLabel: l.organized)),
       if (d.created != null) (l.imageCreated, _value(context, formatDate(d.created!.toLocal()))),
       if (d.updated != null) (l.imageUpdated, _value(context, formatDate(d.updated!.toLocal()))),
@@ -109,6 +114,8 @@ class _Details extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(AppSpacing.l, AppSpacing.xs, AppSpacing.l, 0),
             child: SelectableText(d.title!, style: theme.textTheme.titleLarge),
           ),
+        if (actions case final actions?)
+          Padding(padding: const EdgeInsets.fromLTRB(AppSpacing.l, AppSpacing.m, AppSpacing.l, AppSpacing.xs), child: actions),
         const SizedBox(height: AppSpacing.s),
         for (final (label, value) in rows)
           Padding(

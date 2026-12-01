@@ -1,0 +1,42 @@
+---
+title: Server verbinden
+description: Deinen Stash-Server mit seiner Adresse und einem API-Schlüssel oder Benutzername und Passwort zu StashTube hinzufügen.
+sidebar:
+  order: 4
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Phone from '../../../../components/Phone.astro';
+
+<Phone shot="theme" alt="Design und Akzentfarbe nach der ersten Anmeldung wählen" />
+
+<Steps>
+
+1. **Gib die Adresse des Servers ein**, zum Beispiel `192.168.1.10` oder `stash.example.com`. Stash lauscht standardmäßig auf Port **9999**; ohne Port probiert StashTube auch diesen, du brauchst also nur einen Port anzugeben, wenn deiner anders ist. Die GraphQL-API (`/graphql`) findet die App selbst. Optional gibst du dem Server einen Namen.
+
+2. **Melde dich an, wenn dein Stash danach fragt.** Erst wenn der Server antwortet, dass er Zugangsdaten braucht, fragt StashTube danach. Wähle entweder:
+   - einen **API-Schlüssel**, den du in Stash unter *Settings → Security* erstellst, oder
+   - deinen **Benutzernamen und dein Passwort**. StashTube meldet sich dann wie die Weboberfläche an und erneuert die Sitzung selbst.
+
+3. **Wähle ein Design und eine Akzentfarbe.** Danach folgt eine kurze Einführung in die App. Alles lässt sich später in den Einstellungen ändern.
+
+</Steps>
+
+:::tip
+Einfaches `http://` funktioniert in deinem Heimnetz: Android erlaubt es, und iOS hat eine Ausnahme für lokale Server. Bevor StashTube sich über einfaches HTTP mit einem Host außerhalb deines Heimnetzes verbindet, fragt es dich.
+:::
+
+## Mehrere Server
+
+StashTube merkt sich so viele Server, wie du willst. Öffne das Kontomenü mit dem runden Anfangsbuchstaben oben rechts in jedem Tab, oder tippe doppelt auf den Tab **Du**, und wähle *Server wechseln*. Jeder Server hat eigene Listen, einen eigenen Verlauf und ein eigenes „Später ansehen“; beim Wechseln baut sich die App für diesen Server neu auf.
+
+Unter *Einstellungen → Server* kannst du die Adresse und den Zugang (*API-Schlüssel oder Login*) ändern oder den Server entfernen. Beim Entfernen werden auch seine gespeicherten Geheimnisse, Listen und zwischengespeicherten Bilder gelöscht.
+
+## Demo ausprobieren
+
+**Demo ausprobieren** auf dem Anmeldebildschirm fügt einen Server namens *Demo* hinzu: einen kleinen Stash-Nachbau, der in der App auf deinem Handy läuft, mit Beispielszenen, Darstellern, Markern, Galerien und Untertiteln. Änderungen bleiben bis zum Neustart der App erhalten. Streamen funktioniert mit der Demo nicht, weil dein Fernseher den internen Server deines Handys nicht erreicht.
+
+## Nächste Schritte
+
+- Unterwegs? Lies [Zugriff von unterwegs](../remote-access/).
+- Lerne dich in [Start und Navigation](../../guide/navigation/) zurechtzufinden.

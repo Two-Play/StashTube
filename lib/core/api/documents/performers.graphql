@@ -62,3 +62,13 @@ mutation PerformerSetRating($id: ID!, $rating100: Int) {
 mutation PerformerCreate($name: String!) {
   performerCreate(input: { name: $name }) { ...PerformerFields }
 }
+
+mutation PerformerDestroy($id: ID!) {
+  performerDestroy(input: { id: $id })
+}
+
+# Moves the sources' scenes, images and galleries to the destination and
+# deletes the sources.
+mutation PerformerMerge($input: PerformerMergeInput!) {
+  performerMerge(input: $input) { id }
+}
