@@ -104,9 +104,12 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 
 ### Editing
 
-- Edit scenes, performers, studios, tags and galleries, including images and URLs
-- Create performers, studios, tags and groups
-- Rate scenes, count O's and add markers right from the player
+- Edit scenes, performers, studios, tags, galleries and images, including images and URLs
+- Create performers, studios, tags and groups; delete them, and scenes, images and galleries (their files too if you like)
+- Select several scenes to tag, rate, set the studio, merge or delete them at once
+- Rate scenes and images, count O's and add markers right from the player or the image viewer
+- Save filters (shared with Stash's web UI), find duplicate scenes, merge performers and tags
+- Use a frame as the scene's cover, add chapters to galleries and pick their cover
 
 ### App
 
@@ -114,7 +117,7 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 - Configurable bottom bar, plus a "You" tab for everything else
 - A short tour after the first login, and "What's new" after updates (both again under Settings → About)
 - Thumbnails show portrait scenes whole, or filled if you prefer
-- Server tasks (scan, generate, auto tag, clean) with a check for missing previews
+- Server tasks (scan, generate, auto tag, clean) with a check for missing previews, the server's version and log, database backup and optimization, and the database migration after a Stash update
 - Light and dark mode and accent colors
 - Layouts with several columns on tablets and in landscape
 - Haptic feedback (off, light, normal)

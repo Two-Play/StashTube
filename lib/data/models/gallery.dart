@@ -45,3 +45,16 @@ class Gallery {
     );
   }
 }
+
+/// A gallery's chapter: a title at an image's position (1-based, in the
+/// gallery's file order).
+class GalleryChapter {
+  const GalleryChapter({required this.id, required this.title, required this.imageIndex});
+
+  final String id;
+  final String title;
+  final int imageIndex;
+
+  factory GalleryChapter.fromGraphql(Query$GalleryChapters$findGallery$chapters c) =>
+      GalleryChapter(id: c.id, title: nonEmpty(c.title) ?? '#${c.image_index}', imageIndex: c.image_index);
+}

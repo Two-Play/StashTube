@@ -29,3 +29,36 @@ query GalleryUrls($id: ID!) {
 mutation GalleryEdit($input: GalleryUpdateInput!) {
   galleryUpdate(input: $input) { ...GalleryFields }
 }
+
+# Chapters (a title at an image's position, 1-based), queried on their own
+# so the lists stay light.
+query GalleryChapters($id: ID!) {
+  findGallery(id: $id) {
+    id
+    chapters { id title image_index }
+  }
+}
+
+mutation GalleryChapterCreate($input: GalleryChapterCreateInput!) {
+  galleryChapterCreate(input: $input) { id }
+}
+
+mutation GalleryChapterUpdate($input: GalleryChapterUpdateInput!) {
+  galleryChapterUpdate(input: $input) { id }
+}
+
+mutation GalleryChapterDestroy($id: ID!) {
+  galleryChapterDestroy(id: $id)
+}
+
+mutation SetGalleryCover($input: GallerySetCoverInput!) {
+  setGalleryCover(input: $input)
+}
+
+mutation ResetGalleryCover($input: GalleryResetCoverInput!) {
+  resetGalleryCover(input: $input)
+}
+
+mutation GalleryDestroy($input: GalleryDestroyInput!) {
+  galleryDestroy(input: $input)
+}

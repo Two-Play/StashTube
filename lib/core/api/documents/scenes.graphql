@@ -53,6 +53,20 @@ query FindScenesByIds($ids: [ID!]) {
   }
 }
 
+fragment SceneFileFields on VideoFile {
+  path
+  size
+  format
+  width
+  height
+  duration
+  video_codec
+  audio_codec
+  frame_rate
+  bit_rate
+  mod_time
+}
+
 query FindSceneDetails($id: ID!) {
   findScene(id: $id) {
     id
@@ -60,7 +74,7 @@ query FindSceneDetails($id: ID!) {
     captions { language_code caption_type }
     sceneStreams { url mime_type label }
     scene_markers { ...MarkerFields }
-    files { path size format width height duration video_codec audio_codec frame_rate bit_rate mod_time }
+    files { ...SceneFileFields }
   }
 }
 
@@ -108,4 +122,34 @@ mutation SceneMarkerDestroy($id: ID!) {
 
 mutation SceneEdit($input: SceneUpdateInput!) {
   sceneUpdate(input: $input) { ...SceneFields }
+}
+
+# Deleting scenes; with delete_file Stash also removes their files from disk.
+mutation ScenesDestroy($input: ScenesDestroyInput!) {
+  scenesDestroy(input: $input)
+}
+
+# Makes the frame at `at` seconds the scene's cover; runs as a job.
+mutation SceneGenerateScreenshot($id: ID!, $at: Float) {
+  sceneGenerateScreenshot(id: $id, at: $at)
+}
+
+# The same change for many scenes (the lists' multi-select).
+mutation BulkSceneUpdate($input: BulkSceneUpdateInput!) {
+  bulkSceneUpdate(input: $input) { id }
+}
+
+# Merges the source scenes into the destination: their files, plays and
+# O-history move over, the sources are deleted.
+mutation SceneMerge($input: SceneMergeInput!) {
+  sceneMerge(input: $input) { id }
+}
+
+# Groups of scenes whose videos look alike (perceptual hashes), with their
+# files to tell them apart.
+query FindDuplicateScenes($distance: Int, $duration_diff: Float) {
+  findDuplicateScenes(distance: $distance, duration_diff: $duration_diff) {
+    ...SceneFields
+    files { ...SceneFileFields }
+  }
 }

@@ -169,7 +169,7 @@ class SceneFile {
   final DateTime? modified;
 
   /// Unknown values (Stash reports 0 or "") become null.
-  factory SceneFile.fromGraphql(Query$FindSceneDetails$findScene$files f) {
+  factory SceneFile.fromGraphql(Fragment$SceneFileFields f) {
     T? positive<T extends num>(T v) => v > 0 ? v : null;
     return SceneFile(
       path: f.path,

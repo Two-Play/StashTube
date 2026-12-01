@@ -57,7 +57,7 @@ class PerformerPage extends ConsumerWidget {
           IconButton(
             tooltip: context.l10n.edit,
             icon: const Icon(Icons.edit_outlined),
-            onPressed: () => openEditor(context, ref, PerformerEditPage(performer: value)),
+            onPressed: () => closeIfDeleted(context, openEditor(context, ref, PerformerEditPage(performer: value))),
           ),
       ],
       body: ChannelTabsView(

@@ -1148,6 +1148,341 @@ extension ClientExtension$Fragment$MarkerFields on graphql.GraphQLClient {
   }
 }
 
+class Fragment$SceneFileFields {
+  Fragment$SceneFileFields({
+    required this.path,
+    required this.size,
+    required this.format,
+    required this.width,
+    required this.height,
+    required this.duration,
+    required this.video_codec,
+    required this.audio_codec,
+    required this.frame_rate,
+    required this.bit_rate,
+    required this.mod_time,
+    this.$__typename = 'VideoFile',
+  });
+
+  factory Fragment$SceneFileFields.fromJson(Map<String, dynamic> json) {
+    final l$path = json['path'];
+    final l$size = json['size'];
+    final l$format = json['format'];
+    final l$width = json['width'];
+    final l$height = json['height'];
+    final l$duration = json['duration'];
+    final l$video_codec = json['video_codec'];
+    final l$audio_codec = json['audio_codec'];
+    final l$frame_rate = json['frame_rate'];
+    final l$bit_rate = json['bit_rate'];
+    final l$mod_time = json['mod_time'];
+    final l$$__typename = json['__typename'];
+    return Fragment$SceneFileFields(
+      path: (l$path as String),
+      size: (l$size as int),
+      format: (l$format as String),
+      width: (l$width as int),
+      height: (l$height as int),
+      duration: (l$duration as num).toDouble(),
+      video_codec: (l$video_codec as String),
+      audio_codec: (l$audio_codec as String),
+      frame_rate: (l$frame_rate as num).toDouble(),
+      bit_rate: (l$bit_rate as int),
+      mod_time: (l$mod_time as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String path;
+
+  final int size;
+
+  final String format;
+
+  final int width;
+
+  final int height;
+
+  final double duration;
+
+  final String video_codec;
+
+  final String audio_codec;
+
+  final double frame_rate;
+
+  final int bit_rate;
+
+  final String mod_time;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$path = path;
+    _resultData['path'] = l$path;
+    final l$size = size;
+    _resultData['size'] = l$size;
+    final l$format = format;
+    _resultData['format'] = l$format;
+    final l$width = width;
+    _resultData['width'] = l$width;
+    final l$height = height;
+    _resultData['height'] = l$height;
+    final l$duration = duration;
+    _resultData['duration'] = l$duration;
+    final l$video_codec = video_codec;
+    _resultData['video_codec'] = l$video_codec;
+    final l$audio_codec = audio_codec;
+    _resultData['audio_codec'] = l$audio_codec;
+    final l$frame_rate = frame_rate;
+    _resultData['frame_rate'] = l$frame_rate;
+    final l$bit_rate = bit_rate;
+    _resultData['bit_rate'] = l$bit_rate;
+    final l$mod_time = mod_time;
+    _resultData['mod_time'] = l$mod_time;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$path = path;
+    final l$size = size;
+    final l$format = format;
+    final l$width = width;
+    final l$height = height;
+    final l$duration = duration;
+    final l$video_codec = video_codec;
+    final l$audio_codec = audio_codec;
+    final l$frame_rate = frame_rate;
+    final l$bit_rate = bit_rate;
+    final l$mod_time = mod_time;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$path,
+      l$size,
+      l$format,
+      l$width,
+      l$height,
+      l$duration,
+      l$video_codec,
+      l$audio_codec,
+      l$frame_rate,
+      l$bit_rate,
+      l$mod_time,
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$SceneFileFields ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$path = path;
+    final lOther$path = other.path;
+    if (l$path != lOther$path) {
+      return false;
+    }
+    final l$size = size;
+    final lOther$size = other.size;
+    if (l$size != lOther$size) {
+      return false;
+    }
+    final l$format = format;
+    final lOther$format = other.format;
+    if (l$format != lOther$format) {
+      return false;
+    }
+    final l$width = width;
+    final lOther$width = other.width;
+    if (l$width != lOther$width) {
+      return false;
+    }
+    final l$height = height;
+    final lOther$height = other.height;
+    if (l$height != lOther$height) {
+      return false;
+    }
+    final l$duration = duration;
+    final lOther$duration = other.duration;
+    if (l$duration != lOther$duration) {
+      return false;
+    }
+    final l$video_codec = video_codec;
+    final lOther$video_codec = other.video_codec;
+    if (l$video_codec != lOther$video_codec) {
+      return false;
+    }
+    final l$audio_codec = audio_codec;
+    final lOther$audio_codec = other.audio_codec;
+    if (l$audio_codec != lOther$audio_codec) {
+      return false;
+    }
+    final l$frame_rate = frame_rate;
+    final lOther$frame_rate = other.frame_rate;
+    if (l$frame_rate != lOther$frame_rate) {
+      return false;
+    }
+    final l$bit_rate = bit_rate;
+    final lOther$bit_rate = other.bit_rate;
+    if (l$bit_rate != lOther$bit_rate) {
+      return false;
+    }
+    final l$mod_time = mod_time;
+    final lOther$mod_time = other.mod_time;
+    if (l$mod_time != lOther$mod_time) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const fragmentDefinitionSceneFileFields = FragmentDefinitionNode(
+  name: NameNode(value: 'SceneFileFields'),
+  typeCondition: TypeConditionNode(
+    on: NamedTypeNode(name: NameNode(value: 'VideoFile'), isNonNull: false),
+  ),
+  directives: [],
+  selectionSet: SelectionSetNode(
+    selections: [
+      FieldNode(
+        name: NameNode(value: 'path'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'size'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'format'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'width'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'height'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'duration'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'video_codec'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'audio_codec'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'frame_rate'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'bit_rate'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'mod_time'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: '__typename'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+    ],
+  ),
+);
+const documentNodeFragmentSceneFileFields = DocumentNode(
+  definitions: [fragmentDefinitionSceneFileFields],
+);
+
+extension ClientExtension$Fragment$SceneFileFields on graphql.GraphQLClient {
+  void writeFragment$SceneFileFields({
+    required Fragment$SceneFileFields data,
+    required Map<String, dynamic> idFields,
+    bool broadcast = true,
+  }) => this.writeFragment(
+    graphql.FragmentRequest(
+      idFields: idFields,
+      fragment: const graphql.Fragment(
+        fragmentName: 'SceneFileFields',
+        document: documentNodeFragmentSceneFileFields,
+      ),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Fragment$SceneFileFields? readFragment$SceneFileFields({
+    required Map<String, dynamic> idFields,
+    bool optimistic = true,
+  }) {
+    final result = this.readFragment(
+      graphql.FragmentRequest(
+        idFields: idFields,
+        fragment: const graphql.Fragment(
+          fragmentName: 'SceneFileFields',
+          document: documentNodeFragmentSceneFileFields,
+        ),
+      ),
+      optimistic: optimistic,
+    );
+    return result == null ? null : Fragment$SceneFileFields.fromJson(result);
+  }
+}
+
 class Variables$Query$FindScenes {
   factory Variables$Query$FindScenes({
     Input$FindFilterType? filter,
@@ -3019,82 +3354,9 @@ const documentNodeQueryFindSceneDetails = DocumentNode(
                   directives: [],
                   selectionSet: SelectionSetNode(
                     selections: [
-                      FieldNode(
-                        name: NameNode(value: 'path'),
-                        alias: null,
-                        arguments: [],
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'SceneFileFields'),
                         directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'size'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'format'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'width'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'height'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'duration'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'video_codec'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'audio_codec'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'frame_rate'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'bit_rate'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
-                      ),
-                      FieldNode(
-                        name: NameNode(value: 'mod_time'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: '__typename'),
@@ -3128,6 +3390,7 @@ const documentNodeQueryFindSceneDetails = DocumentNode(
     ),
     fragmentDefinitionMarkerFields,
     fragmentDefinitionTagRef,
+    fragmentDefinitionSceneFileFields,
   ],
 );
 Query$FindSceneDetails _parserFn$Query$FindSceneDetails(
@@ -3311,9 +3574,8 @@ class Query$FindSceneDetails$findScene {
           .toList(),
       files: (l$files as List<dynamic>)
           .map(
-            (e) => Query$FindSceneDetails$findScene$files.fromJson(
-              (e as Map<String, dynamic>),
-            ),
+            (e) =>
+                Fragment$SceneFileFields.fromJson((e as Map<String, dynamic>)),
           )
           .toList(),
       $__typename: (l$$__typename as String),
@@ -3330,7 +3592,7 @@ class Query$FindSceneDetails$findScene {
 
   final List<Fragment$MarkerFields> scene_markers;
 
-  final List<Query$FindSceneDetails$findScene$files> files;
+  final List<Fragment$SceneFileFields> files;
 
   final String $__typename;
 
@@ -3691,209 +3953,6 @@ class Query$FindSceneDetails$findScene$sceneStreams {
     final l$label = label;
     final lOther$label = other.label;
     if (l$label != lOther$label) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
-    return true;
-  }
-}
-
-class Query$FindSceneDetails$findScene$files {
-  Query$FindSceneDetails$findScene$files({
-    required this.path,
-    required this.size,
-    required this.format,
-    required this.width,
-    required this.height,
-    required this.duration,
-    required this.video_codec,
-    required this.audio_codec,
-    required this.frame_rate,
-    required this.bit_rate,
-    required this.mod_time,
-    this.$__typename = 'VideoFile',
-  });
-
-  factory Query$FindSceneDetails$findScene$files.fromJson(
-    Map<String, dynamic> json,
-  ) {
-    final l$path = json['path'];
-    final l$size = json['size'];
-    final l$format = json['format'];
-    final l$width = json['width'];
-    final l$height = json['height'];
-    final l$duration = json['duration'];
-    final l$video_codec = json['video_codec'];
-    final l$audio_codec = json['audio_codec'];
-    final l$frame_rate = json['frame_rate'];
-    final l$bit_rate = json['bit_rate'];
-    final l$mod_time = json['mod_time'];
-    final l$$__typename = json['__typename'];
-    return Query$FindSceneDetails$findScene$files(
-      path: (l$path as String),
-      size: (l$size as int),
-      format: (l$format as String),
-      width: (l$width as int),
-      height: (l$height as int),
-      duration: (l$duration as num).toDouble(),
-      video_codec: (l$video_codec as String),
-      audio_codec: (l$audio_codec as String),
-      frame_rate: (l$frame_rate as num).toDouble(),
-      bit_rate: (l$bit_rate as int),
-      mod_time: (l$mod_time as String),
-      $__typename: (l$$__typename as String),
-    );
-  }
-
-  final String path;
-
-  final int size;
-
-  final String format;
-
-  final int width;
-
-  final int height;
-
-  final double duration;
-
-  final String video_codec;
-
-  final String audio_codec;
-
-  final double frame_rate;
-
-  final int bit_rate;
-
-  final String mod_time;
-
-  final String $__typename;
-
-  Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
-    final l$path = path;
-    _resultData['path'] = l$path;
-    final l$size = size;
-    _resultData['size'] = l$size;
-    final l$format = format;
-    _resultData['format'] = l$format;
-    final l$width = width;
-    _resultData['width'] = l$width;
-    final l$height = height;
-    _resultData['height'] = l$height;
-    final l$duration = duration;
-    _resultData['duration'] = l$duration;
-    final l$video_codec = video_codec;
-    _resultData['video_codec'] = l$video_codec;
-    final l$audio_codec = audio_codec;
-    _resultData['audio_codec'] = l$audio_codec;
-    final l$frame_rate = frame_rate;
-    _resultData['frame_rate'] = l$frame_rate;
-    final l$bit_rate = bit_rate;
-    _resultData['bit_rate'] = l$bit_rate;
-    final l$mod_time = mod_time;
-    _resultData['mod_time'] = l$mod_time;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
-  }
-
-  @override
-  int get hashCode {
-    final l$path = path;
-    final l$size = size;
-    final l$format = format;
-    final l$width = width;
-    final l$height = height;
-    final l$duration = duration;
-    final l$video_codec = video_codec;
-    final l$audio_codec = audio_codec;
-    final l$frame_rate = frame_rate;
-    final l$bit_rate = bit_rate;
-    final l$mod_time = mod_time;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$path,
-      l$size,
-      l$format,
-      l$width,
-      l$height,
-      l$duration,
-      l$video_codec,
-      l$audio_codec,
-      l$frame_rate,
-      l$bit_rate,
-      l$mod_time,
-      l$$__typename,
-    ]);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-    if (other is! Query$FindSceneDetails$findScene$files ||
-        runtimeType != other.runtimeType) {
-      return false;
-    }
-    final l$path = path;
-    final lOther$path = other.path;
-    if (l$path != lOther$path) {
-      return false;
-    }
-    final l$size = size;
-    final lOther$size = other.size;
-    if (l$size != lOther$size) {
-      return false;
-    }
-    final l$format = format;
-    final lOther$format = other.format;
-    if (l$format != lOther$format) {
-      return false;
-    }
-    final l$width = width;
-    final lOther$width = other.width;
-    if (l$width != lOther$width) {
-      return false;
-    }
-    final l$height = height;
-    final lOther$height = other.height;
-    if (l$height != lOther$height) {
-      return false;
-    }
-    final l$duration = duration;
-    final lOther$duration = other.duration;
-    if (l$duration != lOther$duration) {
-      return false;
-    }
-    final l$video_codec = video_codec;
-    final lOther$video_codec = other.video_codec;
-    if (l$video_codec != lOther$video_codec) {
-      return false;
-    }
-    final l$audio_codec = audio_codec;
-    final lOther$audio_codec = other.audio_codec;
-    if (l$audio_codec != lOther$audio_codec) {
-      return false;
-    }
-    final l$frame_rate = frame_rate;
-    final lOther$frame_rate = other.frame_rate;
-    if (l$frame_rate != lOther$frame_rate) {
-      return false;
-    }
-    final l$bit_rate = bit_rate;
-    final lOther$bit_rate = other.bit_rate;
-    if (l$bit_rate != lOther$bit_rate) {
-      return false;
-    }
-    final l$mod_time = mod_time;
-    final lOther$mod_time = other.mod_time;
-    if (l$mod_time != lOther$mod_time) {
       return false;
     }
     final l$$__typename = $__typename;
@@ -7433,4 +7492,2370 @@ extension ClientExtension$Mutation$SceneEdit on graphql.GraphQLClient {
   graphql.ObservableQuery<Mutation$SceneEdit> watchMutation$SceneEdit(
     WatchOptions$Mutation$SceneEdit options,
   ) => this.watchMutation(options);
+}
+
+class Variables$Mutation$ScenesDestroy {
+  factory Variables$Mutation$ScenesDestroy({
+    required Input$ScenesDestroyInput input,
+  }) => Variables$Mutation$ScenesDestroy._({r'input': input});
+
+  Variables$Mutation$ScenesDestroy._(this._$data);
+
+  factory Variables$Mutation$ScenesDestroy.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$ScenesDestroyInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$ScenesDestroy._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$ScenesDestroyInput get input =>
+      (_$data['input'] as Input$ScenesDestroyInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$ScenesDestroy ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$ScenesDestroy {
+  Mutation$ScenesDestroy({
+    required this.scenesDestroy,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$ScenesDestroy.fromJson(Map<String, dynamic> json) {
+    final l$scenesDestroy = json['scenesDestroy'];
+    final l$$__typename = json['__typename'];
+    return Mutation$ScenesDestroy(
+      scenesDestroy: (l$scenesDestroy as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool scenesDestroy;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$scenesDestroy = scenesDestroy;
+    _resultData['scenesDestroy'] = l$scenesDestroy;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$scenesDestroy = scenesDestroy;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$scenesDestroy, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$ScenesDestroy || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$scenesDestroy = scenesDestroy;
+    final lOther$scenesDestroy = other.scenesDestroy;
+    if (l$scenesDestroy != lOther$scenesDestroy) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationScenesDestroy = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'ScenesDestroy'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'ScenesDestroyInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'scenesDestroy'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$ScenesDestroy _parserFn$Mutation$ScenesDestroy(
+  Map<String, dynamic> data,
+) => Mutation$ScenesDestroy.fromJson(data);
+typedef OnMutationCompleted$Mutation$ScenesDestroy = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$ScenesDestroy?,
+);
+
+class Options$Mutation$ScenesDestroy
+    extends graphql.MutationOptions<Mutation$ScenesDestroy> {
+  Options$Mutation$ScenesDestroy({
+    String? operationName,
+    required Variables$Mutation$ScenesDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ScenesDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$ScenesDestroy? onCompleted,
+    graphql.OnMutationUpdate<Mutation$ScenesDestroy>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ScenesDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$ScenesDestroy(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationScenesDestroy,
+         parserFn: _parserFn$Mutation$ScenesDestroy,
+       );
+
+  final OnMutationCompleted$Mutation$ScenesDestroy? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$ScenesDestroy
+    extends graphql.WatchQueryOptions<Mutation$ScenesDestroy> {
+  WatchOptions$Mutation$ScenesDestroy({
+    String? operationName,
+    required Variables$Mutation$ScenesDestroy variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$ScenesDestroy? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'ScenesDestroy',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationScenesDestroy,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$ScenesDestroy,
+       );
+}
+
+extension ClientExtension$Mutation$ScenesDestroy on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$ScenesDestroy>> mutate$ScenesDestroy(
+    Options$Mutation$ScenesDestroy options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$ScenesDestroy> watchMutation$ScenesDestroy(
+    WatchOptions$Mutation$ScenesDestroy options,
+  ) => this.watchMutation(options);
+}
+
+class Variables$Mutation$SceneGenerateScreenshot {
+  factory Variables$Mutation$SceneGenerateScreenshot({
+    required String id,
+    double? at,
+  }) => Variables$Mutation$SceneGenerateScreenshot._({
+    r'id': id,
+    if (at != null) r'at': at,
+  });
+
+  Variables$Mutation$SceneGenerateScreenshot._(this._$data);
+
+  factory Variables$Mutation$SceneGenerateScreenshot.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$id = data['id'];
+    result$data['id'] = (l$id as String);
+    if (data.containsKey('at')) {
+      final l$at = data['at'];
+      result$data['at'] = (l$at as num?)?.toDouble();
+    }
+    return Variables$Mutation$SceneGenerateScreenshot._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get id => (_$data['id'] as String);
+
+  double? get at => (_$data['at'] as double?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$id = id;
+    result$data['id'] = l$id;
+    if (_$data.containsKey('at')) {
+      final l$at = at;
+      result$data['at'] = l$at;
+    }
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$SceneGenerateScreenshot ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$at = at;
+    final lOther$at = other.at;
+    if (_$data.containsKey('at') != other._$data.containsKey('at')) {
+      return false;
+    }
+    if (l$at != lOther$at) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$at = at;
+    return Object.hashAll([l$id, _$data.containsKey('at') ? l$at : const {}]);
+  }
+}
+
+class Mutation$SceneGenerateScreenshot {
+  Mutation$SceneGenerateScreenshot({
+    required this.sceneGenerateScreenshot,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$SceneGenerateScreenshot.fromJson(Map<String, dynamic> json) {
+    final l$sceneGenerateScreenshot = json['sceneGenerateScreenshot'];
+    final l$$__typename = json['__typename'];
+    return Mutation$SceneGenerateScreenshot(
+      sceneGenerateScreenshot: (l$sceneGenerateScreenshot as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String sceneGenerateScreenshot;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$sceneGenerateScreenshot = sceneGenerateScreenshot;
+    _resultData['sceneGenerateScreenshot'] = l$sceneGenerateScreenshot;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$sceneGenerateScreenshot = sceneGenerateScreenshot;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$sceneGenerateScreenshot, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$SceneGenerateScreenshot ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$sceneGenerateScreenshot = sceneGenerateScreenshot;
+    final lOther$sceneGenerateScreenshot = other.sceneGenerateScreenshot;
+    if (l$sceneGenerateScreenshot != lOther$sceneGenerateScreenshot) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationSceneGenerateScreenshot = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'SceneGenerateScreenshot'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'ID'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'at')),
+          type: NamedTypeNode(name: NameNode(value: 'Float'), isNonNull: false),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'sceneGenerateScreenshot'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'id'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+              ArgumentNode(
+                name: NameNode(value: 'at'),
+                value: VariableNode(name: NameNode(value: 'at')),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$SceneGenerateScreenshot _parserFn$Mutation$SceneGenerateScreenshot(
+  Map<String, dynamic> data,
+) => Mutation$SceneGenerateScreenshot.fromJson(data);
+typedef OnMutationCompleted$Mutation$SceneGenerateScreenshot =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$SceneGenerateScreenshot?,
+    );
+
+class Options$Mutation$SceneGenerateScreenshot
+    extends graphql.MutationOptions<Mutation$SceneGenerateScreenshot> {
+  Options$Mutation$SceneGenerateScreenshot({
+    String? operationName,
+    required Variables$Mutation$SceneGenerateScreenshot variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$SceneGenerateScreenshot? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$SceneGenerateScreenshot? onCompleted,
+    graphql.OnMutationUpdate<Mutation$SceneGenerateScreenshot>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'SceneGenerateScreenshot',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$SceneGenerateScreenshot(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationSceneGenerateScreenshot,
+         parserFn: _parserFn$Mutation$SceneGenerateScreenshot,
+       );
+
+  final OnMutationCompleted$Mutation$SceneGenerateScreenshot?
+  onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$SceneGenerateScreenshot
+    extends graphql.WatchQueryOptions<Mutation$SceneGenerateScreenshot> {
+  WatchOptions$Mutation$SceneGenerateScreenshot({
+    String? operationName,
+    required Variables$Mutation$SceneGenerateScreenshot variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$SceneGenerateScreenshot? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'SceneGenerateScreenshot',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationSceneGenerateScreenshot,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$SceneGenerateScreenshot,
+       );
+}
+
+extension ClientExtension$Mutation$SceneGenerateScreenshot
+    on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$SceneGenerateScreenshot>>
+  mutate$SceneGenerateScreenshot(
+    Options$Mutation$SceneGenerateScreenshot options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$SceneGenerateScreenshot>
+  watchMutation$SceneGenerateScreenshot(
+    WatchOptions$Mutation$SceneGenerateScreenshot options,
+  ) => this.watchMutation(options);
+}
+
+class Variables$Mutation$BulkSceneUpdate {
+  factory Variables$Mutation$BulkSceneUpdate({
+    required Input$BulkSceneUpdateInput input,
+  }) => Variables$Mutation$BulkSceneUpdate._({r'input': input});
+
+  Variables$Mutation$BulkSceneUpdate._(this._$data);
+
+  factory Variables$Mutation$BulkSceneUpdate.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$BulkSceneUpdateInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$BulkSceneUpdate._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$BulkSceneUpdateInput get input =>
+      (_$data['input'] as Input$BulkSceneUpdateInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$BulkSceneUpdate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$BulkSceneUpdate {
+  Mutation$BulkSceneUpdate({
+    this.bulkSceneUpdate,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$BulkSceneUpdate.fromJson(Map<String, dynamic> json) {
+    final l$bulkSceneUpdate = json['bulkSceneUpdate'];
+    final l$$__typename = json['__typename'];
+    return Mutation$BulkSceneUpdate(
+      bulkSceneUpdate: (l$bulkSceneUpdate as List<dynamic>?)
+          ?.map(
+            (e) => Mutation$BulkSceneUpdate$bulkSceneUpdate.fromJson(
+              (e as Map<String, dynamic>),
+            ),
+          )
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final List<Mutation$BulkSceneUpdate$bulkSceneUpdate>? bulkSceneUpdate;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$bulkSceneUpdate = bulkSceneUpdate;
+    _resultData['bulkSceneUpdate'] = l$bulkSceneUpdate
+        ?.map((e) => e.toJson())
+        .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$bulkSceneUpdate = bulkSceneUpdate;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$bulkSceneUpdate == null
+          ? null
+          : Object.hashAll(l$bulkSceneUpdate.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$BulkSceneUpdate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$bulkSceneUpdate = bulkSceneUpdate;
+    final lOther$bulkSceneUpdate = other.bulkSceneUpdate;
+    if (l$bulkSceneUpdate != null && lOther$bulkSceneUpdate != null) {
+      if (l$bulkSceneUpdate.length != lOther$bulkSceneUpdate.length) {
+        return false;
+      }
+      for (int i = 0; i < l$bulkSceneUpdate.length; i++) {
+        final l$bulkSceneUpdate$entry = l$bulkSceneUpdate[i];
+        final lOther$bulkSceneUpdate$entry = lOther$bulkSceneUpdate[i];
+        if (l$bulkSceneUpdate$entry != lOther$bulkSceneUpdate$entry) {
+          return false;
+        }
+      }
+    } else if (l$bulkSceneUpdate != lOther$bulkSceneUpdate) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationBulkSceneUpdate = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'BulkSceneUpdate'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'BulkSceneUpdateInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'bulkSceneUpdate'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$BulkSceneUpdate _parserFn$Mutation$BulkSceneUpdate(
+  Map<String, dynamic> data,
+) => Mutation$BulkSceneUpdate.fromJson(data);
+typedef OnMutationCompleted$Mutation$BulkSceneUpdate = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$BulkSceneUpdate?,
+);
+
+class Options$Mutation$BulkSceneUpdate
+    extends graphql.MutationOptions<Mutation$BulkSceneUpdate> {
+  Options$Mutation$BulkSceneUpdate({
+    String? operationName,
+    required Variables$Mutation$BulkSceneUpdate variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$BulkSceneUpdate? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$BulkSceneUpdate? onCompleted,
+    graphql.OnMutationUpdate<Mutation$BulkSceneUpdate>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'BulkSceneUpdate',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$BulkSceneUpdate(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationBulkSceneUpdate,
+         parserFn: _parserFn$Mutation$BulkSceneUpdate,
+       );
+
+  final OnMutationCompleted$Mutation$BulkSceneUpdate? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$BulkSceneUpdate
+    extends graphql.WatchQueryOptions<Mutation$BulkSceneUpdate> {
+  WatchOptions$Mutation$BulkSceneUpdate({
+    String? operationName,
+    required Variables$Mutation$BulkSceneUpdate variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$BulkSceneUpdate? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'BulkSceneUpdate',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationBulkSceneUpdate,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$BulkSceneUpdate,
+       );
+}
+
+extension ClientExtension$Mutation$BulkSceneUpdate on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$BulkSceneUpdate>> mutate$BulkSceneUpdate(
+    Options$Mutation$BulkSceneUpdate options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$BulkSceneUpdate>
+  watchMutation$BulkSceneUpdate(
+    WatchOptions$Mutation$BulkSceneUpdate options,
+  ) => this.watchMutation(options);
+}
+
+class Mutation$BulkSceneUpdate$bulkSceneUpdate {
+  Mutation$BulkSceneUpdate$bulkSceneUpdate({
+    required this.id,
+    this.$__typename = 'Scene',
+  });
+
+  factory Mutation$BulkSceneUpdate$bulkSceneUpdate.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$$__typename = json['__typename'];
+    return Mutation$BulkSceneUpdate$bulkSceneUpdate(
+      id: (l$id as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$BulkSceneUpdate$bulkSceneUpdate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Variables$Mutation$SceneMerge {
+  factory Variables$Mutation$SceneMerge({
+    required Input$SceneMergeInput input,
+  }) => Variables$Mutation$SceneMerge._({r'input': input});
+
+  Variables$Mutation$SceneMerge._(this._$data);
+
+  factory Variables$Mutation$SceneMerge.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$SceneMergeInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$SceneMerge._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$SceneMergeInput get input => (_$data['input'] as Input$SceneMergeInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$SceneMerge ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$SceneMerge {
+  Mutation$SceneMerge({this.sceneMerge, this.$__typename = 'Mutation'});
+
+  factory Mutation$SceneMerge.fromJson(Map<String, dynamic> json) {
+    final l$sceneMerge = json['sceneMerge'];
+    final l$$__typename = json['__typename'];
+    return Mutation$SceneMerge(
+      sceneMerge: l$sceneMerge == null
+          ? null
+          : Mutation$SceneMerge$sceneMerge.fromJson(
+              (l$sceneMerge as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$SceneMerge$sceneMerge? sceneMerge;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$sceneMerge = sceneMerge;
+    _resultData['sceneMerge'] = l$sceneMerge?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$sceneMerge = sceneMerge;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$sceneMerge, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$SceneMerge || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$sceneMerge = sceneMerge;
+    final lOther$sceneMerge = other.sceneMerge;
+    if (l$sceneMerge != lOther$sceneMerge) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationSceneMerge = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'SceneMerge'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'SceneMergeInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'sceneMerge'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$SceneMerge _parserFn$Mutation$SceneMerge(Map<String, dynamic> data) =>
+    Mutation$SceneMerge.fromJson(data);
+typedef OnMutationCompleted$Mutation$SceneMerge = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$SceneMerge?,
+);
+
+class Options$Mutation$SceneMerge
+    extends graphql.MutationOptions<Mutation$SceneMerge> {
+  Options$Mutation$SceneMerge({
+    String? operationName,
+    required Variables$Mutation$SceneMerge variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$SceneMerge? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$SceneMerge? onCompleted,
+    graphql.OnMutationUpdate<Mutation$SceneMerge>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'SceneMerge',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$SceneMerge(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationSceneMerge,
+         parserFn: _parserFn$Mutation$SceneMerge,
+       );
+
+  final OnMutationCompleted$Mutation$SceneMerge? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$SceneMerge
+    extends graphql.WatchQueryOptions<Mutation$SceneMerge> {
+  WatchOptions$Mutation$SceneMerge({
+    String? operationName,
+    required Variables$Mutation$SceneMerge variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$SceneMerge? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'SceneMerge',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationSceneMerge,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$SceneMerge,
+       );
+}
+
+extension ClientExtension$Mutation$SceneMerge on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$SceneMerge>> mutate$SceneMerge(
+    Options$Mutation$SceneMerge options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$SceneMerge> watchMutation$SceneMerge(
+    WatchOptions$Mutation$SceneMerge options,
+  ) => this.watchMutation(options);
+}
+
+class Mutation$SceneMerge$sceneMerge {
+  Mutation$SceneMerge$sceneMerge({
+    required this.id,
+    this.$__typename = 'Scene',
+  });
+
+  factory Mutation$SceneMerge$sceneMerge.fromJson(Map<String, dynamic> json) {
+    final l$id = json['id'];
+    final l$$__typename = json['__typename'];
+    return Mutation$SceneMerge$sceneMerge(
+      id: (l$id as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$SceneMerge$sceneMerge ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Variables$Query$FindDuplicateScenes {
+  factory Variables$Query$FindDuplicateScenes({
+    int? distance,
+    double? duration_diff,
+  }) => Variables$Query$FindDuplicateScenes._({
+    if (distance != null) r'distance': distance,
+    if (duration_diff != null) r'duration_diff': duration_diff,
+  });
+
+  Variables$Query$FindDuplicateScenes._(this._$data);
+
+  factory Variables$Query$FindDuplicateScenes.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('distance')) {
+      final l$distance = data['distance'];
+      result$data['distance'] = (l$distance as int?);
+    }
+    if (data.containsKey('duration_diff')) {
+      final l$duration_diff = data['duration_diff'];
+      result$data['duration_diff'] = (l$duration_diff as num?)?.toDouble();
+    }
+    return Variables$Query$FindDuplicateScenes._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  int? get distance => (_$data['distance'] as int?);
+
+  double? get duration_diff => (_$data['duration_diff'] as double?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('distance')) {
+      final l$distance = distance;
+      result$data['distance'] = l$distance;
+    }
+    if (_$data.containsKey('duration_diff')) {
+      final l$duration_diff = duration_diff;
+      result$data['duration_diff'] = l$duration_diff;
+    }
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Query$FindDuplicateScenes ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$distance = distance;
+    final lOther$distance = other.distance;
+    if (_$data.containsKey('distance') !=
+        other._$data.containsKey('distance')) {
+      return false;
+    }
+    if (l$distance != lOther$distance) {
+      return false;
+    }
+    final l$duration_diff = duration_diff;
+    final lOther$duration_diff = other.duration_diff;
+    if (_$data.containsKey('duration_diff') !=
+        other._$data.containsKey('duration_diff')) {
+      return false;
+    }
+    if (l$duration_diff != lOther$duration_diff) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$distance = distance;
+    final l$duration_diff = duration_diff;
+    return Object.hashAll([
+      _$data.containsKey('distance') ? l$distance : const {},
+      _$data.containsKey('duration_diff') ? l$duration_diff : const {},
+    ]);
+  }
+}
+
+class Query$FindDuplicateScenes {
+  Query$FindDuplicateScenes({
+    required this.findDuplicateScenes,
+    this.$__typename = 'Query',
+  });
+
+  factory Query$FindDuplicateScenes.fromJson(Map<String, dynamic> json) {
+    final l$findDuplicateScenes = json['findDuplicateScenes'];
+    final l$$__typename = json['__typename'];
+    return Query$FindDuplicateScenes(
+      findDuplicateScenes: (l$findDuplicateScenes as List<dynamic>)
+          .map(
+            (e) => (e as List<dynamic>)
+                .map(
+                  (e) => Query$FindDuplicateScenes$findDuplicateScenes.fromJson(
+                    (e as Map<String, dynamic>),
+                  ),
+                )
+                .toList(),
+          )
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final List<List<Query$FindDuplicateScenes$findDuplicateScenes>>
+  findDuplicateScenes;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$findDuplicateScenes = findDuplicateScenes;
+    _resultData['findDuplicateScenes'] = l$findDuplicateScenes
+        .map((e) => e.map((e) => e.toJson()).toList())
+        .toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$findDuplicateScenes = findDuplicateScenes;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      Object.hashAll(
+        l$findDuplicateScenes.map((v) => Object.hashAll(v.map((v) => v))),
+      ),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$FindDuplicateScenes ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$findDuplicateScenes = findDuplicateScenes;
+    final lOther$findDuplicateScenes = other.findDuplicateScenes;
+    if (l$findDuplicateScenes.length != lOther$findDuplicateScenes.length) {
+      return false;
+    }
+    for (int i = 0; i < l$findDuplicateScenes.length; i++) {
+      final l$findDuplicateScenes$entry = l$findDuplicateScenes[i];
+      final lOther$findDuplicateScenes$entry = lOther$findDuplicateScenes[i];
+      if (l$findDuplicateScenes$entry.length !=
+          lOther$findDuplicateScenes$entry.length) {
+        return false;
+      }
+      for (int i = 0; i < l$findDuplicateScenes$entry.length; i++) {
+        final l$findDuplicateScenes$entry$entry =
+            l$findDuplicateScenes$entry[i];
+        final lOther$findDuplicateScenes$entry$entry =
+            lOther$findDuplicateScenes$entry[i];
+        if (l$findDuplicateScenes$entry$entry !=
+            lOther$findDuplicateScenes$entry$entry) {
+          return false;
+        }
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeQueryFindDuplicateScenes = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.query,
+      name: NameNode(value: 'FindDuplicateScenes'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'distance')),
+          type: NamedTypeNode(name: NameNode(value: 'Int'), isNonNull: false),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'duration_diff')),
+          type: NamedTypeNode(name: NameNode(value: 'Float'), isNonNull: false),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'findDuplicateScenes'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'distance'),
+                value: VariableNode(name: NameNode(value: 'distance')),
+              ),
+              ArgumentNode(
+                name: NameNode(value: 'duration_diff'),
+                value: VariableNode(name: NameNode(value: 'duration_diff')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FragmentSpreadNode(
+                  name: NameNode(value: 'SceneFields'),
+                  directives: [],
+                ),
+                FieldNode(
+                  name: NameNode(value: 'files'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'SceneFileFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+    fragmentDefinitionSceneFields,
+    fragmentDefinitionStudioRef,
+    fragmentDefinitionPerformerRef,
+    fragmentDefinitionTagRef,
+    fragmentDefinitionSceneFileFields,
+  ],
+);
+Query$FindDuplicateScenes _parserFn$Query$FindDuplicateScenes(
+  Map<String, dynamic> data,
+) => Query$FindDuplicateScenes.fromJson(data);
+typedef OnQueryComplete$Query$FindDuplicateScenes = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$FindDuplicateScenes?,
+);
+
+class Options$Query$FindDuplicateScenes
+    extends graphql.QueryOptions<Query$FindDuplicateScenes> {
+  Options$Query$FindDuplicateScenes({
+    String? operationName,
+    Variables$Query$FindDuplicateScenes? variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$FindDuplicateScenes? typedOptimisticResult,
+    Duration? pollInterval,
+    graphql.Context? context,
+    OnQueryComplete$Query$FindDuplicateScenes? onComplete,
+    graphql.OnQueryError? onError,
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         variables: variables?.toJson() ?? {},
+         operationName: operationName ?? 'FindDuplicateScenes',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Query$FindDuplicateScenes(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryFindDuplicateScenes,
+         parserFn: _parserFn$Query$FindDuplicateScenes,
+       );
+
+  final OnQueryComplete$Query$FindDuplicateScenes? onCompleteWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
+}
+
+class WatchOptions$Query$FindDuplicateScenes
+    extends graphql.WatchQueryOptions<Query$FindDuplicateScenes> {
+  WatchOptions$Query$FindDuplicateScenes({
+    String? operationName,
+    Variables$Query$FindDuplicateScenes? variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$FindDuplicateScenes? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables?.toJson() ?? {},
+         operationName: operationName ?? 'FindDuplicateScenes',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryFindDuplicateScenes,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$FindDuplicateScenes,
+       );
+}
+
+class FetchMoreOptions$Query$FindDuplicateScenes
+    extends graphql.FetchMoreOptions {
+  FetchMoreOptions$Query$FindDuplicateScenes({
+    required graphql.UpdateQuery updateQuery,
+    Variables$Query$FindDuplicateScenes? variables,
+  }) : super(
+         updateQuery: updateQuery,
+         variables: variables?.toJson() ?? {},
+         document: documentNodeQueryFindDuplicateScenes,
+       );
+}
+
+extension ClientExtension$Query$FindDuplicateScenes on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Query$FindDuplicateScenes>>
+  query$FindDuplicateScenes([
+    Options$Query$FindDuplicateScenes? options,
+  ]) async => await this.query(options ?? Options$Query$FindDuplicateScenes());
+
+  graphql.ObservableQuery<Query$FindDuplicateScenes>
+  watchQuery$FindDuplicateScenes([
+    WatchOptions$Query$FindDuplicateScenes? options,
+  ]) => this.watchQuery(options ?? WatchOptions$Query$FindDuplicateScenes());
+
+  void writeQuery$FindDuplicateScenes({
+    required Query$FindDuplicateScenes data,
+    Variables$Query$FindDuplicateScenes? variables,
+    bool broadcast = true,
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(
+        document: documentNodeQueryFindDuplicateScenes,
+      ),
+      variables: variables?.toJson() ?? const {},
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Query$FindDuplicateScenes? readQuery$FindDuplicateScenes({
+    Variables$Query$FindDuplicateScenes? variables,
+    bool optimistic = true,
+  }) {
+    final result = this.readQuery(
+      graphql.Request(
+        operation: graphql.Operation(
+          document: documentNodeQueryFindDuplicateScenes,
+        ),
+        variables: variables?.toJson() ?? const {},
+      ),
+      optimistic: optimistic,
+    );
+    return result == null ? null : Query$FindDuplicateScenes.fromJson(result);
+  }
+}
+
+class Query$FindDuplicateScenes$findDuplicateScenes
+    implements Fragment$SceneFields {
+  Query$FindDuplicateScenes$findDuplicateScenes({
+    required this.id,
+    this.title,
+    this.details,
+    this.date,
+    required this.created_at,
+    this.rating100,
+    this.play_count,
+    this.o_counter,
+    this.resume_time,
+    required this.organized,
+    required this.files,
+    required this.paths,
+    this.studio,
+    required this.performers,
+    required this.tags,
+    this.$__typename = 'Scene',
+  });
+
+  factory Query$FindDuplicateScenes$findDuplicateScenes.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$title = json['title'];
+    final l$details = json['details'];
+    final l$date = json['date'];
+    final l$created_at = json['created_at'];
+    final l$rating100 = json['rating100'];
+    final l$play_count = json['play_count'];
+    final l$o_counter = json['o_counter'];
+    final l$resume_time = json['resume_time'];
+    final l$organized = json['organized'];
+    final l$files = json['files'];
+    final l$paths = json['paths'];
+    final l$studio = json['studio'];
+    final l$performers = json['performers'];
+    final l$tags = json['tags'];
+    final l$$__typename = json['__typename'];
+    return Query$FindDuplicateScenes$findDuplicateScenes(
+      id: (l$id as String),
+      title: (l$title as String?),
+      details: (l$details as String?),
+      date: (l$date as String?),
+      created_at: (l$created_at as String),
+      rating100: (l$rating100 as int?),
+      play_count: (l$play_count as int?),
+      o_counter: (l$o_counter as int?),
+      resume_time: (l$resume_time as num?)?.toDouble(),
+      organized: (l$organized as bool),
+      files: (l$files as List<dynamic>)
+          .map(
+            (e) => Query$FindDuplicateScenes$findDuplicateScenes$files.fromJson(
+              (e as Map<String, dynamic>),
+            ),
+          )
+          .toList(),
+      paths: Query$FindDuplicateScenes$findDuplicateScenes$paths.fromJson(
+        (l$paths as Map<String, dynamic>),
+      ),
+      studio: l$studio == null
+          ? null
+          : Fragment$StudioRef.fromJson((l$studio as Map<String, dynamic>)),
+      performers: (l$performers as List<dynamic>)
+          .map(
+            (e) =>
+                Query$FindDuplicateScenes$findDuplicateScenes$performers.fromJson(
+                  (e as Map<String, dynamic>),
+                ),
+          )
+          .toList(),
+      tags: (l$tags as List<dynamic>)
+          .map((e) => Fragment$TagRef.fromJson((e as Map<String, dynamic>)))
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String? title;
+
+  final String? details;
+
+  final String? date;
+
+  final String created_at;
+
+  final int? rating100;
+
+  final int? play_count;
+
+  final int? o_counter;
+
+  final double? resume_time;
+
+  final bool organized;
+
+  final List<Query$FindDuplicateScenes$findDuplicateScenes$files> files;
+
+  final Query$FindDuplicateScenes$findDuplicateScenes$paths paths;
+
+  final Fragment$StudioRef? studio;
+
+  final List<Query$FindDuplicateScenes$findDuplicateScenes$performers>
+  performers;
+
+  final List<Fragment$TagRef> tags;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$title = title;
+    _resultData['title'] = l$title;
+    final l$details = details;
+    _resultData['details'] = l$details;
+    final l$date = date;
+    _resultData['date'] = l$date;
+    final l$created_at = created_at;
+    _resultData['created_at'] = l$created_at;
+    final l$rating100 = rating100;
+    _resultData['rating100'] = l$rating100;
+    final l$play_count = play_count;
+    _resultData['play_count'] = l$play_count;
+    final l$o_counter = o_counter;
+    _resultData['o_counter'] = l$o_counter;
+    final l$resume_time = resume_time;
+    _resultData['resume_time'] = l$resume_time;
+    final l$organized = organized;
+    _resultData['organized'] = l$organized;
+    final l$files = files;
+    _resultData['files'] = l$files.map((e) => e.toJson()).toList();
+    final l$paths = paths;
+    _resultData['paths'] = l$paths.toJson();
+    final l$studio = studio;
+    _resultData['studio'] = l$studio?.toJson();
+    final l$performers = performers;
+    _resultData['performers'] = l$performers.map((e) => e.toJson()).toList();
+    final l$tags = tags;
+    _resultData['tags'] = l$tags.map((e) => e.toJson()).toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$title = title;
+    final l$details = details;
+    final l$date = date;
+    final l$created_at = created_at;
+    final l$rating100 = rating100;
+    final l$play_count = play_count;
+    final l$o_counter = o_counter;
+    final l$resume_time = resume_time;
+    final l$organized = organized;
+    final l$files = files;
+    final l$paths = paths;
+    final l$studio = studio;
+    final l$performers = performers;
+    final l$tags = tags;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$id,
+      l$title,
+      l$details,
+      l$date,
+      l$created_at,
+      l$rating100,
+      l$play_count,
+      l$o_counter,
+      l$resume_time,
+      l$organized,
+      Object.hashAll(l$files.map((v) => v)),
+      l$paths,
+      l$studio,
+      Object.hashAll(l$performers.map((v) => v)),
+      Object.hashAll(l$tags.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$FindDuplicateScenes$findDuplicateScenes ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$title = title;
+    final lOther$title = other.title;
+    if (l$title != lOther$title) {
+      return false;
+    }
+    final l$details = details;
+    final lOther$details = other.details;
+    if (l$details != lOther$details) {
+      return false;
+    }
+    final l$date = date;
+    final lOther$date = other.date;
+    if (l$date != lOther$date) {
+      return false;
+    }
+    final l$created_at = created_at;
+    final lOther$created_at = other.created_at;
+    if (l$created_at != lOther$created_at) {
+      return false;
+    }
+    final l$rating100 = rating100;
+    final lOther$rating100 = other.rating100;
+    if (l$rating100 != lOther$rating100) {
+      return false;
+    }
+    final l$play_count = play_count;
+    final lOther$play_count = other.play_count;
+    if (l$play_count != lOther$play_count) {
+      return false;
+    }
+    final l$o_counter = o_counter;
+    final lOther$o_counter = other.o_counter;
+    if (l$o_counter != lOther$o_counter) {
+      return false;
+    }
+    final l$resume_time = resume_time;
+    final lOther$resume_time = other.resume_time;
+    if (l$resume_time != lOther$resume_time) {
+      return false;
+    }
+    final l$organized = organized;
+    final lOther$organized = other.organized;
+    if (l$organized != lOther$organized) {
+      return false;
+    }
+    final l$files = files;
+    final lOther$files = other.files;
+    if (l$files.length != lOther$files.length) {
+      return false;
+    }
+    for (int i = 0; i < l$files.length; i++) {
+      final l$files$entry = l$files[i];
+      final lOther$files$entry = lOther$files[i];
+      if (l$files$entry != lOther$files$entry) {
+        return false;
+      }
+    }
+    final l$paths = paths;
+    final lOther$paths = other.paths;
+    if (l$paths != lOther$paths) {
+      return false;
+    }
+    final l$studio = studio;
+    final lOther$studio = other.studio;
+    if (l$studio != lOther$studio) {
+      return false;
+    }
+    final l$performers = performers;
+    final lOther$performers = other.performers;
+    if (l$performers.length != lOther$performers.length) {
+      return false;
+    }
+    for (int i = 0; i < l$performers.length; i++) {
+      final l$performers$entry = l$performers[i];
+      final lOther$performers$entry = lOther$performers[i];
+      if (l$performers$entry != lOther$performers$entry) {
+        return false;
+      }
+    }
+    final l$tags = tags;
+    final lOther$tags = other.tags;
+    if (l$tags.length != lOther$tags.length) {
+      return false;
+    }
+    for (int i = 0; i < l$tags.length; i++) {
+      final l$tags$entry = l$tags[i];
+      final lOther$tags$entry = lOther$tags[i];
+      if (l$tags$entry != lOther$tags$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Query$FindDuplicateScenes$findDuplicateScenes$files
+    implements Fragment$SceneFields$files, Fragment$SceneFileFields {
+  Query$FindDuplicateScenes$findDuplicateScenes$files({
+    required this.basename,
+    required this.duration,
+    required this.width,
+    required this.height,
+    this.$__typename = 'VideoFile',
+    required this.path,
+    required this.size,
+    required this.format,
+    required this.video_codec,
+    required this.audio_codec,
+    required this.frame_rate,
+    required this.bit_rate,
+    required this.mod_time,
+  });
+
+  factory Query$FindDuplicateScenes$findDuplicateScenes$files.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$basename = json['basename'];
+    final l$duration = json['duration'];
+    final l$width = json['width'];
+    final l$height = json['height'];
+    final l$$__typename = json['__typename'];
+    final l$path = json['path'];
+    final l$size = json['size'];
+    final l$format = json['format'];
+    final l$video_codec = json['video_codec'];
+    final l$audio_codec = json['audio_codec'];
+    final l$frame_rate = json['frame_rate'];
+    final l$bit_rate = json['bit_rate'];
+    final l$mod_time = json['mod_time'];
+    return Query$FindDuplicateScenes$findDuplicateScenes$files(
+      basename: (l$basename as String),
+      duration: (l$duration as num).toDouble(),
+      width: (l$width as int),
+      height: (l$height as int),
+      $__typename: (l$$__typename as String),
+      path: (l$path as String),
+      size: (l$size as int),
+      format: (l$format as String),
+      video_codec: (l$video_codec as String),
+      audio_codec: (l$audio_codec as String),
+      frame_rate: (l$frame_rate as num).toDouble(),
+      bit_rate: (l$bit_rate as int),
+      mod_time: (l$mod_time as String),
+    );
+  }
+
+  final String basename;
+
+  final double duration;
+
+  final int width;
+
+  final int height;
+
+  final String $__typename;
+
+  final String path;
+
+  final int size;
+
+  final String format;
+
+  final String video_codec;
+
+  final String audio_codec;
+
+  final double frame_rate;
+
+  final int bit_rate;
+
+  final String mod_time;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$basename = basename;
+    _resultData['basename'] = l$basename;
+    final l$duration = duration;
+    _resultData['duration'] = l$duration;
+    final l$width = width;
+    _resultData['width'] = l$width;
+    final l$height = height;
+    _resultData['height'] = l$height;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$path = path;
+    _resultData['path'] = l$path;
+    final l$size = size;
+    _resultData['size'] = l$size;
+    final l$format = format;
+    _resultData['format'] = l$format;
+    final l$video_codec = video_codec;
+    _resultData['video_codec'] = l$video_codec;
+    final l$audio_codec = audio_codec;
+    _resultData['audio_codec'] = l$audio_codec;
+    final l$frame_rate = frame_rate;
+    _resultData['frame_rate'] = l$frame_rate;
+    final l$bit_rate = bit_rate;
+    _resultData['bit_rate'] = l$bit_rate;
+    final l$mod_time = mod_time;
+    _resultData['mod_time'] = l$mod_time;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$basename = basename;
+    final l$duration = duration;
+    final l$width = width;
+    final l$height = height;
+    final l$$__typename = $__typename;
+    final l$path = path;
+    final l$size = size;
+    final l$format = format;
+    final l$video_codec = video_codec;
+    final l$audio_codec = audio_codec;
+    final l$frame_rate = frame_rate;
+    final l$bit_rate = bit_rate;
+    final l$mod_time = mod_time;
+    return Object.hashAll([
+      l$basename,
+      l$duration,
+      l$width,
+      l$height,
+      l$$__typename,
+      l$path,
+      l$size,
+      l$format,
+      l$video_codec,
+      l$audio_codec,
+      l$frame_rate,
+      l$bit_rate,
+      l$mod_time,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$FindDuplicateScenes$findDuplicateScenes$files ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$basename = basename;
+    final lOther$basename = other.basename;
+    if (l$basename != lOther$basename) {
+      return false;
+    }
+    final l$duration = duration;
+    final lOther$duration = other.duration;
+    if (l$duration != lOther$duration) {
+      return false;
+    }
+    final l$width = width;
+    final lOther$width = other.width;
+    if (l$width != lOther$width) {
+      return false;
+    }
+    final l$height = height;
+    final lOther$height = other.height;
+    if (l$height != lOther$height) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$path = path;
+    final lOther$path = other.path;
+    if (l$path != lOther$path) {
+      return false;
+    }
+    final l$size = size;
+    final lOther$size = other.size;
+    if (l$size != lOther$size) {
+      return false;
+    }
+    final l$format = format;
+    final lOther$format = other.format;
+    if (l$format != lOther$format) {
+      return false;
+    }
+    final l$video_codec = video_codec;
+    final lOther$video_codec = other.video_codec;
+    if (l$video_codec != lOther$video_codec) {
+      return false;
+    }
+    final l$audio_codec = audio_codec;
+    final lOther$audio_codec = other.audio_codec;
+    if (l$audio_codec != lOther$audio_codec) {
+      return false;
+    }
+    final l$frame_rate = frame_rate;
+    final lOther$frame_rate = other.frame_rate;
+    if (l$frame_rate != lOther$frame_rate) {
+      return false;
+    }
+    final l$bit_rate = bit_rate;
+    final lOther$bit_rate = other.bit_rate;
+    if (l$bit_rate != lOther$bit_rate) {
+      return false;
+    }
+    final l$mod_time = mod_time;
+    final lOther$mod_time = other.mod_time;
+    if (l$mod_time != lOther$mod_time) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Query$FindDuplicateScenes$findDuplicateScenes$paths
+    implements Fragment$SceneFields$paths {
+  Query$FindDuplicateScenes$findDuplicateScenes$paths({
+    this.screenshot,
+    this.preview,
+    this.webp,
+    this.stream,
+    this.$__typename = 'ScenePathsType',
+  });
+
+  factory Query$FindDuplicateScenes$findDuplicateScenes$paths.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$screenshot = json['screenshot'];
+    final l$preview = json['preview'];
+    final l$webp = json['webp'];
+    final l$stream = json['stream'];
+    final l$$__typename = json['__typename'];
+    return Query$FindDuplicateScenes$findDuplicateScenes$paths(
+      screenshot: (l$screenshot as String?),
+      preview: (l$preview as String?),
+      webp: (l$webp as String?),
+      stream: (l$stream as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String? screenshot;
+
+  final String? preview;
+
+  final String? webp;
+
+  final String? stream;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$screenshot = screenshot;
+    _resultData['screenshot'] = l$screenshot;
+    final l$preview = preview;
+    _resultData['preview'] = l$preview;
+    final l$webp = webp;
+    _resultData['webp'] = l$webp;
+    final l$stream = stream;
+    _resultData['stream'] = l$stream;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$screenshot = screenshot;
+    final l$preview = preview;
+    final l$webp = webp;
+    final l$stream = stream;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$screenshot,
+      l$preview,
+      l$webp,
+      l$stream,
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$FindDuplicateScenes$findDuplicateScenes$paths ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$screenshot = screenshot;
+    final lOther$screenshot = other.screenshot;
+    if (l$screenshot != lOther$screenshot) {
+      return false;
+    }
+    final l$preview = preview;
+    final lOther$preview = other.preview;
+    if (l$preview != lOther$preview) {
+      return false;
+    }
+    final l$webp = webp;
+    final lOther$webp = other.webp;
+    if (l$webp != lOther$webp) {
+      return false;
+    }
+    final l$stream = stream;
+    final lOther$stream = other.stream;
+    if (l$stream != lOther$stream) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Query$FindDuplicateScenes$findDuplicateScenes$performers
+    implements Fragment$SceneFields$performers, Fragment$PerformerRef {
+  Query$FindDuplicateScenes$findDuplicateScenes$performers({
+    required this.id,
+    required this.name,
+    this.image_path,
+    this.$__typename = 'Performer',
+    this.country,
+    required this.favorite,
+  });
+
+  factory Query$FindDuplicateScenes$findDuplicateScenes$performers.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$name = json['name'];
+    final l$image_path = json['image_path'];
+    final l$$__typename = json['__typename'];
+    final l$country = json['country'];
+    final l$favorite = json['favorite'];
+    return Query$FindDuplicateScenes$findDuplicateScenes$performers(
+      id: (l$id as String),
+      name: (l$name as String),
+      image_path: (l$image_path as String?),
+      $__typename: (l$$__typename as String),
+      country: (l$country as String?),
+      favorite: (l$favorite as bool),
+    );
+  }
+
+  final String id;
+
+  final String name;
+
+  final String? image_path;
+
+  final String $__typename;
+
+  final String? country;
+
+  final bool favorite;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$name = name;
+    _resultData['name'] = l$name;
+    final l$image_path = image_path;
+    _resultData['image_path'] = l$image_path;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$country = country;
+    _resultData['country'] = l$country;
+    final l$favorite = favorite;
+    _resultData['favorite'] = l$favorite;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$name = name;
+    final l$image_path = image_path;
+    final l$$__typename = $__typename;
+    final l$country = country;
+    final l$favorite = favorite;
+    return Object.hashAll([
+      l$id,
+      l$name,
+      l$image_path,
+      l$$__typename,
+      l$country,
+      l$favorite,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$FindDuplicateScenes$findDuplicateScenes$performers ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$image_path = image_path;
+    final lOther$image_path = other.image_path;
+    if (l$image_path != lOther$image_path) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$country = country;
+    final lOther$country = other.country;
+    if (l$country != lOther$country) {
+      return false;
+    }
+    final l$favorite = favorite;
+    final lOther$favorite = other.favorite;
+    if (l$favorite != lOther$favorite) {
+      return false;
+    }
+    return true;
+  }
 }

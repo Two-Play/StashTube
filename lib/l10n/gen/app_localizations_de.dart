@@ -2842,4 +2842,542 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mediaOriginHide => 'Ausblenden';
+
+  @override
+  String get delete => 'Löschen';
+
+  @override
+  String get deleteFilesWarning =>
+      'Die Dateien sind dann endgültig weg, nicht nur aus Stash.';
+
+  @override
+  String get deleteSceneTitle => 'Szene löschen?';
+
+  @override
+  String deleteScenesTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Szenen löschen?',
+      one: '1 Szene löschen?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteSceneMessage(String title) {
+    return '„$title“ wird aus Stash entfernt, mit seinen Markern und erzeugten Vorschauen.';
+  }
+
+  @override
+  String deleteScenesMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Die $count Szenen werden aus Stash entfernt, mit ihren Markern und erzeugten Vorschauen.',
+      one:
+          'Die Szene wird aus Stash entfernt, mit ihren Markern und erzeugten Vorschauen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteSceneFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Auch die Videodateien von der Festplatte löschen',
+      one: 'Auch die Videodatei von der Festplatte löschen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteFailed(String error) {
+    return 'Löschen fehlgeschlagen: $error';
+  }
+
+  @override
+  String scenesDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Szenen gelöscht',
+      one: 'Szene gelöscht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deletePerformerTitle => 'Performer löschen?';
+
+  @override
+  String get deleteStudioTitle => 'Studio löschen?';
+
+  @override
+  String get deleteTagTitle => 'Tag löschen?';
+
+  @override
+  String get deleteGroupTitle => 'Gruppe löschen?';
+
+  @override
+  String get deleteGalleryTitle => 'Galerie löschen?';
+
+  @override
+  String deleteItemMessage(String name) {
+    return '„$name“ wird aus Stash entfernt. Die Szenen bleiben, nur ohne diese Zuordnung.';
+  }
+
+  @override
+  String deleteGalleryMessage(String name) {
+    return '„$name“ wird aus Stash entfernt. Die Bilder bleiben, außer du löschst auch die Dateien.';
+  }
+
+  @override
+  String get deleteGalleryFiles =>
+      'Auch das ZIP bzw. die Bilder des Ordners von der Festplatte löschen';
+
+  @override
+  String deleted(String name) {
+    return '„$name“ gelöscht';
+  }
+
+  @override
+  String get mergeTitle => 'Zusammenführen?';
+
+  @override
+  String mergeMessage(String names, String into) {
+    return '$names werden in $into zusammengeführt: alles, wo sie zugeordnet sind, geht an $into, und sie werden gelöscht.';
+  }
+
+  @override
+  String get mergeAction => 'Zusammenführen';
+
+  @override
+  String mergeFailed(String error) {
+    return 'Zusammenführen fehlgeschlagen: $error';
+  }
+
+  @override
+  String merged(int count, String into) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count in $into zusammengeführt',
+      one: '1 in $into zusammengeführt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mergePerformersInto => 'Andere Performer hier zusammenführen';
+
+  @override
+  String get mergeTagsInto => 'Andere Tags hier zusammenführen';
+
+  @override
+  String get deletePerformer => 'Performer löschen';
+
+  @override
+  String get deleteStudio => 'Studio löschen';
+
+  @override
+  String get deleteTag => 'Tag löschen';
+
+  @override
+  String get deleteGroup => 'Gruppe löschen';
+
+  @override
+  String get deleteGallery => 'Galerie löschen';
+
+  @override
+  String get deleteScene => 'Szene löschen';
+
+  @override
+  String get deleteImage => 'Bild löschen';
+
+  @override
+  String get moreOptions => 'Weitere Optionen';
+
+  @override
+  String get setCoverFromFrame => 'Dieses Bild als Cover verwenden';
+
+  @override
+  String get setCoverJob => 'Neues Cover';
+
+  @override
+  String get coverGenerating => 'Stash erstellt das neue Cover';
+
+  @override
+  String get selected => 'Ausgewählt';
+
+  @override
+  String get notSelected => 'Nicht ausgewählt';
+
+  @override
+  String get selectScenes => 'Auswählen';
+
+  @override
+  String get selectScenesHint =>
+      'Um mehrere Szenen auf einmal zu ändern. Tipp: Szene gedrückt halten.';
+
+  @override
+  String get selectionClear => 'Auswahl aufheben';
+
+  @override
+  String selectedCount(int count) {
+    return '$count ausgewählt';
+  }
+
+  @override
+  String get selectAllLoaded => 'Alle geladenen auswählen';
+
+  @override
+  String get bulkMoreActions => 'Weitere Aktionen';
+
+  @override
+  String get bulkRemoveTags => 'Tags entfernen';
+
+  @override
+  String get bulkAddPerformers => 'Performer hinzufügen';
+
+  @override
+  String get bulkRemovePerformers => 'Performer entfernen';
+
+  @override
+  String get bulkSetStudio => 'Studio festlegen';
+
+  @override
+  String get bulkRate => 'Bewerten';
+
+  @override
+  String bulkRateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Szenen bewerten',
+      one: '1 Szene bewerten',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulkMarkOrganized => 'Als organisiert markieren';
+
+  @override
+  String get bulkMarkUnorganized => 'Als nicht organisiert markieren';
+
+  @override
+  String bulkSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Szenen geändert',
+      one: '1 Szene geändert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mergeScenes => 'Zu einer Szene zusammenführen';
+
+  @override
+  String get mergeScenesHint =>
+      'Für Kopien desselben Videos: eine Szene mit allen Dateien';
+
+  @override
+  String get mergeScenesTitle => 'Szenen zusammenführen';
+
+  @override
+  String get mergeScenesKeep =>
+      'Welche soll bleiben? Dateien, Wiedergaben und O\'s der anderen gehen an sie, die anderen werden gelöscht.';
+
+  @override
+  String deleteScenesAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Szenen löschen',
+      one: 'Szene löschen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get editImage => 'Bild bearbeiten';
+
+  @override
+  String get rateThisImage => 'Dieses Bild bewerten';
+
+  @override
+  String get setGalleryCover => 'Als Galerie-Cover verwenden';
+
+  @override
+  String get galleryCoverSet => 'Galerie-Cover geändert';
+
+  @override
+  String get galleryCoverReset => 'Cover zurücksetzen';
+
+  @override
+  String get galleryChapterAddHere => 'Hier ein Kapitel beginnen';
+
+  @override
+  String galleryChapterNew(int index) {
+    return 'Neues Kapitel ab Bild $index';
+  }
+
+  @override
+  String get galleryChapterRename => 'Kapitel umbenennen';
+
+  @override
+  String get galleryChapters => 'Kapitel';
+
+  @override
+  String get galleryChapterDelete => 'Kapitel löschen';
+
+  @override
+  String get galleryChapterDeleted => 'Kapitel gelöscht';
+
+  @override
+  String galleryChapterAt(String title, int index) {
+    return '$title, Bild $index';
+  }
+
+  @override
+  String get galleryChaptersHint =>
+      'Öffne ein Bild und wähle in seinem Menü „Hier ein Kapitel beginnen“.';
+
+  @override
+  String get deleteImageTitle => 'Bild löschen?';
+
+  @override
+  String deleteImageMessage(String title) {
+    return '„$title“ wird aus Stash entfernt.';
+  }
+
+  @override
+  String get deleteImageFile => 'Auch die Datei von der Festplatte löschen';
+
+  @override
+  String get imageDeleted => 'Bild gelöscht';
+
+  @override
+  String get imageMenu => 'Bildoptionen';
+
+  @override
+  String get saveFilter => 'Filter speichern';
+
+  @override
+  String get saveAsNew => 'Als neuen speichern';
+
+  @override
+  String replaceFilter(String name) {
+    return '„$name“ ersetzen';
+  }
+
+  @override
+  String filterSaved(String name) {
+    return 'Filter „$name“ gespeichert';
+  }
+
+  @override
+  String get renameFilter => 'Filter umbenennen';
+
+  @override
+  String get deleteFilter => 'Filter löschen';
+
+  @override
+  String get deleteFilterTitle => 'Filter löschen?';
+
+  @override
+  String deleteFilterMessage(String name) {
+    return '„$name“ wird entfernt, auch in der Web-Oberfläche. Die Szenen bleiben.';
+  }
+
+  @override
+  String get savedFilterOptions => 'Umbenennen oder löschen';
+
+  @override
+  String get duplicatesTitle => 'Doppelte Szenen';
+
+  @override
+  String get duplicatesSubtitle =>
+      'Kopien desselben Videos zum Zusammenführen oder Löschen';
+
+  @override
+  String get duplicatesExact => 'Exakt';
+
+  @override
+  String get duplicatesHigh => 'Hoch';
+
+  @override
+  String get duplicatesMedium => 'Mittel';
+
+  @override
+  String get duplicatesLow => 'Niedrig';
+
+  @override
+  String get duplicatesSameLength => 'Gleiche Länge';
+
+  @override
+  String get duplicatesNone => 'Keine Duplikate gefunden';
+
+  @override
+  String get duplicatesNoneHint =>
+      'Stash vergleicht die Wahrnehmungs-Hashes (phashes) der Videos. Erzeuge sie in den Server-Aufgaben, falls sie fehlen, oder senke die Genauigkeit.';
+
+  @override
+  String duplicateGroupsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gruppen ähnlicher Szenen',
+      one: '1 Gruppe ähnlicher Szenen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get duplicatesBest => 'Beste Qualität';
+
+  @override
+  String filesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Dateien',
+      one: '1 Datei',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String serverVersionLabel(String version) {
+    return 'Stash $version';
+  }
+
+  @override
+  String get serverVersionUnknown => 'Stash';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Update verfügbar: $version';
+  }
+
+  @override
+  String get updateNone => 'Aktuell';
+
+  @override
+  String get updateUnknown => 'Updates konnten nicht geprüft werden';
+
+  @override
+  String get databaseLabel => 'Datenbank';
+
+  @override
+  String databaseSchema(int version) {
+    return 'Schema-Version $version';
+  }
+
+  @override
+  String get migrateTitle => 'Datenbank migrieren?';
+
+  @override
+  String get migrateMessage =>
+      'Stash wurde aktualisiert, und die Datenbank muss auf die neue Version migriert werden. Stash sichert die Datenbank vorher. Das kann eine Weile dauern; lass Stash währenddessen laufen.';
+
+  @override
+  String migrateMessageSchemas(int from, int to) {
+    return 'Stash wurde aktualisiert, und die Datenbank muss von Schema $from auf $to migriert werden. Stash sichert die Datenbank vorher. Das kann eine Weile dauern; lass Stash währenddessen laufen.';
+  }
+
+  @override
+  String get migrateAction => 'Migrieren';
+
+  @override
+  String get migrateRunning => 'Datenbank wird migriert …';
+
+  @override
+  String get migrateRunningHint =>
+      'Lass Stash laufen. Die App macht weiter, sobald der Server bereit ist.';
+
+  @override
+  String get migrateDone => 'Datenbank migriert';
+
+  @override
+  String migrateFailed(String error) {
+    return 'Die Migration ist fehlgeschlagen: $error';
+  }
+
+  @override
+  String get migrateBannerTitle => 'Die Datenbank muss migriert werden';
+
+  @override
+  String get migrateBannerBody =>
+      'Stash wurde aktualisiert. Bis die Datenbank migriert ist, zeigt der Server nichts an.';
+
+  @override
+  String get backupDatabase => 'Datenbank sichern';
+
+  @override
+  String get backupDatabaseSubtitle => 'Eine Kopie im Backup-Ordner von Stash';
+
+  @override
+  String get backupDatabaseConfirm =>
+      'Stash speichert eine Kopie der Datenbank in seinem Backup-Ordner (standardmäßig neben der Datenbank).';
+
+  @override
+  String get backupAction => 'Sichern';
+
+  @override
+  String get backupDone => 'Datenbank gesichert';
+
+  @override
+  String get optimiseDatabase => 'Datenbank optimieren';
+
+  @override
+  String get optimiseDatabaseSubtitle =>
+      'Verdichtet sie und aktualisiert ihre Statistiken';
+
+  @override
+  String get optimiseDatabaseConfirm =>
+      'Stash verdichtet die Datenbank und aktualisiert ihre Statistiken. Bei einer großen Bibliothek dauert das einige Minuten, in denen Stash langsam sein kann.';
+
+  @override
+  String get serverLog => 'Server-Log';
+
+  @override
+  String get serverLogSubtitle => 'Die letzten Meldungen von Stash';
+
+  @override
+  String get serverLogEmpty => 'Keine Meldungen auf dieser Stufe';
+
+  @override
+  String get logDebug => 'Debug';
+
+  @override
+  String get logInfo => 'Info';
+
+  @override
+  String get logWarning => 'Warnung';
+
+  @override
+  String get logError => 'Fehler';
+
+  @override
+  String get refresh => 'Aktualisieren';
+
+  @override
+  String get stopAllJobs => 'Alle stoppen';
+
+  @override
+  String get whatsNew5Title => 'Die Bibliothek verwalten';
+
+  @override
+  String get whatsNew5 =>
+      'Halte eine Szene gedrückt, um mehrere auszuwählen, und tagge, bewerte, setze das Studio oder lösche sie auf einmal.\nSzenen, Bilder, Galerien, Performer, Studios, Tags und Gruppen löschen, auf Wunsch mit den Dateien.\nBilder bewerten, O\'s zählen und ihre Angaben bearbeiten, über das ⋮ im Bildbetrachter.\nDen aktuellen Filter als Chip speichern (auch für die Web-Oberfläche); einen Chip halten zum Umbenennen oder Löschen.\nDoppelte Szenen: Kopien desselben Videos finden, die beste behalten oder sie zusammenführen.\nNach einem Stash-Update die Datenbank direkt in der App migrieren.';
+
+  @override
+  String get whatsNew5More =>
+      'Das Bild auf dem Schirm als Cover der Szene verwenden (Mehr im Player).\nKapitel in Galerien, und jedes Bild als Galerie-Cover.\nPerformer oder Tags zu einem zusammenführen (Bearbeiten → Zusammenführen).\nServer-Aufgaben: Stash-Version und Updates, das Server-Log, Datenbank sichern und optimieren, alle Jobs stoppen.';
 }

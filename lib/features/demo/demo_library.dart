@@ -507,7 +507,11 @@ class DemoLibrary {
     'details': g.details,
     'urls': g.urls,
     'image_count': (Map<String, dynamic> _) => _images.where((i) => i.galleryIds.contains(g.id)).length,
-    'paths': {'__typename': 'GalleryPathsType', 'cover': g.cover == null ? '' : _media(g.cover!)},
+    'paths': {'__typename': 'GalleryPathsType', 'cover': _galleryCover(g)},
+    'chapters': [
+      for (final c in g.chapters)
+        {'__typename': 'GalleryChapter', 'id': c.id, 'title': c.title, 'image_index': c.imageIndex},
+    ],
     'files': const <Object>[],
     'folder': null,
     'studio': (Map<String, dynamic> _) => _studios.where((s) => s.id == g.studioId).map(_studioObject).firstOrNull,
@@ -516,17 +520,23 @@ class DemoLibrary {
     ],
   };
 
+  String _galleryCover(_Gallery g) {
+    final image = _images.where((i) => i.id == g.coverImageId).firstOrNull;
+    if (image != null) return _media(image.clip == null ? 'images/${image.file}.jpg' : 'covers/${image.file}.jpg');
+    return g.cover == null ? '' : _media(g.cover!);
+  }
+
   Map<String, Object?> _imageObject(_Image i) => {
     '__typename': 'Image',
     'id': i.id,
     'title': i.title,
-    'date': _filmDate,
+    'date': i.date,
     'rating100': i.rating100,
     'code': null,
-    'details': _credit,
-    'photographer': 'Blender Foundation',
-    'o_counter': 0,
-    'organized': true,
+    'details': i.details,
+    'photographer': i.photographer,
+    'o_counter': i.oCounter,
+    'organized': i.organized,
     'created_at': i.createdAt.toUtc().toIso8601String(),
     'updated_at': i.createdAt.toUtc().toIso8601String(),
     // The stills are 640 × 360 JPEGs (tool/demo/make_demo_assets.sh).
@@ -574,7 +584,7 @@ class DemoLibrary {
 
   Map<String, Object?> _queryRoot() => {
     '__typename': 'Query',
-    'systemStatus': {'__typename': 'SystemStatus', 'status': 'OK'},
+    'systemStatus': {'__typename': 'SystemStatus', 'status': 'OK', 'databaseSchema': 75, 'appSchema': 75},
     'jobQueue': const <Object>[],
     'version': {'__typename': 'Version', 'version': 'demo'},
     'findScenes': (Map<String, dynamic> args) {
@@ -736,24 +746,23 @@ class DemoLibrary {
       };
     },
     'findSavedFilters': (Map<String, dynamic> args) => [
-      _savedFilter('1', 'Shorts', {
-        'tags': {
-          'modifier': 'INCLUDES',
-          'value': {
-            'items': [
-              {'id': _tags.firstWhere((t) => t.name == 'Short').id, 'label': 'Short'},
-            ],
-            'excluded': <Object>[],
-            'depth': 0,
-          },
-        },
-      }),
-      _savedFilter('2', 'Five stars', {
-        'rating100': {
-          'modifier': 'GREATER_THAN',
-          'value': {'value': 80},
-        },
-      }, sort: 'date'),
+      for (final f in _savedFilters) _savedFilter(f),
+    ],
+    'findDuplicateScenes': (Map<String, dynamic> _) => const <Object>[],
+    'latestversion': {
+      '__typename': 'LatestVersion',
+      'version': 'demo',
+      'shorthash': '',
+      'release_date': '',
+      'url': '',
+    },
+    'logs': (Map<String, dynamic> _) => [
+      {
+        '__typename': 'LogEntry',
+        'time': _now.toUtc().toIso8601String(),
+        'level': 'Info',
+        'message': 'The built-in demo of StashTube, not a Stash server.',
+      },
     ],
     'stats': (Map<String, dynamic> _) => {
       '__typename': 'StatsResultType',
@@ -773,17 +782,34 @@ class DemoLibrary {
     },
   };
 
-  Map<String, Object?> _savedFilter(String id, String name, Map<String, dynamic> objectFilter, {String? sort}) => {
+  /// The saved scene filters, two to begin with; the app can add some.
+  late final _savedFilters = <_SavedFilter>[
+    _SavedFilter('1', 'Shorts', {
+      'tags': {
+        'modifier': 'INCLUDES',
+        'value': {
+          'items': [
+            {'id': _tags.firstWhere((t) => t.name == 'Short').id, 'label': 'Short'},
+          ],
+          'excluded': <Object>[],
+          'depth': 0,
+        },
+      },
+    }),
+    _SavedFilter('2', 'Five stars', {
+      'rating100': {
+        'modifier': 'GREATER_THAN',
+        'value': {'value': 80},
+      },
+    }, sort: 'date', direction: 'DESC'),
+  ];
+
+  Map<String, Object?> _savedFilter(_SavedFilter f) => {
     '__typename': 'SavedFilter',
-    'id': id,
-    'name': name,
-    'find_filter': {
-      '__typename': 'SavedFindFilterType',
-      'q': null,
-      'sort': sort,
-      'direction': sort == null ? null : 'DESC',
-    },
-    'object_filter': objectFilter,
+    'id': f.id,
+    'name': f.name,
+    'find_filter': {'__typename': 'SavedFindFilterType', 'q': f.q, 'sort': f.sort, 'direction': f.direction},
+    'object_filter': f.objectFilter,
   };
 
   static Object? _sceneSortKey(_Scene s, String sort, [String? groupId]) => switch (sort) {
@@ -1130,6 +1156,213 @@ class DemoLibrary {
       if (input['urls'] case final List urls) g.urls = [for (final u in urls) '$u'];
       return _galleryObject(g);
     },
+    // Deleting: gone from the library (the bundled files stay).
+    'scenesDestroy': (Map<String, dynamic> args) {
+      final ids = {for (final id in (args['input'] as Map)['ids'] as List) '$id'};
+      _scenes.removeWhere((s) => ids.contains(s.id));
+      _markers.removeWhere((m) => ids.contains(m.sceneId));
+      return true;
+    },
+    'imagesDestroy': (Map<String, dynamic> args) {
+      final ids = {for (final id in (args['input'] as Map)['ids'] as List) '$id'};
+      _images.removeWhere((i) => ids.contains(i.id));
+      return true;
+    },
+    'galleryDestroy': (Map<String, dynamic> args) {
+      final ids = {for (final id in (args['input'] as Map)['ids'] as List) '$id'};
+      _galleries.removeWhere((g) => ids.contains(g.id));
+      return true;
+    },
+    'performerDestroy': (Map<String, dynamic> args) {
+      final id = '${(args['input'] as Map)['id']}';
+      _performers.removeWhere((p) => p.id == id);
+      for (final s in _scenes) {
+        s.performerIds = [...s.performerIds]..remove(id);
+      }
+      return true;
+    },
+    'studioDestroy': (Map<String, dynamic> args) {
+      final id = '${(args['input'] as Map)['id']}';
+      _studios.removeWhere((s) => s.id == id);
+      for (final s in _scenes.where((s) => s.studioId == id)) {
+        s.studioId = null;
+      }
+      return true;
+    },
+    'tagDestroy': (Map<String, dynamic> args) {
+      final id = '${(args['input'] as Map)['id']}';
+      _tags.removeWhere((t) => t.id == id);
+      for (final s in _scenes) {
+        s.tagIds = [...s.tagIds]..remove(id);
+      }
+      return true;
+    },
+    'groupDestroy': (Map<String, dynamic> args) {
+      final id = '${(args['input'] as Map)['id']}';
+      _groups.removeWhere((g) => g.id == id);
+      for (final s in _scenes) {
+        s.groups = {...s.groups}..remove(id);
+      }
+      return true;
+    },
+    'imageUpdate': (Map<String, dynamic> args) {
+      final input = args['input'] as Map<String, dynamic>;
+      final i = _images.where((i) => i.id == input['id']).firstOrNull;
+      if (i == null) return null;
+      if (input['title'] case final String title) i.title = title;
+      if (input.containsKey('rating100')) i.rating100 = input['rating100'] as int?;
+      if (input.containsKey('details')) i.details = input['details'] as String?;
+      if (input.containsKey('date')) i.date = input['date'] as String?;
+      if (input.containsKey('photographer')) i.photographer = input['photographer'] as String?;
+      if (input.containsKey('studio_id')) i.studioId = input['studio_id'] as String?;
+      if (input['organized'] case final bool organized) i.organized = organized;
+      if (input['performer_ids'] case final List ids) i.performerIds = [for (final id in ids) '$id'];
+      if (input['tag_ids'] case final List ids) i.tagIds = [for (final id in ids) '$id'];
+      return _imageObject(i);
+    },
+    'imageIncrementO': (Map<String, dynamic> args) {
+      final i = _images.where((i) => i.id == args['id']).firstOrNull;
+      if (i != null) i.oCounter += 1;
+      return i?.oCounter ?? 0;
+    },
+    'imageDecrementO': (Map<String, dynamic> args) {
+      final i = _images.where((i) => i.id == args['id']).firstOrNull;
+      if (i != null && i.oCounter > 0) i.oCounter -= 1;
+      return i?.oCounter ?? 0;
+    },
+    'bulkSceneUpdate': (Map<String, dynamic> args) {
+      final input = args['input'] as Map<String, dynamic>;
+      final ids = {for (final id in input['ids'] as List) '$id'};
+      List<String> change(List<String> current, Object? update) {
+        if (update is! Map) return current;
+        final values = [for (final id in update['ids'] as List? ?? const []) '$id'];
+        return switch (update['mode']) {
+          'ADD' => [...current, ...values.where((id) => !current.contains(id))],
+          'REMOVE' => [...current.where((id) => !values.contains(id))],
+          _ => values,
+        };
+      }
+
+      final changed = [
+        for (final scene in _scenes)
+          if (ids.contains(scene.id)) scene,
+      ];
+      for (final scene in changed) {
+        if (input['rating100'] case final int rating) scene.rating100 = rating;
+        if (input['organized'] case final bool organized) scene.organized = organized;
+        if (input['studio_id'] case final String studio) scene.studioId = studio;
+        scene
+          ..tagIds = change(scene.tagIds, input['tag_ids'])
+          ..performerIds = change(scene.performerIds, input['performer_ids']);
+      }
+      return changed.map(_sceneObject).toList();
+    },
+    'sceneMerge': (Map<String, dynamic> args) {
+      final input = args['input'] as Map<String, dynamic>;
+      final into = _scene(input['destination']);
+      if (into == null) return null;
+      final sources = {for (final id in input['source'] as List) '$id'}..remove(into.id);
+      for (final source in _scenes.where((s) => sources.contains(s.id))) {
+        into
+          ..playCount += source.playCount
+          ..oCounter += source.oCounter;
+      }
+      _scenes.removeWhere((s) => sources.contains(s.id));
+      return _sceneObject(into);
+    },
+    'performerMerge': (Map<String, dynamic> args) {
+      final input = args['input'] as Map<String, dynamic>;
+      final into = _performers.where((p) => p.id == '${input['destination']}').firstOrNull;
+      if (into == null) return null;
+      final sources = {for (final id in input['source'] as List) '$id'}..remove(into.id);
+      for (final s in _scenes) {
+        if (s.performerIds.any(sources.contains)) {
+          s.performerIds = {...s.performerIds.where((id) => !sources.contains(id)), into.id}.toList();
+        }
+      }
+      _performers.removeWhere((p) => sources.contains(p.id));
+      return _performerObject(into);
+    },
+    'tagsMerge': (Map<String, dynamic> args) {
+      final input = args['input'] as Map<String, dynamic>;
+      final into = _tags.where((t) => t.id == '${input['destination']}').firstOrNull;
+      if (into == null) return null;
+      final sources = {for (final id in input['source'] as List) '$id'}..remove(into.id);
+      for (final s in _scenes) {
+        if (s.tagIds.any(sources.contains)) {
+          s.tagIds = {...s.tagIds.where((id) => !sources.contains(id)), into.id}.toList();
+        }
+      }
+      _tags.removeWhere((t) => sources.contains(t.id));
+      return _tagObject(into);
+    },
+    'saveFilter': (Map<String, dynamic> args) {
+      final input = args['input'] as Map<String, dynamic>;
+      final find = input['find_filter'] as Map<String, dynamic>?;
+      final existing = _savedFilters.where((f) => f.id == '${input['id']}').firstOrNull;
+      final filter = existing ?? _SavedFilter(_newId(), '', const {});
+      if (existing == null) _savedFilters.add(filter);
+      filter
+        ..name = input['name'] as String
+        ..objectFilter = (input['object_filter'] as Map?)?.cast<String, dynamic>() ?? const {}
+        ..sort = find?['sort'] as String?
+        ..direction = find?['direction'] as String?
+        ..q = find?['q'] as String?;
+      return _savedFilter(filter);
+    },
+    'destroySavedFilter': (Map<String, dynamic> args) {
+      final id = '${(args['input'] as Map)['id']}';
+      final before = _savedFilters.length;
+      _savedFilters.removeWhere((f) => f.id == id);
+      return _savedFilters.length < before;
+    },
+    'galleryChapterCreate': (Map<String, dynamic> args) {
+      final input = args['input'] as Map<String, dynamic>;
+      final g = _galleries.where((g) => g.id == '${input['gallery_id']}').firstOrNull;
+      if (g == null) return null;
+      final chapter = (id: _newId(), title: input['title'] as String, imageIndex: input['image_index'] as int);
+      g.chapters.add(chapter);
+      return {'__typename': 'GalleryChapter', 'id': chapter.id};
+    },
+    'galleryChapterUpdate': (Map<String, dynamic> args) {
+      final input = args['input'] as Map<String, dynamic>;
+      for (final g in _galleries) {
+        final i = g.chapters.indexWhere((c) => c.id == '${input['id']}');
+        if (i < 0) continue;
+        final c = g.chapters[i];
+        g.chapters[i] = (
+          id: c.id,
+          title: input['title'] as String? ?? c.title,
+          imageIndex: input['image_index'] as int? ?? c.imageIndex,
+        );
+        return {'__typename': 'GalleryChapter', 'id': c.id};
+      }
+      return null;
+    },
+    'galleryChapterDestroy': (Map<String, dynamic> args) {
+      for (final g in _galleries) {
+        final before = g.chapters.length;
+        g.chapters.removeWhere((c) => c.id == '${args['id']}');
+        if (g.chapters.length < before) return true;
+      }
+      return false;
+    },
+    'setGalleryCover': (Map<String, dynamic> args) {
+      final input = args['input'] as Map<String, dynamic>;
+      final g = _galleries.where((g) => g.id == '${input['gallery_id']}').firstOrNull;
+      g?.coverImageId = '${input['cover_image_id']}';
+      return g != null;
+    },
+    'resetGalleryCover': (Map<String, dynamic> args) {
+      final g = _galleries.where((g) => g.id == '${(args['input'] as Map)['gallery_id']}').firstOrNull;
+      g?.coverImageId = null;
+      return g != null;
+    },
+    // Jobs and maintenance: accepted, with nothing to do.
+    for (final task in ['sceneGenerateScreenshot', 'optimiseDatabase', 'migrate'])
+      task: (Map<String, dynamic> _) => _newId(),
+    'backupDatabase': (Map<String, dynamic> _) => null,
+    'stopAllJobs': (Map<String, dynamic> _) => true,
   };
 
   static Map<String, Object?> _history(int count) => {
@@ -1270,6 +1503,10 @@ class _Gallery {
   List<String> performerIds;
   List<String> urls = const [];
   final String? cover;
+
+  /// The image whose still is the cover instead of [cover].
+  String? coverImageId;
+  final chapters = <({String id, String title, int imageIndex})>[];
 }
 
 class _Image {
@@ -1291,11 +1528,27 @@ class _Image {
 
   /// Set for a video file shown as an image (#64): `scenes/<file>.mp4`.
   final DemoClip? clip;
-  final List<String> performerIds;
-  final List<String> tagIds;
-  final String title;
-  final String studioId;
+  List<String> performerIds;
+  List<String> tagIds;
+  String title;
+  String? studioId;
   final List<String> galleryIds;
   final DateTime createdAt;
-  final int? rating100;
+  int? rating100;
+  int oCounter = 0;
+  bool organized = true;
+  String? details = DemoLibrary._credit;
+  String? date = DemoLibrary._filmDate;
+  String? photographer = 'Blender Foundation';
+}
+
+class _SavedFilter {
+  _SavedFilter(this.id, this.name, this.objectFilter, {this.sort, this.direction});
+
+  final String id;
+  String name;
+  Map<String, dynamic> objectFilter;
+  String? sort;
+  String? direction;
+  String? q;
 }

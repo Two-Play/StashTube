@@ -16,3 +16,11 @@ mutation TagCreate($name: String!) {
 mutation TagEdit($input: TagUpdateInput!) {
   tagUpdate(input: $input) { ...TagFields description }
 }
+
+mutation TagDestroy($id: ID!) {
+  tagDestroy(input: { id: $id })
+}
+
+mutation TagsMerge($input: TagsMergeInput!) {
+  tagsMerge(input: $input) { id }
+}

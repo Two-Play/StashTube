@@ -1714,3 +1714,180 @@ extension ClientExtension$Mutation$MetadataClean on graphql.GraphQLClient {
     WatchOptions$Mutation$MetadataClean options,
   ) => this.watchMutation(options);
 }
+
+class Mutation$StopAllJobs {
+  Mutation$StopAllJobs({
+    required this.stopAllJobs,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$StopAllJobs.fromJson(Map<String, dynamic> json) {
+    final l$stopAllJobs = json['stopAllJobs'];
+    final l$$__typename = json['__typename'];
+    return Mutation$StopAllJobs(
+      stopAllJobs: (l$stopAllJobs as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool stopAllJobs;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$stopAllJobs = stopAllJobs;
+    _resultData['stopAllJobs'] = l$stopAllJobs;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$stopAllJobs = stopAllJobs;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$stopAllJobs, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$StopAllJobs || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$stopAllJobs = stopAllJobs;
+    final lOther$stopAllJobs = other.stopAllJobs;
+    if (l$stopAllJobs != lOther$stopAllJobs) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationStopAllJobs = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'StopAllJobs'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'stopAllJobs'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$StopAllJobs _parserFn$Mutation$StopAllJobs(
+  Map<String, dynamic> data,
+) => Mutation$StopAllJobs.fromJson(data);
+typedef OnMutationCompleted$Mutation$StopAllJobs = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$StopAllJobs?,
+);
+
+class Options$Mutation$StopAllJobs
+    extends graphql.MutationOptions<Mutation$StopAllJobs> {
+  Options$Mutation$StopAllJobs({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$StopAllJobs? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$StopAllJobs? onCompleted,
+    graphql.OnMutationUpdate<Mutation$StopAllJobs>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         operationName: operationName ?? 'StopAllJobs',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$StopAllJobs(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationStopAllJobs,
+         parserFn: _parserFn$Mutation$StopAllJobs,
+       );
+
+  final OnMutationCompleted$Mutation$StopAllJobs? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$StopAllJobs
+    extends graphql.WatchQueryOptions<Mutation$StopAllJobs> {
+  WatchOptions$Mutation$StopAllJobs({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$StopAllJobs? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         operationName: operationName ?? 'StopAllJobs',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationStopAllJobs,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$StopAllJobs,
+       );
+}
+
+extension ClientExtension$Mutation$StopAllJobs on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$StopAllJobs>> mutate$StopAllJobs([
+    Options$Mutation$StopAllJobs? options,
+  ]) async => await this.mutate(options ?? Options$Mutation$StopAllJobs());
+
+  graphql.ObservableQuery<Mutation$StopAllJobs> watchMutation$StopAllJobs([
+    WatchOptions$Mutation$StopAllJobs? options,
+  ]) => this.watchMutation(options ?? WatchOptions$Mutation$StopAllJobs());
+}

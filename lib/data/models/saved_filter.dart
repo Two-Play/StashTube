@@ -12,6 +12,7 @@ class SavedFilter {
     this.sort,
     this.direction,
     this.unsupportedCriteria = const [],
+    this.objectFilter = const {},
   });
 
   final String id;
@@ -26,6 +27,10 @@ class SavedFilter {
   /// Criteria that couldn't be converted and are ignored.
   final List<String> unsupportedCriteria;
 
+  /// The criteria as saved (the web UI's format), sent back unchanged when
+  /// the filter is renamed.
+  final Map<String, dynamic> objectFilter;
+
   factory SavedFilter.fromGraphql(Query$SavedSceneFilters$findSavedFilters f) {
     final find = f.find_filter;
     final direction = find?.direction;
@@ -38,6 +43,7 @@ class SavedFilter {
       sort: nonEmpty(find?.sort),
       direction: direction == null ? null : toJson$Enum$SortDirectionEnum(direction),
       unsupportedCriteria: converted.unsupported,
+      objectFilter: f.object_filter ?? const {},
     );
   }
 }
@@ -128,3 +134,40 @@ const _resolutions = {
 
 bool _fits(String key, Object? criterion) =>
     fitsInput<Input$SceneFilterType>({key: criterion}, Input$SceneFilterType.fromJson, (i) => i.toJson());
+
+/// The other way round from [convertSavedSceneFilter]: a scene filter in
+/// `SceneFilterType` form (as `SceneFilter.toCriteria` builds it) in the web
+/// UI's criterion format, for saving it as a filter both can use. [labels]
+/// names the ids of list criteria (tags), which the web UI shows; ids
+/// without a label show as themselves.
+Map<String, dynamic> toSavedSceneFilter(Map<String, dynamic> criteria, {Map<String, String> labels = const {}}) {
+  final resolutionLabels = {for (final MapEntry(:key, :value) in _resolutions.entries) value: key};
+  List<Map<String, String>> items(Object? ids) => [
+    if (ids is List)
+      for (final id in ids) {'id': '$id', 'label': labels['$id'] ?? '$id'},
+  ];
+
+  return {
+    for (final MapEntry(:key, value: criterion) in criteria.entries)
+      key: switch (criterion) {
+        bool value => {'modifier': 'EQUALS', 'value': '$value'},
+        {'value': List<Object?> ids} => {
+          'modifier': ?criterion['modifier'],
+          'value': {
+            'items': items(ids),
+            'excluded': items(criterion['excludes']),
+            if (criterion['depth'] != null) 'depth': criterion['depth'],
+          },
+        },
+        {'value': num value} => {
+          'modifier': ?criterion['modifier'],
+          'value': {'value': value, if (criterion['value2'] != null) 'value2': criterion['value2']},
+        },
+        {'value': String value} => {
+          'modifier': ?criterion['modifier'],
+          'value': key == 'resolution' ? resolutionLabels[value] ?? value : value,
+        },
+        _ => criterion,
+      },
+  };
+}

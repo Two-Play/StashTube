@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../edit/manage_actions.dart';
+
 import '../../core/utils/format.dart';
 import '../../data/models/group.dart';
 import '../../data/models/list_queries.dart';
@@ -132,6 +134,26 @@ class GroupPage extends ConsumerWidget {
 
     return ChannelScaffold(
       title: Text(group.value?.name ?? '', maxLines: 1, overflow: TextOverflow.ellipsis),
+      actions: [
+        if (group.value case final g?)
+          PopupMenuButton<void>(
+            tooltip: context.l10n.moreOptions,
+            itemBuilder: (menuContext) => [
+              PopupMenuItem(
+                onTap: () async {
+                  if (await deleteAsked(context, DeletableKind.group, id: g.id, name: g.name) && context.mounted) {
+                    Navigator.of(context).maybePop();
+                  }
+                },
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.delete_outline),
+                  title: Text(context.l10n.deleteGroup),
+                ),
+              ),
+            ],
+          ),
+      ],
       body: SceneFeedView(
         initialQuery: SceneQuery(groupId: groupId, sort: SceneSort.groupOrder),
         sorts: const [],

@@ -143,6 +143,27 @@ abstract class PagedNotifier<T, A> extends AsyncNotifier<PagedState<T>> {
     }
   }
 
+  /// Changes loaded items in place (e.g. a new rating), without reloading.
+  void updateItems(T Function(T item) update) {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(current.copyWith(items: [for (final item in current.items) update(item)]));
+  }
+
+  /// Drops loaded items that were deleted, without reloading (a reload would
+  /// start over on page 1, e.g. under the image viewer).
+  void removeWhere(bool Function(T item) test) {
+    final current = state.value;
+    if (current == null) return;
+    final items = [
+      for (final item in current.items)
+        if (!test(item)) item,
+    ];
+    final removed = current.items.length - items.length;
+    if (removed == 0) return;
+    state = AsyncData(current.copyWith(items: items, totalCount: current.totalCount - removed));
+  }
+
   /// Replaces the shown page with [page] ([PagingMode.pages]).
   Future<void> goToPage(int page) async {
     final current = state.value;

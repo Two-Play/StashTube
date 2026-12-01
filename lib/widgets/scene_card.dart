@@ -9,6 +9,7 @@ import '../core/utils/format.dart';
 import '../data/models/scene.dart';
 import '../features/edit/edit_common.dart';
 import '../features/edit/edit_pages.dart';
+import '../features/edit/manage_actions.dart';
 import '../features/library/add_to_group.dart';
 import '../features/library/watch_later.dart';
 import '../features/player/player_providers.dart';
@@ -16,6 +17,7 @@ import '../features/player/scene_edits.dart';
 import '../features/settings/scene_card_config.dart';
 import '../features/shell/navigation.dart';
 import 'auto_preview.dart';
+import 'scene_selection.dart';
 import 'stash_image.dart';
 import '../l10n/l10n.dart';
 
@@ -127,17 +129,19 @@ class SceneCard extends ConsumerWidget {
     final meta = [channel.name, sceneMetaLine(context, ref, scene)].where((s) => s.isNotEmpty).join(' • ');
 
     final openChannel = channel.open;
+    final select = SceneTileSelection.of(context, scene);
 
     return TileSemantics(
-      label: sceneSemanticsLabel(context, ref, scene, withDate: true, withResolution: true),
+      label: select.label(context, sceneSemanticsLabel(context, ref, scene, withDate: true, withResolution: true)),
       child: InkWell(
-        onTap: () => ref.read(nowPlayingProvider.notifier).play(scene),
+        onTap: select.tap(() => ref.read(nowPlayingProvider.notifier).play(scene)),
+        onLongPress: select.longPress(),
         child: Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.l),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ExcludeSemantics(child: SceneThumbnail(scene: scene)),
+              ExcludeSemantics(child: select.thumbnail(context, SceneThumbnail(scene: scene))),
               Padding(
                 padding: const EdgeInsets.fromLTRB(AppSpacing.m, AppSpacing.m, 0, 0),
                 child: Row(
@@ -204,11 +208,13 @@ class SceneListTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final select = SceneTileSelection.of(context, scene);
 
     return TileSemantics(
-      label: sceneSemanticsLabel(context, ref, scene, withDate: true),
+      label: select.label(context, sceneSemanticsLabel(context, ref, scene, withDate: true)),
       child: InkWell(
-        onTap: onTap ?? () => ref.read(nowPlayingProvider.notifier).play(scene),
+        onTap: select.tap(onTap ?? () => ref.read(nowPlayingProvider.notifier).play(scene)),
+        onLongPress: select.longPress(),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 6, 0, 6),
           child: Row(
@@ -223,7 +229,7 @@ class SceneListTile extends ConsumerWidget {
                         width: 168,
                         child: ClipRRect(
                           borderRadius: AppRadius.thumbnailBorder,
-                          child: SceneThumbnail(scene: scene, compact: true),
+                          child: select.thumbnail(context, SceneThumbnail(scene: scene, compact: true)),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.m),
@@ -278,23 +284,24 @@ class SceneGridTile extends ConsumerWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     // The grid is dense: no date, only plays and rating.
     final meta = sceneMetaLine(context, ref, scene, withDate: false);
+    final select = SceneTileSelection.of(context, scene);
     return TileSemantics(
-      label: sceneSemanticsLabel(context, ref, scene),
+      label: select.label(context, sceneSemanticsLabel(context, ref, scene)),
       child: InkWell(
         borderRadius: AppRadius.thumbnailBorder,
-        onTap: () => ref.read(nowPlayingProvider.notifier).play(scene),
-        // A shortcut for the ⋮ next to the title.
-        onLongPress: () {
+        onTap: select.tap(() => ref.read(nowPlayingProvider.notifier).play(scene)),
+        // Selects in lists that can; elsewhere a shortcut for the ⋮.
+        onLongPress: select.longPress(() {
           Haptics.heavy();
           showSceneMenu(context, ref, scene);
-        },
+        }),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ExcludeSemantics(
               child: ClipRRect(
                 borderRadius: AppRadius.thumbnailBorder,
-                child: SceneThumbnail(scene: scene, compact: true),
+                child: select.thumbnail(context, SceneThumbnail(scene: scene, compact: true)),
               ),
             ),
             const SizedBox(height: 6),
@@ -371,7 +378,11 @@ class SceneThumbnail extends ConsumerWidget {
             ),
           ),
           if (resolution != null && !compact)
-            Positioned(left: AppSpacing.s, bottom: AppSpacing.s, child: _Badge(text: resolution)),
+            Positioned(
+              left: AppSpacing.s,
+              bottom: AppSpacing.s,
+              child: _Badge(text: resolution),
+            ),
           if (scene.duration > 0)
             Positioned(
               right: compact ? AppSpacing.xs : AppSpacing.s,
@@ -417,62 +428,82 @@ class _Badge extends StatelessWidget {
 }
 
 /// Bottom sheet with actions for a scene: play and go to its channels.
-void showSceneMenu(BuildContext context, WidgetRef ref, Scene scene) => showModalBottomSheet<void>(
-  context: context,
-  useRootNavigator: true,
-  builder: (sheetContext) {
-    void go(VoidCallback action) {
-      Navigator.pop(sheetContext);
-      action();
-    }
+/// In a list that selects, it starts with "Select" (bulk edit), and it ends
+/// with "Delete".
+void showSceneMenu(BuildContext context, WidgetRef ref, Scene scene) {
+  final selection = SceneSelectionScope.read(context);
+  showModalBottomSheet<void>(
+    context: context,
+    useRootNavigator: true,
+    builder: (sheetContext) {
+      void go(VoidCallback action) {
+        Navigator.pop(sheetContext);
+        action();
+      }
 
-    final studio = scene.studio;
-    return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ListTile(
-            leading: const Icon(Icons.play_arrow),
-            title: Text(context.l10n.sceneMenuPlay),
-            onTap: () => go(() => ref.read(nowPlayingProvider.notifier).play(scene)),
+      final studio = scene.studio;
+      final error = Theme.of(sheetContext).colorScheme.error;
+      return SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (selection != null && !selection.contains(scene.id))
+                ListTile(
+                  leading: const Icon(Icons.check_circle_outline),
+                  title: Text(context.l10n.selectScenes),
+                  subtitle: Text(context.l10n.selectScenesHint),
+                  onTap: () => go(() => selection.toggle(scene)),
+                ),
+              ListTile(
+                leading: const Icon(Icons.play_arrow),
+                title: Text(context.l10n.sceneMenuPlay),
+                onTap: () => go(() => ref.read(nowPlayingProvider.notifier).play(scene)),
+              ),
+              Consumer(
+                builder: (context, ref, _) {
+                  final saved = ref.watch(watchLaterProvider).contains(scene.id);
+                  return ListTile(
+                    leading: Icon(saved ? Icons.watch_later : Icons.watch_later_outlined),
+                    title: Text(saved ? context.l10n.watchLaterRemove : context.l10n.watchLaterSave),
+                    onTap: () => go(() => ref.read(watchLaterProvider.notifier).toggle(scene.id)),
+                  );
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.playlist_add),
+                title: Text(context.l10n.addToGroup),
+                onTap: () => go(() => showAddToGroupSheet(context, scene)),
+              ),
+              ListTile(
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(context.l10n.editDetails),
+                onTap: () => go(() => openEditor(context, ref, SceneEditPage(scene: scene))),
+              ),
+              if (studio != null)
+                ListTile(
+                  leading: const Icon(Icons.subscriptions_outlined),
+                  title: Text(context.l10n.goTo(studio.name)),
+                  onTap: () => go(() => openStudio(ref, studio.id)),
+                ),
+              for (final p in scene.performers)
+                ListTile(
+                  leading: const Icon(Icons.person_outline),
+                  title: Text(context.l10n.goTo(p.name)),
+                  onTap: () => go(() => openPerformer(ref, p.id)),
+                ),
+              ListTile(
+                leading: Icon(Icons.delete_outline, color: error),
+                title: Text(context.l10n.deleteScene, style: TextStyle(color: error)),
+                onTap: () => go(() => deleteScenesAsked(context, [scene])),
+              ),
+            ],
           ),
-          Consumer(
-            builder: (context, ref, _) {
-              final saved = ref.watch(watchLaterProvider).contains(scene.id);
-              return ListTile(
-                leading: Icon(saved ? Icons.watch_later : Icons.watch_later_outlined),
-                title: Text(saved ? context.l10n.watchLaterRemove : context.l10n.watchLaterSave),
-                onTap: () => go(() => ref.read(watchLaterProvider.notifier).toggle(scene.id)),
-              );
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.playlist_add),
-            title: Text(context.l10n.addToGroup),
-            onTap: () => go(() => showAddToGroupSheet(context, scene)),
-          ),
-          ListTile(
-            leading: const Icon(Icons.edit_outlined),
-            title: Text(context.l10n.editDetails),
-            onTap: () => go(() => openEditor(context, ref, SceneEditPage(scene: scene))),
-          ),
-          if (studio != null)
-            ListTile(
-              leading: const Icon(Icons.subscriptions_outlined),
-              title: Text(context.l10n.goTo(studio.name)),
-              onTap: () => go(() => openStudio(ref, studio.id)),
-            ),
-          for (final p in scene.performers)
-            ListTile(
-              leading: const Icon(Icons.person_outline),
-              title: Text(context.l10n.goTo(p.name)),
-              onTap: () => go(() => openPerformer(ref, p.id)),
-            ),
-        ],
-      ),
-    );
-  },
-);
+        ),
+      );
+    },
+  );
+}
 
 /// "⋮" button opening [showSceneMenu]. [dense] makes it narrow (for grid
 /// tiles and shelf cards) but keeps it 48 dp tall.

@@ -33,3 +33,7 @@ mutation MetadataAutoTag($input: AutoTagMetadataInput!) {
 mutation MetadataClean($input: CleanMetadataInput!) {
   metadataClean(input: $input)
 }
+
+mutation StopAllJobs {
+  stopAllJobs
+}

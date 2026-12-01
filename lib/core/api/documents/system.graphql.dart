@@ -85,6 +85,20 @@ const documentNodeQuerySystemStatus = DocumentNode(
                   selectionSet: null,
                 ),
                 FieldNode(
+                  name: NameNode(value: 'databaseSchema'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'appSchema'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
                   name: NameNode(value: '__typename'),
                   alias: null,
                   arguments: [],
@@ -227,19 +241,29 @@ extension ClientExtension$Query$SystemStatus on graphql.GraphQLClient {
 class Query$SystemStatus$systemStatus {
   Query$SystemStatus$systemStatus({
     required this.status,
+    this.databaseSchema,
+    required this.appSchema,
     this.$__typename = 'SystemStatus',
   });
 
   factory Query$SystemStatus$systemStatus.fromJson(Map<String, dynamic> json) {
     final l$status = json['status'];
+    final l$databaseSchema = json['databaseSchema'];
+    final l$appSchema = json['appSchema'];
     final l$$__typename = json['__typename'];
     return Query$SystemStatus$systemStatus(
       status: fromJson$Enum$SystemStatusEnum((l$status as String)),
+      databaseSchema: (l$databaseSchema as int?),
+      appSchema: (l$appSchema as int),
       $__typename: (l$$__typename as String),
     );
   }
 
   final Enum$SystemStatusEnum status;
+
+  final int? databaseSchema;
+
+  final int appSchema;
 
   final String $__typename;
 
@@ -247,6 +271,10 @@ class Query$SystemStatus$systemStatus {
     final _resultData = <String, dynamic>{};
     final l$status = status;
     _resultData['status'] = toJson$Enum$SystemStatusEnum(l$status);
+    final l$databaseSchema = databaseSchema;
+    _resultData['databaseSchema'] = l$databaseSchema;
+    final l$appSchema = appSchema;
+    _resultData['appSchema'] = l$appSchema;
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -255,8 +283,15 @@ class Query$SystemStatus$systemStatus {
   @override
   int get hashCode {
     final l$status = status;
+    final l$databaseSchema = databaseSchema;
+    final l$appSchema = appSchema;
     final l$$__typename = $__typename;
-    return Object.hashAll([l$status, l$$__typename]);
+    return Object.hashAll([
+      l$status,
+      l$databaseSchema,
+      l$appSchema,
+      l$$__typename,
+    ]);
   }
 
   @override
@@ -271,6 +306,16 @@ class Query$SystemStatus$systemStatus {
     final l$status = status;
     final lOther$status = other.status;
     if (l$status != lOther$status) {
+      return false;
+    }
+    final l$databaseSchema = databaseSchema;
+    final lOther$databaseSchema = other.databaseSchema;
+    if (l$databaseSchema != lOther$databaseSchema) {
+      return false;
+    }
+    final l$appSchema = appSchema;
+    final lOther$appSchema = other.appSchema;
+    if (l$appSchema != lOther$appSchema) {
       return false;
     }
     final l$$__typename = $__typename;
@@ -1843,4 +1888,1872 @@ class Query$SavedSceneFilters$findSavedFilters$find_filter {
     }
     return true;
   }
+}
+
+class Variables$Mutation$SaveFilter {
+  factory Variables$Mutation$SaveFilter({
+    required Input$SaveFilterInput input,
+  }) => Variables$Mutation$SaveFilter._({r'input': input});
+
+  Variables$Mutation$SaveFilter._(this._$data);
+
+  factory Variables$Mutation$SaveFilter.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$SaveFilterInput.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$SaveFilter._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$SaveFilterInput get input => (_$data['input'] as Input$SaveFilterInput);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$SaveFilter ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+class Mutation$SaveFilter {
+  Mutation$SaveFilter({
+    required this.saveFilter,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$SaveFilter.fromJson(Map<String, dynamic> json) {
+    final l$saveFilter = json['saveFilter'];
+    final l$$__typename = json['__typename'];
+    return Mutation$SaveFilter(
+      saveFilter: Mutation$SaveFilter$saveFilter.fromJson(
+        (l$saveFilter as Map<String, dynamic>),
+      ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$SaveFilter$saveFilter saveFilter;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$saveFilter = saveFilter;
+    _resultData['saveFilter'] = l$saveFilter.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$saveFilter = saveFilter;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$saveFilter, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$SaveFilter || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$saveFilter = saveFilter;
+    final lOther$saveFilter = other.saveFilter;
+    if (l$saveFilter != lOther$saveFilter) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationSaveFilter = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'SaveFilter'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'SaveFilterInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'saveFilter'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$SaveFilter _parserFn$Mutation$SaveFilter(Map<String, dynamic> data) =>
+    Mutation$SaveFilter.fromJson(data);
+typedef OnMutationCompleted$Mutation$SaveFilter = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$SaveFilter?,
+);
+
+class Options$Mutation$SaveFilter
+    extends graphql.MutationOptions<Mutation$SaveFilter> {
+  Options$Mutation$SaveFilter({
+    String? operationName,
+    required Variables$Mutation$SaveFilter variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$SaveFilter? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$SaveFilter? onCompleted,
+    graphql.OnMutationUpdate<Mutation$SaveFilter>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'SaveFilter',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$SaveFilter(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationSaveFilter,
+         parserFn: _parserFn$Mutation$SaveFilter,
+       );
+
+  final OnMutationCompleted$Mutation$SaveFilter? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$SaveFilter
+    extends graphql.WatchQueryOptions<Mutation$SaveFilter> {
+  WatchOptions$Mutation$SaveFilter({
+    String? operationName,
+    required Variables$Mutation$SaveFilter variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$SaveFilter? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'SaveFilter',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationSaveFilter,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$SaveFilter,
+       );
+}
+
+extension ClientExtension$Mutation$SaveFilter on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$SaveFilter>> mutate$SaveFilter(
+    Options$Mutation$SaveFilter options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$SaveFilter> watchMutation$SaveFilter(
+    WatchOptions$Mutation$SaveFilter options,
+  ) => this.watchMutation(options);
+}
+
+class Mutation$SaveFilter$saveFilter {
+  Mutation$SaveFilter$saveFilter({
+    required this.id,
+    this.$__typename = 'SavedFilter',
+  });
+
+  factory Mutation$SaveFilter$saveFilter.fromJson(Map<String, dynamic> json) {
+    final l$id = json['id'];
+    final l$$__typename = json['__typename'];
+    return Mutation$SaveFilter$saveFilter(
+      id: (l$id as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$SaveFilter$saveFilter ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Variables$Mutation$DestroySavedFilter {
+  factory Variables$Mutation$DestroySavedFilter({required String id}) =>
+      Variables$Mutation$DestroySavedFilter._({r'id': id});
+
+  Variables$Mutation$DestroySavedFilter._(this._$data);
+
+  factory Variables$Mutation$DestroySavedFilter.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    final l$id = data['id'];
+    result$data['id'] = (l$id as String);
+    return Variables$Mutation$DestroySavedFilter._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get id => (_$data['id'] as String);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$id = id;
+    result$data['id'] = l$id;
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$DestroySavedFilter ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([l$id]);
+  }
+}
+
+class Mutation$DestroySavedFilter {
+  Mutation$DestroySavedFilter({
+    required this.destroySavedFilter,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$DestroySavedFilter.fromJson(Map<String, dynamic> json) {
+    final l$destroySavedFilter = json['destroySavedFilter'];
+    final l$$__typename = json['__typename'];
+    return Mutation$DestroySavedFilter(
+      destroySavedFilter: (l$destroySavedFilter as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool destroySavedFilter;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$destroySavedFilter = destroySavedFilter;
+    _resultData['destroySavedFilter'] = l$destroySavedFilter;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$destroySavedFilter = destroySavedFilter;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$destroySavedFilter, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$DestroySavedFilter ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$destroySavedFilter = destroySavedFilter;
+    final lOther$destroySavedFilter = other.destroySavedFilter;
+    if (l$destroySavedFilter != lOther$destroySavedFilter) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationDestroySavedFilter = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'DestroySavedFilter'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'ID'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'destroySavedFilter'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: ObjectValueNode(
+                  fields: [
+                    ObjectFieldNode(
+                      name: NameNode(value: 'id'),
+                      value: VariableNode(name: NameNode(value: 'id')),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$DestroySavedFilter _parserFn$Mutation$DestroySavedFilter(
+  Map<String, dynamic> data,
+) => Mutation$DestroySavedFilter.fromJson(data);
+typedef OnMutationCompleted$Mutation$DestroySavedFilter =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$DestroySavedFilter?,
+    );
+
+class Options$Mutation$DestroySavedFilter
+    extends graphql.MutationOptions<Mutation$DestroySavedFilter> {
+  Options$Mutation$DestroySavedFilter({
+    String? operationName,
+    required Variables$Mutation$DestroySavedFilter variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$DestroySavedFilter? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$DestroySavedFilter? onCompleted,
+    graphql.OnMutationUpdate<Mutation$DestroySavedFilter>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'DestroySavedFilter',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$DestroySavedFilter(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationDestroySavedFilter,
+         parserFn: _parserFn$Mutation$DestroySavedFilter,
+       );
+
+  final OnMutationCompleted$Mutation$DestroySavedFilter? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$DestroySavedFilter
+    extends graphql.WatchQueryOptions<Mutation$DestroySavedFilter> {
+  WatchOptions$Mutation$DestroySavedFilter({
+    String? operationName,
+    required Variables$Mutation$DestroySavedFilter variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$DestroySavedFilter? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'DestroySavedFilter',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationDestroySavedFilter,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$DestroySavedFilter,
+       );
+}
+
+extension ClientExtension$Mutation$DestroySavedFilter on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$DestroySavedFilter>>
+  mutate$DestroySavedFilter(
+    Options$Mutation$DestroySavedFilter options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$DestroySavedFilter>
+  watchMutation$DestroySavedFilter(
+    WatchOptions$Mutation$DestroySavedFilter options,
+  ) => this.watchMutation(options);
+}
+
+class Query$LatestVersion {
+  Query$LatestVersion({
+    required this.latestversion,
+    this.$__typename = 'Query',
+  });
+
+  factory Query$LatestVersion.fromJson(Map<String, dynamic> json) {
+    final l$latestversion = json['latestversion'];
+    final l$$__typename = json['__typename'];
+    return Query$LatestVersion(
+      latestversion: Query$LatestVersion$latestversion.fromJson(
+        (l$latestversion as Map<String, dynamic>),
+      ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Query$LatestVersion$latestversion latestversion;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$latestversion = latestversion;
+    _resultData['latestversion'] = l$latestversion.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$latestversion = latestversion;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$latestversion, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$LatestVersion || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$latestversion = latestversion;
+    final lOther$latestversion = other.latestversion;
+    if (l$latestversion != lOther$latestversion) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeQueryLatestVersion = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.query,
+      name: NameNode(value: 'LatestVersion'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'latestversion'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'version'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'shorthash'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'release_date'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'url'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Query$LatestVersion _parserFn$Query$LatestVersion(Map<String, dynamic> data) =>
+    Query$LatestVersion.fromJson(data);
+typedef OnQueryComplete$Query$LatestVersion = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$LatestVersion?,
+);
+
+class Options$Query$LatestVersion
+    extends graphql.QueryOptions<Query$LatestVersion> {
+  Options$Query$LatestVersion({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$LatestVersion? typedOptimisticResult,
+    Duration? pollInterval,
+    graphql.Context? context,
+    OnQueryComplete$Query$LatestVersion? onComplete,
+    graphql.OnQueryError? onError,
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         operationName: operationName ?? 'LatestVersion',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null ? null : _parserFn$Query$LatestVersion(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryLatestVersion,
+         parserFn: _parserFn$Query$LatestVersion,
+       );
+
+  final OnQueryComplete$Query$LatestVersion? onCompleteWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
+}
+
+class WatchOptions$Query$LatestVersion
+    extends graphql.WatchQueryOptions<Query$LatestVersion> {
+  WatchOptions$Query$LatestVersion({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$LatestVersion? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         operationName: operationName ?? 'LatestVersion',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryLatestVersion,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$LatestVersion,
+       );
+}
+
+class FetchMoreOptions$Query$LatestVersion extends graphql.FetchMoreOptions {
+  FetchMoreOptions$Query$LatestVersion({
+    required graphql.UpdateQuery updateQuery,
+  }) : super(
+         updateQuery: updateQuery,
+         document: documentNodeQueryLatestVersion,
+       );
+}
+
+extension ClientExtension$Query$LatestVersion on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Query$LatestVersion>> query$LatestVersion([
+    Options$Query$LatestVersion? options,
+  ]) async => await this.query(options ?? Options$Query$LatestVersion());
+
+  graphql.ObservableQuery<Query$LatestVersion> watchQuery$LatestVersion([
+    WatchOptions$Query$LatestVersion? options,
+  ]) => this.watchQuery(options ?? WatchOptions$Query$LatestVersion());
+
+  void writeQuery$LatestVersion({
+    required Query$LatestVersion data,
+    bool broadcast = true,
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(document: documentNodeQueryLatestVersion),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Query$LatestVersion? readQuery$LatestVersion({bool optimistic = true}) {
+    final result = this.readQuery(
+      graphql.Request(
+        operation: graphql.Operation(document: documentNodeQueryLatestVersion),
+      ),
+      optimistic: optimistic,
+    );
+    return result == null ? null : Query$LatestVersion.fromJson(result);
+  }
+}
+
+class Query$LatestVersion$latestversion {
+  Query$LatestVersion$latestversion({
+    required this.version,
+    required this.shorthash,
+    required this.release_date,
+    required this.url,
+    this.$__typename = 'LatestVersion',
+  });
+
+  factory Query$LatestVersion$latestversion.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$version = json['version'];
+    final l$shorthash = json['shorthash'];
+    final l$release_date = json['release_date'];
+    final l$url = json['url'];
+    final l$$__typename = json['__typename'];
+    return Query$LatestVersion$latestversion(
+      version: (l$version as String),
+      shorthash: (l$shorthash as String),
+      release_date: (l$release_date as String),
+      url: (l$url as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String version;
+
+  final String shorthash;
+
+  final String release_date;
+
+  final String url;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$version = version;
+    _resultData['version'] = l$version;
+    final l$shorthash = shorthash;
+    _resultData['shorthash'] = l$shorthash;
+    final l$release_date = release_date;
+    _resultData['release_date'] = l$release_date;
+    final l$url = url;
+    _resultData['url'] = l$url;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$version = version;
+    final l$shorthash = shorthash;
+    final l$release_date = release_date;
+    final l$url = url;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$version,
+      l$shorthash,
+      l$release_date,
+      l$url,
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$LatestVersion$latestversion ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$version = version;
+    final lOther$version = other.version;
+    if (l$version != lOther$version) {
+      return false;
+    }
+    final l$shorthash = shorthash;
+    final lOther$shorthash = other.shorthash;
+    if (l$shorthash != lOther$shorthash) {
+      return false;
+    }
+    final l$release_date = release_date;
+    final lOther$release_date = other.release_date;
+    if (l$release_date != lOther$release_date) {
+      return false;
+    }
+    final l$url = url;
+    final lOther$url = other.url;
+    if (l$url != lOther$url) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Query$ServerLogs {
+  Query$ServerLogs({required this.logs, this.$__typename = 'Query'});
+
+  factory Query$ServerLogs.fromJson(Map<String, dynamic> json) {
+    final l$logs = json['logs'];
+    final l$$__typename = json['__typename'];
+    return Query$ServerLogs(
+      logs: (l$logs as List<dynamic>)
+          .map(
+            (e) => Query$ServerLogs$logs.fromJson((e as Map<String, dynamic>)),
+          )
+          .toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final List<Query$ServerLogs$logs> logs;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$logs = logs;
+    _resultData['logs'] = l$logs.map((e) => e.toJson()).toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$logs = logs;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      Object.hashAll(l$logs.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$ServerLogs || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$logs = logs;
+    final lOther$logs = other.logs;
+    if (l$logs.length != lOther$logs.length) {
+      return false;
+    }
+    for (int i = 0; i < l$logs.length; i++) {
+      final l$logs$entry = l$logs[i];
+      final lOther$logs$entry = lOther$logs[i];
+      if (l$logs$entry != lOther$logs$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeQueryServerLogs = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.query,
+      name: NameNode(value: 'ServerLogs'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'logs'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'time'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'level'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'message'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Query$ServerLogs _parserFn$Query$ServerLogs(Map<String, dynamic> data) =>
+    Query$ServerLogs.fromJson(data);
+typedef OnQueryComplete$Query$ServerLogs = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$ServerLogs?,
+);
+
+class Options$Query$ServerLogs extends graphql.QueryOptions<Query$ServerLogs> {
+  Options$Query$ServerLogs({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$ServerLogs? typedOptimisticResult,
+    Duration? pollInterval,
+    graphql.Context? context,
+    OnQueryComplete$Query$ServerLogs? onComplete,
+    graphql.OnQueryError? onError,
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         operationName: operationName ?? 'ServerLogs',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null ? null : _parserFn$Query$ServerLogs(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryServerLogs,
+         parserFn: _parserFn$Query$ServerLogs,
+       );
+
+  final OnQueryComplete$Query$ServerLogs? onCompleteWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
+}
+
+class WatchOptions$Query$ServerLogs
+    extends graphql.WatchQueryOptions<Query$ServerLogs> {
+  WatchOptions$Query$ServerLogs({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$ServerLogs? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         operationName: operationName ?? 'ServerLogs',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryServerLogs,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$ServerLogs,
+       );
+}
+
+class FetchMoreOptions$Query$ServerLogs extends graphql.FetchMoreOptions {
+  FetchMoreOptions$Query$ServerLogs({required graphql.UpdateQuery updateQuery})
+    : super(updateQuery: updateQuery, document: documentNodeQueryServerLogs);
+}
+
+extension ClientExtension$Query$ServerLogs on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Query$ServerLogs>> query$ServerLogs([
+    Options$Query$ServerLogs? options,
+  ]) async => await this.query(options ?? Options$Query$ServerLogs());
+
+  graphql.ObservableQuery<Query$ServerLogs> watchQuery$ServerLogs([
+    WatchOptions$Query$ServerLogs? options,
+  ]) => this.watchQuery(options ?? WatchOptions$Query$ServerLogs());
+
+  void writeQuery$ServerLogs({
+    required Query$ServerLogs data,
+    bool broadcast = true,
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(document: documentNodeQueryServerLogs),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Query$ServerLogs? readQuery$ServerLogs({bool optimistic = true}) {
+    final result = this.readQuery(
+      graphql.Request(
+        operation: graphql.Operation(document: documentNodeQueryServerLogs),
+      ),
+      optimistic: optimistic,
+    );
+    return result == null ? null : Query$ServerLogs.fromJson(result);
+  }
+}
+
+class Query$ServerLogs$logs {
+  Query$ServerLogs$logs({
+    required this.time,
+    required this.level,
+    required this.message,
+    this.$__typename = 'LogEntry',
+  });
+
+  factory Query$ServerLogs$logs.fromJson(Map<String, dynamic> json) {
+    final l$time = json['time'];
+    final l$level = json['level'];
+    final l$message = json['message'];
+    final l$$__typename = json['__typename'];
+    return Query$ServerLogs$logs(
+      time: (l$time as String),
+      level: fromJson$Enum$LogLevel((l$level as String)),
+      message: (l$message as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String time;
+
+  final Enum$LogLevel level;
+
+  final String message;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$time = time;
+    _resultData['time'] = l$time;
+    final l$level = level;
+    _resultData['level'] = toJson$Enum$LogLevel(l$level);
+    final l$message = message;
+    _resultData['message'] = l$message;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$time = time;
+    final l$level = level;
+    final l$message = message;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$time, l$level, l$message, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$ServerLogs$logs || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$time = time;
+    final lOther$time = other.time;
+    if (l$time != lOther$time) {
+      return false;
+    }
+    final l$level = level;
+    final lOther$level = other.level;
+    if (l$level != lOther$level) {
+      return false;
+    }
+    final l$message = message;
+    final lOther$message = other.message;
+    if (l$message != lOther$message) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+class Variables$Mutation$Migrate {
+  factory Variables$Mutation$Migrate({required String backupPath}) =>
+      Variables$Mutation$Migrate._({r'backupPath': backupPath});
+
+  Variables$Mutation$Migrate._(this._$data);
+
+  factory Variables$Mutation$Migrate.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$backupPath = data['backupPath'];
+    result$data['backupPath'] = (l$backupPath as String);
+    return Variables$Mutation$Migrate._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get backupPath => (_$data['backupPath'] as String);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$backupPath = backupPath;
+    result$data['backupPath'] = l$backupPath;
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$Migrate ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$backupPath = backupPath;
+    final lOther$backupPath = other.backupPath;
+    if (l$backupPath != lOther$backupPath) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$backupPath = backupPath;
+    return Object.hashAll([l$backupPath]);
+  }
+}
+
+class Mutation$Migrate {
+  Mutation$Migrate({required this.migrate, this.$__typename = 'Mutation'});
+
+  factory Mutation$Migrate.fromJson(Map<String, dynamic> json) {
+    final l$migrate = json['migrate'];
+    final l$$__typename = json['__typename'];
+    return Mutation$Migrate(
+      migrate: (l$migrate as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String migrate;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$migrate = migrate;
+    _resultData['migrate'] = l$migrate;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$migrate = migrate;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$migrate, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$Migrate || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$migrate = migrate;
+    final lOther$migrate = other.migrate;
+    if (l$migrate != lOther$migrate) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationMigrate = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'Migrate'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'backupPath')),
+          type: NamedTypeNode(name: NameNode(value: 'String'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'migrate'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: ObjectValueNode(
+                  fields: [
+                    ObjectFieldNode(
+                      name: NameNode(value: 'backupPath'),
+                      value: VariableNode(name: NameNode(value: 'backupPath')),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$Migrate _parserFn$Mutation$Migrate(Map<String, dynamic> data) =>
+    Mutation$Migrate.fromJson(data);
+typedef OnMutationCompleted$Mutation$Migrate = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$Migrate?,
+);
+
+class Options$Mutation$Migrate
+    extends graphql.MutationOptions<Mutation$Migrate> {
+  Options$Mutation$Migrate({
+    String? operationName,
+    required Variables$Mutation$Migrate variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$Migrate? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$Migrate? onCompleted,
+    graphql.OnMutationUpdate<Mutation$Migrate>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'Migrate',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$Migrate(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationMigrate,
+         parserFn: _parserFn$Mutation$Migrate,
+       );
+
+  final OnMutationCompleted$Mutation$Migrate? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$Migrate
+    extends graphql.WatchQueryOptions<Mutation$Migrate> {
+  WatchOptions$Mutation$Migrate({
+    String? operationName,
+    required Variables$Mutation$Migrate variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$Migrate? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'Migrate',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationMigrate,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$Migrate,
+       );
+}
+
+extension ClientExtension$Mutation$Migrate on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$Migrate>> mutate$Migrate(
+    Options$Mutation$Migrate options,
+  ) async => await this.mutate(options);
+
+  graphql.ObservableQuery<Mutation$Migrate> watchMutation$Migrate(
+    WatchOptions$Mutation$Migrate options,
+  ) => this.watchMutation(options);
+}
+
+class Mutation$BackupDatabase {
+  Mutation$BackupDatabase({this.backupDatabase, this.$__typename = 'Mutation'});
+
+  factory Mutation$BackupDatabase.fromJson(Map<String, dynamic> json) {
+    final l$backupDatabase = json['backupDatabase'];
+    final l$$__typename = json['__typename'];
+    return Mutation$BackupDatabase(
+      backupDatabase: (l$backupDatabase as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String? backupDatabase;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$backupDatabase = backupDatabase;
+    _resultData['backupDatabase'] = l$backupDatabase;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$backupDatabase = backupDatabase;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$backupDatabase, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$BackupDatabase || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$backupDatabase = backupDatabase;
+    final lOther$backupDatabase = other.backupDatabase;
+    if (l$backupDatabase != lOther$backupDatabase) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationBackupDatabase = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'BackupDatabase'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'backupDatabase'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: ObjectValueNode(
+                  fields: [
+                    ObjectFieldNode(
+                      name: NameNode(value: 'download'),
+                      value: BooleanValueNode(value: false),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$BackupDatabase _parserFn$Mutation$BackupDatabase(
+  Map<String, dynamic> data,
+) => Mutation$BackupDatabase.fromJson(data);
+typedef OnMutationCompleted$Mutation$BackupDatabase = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$BackupDatabase?,
+);
+
+class Options$Mutation$BackupDatabase
+    extends graphql.MutationOptions<Mutation$BackupDatabase> {
+  Options$Mutation$BackupDatabase({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$BackupDatabase? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$BackupDatabase? onCompleted,
+    graphql.OnMutationUpdate<Mutation$BackupDatabase>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         operationName: operationName ?? 'BackupDatabase',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$BackupDatabase(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationBackupDatabase,
+         parserFn: _parserFn$Mutation$BackupDatabase,
+       );
+
+  final OnMutationCompleted$Mutation$BackupDatabase? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$BackupDatabase
+    extends graphql.WatchQueryOptions<Mutation$BackupDatabase> {
+  WatchOptions$Mutation$BackupDatabase({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$BackupDatabase? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         operationName: operationName ?? 'BackupDatabase',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationBackupDatabase,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$BackupDatabase,
+       );
+}
+
+extension ClientExtension$Mutation$BackupDatabase on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$BackupDatabase>> mutate$BackupDatabase([
+    Options$Mutation$BackupDatabase? options,
+  ]) async => await this.mutate(options ?? Options$Mutation$BackupDatabase());
+
+  graphql.ObservableQuery<Mutation$BackupDatabase>
+  watchMutation$BackupDatabase([
+    WatchOptions$Mutation$BackupDatabase? options,
+  ]) => this.watchMutation(options ?? WatchOptions$Mutation$BackupDatabase());
+}
+
+class Mutation$OptimiseDatabase {
+  Mutation$OptimiseDatabase({
+    required this.optimiseDatabase,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$OptimiseDatabase.fromJson(Map<String, dynamic> json) {
+    final l$optimiseDatabase = json['optimiseDatabase'];
+    final l$$__typename = json['__typename'];
+    return Mutation$OptimiseDatabase(
+      optimiseDatabase: (l$optimiseDatabase as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String optimiseDatabase;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$optimiseDatabase = optimiseDatabase;
+    _resultData['optimiseDatabase'] = l$optimiseDatabase;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$optimiseDatabase = optimiseDatabase;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$optimiseDatabase, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$OptimiseDatabase ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$optimiseDatabase = optimiseDatabase;
+    final lOther$optimiseDatabase = other.optimiseDatabase;
+    if (l$optimiseDatabase != lOther$optimiseDatabase) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeMutationOptimiseDatabase = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'OptimiseDatabase'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'optimiseDatabase'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Mutation$OptimiseDatabase _parserFn$Mutation$OptimiseDatabase(
+  Map<String, dynamic> data,
+) => Mutation$OptimiseDatabase.fromJson(data);
+typedef OnMutationCompleted$Mutation$OptimiseDatabase = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$OptimiseDatabase?,
+);
+
+class Options$Mutation$OptimiseDatabase
+    extends graphql.MutationOptions<Mutation$OptimiseDatabase> {
+  Options$Mutation$OptimiseDatabase({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$OptimiseDatabase? typedOptimisticResult,
+    graphql.Context? context,
+    OnMutationCompleted$Mutation$OptimiseDatabase? onCompleted,
+    graphql.OnMutationUpdate<Mutation$OptimiseDatabase>? update,
+    graphql.OnError? onError,
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         operationName: operationName ?? 'OptimiseDatabase',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$OptimiseDatabase(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationOptimiseDatabase,
+         parserFn: _parserFn$Mutation$OptimiseDatabase,
+       );
+
+  final OnMutationCompleted$Mutation$OptimiseDatabase? onCompletedWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
+}
+
+class WatchOptions$Mutation$OptimiseDatabase
+    extends graphql.WatchQueryOptions<Mutation$OptimiseDatabase> {
+  WatchOptions$Mutation$OptimiseDatabase({
+    String? operationName,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Mutation$OptimiseDatabase? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         operationName: operationName ?? 'OptimiseDatabase',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationOptimiseDatabase,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$OptimiseDatabase,
+       );
+}
+
+extension ClientExtension$Mutation$OptimiseDatabase on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Mutation$OptimiseDatabase>>
+  mutate$OptimiseDatabase([Options$Mutation$OptimiseDatabase? options]) async =>
+      await this.mutate(options ?? Options$Mutation$OptimiseDatabase());
+
+  graphql.ObservableQuery<Mutation$OptimiseDatabase>
+  watchMutation$OptimiseDatabase([
+    WatchOptions$Mutation$OptimiseDatabase? options,
+  ]) => this.watchMutation(options ?? WatchOptions$Mutation$OptimiseDatabase());
 }
