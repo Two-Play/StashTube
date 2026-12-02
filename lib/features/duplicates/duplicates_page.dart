@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -39,10 +41,32 @@ class DuplicatesPage extends ConsumerStatefulWidget {
 }
 
 class _DuplicatesPageState extends ConsumerState<DuplicatesPage> {
+  /// How long the chips wait for further taps before searching.
+  static const searchDelay = Duration(milliseconds: 700);
+
   DuplicateAccuracy _accuracy = DuplicateAccuracy.exact;
   bool _sameLength = true;
 
-  DuplicateSearch get _search => (accuracy: _accuracy, sameLength: _sameLength);
+  /// The search shown; follows the chips [searchDelay] after their last
+  /// change, so tapping through them doesn't start a search per tap.
+  late DuplicateSearch _search = _chosen;
+  Timer? _searchTimer;
+
+  DuplicateSearch get _chosen => (accuracy: _accuracy, sameLength: _sameLength);
+
+  void _choose(VoidCallback change) {
+    setState(change);
+    _searchTimer?.cancel();
+    _searchTimer = Timer(searchDelay, () {
+      if (mounted) setState(() => _search = _chosen);
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchTimer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,18 +91,20 @@ class _DuplicatesPageState extends ConsumerState<DuplicatesPage> {
                       ChoiceChip(
                         label: Text(_accuracyLabel(l, accuracy)),
                         selected: accuracy == _accuracy,
-                        onSelected: withHaptic((_) => setState(() => _accuracy = accuracy)),
+                        onSelected: withHaptic((_) => _choose(() => _accuracy = accuracy)),
                       ),
                     FilterChip(
                       label: Text(l.duplicatesSameLength),
                       selected: _sameLength,
-                      onSelected: withHaptic((v) => setState(() => _sameLength = v)),
+                      onSelected: withHaptic((v) => _choose(() => _sameLength = v)),
                     ),
                   ],
                 ),
               ),
             ),
             switch (groups) {
+              // The chips changed; the search waits for further taps.
+              _ when _chosen != _search => const SliverFillRemaining(hasScrollBody: false, child: LoadingView()),
               AsyncValue(:final value?) when value.isEmpty => SliverFillRemaining(
                 hasScrollBody: false,
                 child: EmptyView(
