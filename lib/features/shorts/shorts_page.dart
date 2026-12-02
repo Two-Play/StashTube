@@ -107,8 +107,8 @@ class _ShortsPageState extends ConsumerState<ShortsPage> {
   NotifierProvider<ShortsFeedNotifier, ShortsFeedState> get _feed => shortsFeedFamily(_source);
 
   /// The tab this page lives in; it stays mounted (IndexedStack) while
-  /// another tab is shown. Found through the tab's navigator, because a tab
-  /// root is built at startup while another tab is selected.
+  /// another tab is shown. Found through the tab's navigator, because the
+  /// page can be a tab's root or pushed onto any tab.
   AppTab? _tabOf(BuildContext context) {
     final navigator = Navigator.maybeOf(context);
     for (final entry in ref.watch(tabNavigatorKeysProvider).entries) {

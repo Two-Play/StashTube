@@ -38,13 +38,15 @@ List<ShelfPick?> shelfPicks(List<List<Short>> lanes, {int? tiles}) {
 /// Portrait shorts as a horizontal row on the home page (4.23, HOME-1):
 /// about 2.5 tiles show on a phone, more on wide screens. Every tile takes
 /// from one of [count] queues ([ShortsSource.lane]): tapping it opens the
-/// shorts at that short, continuing with that queue. The heading opens the
-/// shorts tab (or the feed on top of the home page). Placeholders while
-/// loading; hidden when there are no shorts.
+/// shorts at that short, continuing with that queue. The queues are orders
+/// of one feed ([ShortsSource.shelf]), so the shelf costs the server the
+/// queries of one feed, not of four. The heading opens the shorts tab (or
+/// the feed on top of the home page). Placeholders while loading; hidden
+/// when there are no shorts.
 class ShortsShelf extends ConsumerWidget {
   const ShortsShelf({super.key});
 
-  /// The number of queues (lanes).
+  /// The number of queues (lanes), all from the one shelf feed.
   static const count = 4;
 
   /// The row's height; the tiles are 9:16.
