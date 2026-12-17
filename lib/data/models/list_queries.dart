@@ -10,19 +10,33 @@ enum SceneSort {
   newest('date'),
   random('random'),
   topRated('rating'),
+  longest('duration'),
+  shortest('duration', direction: 'ASC'),
   mostPlayed('play_count'),
   lastPlayed('last_played_at'),
-  title('title'),
+  title('title', direction: 'ASC'),
 
   /// Order within a group (playlist); only meaningful with a group filter.
-  groupOrder('group_scene_number');
+  groupOrder('group_scene_number', direction: 'ASC');
 
-  const SceneSort(this.field);
+  const SceneSort(this.field, {this.direction = 'DESC'});
 
   final String field;
+  final String direction;
 
   /// Sorts offered in general scene feeds.
-  static const feed = [recentlyAdded, newest, random, topRated, mostPlayed, lastPlayed, title];
+  static const feed = [recentlyAdded, newest, random, topRated, longest, shortest, mostPlayed, lastPlayed, title];
+
+  /// Sorts offered on performer, studio and tag pages.
+  static const channel = [newest, recentlyAdded, topRated, random, longest, shortest];
+
+  /// A saved sort may omit the direction or use one the feed doesn't offer.
+  static SceneSort? fromSavedFilter(String? field, String? direction) {
+    if (field == null) return null;
+    if (field.startsWith('random')) return random;
+    final matches = values.where((s) => s.field == field);
+    return matches.where((s) => s.direction == direction).firstOrNull ?? matches.firstOrNull;
+  }
 }
 
 enum PerformerSort {
@@ -147,9 +161,7 @@ class SceneQuery {
 
   String get sortField => sort == SceneSort.random ? 'random_$seed' : sort.field;
 
-  /// A-Z and group order read naturally ascending; every other sort shows
-  /// the "most" first.
-  String get direction => sort == SceneSort.title || sort == SceneSort.groupOrder ? 'ASC' : 'DESC';
+  String get direction => sort.direction;
 
   Map<String, dynamic>? toSceneFilter() {
     final criteria = <String, dynamic>{

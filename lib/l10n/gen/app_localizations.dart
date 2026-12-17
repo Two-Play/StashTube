@@ -608,6 +608,18 @@ abstract class AppLocalizations {
   /// **'Top rated'**
   String get sortTopRated;
 
+  /// No description provided for @sortLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest'**
+  String get sortLongest;
+
+  /// No description provided for @sortShortest.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest'**
+  String get sortShortest;
+
   /// No description provided for @sortMostPlayed.
   ///
   /// In en, this message translates to:
@@ -5491,6 +5503,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop all'**
   String get stopAllJobs;
+
+  /// No description provided for @whatsNew6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort videos by duration'**
+  String get whatsNew6Title;
+
+  /// No description provided for @whatsNew6.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Longest or Shortest in the sort bar above the videos.\nSave the order with a filter to use it again in StashTube or Stash.'**
+  String get whatsNew6;
 
   /// No description provided for @whatsNew5Title.
   ///

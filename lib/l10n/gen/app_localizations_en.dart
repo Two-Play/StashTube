@@ -420,6 +420,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sortTopRated => 'Top rated';
 
   @override
+  String get sortLongest => 'Longest';
+
+  @override
+  String get sortShortest => 'Shortest';
+
+  @override
   String get sortMostPlayed => 'Most played';
 
   @override
@@ -3358,6 +3364,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stopAllJobs => 'Stop all';
+
+  @override
+  String get whatsNew6Title => 'Sort videos by duration';
+
+  @override
+  String get whatsNew6 =>
+      'Choose Longest or Shortest in the sort bar above the videos.\nSave the order with a filter to use it again in StashTube or Stash.';
 
   @override
   String get whatsNew5Title => 'Manage your library';
