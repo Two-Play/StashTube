@@ -234,6 +234,33 @@ void main() {
     expect(result?.resolution, ResolutionFilter.fullHd);
   });
 
+  testWidgets('duration chips change the order and a saved filter restores shortest first', (tester) async {
+    repo.saved = [
+      const SavedFilter(id: '1', name: 'Quick picks', sceneFilter: {}, sort: 'duration', direction: 'ASC'),
+    ];
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: container(),
+      child: MaterialApp(
+        home: Scaffold(body: SceneFeedView(initialQuery: SceneQuery(), showSavedFilters: true)),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.drag(find.text('Newest'), const Offset(-350, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Shortest'));
+    await tester.pumpAndSettle();
+    expect(repo.sceneQueries.last.sort, SceneSort.shortest);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Longest'));
+    await tester.pumpAndSettle();
+    expect(repo.sceneQueries.last.sort, SceneSort.longest);
+
+    await tester.tap(find.text('Quick picks'));
+    await tester.pumpAndSettle();
+    expect(repo.sceneQueries.last.sort, SceneSort.shortest);
+  });
+
   testWidgets('feed applies a saved filter and turns it off again', (tester) async {
     repo.saved = [
       const SavedFilter(id: '1', name: 'Best of', sceneFilter: {'organized': true}, search: 'beach', sort: 'rating'),

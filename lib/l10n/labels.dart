@@ -13,6 +13,8 @@ extension SceneSortLabel on SceneSort {
         SceneSort.newest => l.sortNewest,
         SceneSort.random => l.sortShuffle,
         SceneSort.topRated => l.sortTopRated,
+        SceneSort.longest => l.sortLongest,
+        SceneSort.shortest => l.sortShortest,
         SceneSort.mostPlayed => l.sortMostPlayed,
         SceneSort.lastPlayed => l.sortRecentlyWatched,
         SceneSort.title => l.sortAlphabetical,

@@ -16,8 +16,6 @@ class TagPage extends ConsumerWidget {
 
   final String tagId;
 
-  static const _sorts = [SceneSort.newest, SceneSort.recentlyAdded, SceneSort.topRated, SceneSort.random];
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tag = ref.watch(tagProvider(tagId));
@@ -34,7 +32,7 @@ class TagPage extends ConsumerWidget {
       ],
       body: SceneFeedView(
         initialQuery: SceneQuery(sort: SceneSort.newest, tagId: tagId),
-        sorts: _sorts,
+        sorts: SceneSort.channel,
         filterable: true,
         headerSlivers: [
           SliverToBoxAdapter(

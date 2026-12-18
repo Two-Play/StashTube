@@ -36,8 +36,6 @@ class StudioPage extends ConsumerStatefulWidget {
 }
 
 class _StudioPageState extends ConsumerState<StudioPage> {
-  static const _sorts = [SceneSort.newest, SceneSort.recentlyAdded, SceneSort.topRated, SceneSort.random];
-
   /// Null until the user toggles it: then defaults to on for studios with
   /// sub-studios (a network's own scene list is often nearly empty).
   bool? _includeSubStudios;
@@ -118,7 +116,7 @@ class _StudioPageState extends ConsumerState<StudioPage> {
         builder: (context, tab, headerSlivers) => switch (tab) {
           ChannelTab.videos => SceneFeedView(
               initialQuery: SceneQuery(sort: SceneSort.newest, studioId: _id, includeSubStudios: includeSubStudios),
-              sorts: _sorts,
+              sorts: SceneSort.channel,
               headerSlivers: headerSlivers,
               onRefresh: _refreshHeader,
             ),

@@ -143,14 +143,10 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
       });
       return;
     }
-    final sortField = saved.sort ?? '';
-    final sort = sortField.startsWith('random')
-        ? SceneSort.random
-        : SceneSort.values.where((s) => s.field == sortField).firstOrNull;
     setState(() {
       _savedFilterId = saved.id;
       _query = _query.copyWith(
-        sort: sort,
+        sort: SceneSort.fromSavedFilter(saved.sort, saved.direction),
         filter: _query.filter.copyWith(savedFilter: saved.sceneFilter),
         search: saved.search,
         clearSearch: saved.search == null,
