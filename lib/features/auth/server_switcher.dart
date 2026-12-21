@@ -14,7 +14,7 @@ Future<void> showServerSwitcher(BuildContext context) => showModalBottomSheet<vo
       builder: (_) => const ServerSwitcher(),
     );
 
-/// URL, API key and name of a saved server (2.7), above the shell.
+/// URL, API key and name of a saved server (2.9), above the shell.
 Future<void> openServerEditor(BuildContext context, ServerProfile server) => Navigator.of(context, rootNavigator: true)
     .push(MaterialPageRoute<void>(builder: (_) => LoginPage(edit: server)));
 
