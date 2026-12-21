@@ -30,8 +30,6 @@ class PerformerPage extends ConsumerWidget {
 
   final String performerId;
 
-  static const _sorts = [SceneSort.newest, SceneSort.recentlyAdded, SceneSort.topRated, SceneSort.random];
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final performer = ref.watch(performerProvider(performerId));
@@ -70,7 +68,7 @@ class PerformerPage extends ConsumerWidget {
         builder: (context, tab, headerSlivers) => switch (tab) {
           ChannelTab.videos => SceneFeedView(
               initialQuery: SceneQuery(sort: SceneSort.newest, performerId: performerId),
-              sorts: _sorts,
+              sorts: SceneSort.channel,
               headerSlivers: headerSlivers,
               onRefresh: () => _refreshHeader(ref),
             ),

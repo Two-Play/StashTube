@@ -422,6 +422,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sortTopRated => 'Top bewertet';
 
   @override
+  String get sortLongest => 'Längste';
+
+  @override
+  String get sortShortest => 'Kürzeste';
+
+  @override
   String get sortMostPlayed => 'Meistgespielt';
 
   @override
@@ -3369,6 +3375,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stopAllJobs => 'Alle stoppen';
+
+  @override
+  String get whatsNew6Title => 'Videos nach Dauer sortieren';
+
+  @override
+  String get whatsNew6 =>
+      'Wähle in der Leiste über den Videos „Längste“ oder „Kürzeste“.\nSpeichere die Reihenfolge mit einem Filter, um sie in StashTube oder Stash wiederzuverwenden.';
 
   @override
   String get whatsNew5Title => 'Die Bibliothek verwalten';

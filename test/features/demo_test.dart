@@ -60,6 +60,18 @@ void main() {
     }
   });
 
+  test('duration sorting orders the whole list before paging', () async {
+    final all = await repo.findScenes(SceneQuery());
+    final durations = all.items.map((s) => s.duration).toList()..sort();
+    for (final sort in [SceneSort.shortest, SceneSort.longest]) {
+      final query = SceneQuery(sort: sort);
+      final first = await repo.findScenes(query, perPage: 5);
+      final second = await repo.findScenes(query, perPage: 5, page: 2);
+      final expected = sort == SceneSort.shortest ? durations : durations.reversed;
+      expect([...first.items, ...second.items].map((s) => s.duration), expected.take(10), reason: '$sort');
+    }
+  });
+
   test('lists, sorts and pages load', () async {
     expect(await repo.serverVersion(), 'demo');
 
