@@ -42,7 +42,7 @@ class DuplicatesPage extends ConsumerStatefulWidget {
 
 class _DuplicatesPageState extends ConsumerState<DuplicatesPage> {
   /// How long the chips wait for further taps before searching.
-  static const searchDelay = Duration(milliseconds: 700);
+  static const searchDelay = Duration(milliseconds: 350);
 
   DuplicateAccuracy _accuracy = DuplicateAccuracy.exact;
   bool _sameLength = true;
