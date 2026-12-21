@@ -90,7 +90,7 @@ class _StudioPageState extends ConsumerState<StudioPage> {
                 subtitle: [
                   context.l10n.scenesCount(s.sceneCount),
                   if (s.children.isNotEmpty) context.l10n.subStudiosCount(s.children.length),
-                ].join(' • '),
+                ].join(' \u2022 '),
                 // Each only on servers that have it.
                 action: Wrap(
                   spacing: AppSpacing.s,

@@ -82,7 +82,7 @@ class StudioListTile extends ConsumerWidget {
         subtitle: Text([
           context.l10n.scenesCount(studio.sceneCount),
           if (studio.parent != null) context.l10n.partOf(studio.parent!.name),
-        ].join(' • ')),
+        ].join(' \u2022 ')),
         onTap: () => openStudio(ref, studio.id),
       );
 }

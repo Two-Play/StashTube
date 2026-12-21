@@ -265,9 +265,9 @@ void main() {
   testWidgets('a gallery shows its chapters, renames and deletes them, resets the cover', (tester) async {
     await pump(tester, const GalleryPage(galleryId: 'g1'));
     expect(find.text('Chapters'), findsOneWidget);
-    expect(find.text('Start · 1'), findsOneWidget);
+    expect(find.text('Start \u00B7 1'), findsOneWidget);
 
-    await tester.longPress(find.text('Start · 1'));
+    await tester.longPress(find.text('Start \u00B7 1'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Rename chapter'));
     await tester.pumpAndSettle();
@@ -275,9 +275,9 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await _settle(tester);
     expect(repo.calls.last, 'renameChapter c1 Beach');
-    expect(find.text('Beach · 1'), findsOneWidget);
+    expect(find.text('Beach \u00B7 1'), findsOneWidget);
 
-    await tester.longPress(find.text('Beach · 1'));
+    await tester.longPress(find.text('Beach \u00B7 1'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete chapter'));
     await _settle(tester);

@@ -991,7 +991,7 @@ class _ShortViewState extends ConsumerState<_ShortView> {
                       markerTimeLabel(l, marker!.seconds, end, withLength: true)
                     else if (short.duration > 0)
                       formatDuration(short.duration),
-                  ].join(' • '),
+                  ].join(' \u2022 '),
                   style: const TextStyle(color: Colors.white70, fontSize: AppTextSize.overlayLabel, shadows: _shadow),
                 ),
               ],

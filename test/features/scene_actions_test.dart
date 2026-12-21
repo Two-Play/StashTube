@@ -138,7 +138,7 @@ void main() {
 
   testWidgets('the action bar has rating, O, watch later, marker and "More" (WATCH-2)', (tester) async {
     await pumpActions(tester);
-    for (final label in ['3', 'O · 3', 'Later', 'Marker']) {
+    for (final label in ['3', 'O \u00B7 3', 'Later', 'Marker']) {
       final button = find.ancestor(of: find.text(label), matching: find.byWidgetPredicate((w) => w is ButtonStyleButton));
       expect(button, findsOneWidget, reason: '$label is a button');
       expect(tester.getSize(button).height, greaterThanOrEqualTo(48), reason: '$label keeps a 48 dp target');
@@ -289,10 +289,10 @@ void main() {
     expect(inSheet(find.text('O-counter')), findsOneWidget);
   }
 
-  testWidgets('the O button opens a counter with − and +; each saves right away', (tester) async {
+  testWidgets('the O button opens a counter with \u2212 and +; each saves right away', (tester) async {
     await pumpActions(tester);
     expect(find.bySemanticsLabel('O-counter: 3'), findsOneWidget, reason: 'the button says the count');
-    await openO(tester, 'O · 3');
+    await openO(tester, 'O \u00B7 3');
     expect(repo.oCount, 3, reason: 'opening it changes nothing');
     expect(inSheet(find.text('3')), findsOneWidget);
 
@@ -307,7 +307,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.oCount, 4);
     expect(inSheet(find.text('4')), findsOneWidget);
-    expect(find.text('O · 4'), findsOneWidget, reason: 'the pill follows');
+    expect(find.text('O \u00B7 4'), findsOneWidget, reason: 'the pill follows');
     expect(find.text('Undo'), findsNothing, reason: 'no undo snack bar anymore');
 
     await tester.tap(remove);
@@ -322,13 +322,13 @@ void main() {
     expect(repo.oCount, 0);
     expect(inSheet(find.text('0')), findsOneWidget);
     final minus = find.ancestor(of: find.byIcon(Icons.remove), matching: find.byType(IconButton));
-    expect(tester.widget<IconButton>(minus).onPressed, isNull, reason: '− is disabled at 0');
+    expect(tester.widget<IconButton>(minus).onPressed, isNull, reason: '\u2212 is disabled at 0');
   });
 
   testWidgets('the O-counter is one adjustable element for screen readers', (tester) async {
     final semantics = tester.ensureSemantics();
     await pumpActions(tester);
-    await openO(tester, 'O · 3');
+    await openO(tester, 'O \u00B7 3');
     final counter = find.bySemanticsLabel('O-counter').last;
     expect(
       tester.getSemantics(counter),
@@ -355,13 +355,13 @@ void main() {
 
   testWidgets('a failed O save is reverted and shown as a snack bar', (tester) async {
     await pumpActions(tester);
-    await openO(tester, 'O · 3');
+    await openO(tester, 'O \u00B7 3');
     repo.fail = true;
     await tester.tap(find.byTooltip('Add O'));
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsNothing, reason: 'closed, so the snack bar shows');
     expect(find.textContaining("Couldn't save"), findsOneWidget);
-    expect(find.text('O · 3'), findsOneWidget, reason: 'reverted');
+    expect(find.text('O \u00B7 3'), findsOneWidget, reason: 'reverted');
   });
 
   testWidgets('adding a marker requires a tag and uses the player position', (tester) async {

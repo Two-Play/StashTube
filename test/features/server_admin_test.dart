@@ -131,7 +131,7 @@ void main() {
     await tester.pump();
     expect(repo.migrations, 1);
     // The dialog waits for the server to be ready again.
-    expect(find.text('Migrating the database…'), findsOneWidget);
+    expect(find.text('Migrating the database\u2026'), findsOneWidget);
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
     expect(find.text('Database migrated'), findsOneWidget);
