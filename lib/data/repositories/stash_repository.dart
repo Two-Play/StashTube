@@ -63,7 +63,8 @@ enum StashErrorKind {
 }
 
 class StashApiException implements Exception {
-  const StashApiException(this.message, {this.isNetworkError = false, this.kind = StashErrorKind.server, this.detail});
+  const StashApiException(this.message,
+      {this.isNetworkError = false, this.kind = StashErrorKind.server, this.detail, this.serverBusy = false});
 
   final String message;
   final StashErrorKind kind;
@@ -74,6 +75,11 @@ class StashApiException implements Exception {
   /// True when the server could not be reached (wrong URL, offline, ...),
   /// as opposed to the server rejecting the query.
   final bool isNetworkError;
+
+  /// The server (or a proxy in front of it) answered with HTTP 5xx: it is
+  /// there but failing or overloaded, so retrying right away only adds load
+  /// ([stashRetry] doesn't).
+  final bool serverBusy;
 
   @override
   String toString() => message;
@@ -126,11 +132,12 @@ bool _isLoopbackOrVpn(String host) {
 
 /// Retry policy for failed providers (Riverpod 3 retries by default, up to
 /// 10 times). Only retry when the server was unreachable, a few times with
-/// backoff; errors the server reports (bad query, wrong API key) are shown
-/// right away instead of hammering the server.
+/// backoff; errors the server reports (bad query, wrong API key) and HTTP 5xx
+/// answers (a failing or overloaded server, [StashApiException.serverBusy])
+/// are shown right away instead of hammering the server.
 Duration? stashRetry(int retryCount, Object error) {
   if (retryCount >= 3) return null;
-  if (error is! StashApiException || !error.isNetworkError) return null;
+  if (error is! StashApiException || !error.isNetworkError || error.serverBusy) return null;
   return Duration(milliseconds: 500 * (1 << retryCount));
 }
 
@@ -1384,6 +1391,7 @@ class StashRepository implements PlaybackActivityApi {
         throw StashApiException(
           'The server answered with HTTP $status.',
           isNetworkError: status >= 500,
+          serverBusy: status >= 500,
           kind: StashErrorKind.unreachable,
           detail: 'HTTP $status',
         );

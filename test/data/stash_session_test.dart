@@ -14,11 +14,13 @@ const _login = ServerConfig(baseUrl: 'http://s', username: 'me', password: 'pw')
 /// A Stash server that accepts "me"/"pw" and numbers its sessions.
 class _FakeStash {
   var logins = 0;
+  var attempts = 0;
   final graphqlCookies = <String?>[];
   String? validSession;
 
   late final client = MockClient((request) async {
     if (request.url.path == '/login') {
+      attempts++;
       if (request.bodyFields['username'] != 'me' || request.bodyFields['password'] != 'pw') {
         return http.Response('<html>login</html>', 200);
       }
@@ -148,6 +150,27 @@ void main() {
     test('parallel requests share one login', () async {
       await Future.wait([for (var i = 0; i < 3; i++) client().get(Uri.parse('http://s/graphql'))]);
       expect(stash.logins, 1);
+    });
+
+    test('a rejected password is not tried again for a minute', () async {
+      const wrong = ServerConfig(baseUrl: 'http://s', username: 'me', password: 'nope');
+      final c = ProviderContainer(overrides: [serverConfigProvider.overrideWithValue(wrong)]);
+      addTearDown(c.dispose);
+      c.read(stashSessionProvider.notifier)
+        ..createClient = (() => stash.client)
+        ..now = (() => now);
+      Future<void> request() => c.read(stashSessionProvider.notifier).ensure();
+      final rejected = throwsA(
+        isA<StashApiException>().having((e) => e.kind, 'kind', StashErrorKind.invalidCredentials),
+      );
+
+      await expectLater(request(), rejected);
+      await expectLater(request(), rejected);
+      expect(stash.attempts, 1, reason: 'answered from memory');
+
+      now = now.add(StashSessionNotifier.rejectedFor);
+      await expectLater(request(), rejected);
+      expect(stash.attempts, 2);
     });
   });
 }

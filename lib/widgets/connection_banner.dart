@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,7 +19,10 @@ import '../l10n/l10n.dart';
 /// (STATE-1, [connectionStatusProvider]), instead of only an error page per
 /// list. The banner takes the status bar's space, so [child] loses its top
 /// padding meanwhile. It goes away by itself once any call succeeds; then
-/// the lists reload, so the ones that failed meanwhile recover.
+/// the lists reload, so the ones that failed meanwhile recover, at most once
+/// per [reloadInterval]: a server that keeps flapping (overloaded, answering
+/// some calls and timing out on others) would otherwise get every list again
+/// at each answer, which only adds to its load.
 ///
 /// While the server is reachable it shows [MediaOriginBanner] instead when
 /// the server's media URLs point to another origin than the app connects to.
@@ -27,6 +32,9 @@ class ConnectionBannerScope extends ConsumerStatefulWidget {
   final Widget child;
 
   static const _duration = Duration(milliseconds: 250);
+
+  /// The shortest time between two automatic reloads of the lists.
+  static const reloadInterval = Duration(seconds: 30);
 
   @override
   ConsumerState<ConnectionBannerScope> createState() => _ConnectionBannerScopeState();
@@ -54,8 +62,30 @@ class _ConnectionBannerScopeState extends ConsumerState<ConnectionBannerScope> w
 
   @override
   void dispose() {
+    _reloadTimer?.cancel();
     _controller.dispose();
     super.dispose();
+  }
+
+  DateTime? _lastReload;
+  Timer? _reloadTimer;
+
+  /// Reloads the lists now, or once [ConnectionBannerScope.reloadInterval]
+  /// has passed since the last reload (if the server is still reachable).
+  void _reloadSoon() {
+    if (_reloadTimer != null) return;
+    final last = _lastReload;
+    final wait = last == null ? Duration.zero : ConnectionBannerScope.reloadInterval - DateTime.now().difference(last);
+    if (wait <= Duration.zero) return _reload();
+    _reloadTimer = Timer(wait, () {
+      _reloadTimer = null;
+      if (mounted && ref.read(connectionStatusProvider) != ServerReachability.unreachable) _reload();
+    });
+  }
+
+  void _reload() {
+    _lastReload = DateTime.now();
+    reloadLists(ref);
   }
 
   void _onStatus(ServerReachability? previous, ServerReachability next) {
@@ -67,7 +97,7 @@ class _ConnectionBannerScopeState extends ConsumerState<ConnectionBannerScope> w
     } else {
       reduceMotion ? _controller.value = 0 : _controller.reverse();
     }
-    if (previous == ServerReachability.unreachable && next == ServerReachability.reachable) reloadLists(ref);
+    if (previous == ServerReachability.unreachable && next == ServerReachability.reachable) _reloadSoon();
   }
 
   @override

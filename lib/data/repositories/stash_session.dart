@@ -75,6 +75,15 @@ class StashSessionNotifier extends Notifier<StashSessionCookie?> {
 
   Future<StashSessionCookie?>? _pending;
 
+  /// How long a rejected username or password is answered from memory
+  /// instead of asking the server again: every request would otherwise send
+  /// a login first, which costs the server a password hash each and can
+  /// trip a ban for failed logins.
+  static const rejectedFor = Duration(minutes: 1);
+
+  /// The last rejected login, for [rejectedFor].
+  ({ServerConfig config, DateTime at, StashApiException error})? _rejected;
+
   /// Injectable for tests.
   @visibleForTesting
   http.Client Function() createClient = http.Client.new;
@@ -85,6 +94,7 @@ class StashSessionNotifier extends Notifier<StashSessionCookie?> {
   StashSessionCookie? build() {
     ref.watch(serverConfigProvider);
     _pending = null;
+    _rejected = null;
     return null;
   }
 
@@ -106,9 +116,20 @@ class StashSessionNotifier extends Notifier<StashSessionCookie?> {
   Future<StashSessionCookie?> _login() async {
     final config = ref.read(serverConfigProvider);
     if (config == null || !config.usesSession) return null;
+    final rejected = _rejected;
+    if (rejected != null && rejected.config == config && now().difference(rejected.at) < rejectedFor) {
+      throw rejected.error;
+    }
     final client = createClient();
     try {
-      final cookie = await stashLogin(client, config, now: now);
+      final StashSessionCookie cookie;
+      try {
+        cookie = await stashLogin(client, config, now: now);
+      } on StashApiException catch (e) {
+        if (e.kind == StashErrorKind.invalidCredentials) _rejected = (config: config, at: now(), error: e);
+        rethrow;
+      }
+      _rejected = null;
       // Another server or changed credentials meanwhile.
       if (!ref.mounted || ref.read(serverConfigProvider) != config) return null;
       state = cookie;
