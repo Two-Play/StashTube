@@ -97,6 +97,9 @@
     }
   },
   "libraryTitle": "Library",
+  "librarySectionMenu": "Choose what the library shows",
+  "libraryMenuTipTitle": "More in your library",
+  "libraryMenuTipBody": "Tap the title to switch between scenes, images, galleries, markers, performers, studios, tags, groups and your own lists.",
   "libraryScenes": "Scenes",
   "libraryHistory": "History",
   "libraryWatchLater": "Watch later",
@@ -1776,6 +1779,8 @@
   "logError": "Error",
   "refresh": "Refresh",
   "stopAllJobs": "Stop all",
+  "whatsNew7Title": "Everything in the library",
+  "whatsNew7": "Tap the library’s title to switch between scenes, images, performers, tags, your history and more.\nThe library opens on the view you picked last.",
   "whatsNew6Title": "Sort videos by duration",
   "whatsNew6": "Choose Longest or Shortest in the sort bar above the videos.\nSave the order with a filter to use it again in StashTube or Stash.",
   "whatsNew5Title": "Manage your library",

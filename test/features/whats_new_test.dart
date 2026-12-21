@@ -61,7 +61,9 @@ void main() {
   testWidgets('after an update: shown once', (tester) async {
     final c = await pump(tester);
     expect(find.text(l.whatsNewTitle), findsOneWidget);
-    expect(find.text(l.whatsNew6Title), findsOneWidget, reason: 'the newest first');
+    expect(find.text(l.whatsNew7Title), findsOneWidget, reason: 'the newest first');
+    await tester.ensureVisible(find.text(l.whatsNew6Title));
+    await tester.pumpAndSettle();
     expect(find.byIcon(Icons.timer_outlined), findsOneWidget);
     expect(find.byIcon(Icons.auto_awesome), findsNothing);
     await tester.ensureVisible(find.text(l.whatsNew5Title));

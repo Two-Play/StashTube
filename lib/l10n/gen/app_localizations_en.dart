@@ -163,6 +163,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryTitle => 'Library';
 
   @override
+  String get librarySectionMenu => 'Choose what the library shows';
+
+  @override
+  String get libraryMenuTipTitle => 'More in your library';
+
+  @override
+  String get libraryMenuTipBody =>
+      'Tap the title to switch between scenes, images, galleries, markers, performers, studios, tags, groups and your own lists.';
+
+  @override
   String get libraryScenes => 'Scenes';
 
   @override
@@ -3364,6 +3374,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stopAllJobs => 'Stop all';
+
+  @override
+  String get whatsNew7Title => 'Everything in the library';
+
+  @override
+  String get whatsNew7 =>
+      'Tap the library’s title to switch between scenes, images, performers, tags, your history and more.\nThe library opens on the view you picked last.';
 
   @override
   String get whatsNew6Title => 'Sort videos by duration';

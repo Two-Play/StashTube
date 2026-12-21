@@ -8,6 +8,7 @@ import '../../widgets/paged_sliver.dart';
 import '../../widgets/stash_image.dart';
 import '../search/search_page.dart';
 import '../edit/create_dialog.dart';
+import '../library/library_title.dart';
 import '../shell/navigation.dart';
 import '../../l10n/l10n.dart';
 import '../auth/server_avatar.dart';
@@ -24,7 +25,7 @@ class StudiosPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.studiosTitle),
+        title: LibraryTitleScope.titleOr(context, Text(context.l10n.studiosTitle)),
         actions: [
           IconButton(icon: const Icon(Icons.search), onPressed: () => openSearch(ref, scope: SearchScope.studios)),
           const ServerAvatarButton(),
