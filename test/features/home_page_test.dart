@@ -13,6 +13,7 @@ import 'package:stash_app_mobile/features/auth/server_avatar.dart';
 import 'package:stash_app_mobile/features/home/home_page.dart';
 import 'package:stash_app_mobile/features/server_tasks/server_tasks_page.dart';
 import 'package:stash_app_mobile/features/shorts/short.dart';
+import 'package:stash_app_mobile/features/shorts/short_tile.dart';
 import 'package:stash_app_mobile/features/shorts/shorts_feed.dart';
 import 'package:stash_app_mobile/features/shorts/shorts_shelf.dart';
 
@@ -24,6 +25,9 @@ class _Repo implements StashRepository {
 
   final int videos;
 
+  /// The shorts' queries (portrait videos) asked so far.
+  int shortsQueries = 0;
+
   @override
   Future<List<ServerJob>> jobQueue() async => const [];
 
@@ -33,6 +37,7 @@ class _Repo implements StashRepository {
   @override
   Future<PageResult<Scene>> findScenes(SceneQuery query, {int page = 1, int perPage = 24}) async {
     final shorts = query.filter.portraitOnly;
+    if (shorts) shortsQueries++;
     final count = shorts ? 6 : videos;
     return PageResult(
       items: page > 1
@@ -117,10 +122,12 @@ void main() {
     expect(tester.getSize(row).height, ShortsShelf.height, reason: 'a row, not a 2×2 grid');
     final tile = tester.getSize(find.ancestor(of: find.text('Short 0'), matching: find.byType(ClipRRect)).first);
     expect(tile.width / tile.height, closeTo(9 / 16, 0.01));
+    final tiles = find.descendant(of: row, matching: find.byType(ShortTile));
+    final shown = [for (final e in tiles.evaluate()) (e.widget as ShortTile).short.key];
     await tester.drag(row, const Offset(-600, 0));
     await tester.pumpAndSettle();
-    expect(find.text('Short 3'), findsOneWidget);
-    expect(find.text('Short 4'), findsNothing);
+    shown.addAll([for (final e in tiles.evaluate()) (e.widget as ShortTile).short.key]);
+    expect(shown.toSet(), hasLength(4), reason: 'four tiles, no short twice');
   });
 
   testWidgets('wide layouts fill the row with more shorts', (tester) async {
@@ -178,11 +185,21 @@ void main() {
     expect(find.text('Settings'), findsWidgets);
   });
 
-  testWidgets('every tile of the shelf has a queue of its own', (tester) async {
-    await pumpHome(tester);
-    for (var lane = 0; lane < ShortsShelf.count; lane++) {
-      expect(container.exists(shortsFeedFamily(ShortsSource.lane(lane))), isTrue);
+  testWidgets('every tile of the shelf has a queue of its own, all from one feed', (tester) async {
+    final repo = _Repo();
+    await pumpHome(tester, repo: repo);
+    final lanes = [
+      for (var lane = 0; lane < ShortsShelf.count; lane++) container.read(shortsFeedFamily(ShortsSource.lane(lane))),
+    ];
+    final shelf = container.read(shortsFeedFamily(const ShortsSource.shelf()));
+    expect(shelf.items, hasLength(6));
+    for (final lane in lanes) {
+      expect({for (final s in lane.items) s.key}, {for (final s in shelf.items) s.key}, reason: 'the shelf reordered');
     }
+    expect([for (final s in lanes[0].items) s.key], [for (final s in shelf.items) s.key]);
+    expect(lanes.skip(1).any((l) => l.items.first.key != shelf.items.first.key), isTrue,
+        reason: 'the lanes continue differently');
+    expect(repo.shortsQueries, 1, reason: 'the queries of one feed, not one per lane');
     expect(container.exists(shortsFeedProvider), isFalse, reason: 'the tab feed loads only when opened');
   });
 

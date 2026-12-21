@@ -172,9 +172,12 @@ void main() {
 
   group('AppShell on a tablet', () {
     late ProviderContainer container;
+    // The tabs whose root page was built.
+    late Set<AppTab> built;
 
     Future<void> pumpShell(WidgetTester tester, Size size, {bool playing = false}) async {
       setSize(tester, size);
+      built = {};
       final prefs = (await tester.runAsync(() async {
         SharedPreferences.setMockInitialValues({});
         return SharedPreferences.getInstance();
@@ -193,11 +196,14 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: AppShell(
             panelBuilder: (_) => const ColoredBox(key: Key('panel'), color: Colors.red),
-            pageBuilder: (tab) => Scaffold(
-              body: ListView(
-                children: [for (var i = 0; i < 100; i++) SizedBox(height: 50, child: Text('${tab.name} $i'))],
-              ),
-            ),
+            pageBuilder: (tab) {
+              built.add(tab);
+              return Scaffold(
+                body: ListView(
+                  children: [for (var i = 0; i < 100; i++) SizedBox(height: 50, child: Text('${tab.name} $i'))],
+                ),
+              );
+            },
           ),
         ),
       ));
@@ -214,6 +220,19 @@ void main() {
       expect(container.read(currentTabProvider), AppTab.search);
       expect(find.text('search 0'), findsOneWidget);
       expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 2);
+    });
+
+    testWidgets('builds a tab only once it is selected, then keeps it', (tester) async {
+      await pumpShell(tester, const Size(1024, 768));
+      expect(built, {AppTab.home}, reason: 'the other tabs would load their lists at launch');
+      expect(find.text('search 0', skipOffstage: false), findsNothing);
+
+      await tester.tap(find.descendant(of: find.byType(NavigationRail), matching: find.text('Search')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.descendant(of: find.byType(NavigationRail), matching: find.text('Home')));
+      await tester.pumpAndSettle();
+      expect(built, {AppTab.home, AppTab.search});
+      expect(find.text('search 0', skipOffstage: false), findsOneWidget, reason: 'kept while hidden');
     });
 
     testWidgets('re-selecting the tab in the rail scrolls to the top', (tester) async {
@@ -261,6 +280,11 @@ void main() {
 
     testWidgets('only the shown tab animates, and not behind the open player', (tester) async {
       await pumpShell(tester, const Size(390, 844), playing: true);
+      // The search tab is built once it was shown.
+      container.read(currentTabProvider.notifier).select(AppTab.search);
+      await tester.pumpAndSettle();
+      container.read(currentTabProvider.notifier).select(AppTab.home);
+      await tester.pumpAndSettle();
       bool ticking(String text) => TickerMode.valuesOf(tester.element(find.text(text, skipOffstage: false))).enabled;
       expect(ticking('home 0'), isTrue);
       expect(ticking('search 0'), isFalse, reason: 'a hidden tab');
