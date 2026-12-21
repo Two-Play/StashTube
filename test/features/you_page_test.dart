@@ -12,6 +12,7 @@ import 'package:stash_app_mobile/data/models/page_result.dart';
 import 'package:stash_app_mobile/data/models/performer.dart';
 import 'package:stash_app_mobile/data/models/saved_filter.dart';
 import 'package:stash_app_mobile/data/models/scene.dart';
+import 'package:stash_app_mobile/data/models/studio.dart';
 import 'package:stash_app_mobile/data/models/tag.dart';
 import 'package:stash_app_mobile/data/repositories/stash_repository.dart';
 import 'package:stash_app_mobile/features/library/images_tab.dart';
@@ -19,6 +20,7 @@ import 'package:stash_app_mobile/features/library/library_menu_tip.dart';
 import 'package:stash_app_mobile/features/library/library_page.dart';
 import 'package:stash_app_mobile/features/performers/performers_page.dart';
 import 'package:stash_app_mobile/features/shell/navigation.dart';
+import 'package:stash_app_mobile/features/studios/studios_page.dart';
 import 'package:stash_app_mobile/features/you/you_page.dart';
 import 'package:stash_app_mobile/widgets/scene_shelf.dart';
 
@@ -55,6 +57,10 @@ class _Repo implements StashRepository {
   @override
   Future<PageResult<Performer>> findPerformers(PerformerQuery query, {int page = 1, int perPage = 24}) async =>
       const PageResult(items: [Performer(id: 'p1', name: 'Celia')], totalCount: 1);
+
+  @override
+  Future<PageResult<Studio>> findStudios(StudioQuery query, {int page = 1, int perPage = 24}) async =>
+      const PageResult(items: [], totalCount: 0);
 
   @override
   Future<PageResult<ImageItem>> findImages(ImageQuery query, {int page = 1, int perPage = 24}) async =>
@@ -109,6 +115,13 @@ void main() {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+  }
+
+  for (final (name, page) in const [('performers', PerformersPage()), ('studios', StudiosPage())]) {
+    testWidgets('the search button of the $name page is labelled', (tester) async {
+      await pumpYou(tester, root: page);
+      expect(find.byTooltip('Search'), findsOneWidget);
+    });
   }
 
   testWidgets('shows the shelves, the views and the settings', (tester) async {
