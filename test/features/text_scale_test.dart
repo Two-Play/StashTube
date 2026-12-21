@@ -307,9 +307,12 @@ void main() {
 
       testScaled('library', (tester) async {
         await pumpPage(tester, const LibraryPage(), at: at);
-        expect(find.byType(TabBar), findsOneWidget);
+        expect(find.byType(LibrarySectionMenu), findsOneWidget);
         expect(find.textContaining('A scene title'), findsWidgets);
         expectNoOverflow(at, 'library');
+        await tester.tap(find.byType(LibrarySectionMenu));
+        await settle(tester);
+        expectNoOverflow(at, 'library section menu');
       });
 
       testScaled('you', (tester) async {

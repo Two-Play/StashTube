@@ -163,6 +163,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryTitle => 'Bibliothek';
 
   @override
+  String get librarySectionMenu => 'Wählen, was die Bibliothek zeigt';
+
+  @override
+  String get libraryMenuTipTitle => 'Mehr in deiner Bibliothek';
+
+  @override
+  String get libraryMenuTipBody =>
+      'Tippe auf den Titel, um zwischen Szenen, Bildern, Galerien, Markern, Performern, Studios, Tags, Gruppen und deinen eigenen Listen zu wechseln.';
+
+  @override
   String get libraryScenes => 'Szenen';
 
   @override
@@ -3375,6 +3385,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stopAllJobs => 'Alle stoppen';
+
+  @override
+  String get whatsNew7Title => 'Alles in der Bibliothek';
+
+  @override
+  String get whatsNew7 =>
+      'Tippe auf den Titel der Bibliothek, um zwischen Szenen, Bildern, Performern, Tags, deinem Verlauf und mehr zu wechseln.\nDie Bibliothek öffnet sich mit der zuletzt gewählten Ansicht.';
 
   @override
   String get whatsNew6Title => 'Videos nach Dauer sortieren';

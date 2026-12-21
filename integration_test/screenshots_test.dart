@@ -44,6 +44,8 @@ void main() {
     await prefs.setString('locale', 'en');
     // The player's one-time gesture tips would cover its controls.
     await prefs.setBool('gesture_tips_seen', true);
+    // Likewise the library's tip on its title menu.
+    await prefs.setBool('library_menu_tip_seen', true);
     await app.main();
     await run(tester, 3);
 

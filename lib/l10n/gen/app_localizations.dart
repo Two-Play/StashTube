@@ -188,6 +188,24 @@ abstract class AppLocalizations {
   /// **'Library'**
   String get libraryTitle;
 
+  /// No description provided for @librarySectionMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the library shows'**
+  String get librarySectionMenu;
+
+  /// No description provided for @libraryMenuTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More in your library'**
+  String get libraryMenuTipTitle;
+
+  /// No description provided for @libraryMenuTipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the title to switch between scenes, images, galleries, markers, performers, studios, tags, groups and your own lists.'**
+  String get libraryMenuTipBody;
+
   /// No description provided for @libraryScenes.
   ///
   /// In en, this message translates to:
@@ -5503,6 +5521,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop all'**
   String get stopAllJobs;
+
+  /// No description provided for @whatsNew7Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in the library'**
+  String get whatsNew7Title;
+
+  /// No description provided for @whatsNew7.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the library’s title to switch between scenes, images, performers, tags, your history and more.\nThe library opens on the view you picked last.'**
+  String get whatsNew7;
 
   /// No description provided for @whatsNew6Title.
   ///
