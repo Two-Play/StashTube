@@ -46,13 +46,20 @@ final miniplayerHeightProvider = Provider<ValueNotifier<double>>((ref) {
 /// Resume positions saved during this app session, by scene id. Lists use
 /// them so progress bars are current without refetching.
 class ResumeTimesNotifier extends Notifier<Map<String, double>> {
+  String? _serverId;
+
   @override
   Map<String, double> build() {
-    ref.watch(activeServerIdProvider); // scene ids are per server
+    _serverId = ref.watch(activeServerIdProvider); // scene ids are per server
     return const {};
   }
 
-  void set(String sceneId, double resumeTime) => state = {...state, sceneId: resumeTime};
+  /// Ignored once the app is torn down, and for a [serverId] that is no
+  /// longer the list's server: a save can finish after either.
+  void set(String sceneId, double resumeTime, {String? serverId}) {
+    if (!ref.mounted || (serverId != null && serverId != _serverId)) return;
+    state = {...state, sceneId: resumeTime};
+  }
 }
 
 final resumeTimesProvider = NotifierProvider<ResumeTimesNotifier, Map<String, double>>(ResumeTimesNotifier.new);
@@ -64,9 +71,18 @@ double effectiveResumeTime(WidgetRef ref, Scene scene) =>
 /// Connects the player's streams to a [PlaybackTracker] (resume + play count).
 final playbackTrackerProvider = Provider<PlaybackTracker>((ref) {
   final player = ref.watch(playerProvider);
+  // The last save runs while this provider is disposed, when `ref` can't be
+  // used any more: everything it needs is read here.
+  final serverId = ref.watch(activeServerIdProvider);
+  final resumeTimes = ref.read(resumeTimesProvider.notifier);
+  var disposing = false;
   final tracker = PlaybackTracker(
     api: ref.watch(stashRepositoryProvider),
-    onResumeSaved: (id, time) => ref.read(resumeTimesProvider.notifier).set(id, time),
+    onResumeSaved: (id, time) {
+      void update() => resumeTimes.set(id, time, serverId: serverId);
+      // A provider can't be changed from within `onDispose`.
+      disposing ? scheduleMicrotask(update) : update();
+    },
   );
   // While casting, the TV plays and the local player only waits (paused):
   // the tracker then follows the cast device instead.
@@ -96,6 +112,7 @@ final playbackTrackerProvider = Provider<PlaybackTracker>((ref) {
       s.cancel();
     }
     lifecycle.dispose();
+    disposing = true;
     unawaited(tracker.stop());
   });
   return tracker;

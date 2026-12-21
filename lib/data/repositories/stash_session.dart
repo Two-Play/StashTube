@@ -166,17 +166,28 @@ class StashSessionClient extends http.BaseClient {
 /// session cookie where needed (the API key is a default header), and
 /// keeps both on the server's origin, redirects included
 /// ([OriginGuardClient]).
+///
+/// A replaced client (server switch, teardown) still has a request to send:
+/// the last playback position, saved while the providers are disposed. So it
+/// is not closed (idle connections time out by themselves) and its callbacks
+/// don't use `ref` any more, only the cookie it last had for its own server.
 final stashHttpClientProvider = Provider<http.Client>((ref) {
   final config = ref.watch(serverConfigProvider);
   final origin = Uri.parse(config?.baseUrl ?? ServerConfig.demoUrl);
-  final client = StashSessionClient(
+  final usesSession = config?.usesSession ?? false;
+  StashSessionCookie? last;
+  return StashSessionClient(
     OriginGuardClient(http.Client(), origin: origin),
     origin: origin,
-    ensure: () => ref.read(stashSessionProvider.notifier).ensure(),
-    renew: () => ref.read(stashSessionProvider.notifier).renew(),
+    ensure: () async {
+      if (!usesSession || !ref.mounted) return last;
+      return last = await ref.read(stashSessionProvider.notifier).ensure();
+    },
+    renew: () async {
+      if (!usesSession || !ref.mounted) return null;
+      return last = await ref.read(stashSessionProvider.notifier).renew();
+    },
   );
-  ref.onDispose(client.close);
-  return client;
 });
 
 /// Auth headers for the current server, for image and video requests:
