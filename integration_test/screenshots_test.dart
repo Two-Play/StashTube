@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:stash_app_mobile/features/you/you_page.dart';
 import 'package:stash_app_mobile/main.dart' as app;
 import 'package:stash_app_mobile/widgets/performer_tile.dart';
 import 'package:stash_app_mobile/widgets/scene_shelf.dart';
@@ -82,6 +83,12 @@ void main() {
 
     // Performers and markers are on the "You" page, below its shelves.
     Future<void> tapOnYou(Finder finder, {double wait = 3}) async {
+      // The page builds its lower rows only once they scroll into view.
+      await tester.scrollUntilVisible(
+        finder,
+        250,
+        scrollable: find.descendant(of: find.byType(YouPage), matching: find.byType(Scrollable)).first,
+      );
       await tester.ensureVisible(finder.first);
       await run(tester, 1);
       await tap(tester, finder, wait: wait);
@@ -94,10 +101,16 @@ void main() {
 
     // Selecting the tab again goes back to the "You" page.
     await tap(tester, inBar('You'), wait: 2);
+    // And once more to the top, where the markers shelf is.
+    await tap(tester, inBar('You'), wait: 2);
     await tapOnYou(
       find.descendant(of: find.widgetWithText(ShelfHeader, 'Markers'), matching: find.byType(TextButton)),
       wait: 5,
     );
     await shot(tester, 'markers');
+
+    // Close the player: it would otherwise still save its position while the
+    // app is torn down, which fails the run.
+    await tap(tester, find.byIcon(Icons.close), wait: 3);
   });
 }
