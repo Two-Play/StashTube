@@ -46,6 +46,7 @@ class MarkerReelNotifier extends Notifier<MarkerReel?> {
   double? _last;
   double _duration = 0;
   bool _completionHeld = false;
+  Timer? _completionTimer;
   List<StreamSubscription<Object?>> _subscriptions = const [];
 
   @override
@@ -68,6 +69,8 @@ class MarkerReelNotifier extends Notifier<MarkerReel?> {
     _cancel();
     _duration = duration;
     _completionHeld = false;
+    // A queue's countdown would replace the scene under the reel.
+    ref.read(autoplayCountdownProvider.notifier).cancel();
     // Before the first seek: this is the position to keep.
     ref.read(playbackTrackerProvider).freeze();
     state = MarkerReel(sceneId: scene.id, parts: parts);
@@ -129,10 +132,7 @@ class MarkerReelNotifier extends Notifier<MarkerReel?> {
 
   void onPosition(Duration position) {
     final reel = state;
-    if (reel == null) {
-      if (position > Duration.zero) _completionHeld = false;
-      return;
-    }
+    if (reel == null) return;
     // Reported while a file opens.
     if (position <= Duration.zero) return;
     final seconds = position.inMilliseconds / 1000;
@@ -189,8 +189,14 @@ class MarkerReelNotifier extends Notifier<MarkerReel?> {
       unawaited(ref.read(playerProvider).pause());
     }
     final held = _completionHeld;
-    leave();
-    _completionHeld = held;
+    clear();
+    // The player may report positions until the pause lands.
+    ref.read(playbackTrackerProvider).unfreeze(onReplay: true);
+    if (held) {
+      // Long enough for every listener of this "completed" to see it.
+      _completionHeld = true;
+      _completionTimer = Timer(const Duration(seconds: 1), () => _completionHeld = false);
+    }
   }
 
   void _seek(int index) {
@@ -211,6 +217,7 @@ class MarkerReelNotifier extends Notifier<MarkerReel?> {
 
   void _cancel() {
     _expectTimer?.cancel();
+    _completionTimer?.cancel();
     _expected = null;
     _last = null;
     for (final s in _subscriptions) {

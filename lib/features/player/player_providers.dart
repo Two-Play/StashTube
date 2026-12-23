@@ -578,6 +578,7 @@ class NowPlayingNotifier extends Notifier<Scene?> {
       );
       if (state?.id != scene.id) return;
       await ref.read(castServiceProvider).load(media);
+      if (ref.mounted && state?.id == scene.id) ref.read(skipSegmentProvider.notifier).opened();
     } catch (e) {
       debugPrint('Casting failed: $e');
       if (ref.mounted) {
@@ -625,6 +626,8 @@ class NowPlayingNotifier extends Notifier<Scene?> {
   void _open(String url, Duration start, {bool play = true}) {
     _openedAt = start;
     ref.read(markerReelProvider.notifier).expect(start);
+    // While casting, only once the TV has the file (_castScene).
+    if (!ref.read(isCastingProvider)) ref.read(skipSegmentProvider.notifier).opened();
     final player = ref.read(playerProvider);
     final buffering = play && ref.read(playbackModesProvider).fullBuffer;
     _bufferWait?.cancel();
@@ -685,8 +688,7 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     final scene = state;
     if (scene == null) return null;
     // A reel's position isn't where the user was watching.
-    final reeling = ref.read(markerReelProvider) != null;
-    final kept = reeling ? ref.read(playbackTrackerProvider).frozenResume : null;
+    final kept = ref.read(playbackTrackerProvider).frozenResume;
     return (scene: scene, at: kept ?? currentPosition().inMilliseconds / 1000);
   }
 

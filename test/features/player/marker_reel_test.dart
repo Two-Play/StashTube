@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,7 +41,13 @@ void main() {
   MarkerReelNotifier notifier() => container.read(markerReelProvider.notifier);
   List<int> seeks() => [for (final s in player.seeks) s.inSeconds];
 
-  Future<void> pump(WidgetTester tester, {bool casting = false, SkipSettings skip = const SkipSettings(), double? at}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    bool casting = false,
+    SkipSettings skip = const SkipSettings(),
+    double? at,
+    Stream<CastPlayback>? tv,
+  }) async {
     player = FakePlayer(playing: true);
     cast = FakeCast();
     activity = FakeActivity();
@@ -58,7 +66,7 @@ void main() {
         castConnectionProvider.overrideWithValue(
           AsyncValue.data(casting ? const CastConnection(deviceName: 'TV') : null),
         ),
-        castPlaybackProvider.overrideWithValue(const AsyncValue.data(CastPlayback())),
+        castPlaybackProvider.overrideWith((ref) => tv ?? Stream.value(const CastPlayback())),
       ],
       child: const MaterialApp(home: SizedBox()),
     ));
@@ -223,6 +231,30 @@ void main() {
     await tester.pump(MarkerReelNotifier.seekTimeout);
   });
 
+  testWidgets("the TV's positions drive the reel without any controls", (tester) async {
+    final tv = StreamController<CastPlayback>();
+    // Not awaited: a paused subscription would never let it complete.
+    addTearDown(() => unawaited(tv.close()));
+    await pump(tester, casting: true, tv: tv.stream);
+    // As the shell does: the player's state has a listener.
+    container.listen(nowPlayingProvider, (_, _) {});
+    notifier().start(_scene, _markers);
+    for (var s = 2; s <= 8; s++) {
+      tv.add(CastPlayback(playing: true, position: Duration(seconds: s)));
+      await tester.pump();
+    }
+    expect(cast.seeks.last, const Duration(seconds: 20));
+    await tester.pump(MarkerReelNotifier.seekTimeout);
+  });
+
+  testWidgets("a reel cancels the queue's countdown", (tester) async {
+    await pump(tester);
+    container.read(autoplayCountdownProvider.notifier).start(_scene);
+    notifier().start(_scene, _markers);
+    expect(container.read(autoplayCountdownProvider), isNull);
+    await tester.pump(MarkerReelNotifier.seekTimeout);
+  });
+
   group('skip', () {
     const tags = [Tag(id: 'intro', name: 'Intro')];
     SkipNotifier skip() => container.read(skipSegmentProvider.notifier);
@@ -269,6 +301,19 @@ void main() {
     testWidgets('a scene resumed inside it is skipped', (tester) async {
       await pump(tester, skip: const SkipSettings(tags: tags, automatic: true));
       await play(tester, 5, 5.5);
+      expect(seeks(), [8]);
+      await tester.pump(SkipNotifier.seekTimeout);
+    });
+
+    testWidgets('a switch from a later position still skips an intro at the start', (tester) async {
+      await pump(tester, skip: const SkipSettings(tags: tags, automatic: true));
+      skip().start('1', chosen: false);
+      // The previous file plays on while the new one is prepared.
+      await at(tester, 70);
+      await at(tester, 70.5);
+      skip().opened();
+      // The new one, from its start (the details load meanwhile).
+      await play(tester, 0.5, 2);
       expect(seeks(), [8]);
       await tester.pump(SkipNotifier.seekTimeout);
     });

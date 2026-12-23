@@ -537,7 +537,7 @@ class _StashVideoControlsState extends ConsumerState<StashVideoControls> {
             left: 56,
             right: 56,
             height: 48,
-            child: SafeArea(bottom: false, child: PlayerPartActions(showSteps: true)),
+            child: PlayerPartActions(showSteps: true),
           ),
         ],
       );
@@ -726,10 +726,15 @@ class _StashVideoControlsState extends ConsumerState<StashVideoControls> {
                                 ),
                               ),
                               const Expanded(child: PlayerPartActions(alignment: Alignment.centerRight)),
-                            ] else ...[
-                              IgnorePointer(child: _TimeLabel(player: player)),
-                              const Spacer(),
-                            ],
+                            ] else
+                              Expanded(
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: IgnorePointer(
+                                    child: FittedBox(fit: BoxFit.scaleDown, child: _TimeLabel(player: player)),
+                                  ),
+                                ),
+                              ),
                             if (fullscreen)
                               IconButton(
                                 tooltip: context.l10n.lockTouch,

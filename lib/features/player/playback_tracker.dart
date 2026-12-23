@@ -59,6 +59,7 @@ class PlaybackTracker {
   double? _lastSavedResume;
   bool _playCounted = false;
   bool _reeling = false;
+  bool _releaseOnPlay = false;
   double? _frozenResume;
 
   Scene? get scene => _scene;
@@ -71,15 +72,26 @@ class PlaybackTracker {
     if (_scene == null) return;
     _frozenResume ??= resumeTimeFor(_position);
     _reeling = true;
+    _releaseOnPlay = false;
   }
 
-  /// Positions count again, from the next stretch of watching on.
-  void unfreeze() => _reeling = false;
+  /// Positions count again, from the next stretch of watching on. With
+  /// [onReplay] only once playback has stopped and started anew: after a
+  /// finished reel the player still reports positions until its pause lands.
+  void unfreeze({bool onReplay = false}) {
+    if (onReplay) {
+      _releaseOnPlay = true;
+    } else {
+      _reeling = false;
+      _releaseOnPlay = false;
+    }
+  }
 
   /// Starts a new session; saves the previous one first.
   Future<void> start(Scene scene) async {
     final previous = _flush();
     _reeling = false;
+    _releaseOnPlay = false;
     _frozenResume = null;
     _scene = scene;
     _position = scene.resumeTime;
@@ -96,6 +108,7 @@ class PlaybackTracker {
   Future<void> stop() async {
     final pending = _flush();
     _reeling = false;
+    _releaseOnPlay = false;
     _frozenResume = null;
     _scene = null;
     await pending;
@@ -110,6 +123,7 @@ class PlaybackTracker {
 
   void onPlaying(bool playing) {
     final paused = _playing && !playing;
+    if (playing && !_playing && _releaseOnPlay) unfreeze();
     _playing = playing;
     if (paused) _flush();
   }

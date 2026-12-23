@@ -40,6 +40,7 @@ void main() {
     bool fullscreen = false,
     bool casting = false,
     double textScale = 1,
+    double topInset = 0,
     Widget? child,
   }) async {
     player = FakePlayer(playing: true);
@@ -69,7 +70,8 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale), padding: EdgeInsets.only(top: topInset)),
             child: Scaffold(
               body: Center(
                 child: SizedBox(
@@ -124,7 +126,7 @@ void main() {
   });
 
   testWidgets('Skip is in the bottom row with the controls', (tester) async {
-    await pump(tester, textScale: 1.6);
+    await pump(tester, textScale: 2);
     await at(tester, 3);
     await tester.tap(find.byType(StashVideoControls), warnIfMissed: false);
     await tester.pump(const Duration(milliseconds: 400));
@@ -187,8 +189,9 @@ void main() {
   });
 
   testWidgets('casting offers the reel and seeks the TV', (tester) async {
-    // CastingControls itself overflows a 203 dp video at large text.
-    await pump(tester, casting: true);
+    // CastingControls itself overflows a 203 dp video at large text. The
+    // inset is a phone's notch.
+    await pump(tester, casting: true, topInset: 59);
     container.read(markerReelProvider.notifier).start(_scene, _markers);
     await at(tester, 2);
     expect(find.text('Reel 1/2'), findsOneWidget);

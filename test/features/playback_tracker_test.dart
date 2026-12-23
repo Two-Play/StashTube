@@ -174,4 +174,26 @@ void main() {
     expect(api.saves.last, (id: 's1', resume: 5.0, watched: 5.0));
     expect(tracker.frozenResume, isNull);
   });
+
+  test('after a finished reel, positions before the pause lands change nothing', () async {
+    await tracker.start(scene);
+    tracker.onPlaying(true);
+    watch(tracker, 0, 20);
+    tracker.freeze();
+    tracker.onPosition(const Duration(seconds: 590));
+    tracker.unfreeze(onReplay: true);
+    watch(tracker, 590, 1);
+    tracker.onPlaying(false);
+    await pumpEventQueue();
+    expect(api.saves.last.resume, closeTo(20, 0.01));
+    expect(tracker.frozenResume, 20);
+
+    // Playing on counts again.
+    tracker.onPlaying(true);
+    tracker.onPosition(const Duration(seconds: 300));
+    watch(tracker, 300, 2);
+    tracker.onPlaying(false);
+    await pumpEventQueue();
+    expect(api.saves.last.resume, closeTo(302, 0.01));
+  });
 }

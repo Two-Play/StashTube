@@ -28,6 +28,10 @@ class SkipNotifier extends Notifier<SkipSegment?> {
   double? _runFrom;
   double? _last;
 
+  /// The scene's file is loading or loaded; until then the player or the TV
+  /// still reports the previous one.
+  bool _live = false;
+
   /// The stretch is the one the scene started with (not at a chosen time).
   bool _opening = false;
 
@@ -53,6 +57,13 @@ class SkipNotifier extends Notifier<SkipSegment?> {
     });
   }
 
+  /// The player (or the TV) now has the scene's file.
+  void opened() {
+    if (_live) return;
+    _live = true;
+    _last = null;
+  }
+
   void stop() {
     _cancel();
     if (state != null) state = null;
@@ -68,7 +79,7 @@ class SkipNotifier extends Notifier<SkipSegment?> {
   void onPosition(Duration position) {
     final sceneId = _sceneId;
     // Zero is reported while a file opens.
-    if (sceneId == null || position <= Duration.zero) return;
+    if (sceneId == null || !_live || position <= Duration.zero) return;
     final seconds = position.inMilliseconds / 1000;
     final last = _last;
     _last = seconds;
@@ -122,6 +133,7 @@ class SkipNotifier extends Notifier<SkipSegment?> {
     _skipTimer?.cancel();
     _skippingTo = null;
     _sceneId = null;
+    _live = false;
     _runFrom = null;
     _last = null;
     _done.clear();
