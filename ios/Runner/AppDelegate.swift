@@ -724,7 +724,7 @@ final class QrScannerViewController: UIViewController, AVCaptureMetadataOutputOb
       label.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -24),
       button.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -24),
       button.centerXAnchor.constraint(equalTo: safe.centerXAnchor),
-      button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
+      button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44)
     ])
     // startRunning blocks, so not on the main thread.
     DispatchQueue.global(qos: .userInitiated).async { [session] in session.startRunning() }
