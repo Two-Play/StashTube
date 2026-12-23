@@ -5,9 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/config/haptics.dart';
 import '../data/models/list_queries.dart';
+import '../data/models/studio.dart';
 import '../data/models/scene_filter.dart';
 import '../data/models/tag.dart';
 import '../data/providers.dart';
+import '../features/edit/edit_common.dart' show showPerformerPicker, showStudioPicker;
 import '../l10n/l10n.dart';
 
 /// Opens the filter sheet (5.4); returns the new filter, or null if dismissed.
@@ -48,6 +50,21 @@ class _SceneFilterSheetState extends ConsumerState<SceneFilterSheet> {
           tags: selected ? _filter.tags.where((t) => t.id != tag.id).toList() : [..._filter.tags, tag],
         ));
   }
+
+  Future<void> _pickPerformers() async {
+    final picked = await showPerformerPicker(context, _filter.performers);
+    if (picked != null && mounted) setState(() => _filter = _filter.copyWith(performers: picked));
+  }
+
+  Future<void> _addStudio() async {
+    final picked = await showStudioPicker(context);
+    if (picked == null || !mounted || _filter.studios.any((s) => s.id == picked.id)) return;
+    setState(() => _filter = _filter.copyWith(studios: [..._filter.studios, picked]));
+  }
+
+  void _removeStudio(Studio studio) => setState(
+        () => _filter = _filter.copyWith(studios: _filter.studios.where((s) => s.id != studio.id).toList()),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -151,6 +168,52 @@ class _SceneFilterSheetState extends ConsumerState<SceneFilterSheet> {
                         ),
                     ],
                   ),
+                  if (!widget.forImages) ...[
+                    section(context.l10n.filterPerformersAllOf),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final p in _filter.performers)
+                          InputChip(
+                            label: Text(p.name),
+                            onDeleted: () => setState(() => _filter = _filter.copyWith(
+                                  performers: _filter.performers.where((x) => x.id != p.id).toList(),
+                                )),
+                          ),
+                        ActionChip(
+                          avatar: const Icon(Icons.person_add_alt, size: 18),
+                          label: Text(context.l10n.filterChoosePerformers),
+                          onPressed: _pickPerformers,
+                        ),
+                      ],
+                    ),
+                    section(context.l10n.filterStudiosAnyOf),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final s in _filter.studios)
+                          InputChip(label: Text(s.name), onDeleted: () => _removeStudio(s)),
+                        ActionChip(
+                          avatar: const Icon(Icons.add, size: 18),
+                          label: Text(context.l10n.filterAddStudio),
+                          onPressed: _addStudio,
+                        ),
+                      ],
+                    ),
+                    section(context.l10n.filterWatched),
+                    Wrap(
+                      spacing: 6,
+                      children: [
+                        FilterChip(
+                          label: Text(context.l10n.filterUnwatched),
+                          selected: _filter.unwatched,
+                          onSelected: withHaptic((v) => setState(() => _filter = _filter.copyWith(unwatched: v))),
+                        ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 16),
                 ],
               ),

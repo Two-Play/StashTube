@@ -138,13 +138,17 @@ bool _fits(String key, Object? criterion) =>
 /// The other way round from [convertSavedSceneFilter]: a scene filter in
 /// `SceneFilterType` form (as `SceneFilter.toCriteria` builds it) in the web
 /// UI's criterion format, for saving it as a filter both can use. [labels]
-/// names the ids of list criteria (tags), which the web UI shows; ids
-/// without a label show as themselves.
-Map<String, dynamic> toSavedSceneFilter(Map<String, dynamic> criteria, {Map<String, String> labels = const {}}) {
+/// names the ids of list criteria (tags, performers, studios), which the web
+/// UI shows: by criterion, then by id, since a tag and a performer can have
+/// the same id. Ids without a label show as themselves.
+Map<String, dynamic> toSavedSceneFilter(
+  Map<String, dynamic> criteria, {
+  Map<String, Map<String, String>> labels = const {},
+}) {
   final resolutionLabels = {for (final MapEntry(:key, :value) in _resolutions.entries) value: key};
-  List<Map<String, String>> items(Object? ids) => [
+  List<Map<String, String>> items(String key, Object? ids) => [
     if (ids is List)
-      for (final id in ids) {'id': '$id', 'label': labels['$id'] ?? '$id'},
+      for (final id in ids) {'id': '$id', 'label': labels[key]?['$id'] ?? '$id'},
   ];
 
   return {
@@ -154,8 +158,8 @@ Map<String, dynamic> toSavedSceneFilter(Map<String, dynamic> criteria, {Map<Stri
         {'value': List<Object?> ids} => {
           'modifier': ?criterion['modifier'],
           'value': {
-            'items': items(ids),
-            'excluded': items(criterion['excludes']),
+            'items': items(key, ids),
+            'excluded': items(key, criterion['excludes']),
             if (criterion['depth'] != null) 'depth': criterion['depth'],
           },
         },

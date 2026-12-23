@@ -61,20 +61,22 @@ void main() {
   testWidgets('after an update: shown once', (tester) async {
     final c = await pump(tester);
     expect(find.text(l.whatsNewTitle), findsOneWidget);
-    expect(find.text(l.whatsNew7Title), findsOneWidget, reason: 'the newest first');
-    await tester.ensureVisible(find.text(l.whatsNew6Title));
-    await tester.pumpAndSettle();
+    expect(find.text(l.whatsNew8Title), findsOneWidget, reason: 'the newest first');
+    Future<void> scrollTo(Finder finder) async {
+      await tester.scrollUntilVisible(finder, 100, scrollable: find.byType(Scrollable).last);
+      await tester.pumpAndSettle();
+    }
+
+    await scrollTo(find.text(l.whatsNew6Title));
     expect(find.byIcon(Icons.timer_outlined), findsOneWidget);
     expect(find.byIcon(Icons.auto_awesome), findsNothing);
-    await tester.ensureVisible(find.text(l.whatsNew5Title));
-    await tester.pumpAndSettle();
+    await scrollTo(find.text(l.whatsNew5Title));
     expect(find.byIcon(Icons.content_copy_outlined), findsOneWidget, reason: 'the duplicates item has its icon');
     final entry = changelog(l).firstWhere((e) => e.id == 5);
     expect(entry.more, hasLength(4));
     final more = entry.more.first.text;
     expect(find.text(more, skipOffstage: false), findsNothing, reason: 'the rest waits behind "show more"');
-    await tester.ensureVisible(find.text(l.whatsNewShowMore(4)));
-    await tester.pumpAndSettle();
+    await scrollTo(find.text(l.whatsNewShowMore(4)));
     await tester.tap(find.text(l.whatsNewShowMore(4)));
     await tester.pumpAndSettle();
     expect(find.text(more, skipOffstage: false), findsOneWidget);

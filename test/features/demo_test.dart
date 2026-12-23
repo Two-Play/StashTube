@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:stash_app_mobile/core/config/server_config.dart';
 import 'package:stash_app_mobile/data/models/list_queries.dart';
+import 'package:stash_app_mobile/data/models/scene.dart';
 import 'package:stash_app_mobile/data/models/scene_filter.dart';
 import 'package:stash_app_mobile/data/models/server_info.dart';
 import 'package:stash_app_mobile/data/models/server_task.dart';
@@ -368,6 +369,43 @@ void main() {
     final played = await repo.findScenesByIds(['2']);
     expect(played.single.playCount, 1);
     expect(played.single.resumeTime, 3);
+  });
+
+  test('unwatched, performer and studio filters, and the unorganized scenes (19.1, 19.2)', () async {
+    Future<int> count(SceneQuery query) async => (await repo.findScenes(query)).totalCount;
+    final all = (await repo.findScenes(SceneQuery(), perPage: 100)).items;
+
+    final unwatched = SceneQuery(filter: SceneFilter(unwatched: true));
+    expect(await count(unwatched), all.where((s) => s.playCount == 0).length);
+    expect(await count(SceneQuery(playedOnly: true, filter: unwatched.filter)), 0);
+
+    final performers = (await repo.findPerformers(PerformerQuery())).items;
+    final ada = performers.firstWhere((p) => p.id == '1');
+    final other = performers.firstWhere((p) => p.id == '3');
+    bool has(Scene s, String id) => s.performers.any((p) => p.id == id);
+    expect(
+      await count(SceneQuery(filter: SceneFilter(performers: [ada, other]))),
+      all.where((s) => has(s, '1') && has(s, '3')).length,
+    );
+    // On a channel both apply.
+    expect(
+      await count(SceneQuery(performerId: '3', filter: SceneFilter(performers: [ada]))),
+      all.where((s) => has(s, '1') && has(s, '3')).length,
+    );
+
+    // A parent studio includes its sub-studios.
+    final parent = await repo.findStudio('1');
+    expect(await count(SceneQuery(filter: SceneFilter(studios: [parent]))), all.length);
+
+    expect(await count(SceneQuery(unorganizedOnly: true)), all.where((s) => !s.organized).length);
+    expect(all.where((s) => !s.organized), isNotEmpty);
+
+    // Saved and read back, the filter finds the same scenes.
+    final query = SceneQuery(filter: SceneFilter(unwatched: true, performers: [ada], studios: [parent]));
+    final id = await repo.saveSceneFilter(name: 'New of one', query: query);
+    final saved = (await repo.savedSceneFilters()).firstWhere((f) => f.id == id);
+    expect(saved.unsupportedCriteria, isEmpty);
+    expect(await count(SceneQuery(filter: SceneFilter(savedFilter: saved.sceneFilter))), await count(query));
   });
 
   test('managing the library: delete, bulk edit, merge, saved filters', () async {

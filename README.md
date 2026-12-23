@@ -69,7 +69,7 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 
 ### Watching
 
-- Feed with sort chips, filters (tags, rating, length, resolution) and Stash's saved filters
+- Feed with sort chips, filters (tags, performers, studios, rating, length, resolution, unwatched) and Stash's saved filters
 - Sort by date, title, rating, play count or duration (longest or shortest first)
 - Animated previews: the first fully shown video in a list plays its preview after a moment
 - Miniplayer that turns into the full player as you drag; swipe down to minimize
@@ -111,6 +111,7 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 - Select several scenes to tag, rate, set the studio, merge or delete them at once
 - Rate scenes and images, count O's and add markers right from the player or the image viewer
 - Save filters (shared with Stash's web UI), find duplicate scenes, merge performers and tags
+- Clean-up stack: go through unorganized scenes card by card, and delete the marked ones after confirming
 - Use a frame as the scene's cover, add chapters to galleries and pick their cover
 
 ### App

@@ -47,7 +47,21 @@ class PreviewSeekBar extends ConsumerStatefulWidget {
     this.remote,
     this.window,
     this.windowRelative = false,
+    this.stops,
+    this.currentStop,
+    this.onSeek,
   });
+
+  /// Points of its own, as fractions of the bar, shown and snapped to
+  /// instead of the scene's markers (the clean-up preview's stops).
+  final List<double>? stops;
+
+  /// The one of [stops] to stand out.
+  final int? currentStop;
+
+  /// Takes over seeking: called with the time the user sought to (tap,
+  /// scrub or a screen reader's step) instead of seeking the [player].
+  final ValueChanged<Duration>? onSeek;
 
   /// The scene whose sprite previews and markers the bar shows; null for a
   /// video that is no scene (a gallery's clip): only the time.
@@ -202,6 +216,7 @@ class _PreviewSeekBarState extends ConsumerState<PreviewSeekBar> {
 
   void _seek(Duration target) {
     final remote = widget.remote;
+    if (widget.onSeek case final onSeek?) return onSeek(target);
     remote == null ? _player.seek(target - _offset) : remote.seek(target);
   }
 
@@ -263,7 +278,10 @@ class _PreviewSeekBarState extends ConsumerState<PreviewSeekBar> {
           onError: (_, _) {}));
     }
     // Like the thumbnails, only once the bar is shown or touched.
-    final details = _loadThumbnails && sceneId != null ? ref.watch(sceneDetailsProvider(sceneId)).value : null;
+    final stops = widget.stops;
+    final details = stops == null && _loadThumbnails && sceneId != null
+        ? ref.watch(sceneDetailsProvider(sceneId)).value
+        : null;
     // With a window, only the markers inside it (ranges cut to it), and not
     // the one the window starts at: that is the clip itself.
     final windowed = widget.window != null;
@@ -277,6 +295,7 @@ class _PreviewSeekBarState extends ConsumerState<PreviewSeekBar> {
     ];
     double fraction(double seconds) => ((seconds * 1000 - _startMs) / _spanMs).clamp(0.0, 1.0);
     final points = [
+      ...?stops,
       if (_spanMs > 0)
         for (final m in markers)
           if (!m.isRange) fraction(m.seconds),
@@ -342,6 +361,7 @@ class _PreviewSeekBarState extends ConsumerState<PreviewSeekBar> {
                       rangeColor: colors.tertiary,
                       chapters: points,
                       ranges: ranges,
+                      current: widget.currentStop,
                     ),
                   ),
                 ),
@@ -493,6 +513,7 @@ class SeekBarPainter extends CustomPainter {
     this.chapters = const [],
     this.ranges = const [],
     this.progress,
+    this.current,
   })  : rangeColor = rangeColor ?? playedColor,
         super(repaint: progress);
 
@@ -522,6 +543,9 @@ class SeekBarPainter extends CustomPainter {
     for (final c in [...chapters, for (final (start, _) in ranges) start])
       if (c >= 0 && c <= 1) c,
   ];
+
+  /// The one of [chapters] drawn larger, in [playedColor].
+  final int? current;
 
   static const _chapterGap = 2.0;
 
@@ -566,6 +590,12 @@ class SeekBarPainter extends CustomPainter {
       canvas.drawCircle(center, markerRadius, Paint()..color = Colors.white);
     }
     canvas.drawCircle(Offset(size.width * played, y), dragging ? 9 : 6, Paint()..color = playedColor);
+    // Over the thumb, which sits on it while its stretch begins.
+    if (current case final i? when i < chapters.length) {
+      final center = Offset(size.width * chapters[i], y);
+      canvas.drawCircle(center, markerRadius + 3, Paint()..color = Colors.white);
+      canvas.drawCircle(center, markerRadius + 1, Paint()..color = playedColor);
+    }
   }
 
   @override
@@ -576,6 +606,7 @@ class SeekBarPainter extends CustomPainter {
       old.dragging != dragging ||
       old.playedColor != playedColor ||
       old.rangeColor != rangeColor ||
+      old.current != current ||
       !listEquals(old.chapters, chapters) ||
       !listEquals(old.ranges, ranges);
 }

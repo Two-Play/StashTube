@@ -154,7 +154,12 @@ void main() {
     expect(variables['filter'], containsPair('q', 'beach'));
     expect(variables['filter'], containsPair('direction', 'DESC'));
     expect(variables['scene_filter'], containsPair('organized', true));
-    expect(variables['scene_filter'], containsPair('studios', {'value': ['2'], 'modifier': 'INCLUDES', 'depth': -1}));
+    // The page's studio doesn't replace the saved filter's criterion.
+    expect(variables['scene_filter'], containsPair('studios', {'value': <String>[], 'modifier': 'IS_NULL'}));
+    expect(
+      variables['scene_filter']['AND'],
+      containsPair('studios', {'value': ['2'], 'modifier': 'INCLUDES', 'depth': -1}),
+    );
     expect(variables['scene_filter'], containsPair('orientation', {'value': ['PORTRAIT']}));
   });
 

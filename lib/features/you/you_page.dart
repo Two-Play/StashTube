@@ -11,6 +11,7 @@ import '../../l10n/l10n.dart';
 import '../../widgets/scene_shelf.dart';
 import '../../widgets/skeleton.dart';
 import '../auth/server_avatar.dart';
+import '../cleanup/cleanup_page.dart';
 import '../library/groups.dart';
 import '../library/library_page.dart';
 import '../library/markers_tab.dart';
@@ -122,6 +123,13 @@ class YouPage extends ConsumerWidget {
                   subtitle: Text(l.duplicatesSubtitle),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => open(const DuplicatesPage()),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.cleaning_services_outlined),
+                  title: Text(l.cleanupTitle),
+                  subtitle: Text(l.cleanupSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => open(const CleanupPage()),
                 ),
                 ListTile(
                   leading: const Icon(Icons.task_alt),
