@@ -3399,4 +3399,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsNew5More =>
       'Use the frame on screen as the scene\'s cover (More in the player).\nGallery chapters, and any image as the gallery\'s cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs.';
+
+  @override
+  String get filterPerformersAllOf => 'Performers (all of)';
+
+  @override
+  String get filterChoosePerformers => 'Choose performers';
+
+  @override
+  String get filterStudiosAnyOf => 'Studios (any of, with sub-studios)';
+
+  @override
+  String get filterAddStudio => 'Add studio';
+
+  @override
+  String get filterWatched => 'Watched';
+
+  @override
+  String get filterUnwatched => 'Unwatched';
 }

@@ -162,6 +162,8 @@ class DemoLibrary {
           // The film's order, the shorts last: "recently added" starts with them.
           createdAt: _now.subtract(Duration(hours: 12 * (scenes.length - i))),
           groupIndex: studio == '2' ? i + 1 : null,
+          // The shorts are still to be tidied up (the clean-up stack).
+          organized: studio != '3',
         ),
       );
     }
@@ -1441,6 +1443,7 @@ class _Scene {
     required this.rating100,
     required this.createdAt,
     int? groupIndex,
+    this.organized = true,
   }) : groups = {'1': ?groupIndex};
 
   final String id;
@@ -1459,7 +1462,7 @@ class _Scene {
 
   /// When it was played, oldest first.
   List<DateTime> playHistory = [];
-  bool organized = true;
+  bool organized;
   String? studioId;
   List<String> performerIds;
   List<String> tagIds;

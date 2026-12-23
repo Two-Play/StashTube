@@ -1785,5 +1785,11 @@
   "whatsNew6": "Choose Longest or Shortest in the sort bar above the videos.\nSave the order with a filter to use it again in StashTube or Stash.",
   "whatsNew5Title": "Manage your library",
   "whatsNew5": "Hold a scene to select several, then tag, rate, set the studio or delete them at once.\nDelete scenes, images, galleries, performers, studios, tags and groups, their files too if you like.\nRate images, count O's and edit their details from the image viewer's ⋮.\nSave the current filter as a chip (in the web UI too); hold a chip to rename or delete it.\nDuplicate scenes: find copies of the same video, then keep the best or merge them.\nAfter a Stash update, migrate its database right from the app.",
-  "whatsNew5More": "Use the frame on screen as the scene's cover (More in the player).\nGallery chapters, and any image as the gallery's cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs."
+  "whatsNew5More": "Use the frame on screen as the scene's cover (More in the player).\nGallery chapters, and any image as the gallery's cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs.",
+  "filterPerformersAllOf": "Performers (all of)",
+  "filterChoosePerformers": "Choose performers",
+  "filterStudiosAnyOf": "Studios (any of, with sub-studios)",
+  "filterAddStudio": "Add studio",
+  "filterWatched": "Watched",
+  "filterUnwatched": "Unwatched"
 }

@@ -1210,7 +1210,11 @@ class StashRepository implements PlaybackActivityApi {
             ),
             object_filter: toSavedSceneFilter(
               filter.toCriteria(),
-              labels: {for (final t in filter.tags) t.id: t.name},
+              labels: {
+                'tags': {for (final t in filter.tags) t.id: t.name},
+                'performers': {for (final p in filter.performers) p.id: p.name},
+                'studios': {for (final s in filter.studios) s.id: s.name},
+              },
             ),
           ),
         ),

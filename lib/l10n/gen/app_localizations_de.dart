@@ -3410,4 +3410,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whatsNew5More =>
       'Das Bild auf dem Schirm als Cover der Szene verwenden (Mehr im Player).\nKapitel in Galerien, und jedes Bild als Galerie-Cover.\nPerformer oder Tags zu einem zusammenführen (Bearbeiten → Zusammenführen).\nServer-Aufgaben: Stash-Version und Updates, das Server-Log, Datenbank sichern und optimieren, alle Jobs stoppen.';
+
+  @override
+  String get filterPerformersAllOf => 'Darsteller (alle)';
+
+  @override
+  String get filterChoosePerformers => 'Darsteller wählen';
+
+  @override
+  String get filterStudiosAnyOf => 'Studios (eines davon, mit Unterstudios)';
+
+  @override
+  String get filterAddStudio => 'Studio hinzufügen';
+
+  @override
+  String get filterWatched => 'Gesehen';
+
+  @override
+  String get filterUnwatched => 'Ungesehen';
 }

@@ -5563,6 +5563,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use the frame on screen as the scene\'s cover (More in the player).\nGallery chapters, and any image as the gallery\'s cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs.'**
   String get whatsNew5More;
+
+  /// No description provided for @filterPerformersAllOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Performers (all of)'**
+  String get filterPerformersAllOf;
+
+  /// No description provided for @filterChoosePerformers.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose performers'**
+  String get filterChoosePerformers;
+
+  /// No description provided for @filterStudiosAnyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Studios (any of, with sub-studios)'**
+  String get filterStudiosAnyOf;
+
+  /// No description provided for @filterAddStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Add studio'**
+  String get filterAddStudio;
+
+  /// No description provided for @filterWatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched'**
+  String get filterWatched;
+
+  /// No description provided for @filterUnwatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Unwatched'**
+  String get filterUnwatched;
 }
 
 class _AppLocalizationsDelegate
