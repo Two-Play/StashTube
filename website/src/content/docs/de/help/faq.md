@@ -15,7 +15,7 @@ Nein. StashTube ist ein unabhängiges Projekt und gehört nicht zum Stash-Projek
 
 ## Sammelt StashTube Daten?
 
-Nein. Es hat kein Konto und keine Analyse und spricht nur mit deinem Server. Siehe [Deine Daten](../../privacy/data/).
+Die Entwickler von StashTube erheben nichts: Es gibt weder ein Konto noch einen Server von ihnen, und deine Bibliothek geht nur an deinen Server. Das enthaltene Google Cast SDK sendet allerdings Nutzungs- und Diagnosedaten an Google (unter iOS auch eine Geräte-ID). Siehe die [Datenschutzerklärung](../../privacy/data/#google-cast).
 
 ## Warum ist es nicht im App Store oder Play Store?
 

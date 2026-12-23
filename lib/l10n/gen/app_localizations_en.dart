@@ -2444,6 +2444,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get websiteSubtitle => 'Downloads and documentation';
 
   @override
+  String get privacyPolicyTitle => 'Privacy policy';
+
+  @override
+  String get privacyPolicySubtitle => 'What the app stores and sends';
+
+  @override
   String get pinTooManyAttempts => 'Too many wrong PINs.';
 
   @override

@@ -36,8 +36,11 @@ DESCRIPTION = (
     'like a video app: a home feed, channels for performers and studios, '
     'search with filters, shorts, markers, galleries and a player with '
     'chapters, picture-in-picture and background playback.\n\n'
-    'It connects only to the server you enter and has no analytics. An '
-    'optional app lock with PIN or Face ID, a cover in the app switcher and '
+    'It has no account, ads or analytics of its own and sends your library '
+    'only to the server you enter. It includes Google\'s Cast SDK, which '
+    'sends Google a device ID, usage and diagnostic data, not linked to '
+    'your identity.\n\n'
+    'An optional app lock with PIN or Face ID, a cover in the app switcher and '
     'a disguised app icon keep it discreet.'
 )
 

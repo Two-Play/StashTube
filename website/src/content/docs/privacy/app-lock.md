@@ -35,4 +35,4 @@ Under **App icon** you can disguise StashTube as **Notes** or **Calculator**. On
 
 ## Lock screen and notifications
 
-Lock screen controls and notifications are off by default. See [Your data](../data/#discreet-by-default).
+Lock screen controls and notifications are off by default. See [Privacy policy](../data/#discreet-by-default).

@@ -35,4 +35,4 @@ Unter **App-Symbol** kannst du StashTube als **Notizen** oder **Rechner** tarnen
 
 ## Sperrbildschirm und Benachrichtigungen
 
-Steuerung auf dem Sperrbildschirm und Benachrichtigungen sind standardmäßig aus. Siehe [Deine Daten](../data/#von-haus-aus-diskret).
+Steuerung auf dem Sperrbildschirm und Benachrichtigungen sind standardmäßig aus. Siehe [Datenschutzerklärung](../data/#von-haus-aus-diskret).

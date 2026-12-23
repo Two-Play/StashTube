@@ -620,6 +620,13 @@ class AboutSettingsPage extends StatelessWidget {
             trailing: const Icon(Icons.open_in_new),
             onTap: () => openExternalUrl(context, websitePageUrl(context)),
           ),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(context.l10n.privacyPolicyTitle),
+            subtitle: Text(context.l10n.privacyPolicySubtitle),
+            trailing: const Icon(Icons.open_in_new),
+            onTap: () => openExternalUrl(context, websitePageUrl(context, privacyPath)),
+          ),
           const AboutSettings(),
         ],
       );

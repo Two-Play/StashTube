@@ -4028,6 +4028,18 @@ abstract class AppLocalizations {
   /// **'Downloads and documentation'**
   String get websiteSubtitle;
 
+  /// No description provided for @privacyPolicyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyTitle;
+
+  /// No description provided for @privacyPolicySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What the app stores and sends'**
+  String get privacyPolicySubtitle;
+
   /// No description provided for @pinTooManyAttempts.
   ///
   /// In en, this message translates to:

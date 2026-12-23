@@ -690,6 +690,8 @@
   "helpGuideSubtitle": "So benutzt du StashTube, auf der Website",
   "websiteTitle": "Website",
   "websiteSubtitle": "Downloads und Dokumentation",
+  "privacyPolicyTitle": "Datenschutzerklärung",
+  "privacyPolicySubtitle": "Was die App speichert und sendet",
   "pinTooManyAttempts": "Zu viele falsche PINs.",
   "pinTryAgainIn": "Neuer Versuch in {time}.",
   "insecureConnectionTitle": "Unverschlüsselte Verbindung",

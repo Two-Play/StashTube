@@ -29,7 +29,7 @@
 StashTube feels like the YouTube app: a feed with large thumbnails, a miniplayer that keeps playing while you browse, performers and studios as "channels", short portrait videos in a vertical Shorts feed and scene markers as looping "Loops". It talks to your own Stash server through its GraphQL API and plays the streams directly.
 
 > [!NOTE]
-> StashTube connects only to the Stash server you enter. It has no account, no analytics and no other services. It is not affiliated with the Stash project.
+> StashTube has no account, ads, analytics or servers of its own and sends your library only to the Stash server you enter (and, when casting, your TV). It includes Google's Cast SDK, which [sends data to Google](https://two-play.github.io/StashTube/privacy/data/#google-cast); the `-foss` APK and the F-Droid build don't. It is not affiliated with the Stash project.
 
 It is in beta:
 

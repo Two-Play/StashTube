@@ -1458,6 +1458,8 @@
   "helpGuideSubtitle": "How to use StashTube, on the website",
   "websiteTitle": "Website",
   "websiteSubtitle": "Downloads and documentation",
+  "privacyPolicyTitle": "Privacy policy",
+  "privacyPolicySubtitle": "What the app stores and sends",
   "pinTooManyAttempts": "Too many wrong PINs.",
   "pinTryAgainIn": "Try again in {time}.",
   "@pinTryAgainIn": {

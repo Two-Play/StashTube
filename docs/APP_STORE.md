@@ -4,8 +4,8 @@ Stand 2026-12-23, geprüft gegen Apples Dokumentation (Links am Ende). TestFligh
 
 ## Vor dem Einreichen klären
 
-- [ ] **Datenschutzerklärung ergänzen** (`website/src/content/docs/privacy/data.md` und `de/`). Guideline 5.1.1(i) verlangt: welche Daten, Weitergabe an Dritte, Speicherdauer und Löschung, Widerruf; dazu ein Link **in der App** (heute gibt es nur die Website-Links). Es fehlen auch Verantwortliche/r und Kontakt.
-- [ ] **Google Cast sammelt Daten.** Das Privacy-Manifest des SDK (4.8.4) nennt Geräte-ID, Diagnosedaten und Produktinteraktion. „Keine Analyse“ auf der Website, in der App-Beschreibung und im AltStore-Text (`tool/altstore/make_source.py`) stimmt für iOS so nicht. Entweder die Texte korrigieren oder Cast aus dem iOS-Build nehmen.
+- [ ] **Kontaktangaben in der Datenschutzerklärung.** Sie nennt nur „Two-Play“ und GitHub (Issues, vertrauliche Meldung). Es fehlen Name der verantwortlichen Person, Anschrift und E-Mail; die DSGVO verlangt sie. Selbst ergänzen (`website/src/content/docs/privacy/data.md` und `de/`).
+- [ ] **Website veröffentlichen.** Die neue Erklärung ist erst nach dem nächsten Pages-Lauf online (Release oder Workflow „Website“ von Hand). Vor dem Einreichen prüfen; die App verlinkt sie unter *Einstellungen → Über die App*.
 - [ ] **Exportbestimmungen / Frankreich.** `Info.plist` setzt `ITSAppUsesNonExemptEncryption=false`. Die App bringt aber eigene Standard-Verschlüsselung mit (Mbed TLS in libmpv, TLS in Flutter). Apple verlangt dafür beim Vertrieb in Frankreich eine französische Erklärung. Entweder diese besorgen oder Frankreich vorerst abwählen.
 - [ ] **Lizenzen.** AGPL-3.0 und die App-Store-Bedingungen vertragen sich nur, wenn alle Rechteinhaber zustimmen. Ein Commit stammt von einem externen Beitragenden (`a92305f`): Zustimmung einholen oder eine App-Store-Ausnahme zur Lizenz ergänzen. Auch die LGPL-Bibliotheken (mpv, FFmpeg) ansehen.
 - [ ] **Apples Mails** zu den bisherigen Uploads und zum nächsten prüfen (ITMS-91053): Die media_kit-Frameworks (mpv, FFmpeg, Mbed TLS u. a.) nutzen `stat`, `mach_absolute_time` und `fstatfs`, haben aber kein eigenes Privacy-Manifest.
@@ -26,15 +26,23 @@ Stand 2026-12-23, geprüft gegen Apples Dokumentation (Links am Ende). TestFligh
 
 ## App Privacy (Fragebogen)
 
-Daten an den eigenen Server der Nutzer sind nach unserer Auslegung nicht „erhoben“ (der Entwickler hat keinen Zugriff). Wegen Google Cast trotzdem **„Ja, Daten werden erhoben“**:
+Google Cast bleibt in der App (Entscheidung vom 2026-12-23) und wird angegeben. Daten an den eigenen Server der Nutzer sind nach unserer Auslegung nicht „erhoben“ (der Entwickler hat keinen Zugriff).
 
-| Datentyp | Zweck | Mit Identität verknüpft | Tracking |
+1. „Do you or your third-party partners collect data from this app?“ → **Yes**.
+2. Genau diese drei Datentypen ankreuzen, sonst nichts:
+
+| Kategorie → Datentyp | Zwecke | Mit Identität verknüpft | Tracking |
 | --- | --- | --- | --- |
-| Geräte-ID | Analyse | nein | nein |
-| Sonstige Diagnosedaten | Analyse, App-Funktion | nein | nein |
-| Produktinteraktion | Analyse, App-Funktion | nein | nein |
+| Identifiers → **Device ID** | Analytics | No | No |
+| Usage Data → **Product Interaction** | Analytics, App Functionality | No | No |
+| Diagnostics → **Other Diagnostic Data** | Analytics, App Functionality | No | No |
 
-Quelle ist das Manifest im SDK; Google verweist zusätzlich auf eine `NutritionLabel.txt` je SDK-Version. Ohne Cast im iOS-Build: „Keine Daten erhoben“. Nach SDK-Updates neu prüfen.
+3. Datenschutz-URL: <https://two-play.github.io/StashTube/privacy/data/>.
+
+**Quelle und Stand:** das Privacy-Manifest von `google-cast-sdk` 4.8.4 (`GoogleCast.framework/PrivacyInfo.xcprivacy`). Googles [Seite für iOS](https://developers.google.com/cast/docs/ios_sender/app_privacy) nennt selbst keine Datentypen, sondern verweist auf `NutritionLabel/NutritionLabel.txt` im SDK-Download. Das CocoaPods-Paket enthält die Datei nicht.
+
+- [ ] Vor dem Einreichen das [SDK 4.8.4 bei Google](https://developers.google.com/cast/docs/ios_sender) herunterladen und `NutritionLabel.txt` mit der Tabelle vergleichen.
+- [ ] Nach jedem Update des SDK neu prüfen.
 
 ## Altersfreigabe
 

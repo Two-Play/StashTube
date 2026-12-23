@@ -2455,6 +2455,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get websiteSubtitle => 'Downloads und Dokumentation';
 
   @override
+  String get privacyPolicyTitle => 'Datenschutzerklärung';
+
+  @override
+  String get privacyPolicySubtitle => 'Was die App speichert und sendet';
+
+  @override
   String get pinTooManyAttempts => 'Zu viele falsche PINs.';
 
   @override
