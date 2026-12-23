@@ -99,7 +99,10 @@ class _CleanupPageState extends ConsumerState<CleanupPage> {
       final found = await ref.read(stashRepositoryProvider).findScenesByIds([scene.id]);
       if (!mounted) return null;
       final fresh = found.firstOrNull;
-      if (fresh != null) _took(fresh);
+      if (fresh != null) {
+        _share(ProviderScope.containerOf(context, listen: false), fresh);
+        ref.read(cleanupStackProvider.notifier).replace(fresh);
+      }
       return fresh;
     } catch (e) {
       _showError(e);
@@ -107,12 +110,11 @@ class _CleanupPageState extends ConsumerState<CleanupPage> {
     }
   }
 
-  /// Puts a scene's new metadata everywhere it shows.
-  void _took(Scene scene) {
-    ref.read(cleanupStackProvider.notifier).replace(scene);
-    ref.read(cleanupMarksProvider.notifier).replace(scene);
-    ref.read(sceneEditsProvider.notifier).forget(scene.id);
-    ref.read(nowPlayingProvider.notifier).replaceScene(scene);
+  /// Puts a scene's new metadata everywhere it shows but the stack.
+  static void _share(ProviderContainer container, Scene scene) {
+    container.read(cleanupMarksProvider.notifier).replace(scene);
+    container.read(sceneEditsProvider.notifier).forget(scene.id);
+    container.read(nowPlayingProvider.notifier).replaceScene(scene);
   }
 
   Future<bool> _save(Scene scene, Map<String, dynamic> changes) async {
@@ -123,8 +125,12 @@ class _CleanupPageState extends ConsumerState<CleanupPage> {
     try {
       final updated = await container.read(stashRepositoryProvider).updateScene(scene.id, changes);
       container.invalidate(sceneListProvider);
+      // Organized and to be deleted would contradict each other, even if
+      // the page is gone by now.
+      if (changes['organized'] == true) container.read(cleanupMarksProvider.notifier).unmark(scene.id);
+      _share(container, updated);
       if (!mounted) return false;
-      _took(updated);
+      ref.read(cleanupStackProvider.notifier).replace(updated);
       return true;
     } catch (e) {
       _showError(e);
@@ -138,10 +144,7 @@ class _CleanupPageState extends ConsumerState<CleanupPage> {
     final organize = !scene.organized;
     if (!await _save(scene, {'organized': organize})) return;
     Haptics.medium();
-    if (!organize || !mounted) return;
-    // Organized and to be deleted would contradict each other.
-    ref.read(cleanupMarksProvider.notifier).unmark(scene.id);
-    _advancePast(scene);
+    if (organize && mounted) _advancePast(scene);
   }
 
   void _toggleDelete(Scene scene) {

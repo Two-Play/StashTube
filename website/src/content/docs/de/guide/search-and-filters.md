@@ -27,7 +27,7 @@ Der Filterbutton in Szenenlisten öffnet ein Blatt mit:
 - **Mindestbewertung**
 - **Dauer**
 - **Auflösung**
-- **Darsteller** (alle ausgewählten)
+- **Performer** (alle ausgewählten)
 - **Studios** (eines der ausgewählten, mit Unterstudios)
 - **Ungesehen**: nur Szenen, die du noch nie abgespielt hast
 
