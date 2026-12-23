@@ -40,6 +40,12 @@ Switch server, change the address and access (*API key or login*), open [server 
 
 App lock, unlock with Face ID or fingerprint, *Hide in app switcher*, the app icon and notifications. See [App lock and discretion](../../privacy/app-lock/).
 
+## Backup
+
+**Export settings** saves your app settings, *Watch later* lists and shorts settings to a file and hands it to the share sheet. **Import settings** reads such a file on another device: StashTube lists what will change and asks first, and adds the file's videos to the lists you already have. Lists belong to a server by its address, so add the server with the same address before importing.
+
+The file holds server names and addresses, but never API keys, passwords, logins or the PIN. The app lock, the app icon and the search history aren't included.
+
 ## About
 
 Version, what's new, the app tour, and the open-source licenses.

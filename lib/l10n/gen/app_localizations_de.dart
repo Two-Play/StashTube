@@ -3410,4 +3410,171 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whatsNew5More =>
       'Das Bild auf dem Schirm als Cover der Szene verwenden (Mehr im Player).\nKapitel in Galerien, und jedes Bild als Galerie-Cover.\nPerformer oder Tags zu einem zusammenführen (Bearbeiten → Zusammenführen).\nServer-Aufgaben: Stash-Version und Updates, das Server-Log, Datenbank sichern und optimieren, alle Jobs stoppen.';
+
+  @override
+  String get sectionBackup => 'Sicherung';
+
+  @override
+  String get backupSummary => 'Einstellungen exportieren und importieren';
+
+  @override
+  String get backupExport => 'Einstellungen exportieren';
+
+  @override
+  String get backupExportSubtitle =>
+      'Mit den Listen „Später ansehen“ in einer Datei speichern';
+
+  @override
+  String get backupImport => 'Einstellungen importieren';
+
+  @override
+  String get backupImportSubtitle => 'Aus einer zuvor exportierten Datei';
+
+  @override
+  String get backupContents =>
+      'Die Datei enthält deine App-Einstellungen, die Listen „Später ansehen“ und die Shorts-Einstellungen samt Namen und Adressen ihrer Server.\nSie enthält nie API-Schlüssel, Passwörter, Anmeldungen oder deine PIN. App-Sperre, App-Symbol und Suchverlauf bleiben auf diesem Gerät.';
+
+  @override
+  String get backupImportTitle => 'Einstellungen importieren?';
+
+  @override
+  String get backupApply => 'Importieren';
+
+  @override
+  String get backupImported => 'Einstellungen importiert';
+
+  @override
+  String get backupNothingToChange =>
+      'Nichts zu ändern: Auf diesem Gerät ist schon alles so.';
+
+  @override
+  String get backupInvalid =>
+      'Diese Datei ist keine StashTube-Sicherung oder sie ist beschädigt.';
+
+  @override
+  String get backupNewer =>
+      'Diese Sicherung stammt aus einer neueren Version von StashTube. Aktualisiere zuerst die App.';
+
+  @override
+  String backupFailed(String error) {
+    return 'Das hat nicht geklappt: $error';
+  }
+
+  @override
+  String backupSettingsChange(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einstellungen ändern sich',
+      one: '1 Einstellung ändert sich',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupWatchLaterAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Videos kommen zu „Später ansehen“ dazu',
+      one: '1 Video kommt zu „Später ansehen“ dazu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupShortsSettings => 'Shorts-Einstellungen werden ersetzt';
+
+  @override
+  String get backupSkipped => 'Übersprungen';
+
+  @override
+  String backupUnknownServers(String servers) {
+    return 'Auf diesem Gerät nicht gespeichert: $servers. Füge sie mit derselben Adresse hinzu und importiere dann erneut.';
+  }
+
+  @override
+  String get backupDefault => 'Standard';
+
+  @override
+  String get backupOn => 'an';
+
+  @override
+  String get backupOff => 'aus';
+
+  @override
+  String get backupTheme => 'Design';
+
+  @override
+  String get backupLibraryView => 'Ansicht der Mediathek';
+
+  @override
+  String get backupSubtitleLanguage => 'Untertitelsprache';
+
+  @override
+  String get backupShortsMode => 'Shorts oder Loops';
+
+  @override
+  String get qrShowTitle => 'QR-Code anzeigen';
+
+  @override
+  String get qrShowSubtitle =>
+      'Diesen Server auf einem anderen Gerät hinzufügen';
+
+  @override
+  String get qrScan => 'QR-Code scannen';
+
+  @override
+  String get qrScannerHint => 'Richte die Kamera auf den QR-Code eines Servers';
+
+  @override
+  String get qrScanHint =>
+      'Öffne auf dem anderen Gerät StashTube und tippe auf „QR-Code scannen“.';
+
+  @override
+  String qrCodeFor(String name) {
+    return 'QR-Code von $name';
+  }
+
+  @override
+  String get qrKeyInclude => 'API-Schlüssel mitgeben';
+
+  @override
+  String get qrKeyTitle => 'API-Schlüssel mitgeben?';
+
+  @override
+  String get qrKeyWarning =>
+      'Wer diesen Code scannt oder fotografiert, hat vollen Zugriff auf deinen Server. Zeige ihn nur Geräten, denen du vertraust.';
+
+  @override
+  String get qrKeyShown => 'Dieser Code enthält deinen API-Schlüssel.';
+
+  @override
+  String get qrNoPassword =>
+      'Benutzername und Passwort sind nie Teil des Codes. Melde dich auf dem anderen Gerät an.';
+
+  @override
+  String get qrFilled =>
+      'Aus dem QR-Code übernommen. Prüfe die Adresse und verbinde dann.';
+
+  @override
+  String get qrFilledWithKey =>
+      'Adresse und API-Schlüssel aus dem QR-Code übernommen. Prüfe die Adresse und verbinde dann.';
+
+  @override
+  String get qrUnknown => 'Dieser QR-Code beschreibt keinen Stash-Server.';
+
+  @override
+  String get qrCameraDenied =>
+      'StashTube darf die Kamera nicht verwenden. Erlaube es in den Systemeinstellungen.';
+
+  @override
+  String get qrCameraUnavailable => 'Die Kamera lässt sich nicht öffnen.';
+
+  @override
+  String get whatsNew10Title => 'Nimm deine Einrichtung mit';
+
+  @override
+  String get whatsNew10 =>
+      'Sichere deine Einstellungen und „Später ansehen“ in eine Datei und importiere sie auf einem anderen Gerät (Einstellungen → Sicherung).\nFüge einen Server hinzu, indem du seinen QR-Code scannst (Einstellungen → Server → QR-Code anzeigen).\nHalte das App-Symbol gedrückt für ein zufälliges Video, Shorts, Später ansehen oder die Suche.';
 }

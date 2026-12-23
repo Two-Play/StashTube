@@ -6,6 +6,7 @@ import 'package:local_auth/local_auth.dart';
 import '../../core/config/image_cache.dart';
 import '../../core/config/secret_store.dart';
 import '../../core/config/server_config.dart';
+import 'app_icon.dart';
 import 'pin_hash.dart';
 
 /// App lock (11.1) and app switcher privacy (11.2) settings.
@@ -173,7 +174,11 @@ class AppLockSettingsNotifier extends Notifier<AppLockSettings> {
     final prefs = ref.read(sharedPreferencesProvider);
     final clearImages = ref.read(clearImageCacheProvider);
     await ref.read(secretStoreProvider).clear();
+    // The launcher icon stays as it is, so the app keeps knowing about it: a
+    // disguised one gets no quick actions (19.7).
+    final icon = prefs.getString(AppIconNotifier.prefsKey);
     await prefs.clear();
+    if (icon != null) await prefs.setString(AppIconNotifier.prefsKey, icon);
     clearImages();
     if (!ref.mounted) return;
     ref

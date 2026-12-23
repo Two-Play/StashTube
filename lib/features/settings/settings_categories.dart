@@ -27,6 +27,7 @@ import '../intro/intro_tour.dart';
 import '../whats_new/whats_new.dart';
 import 'about.dart';
 import 'appearance_picker.dart';
+import '../server_qr/server_qr_page.dart';
 import 'nav_bar_settings_page.dart';
 import 'scene_card_config.dart';
 import '../../widgets/scroll_to_top.dart';
@@ -178,6 +179,16 @@ class ServerSettingsPage extends ConsumerWidget {
           trailing: const Icon(Icons.edit_outlined),
           onTap: server == null ? null : () => openServerEditor(context, server),
         ),
+        if (server != null && canShowQr(server))
+          ListTile(
+            leading: const Icon(Icons.qr_code_2),
+            title: Text(l.qrShowTitle),
+            subtitle: Text(l.qrShowSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => ServerQrPage(server: server)),
+            ),
+          ),
         ListTile(
           leading: const Icon(Icons.task_alt),
           title: Text(l.serverTasks),

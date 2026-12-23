@@ -8,6 +8,7 @@ import '../../data/repositories/stash_repository.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/app_logo.dart';
 import '../demo/demo_server.dart';
+import '../server_qr/server_qr.dart';
 import '../settings/theme_welcome.dart';
 
 /// Checks that a config reaches a working Stash server (see [findServer]);
@@ -51,6 +52,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   /// The addresses that asked for a login: set, the credentials step shows.
   List<String>? _authUrls;
+
+  /// What a QR code filled in (19.6); its API key belongs to its address.
+  ServerQr? _scanned;
 
   /// The address the user already agreed to reach over plain HTTP.
   String? _insecureConfirmed;
@@ -96,6 +100,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   /// login is saved right away; one that asks for it opens step 2.
   Future<void> _connect() async {
     if (!_formKey.currentState!.validate()) return;
+    // A scanned key must not go to another address than the code's.
+    final scanned = _scanned;
+    if (scanned?.apiKey != null && ServerConfig.normalizeUrl(_urlController.text) != scanned!.url) {
+      if (_apiKeyController.text == scanned.apiKey) _apiKeyController.clear();
+      setState(() => _scanned = null);
+    }
     final urls = ServerConfig.candidateUrls(_urlController.text);
     final candidates = [for (final url in urls) ServerConfig(baseUrl: url)];
     if (candidates.isNotEmpty && !await _allowUnencrypted(candidates.first)) return;
@@ -164,6 +174,40 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       await servers.add(config, name: _nameController.text);
     }
     if (mounted && widget._pushed) Navigator.of(context).pop();
+  }
+
+  /// Fills the form from a QR code; connecting stays up to the user, with
+  /// the address in view.
+  Future<void> _scan() async {
+    final l = context.l10n;
+    final ServerQr? code;
+    try {
+      final text = await ref.read(qrScannerProvider).scan(hint: l.qrScannerHint, cancel: l.cancel);
+      if (text == null || !mounted) return;
+      code = ServerQr.tryParse(text);
+    } on QrScanException catch (e) {
+      Haptics.error();
+      if (mounted) {
+        setState(() => _error = e.error == QrScanError.denied ? l.qrCameraDenied : l.qrCameraUnavailable);
+      }
+      return;
+    }
+    if (code == null) {
+      Haptics.error();
+      setState(() => _error = l.qrUnknown);
+      return;
+    }
+    Haptics.medium();
+    setState(() {
+      _scanned = code;
+      _error = null;
+      _urlController.text = code!.url;
+      _nameController.text = code.name ?? '';
+      _apiKeyController.text = code.apiKey ?? '';
+      _usernameController.clear();
+      _passwordController.clear();
+      _method = _AuthMethod.apiKey;
+    });
   }
 
   /// Back from the credentials step to the address.
@@ -354,6 +398,21 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           Text(context.l10n.orAddAnotherServer, style: theme.textTheme.titleSmall),
         ],
         const SizedBox(height: AppSpacing.xl),
+        OutlinedButton.icon(
+          onPressed: _connecting ? null : _scan,
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+          icon: const Icon(Icons.qr_code_scanner),
+          label: Text(context.l10n.qrScan),
+        ),
+        if (_scanned case final scanned?) ...[
+          const SizedBox(height: AppSpacing.s),
+          Text(
+            scanned.apiKey == null ? context.l10n.qrFilled : context.l10n.qrFilledWithKey,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+        ],
+        const SizedBox(height: AppSpacing.l),
         _urlField(),
         const SizedBox(height: AppSpacing.l),
         _nameField(onSubmitted: _connect),

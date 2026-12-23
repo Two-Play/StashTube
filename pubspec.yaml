@@ -75,6 +75,10 @@ dependencies:
   # No Google services, so it stays in the F-Droid build.
   flutter_local_notifications: ^22.3.2
   gal: ^2.3.3
+  share_plus: ^13.3.1
+  file_selector: ^1.1.0
+  quick_actions: ^1.1.1
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   integration_test:

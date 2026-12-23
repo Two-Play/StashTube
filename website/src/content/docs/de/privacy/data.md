@@ -25,6 +25,8 @@ Kein anderer Dienst sieht irgendetwas. (Wenn *Server-Aufgaben* deine Stash-Versi
 
 Wenn du einen Server entfernst, werden seine Geheimnisse, Listen und zwischengespeicherten Bilder gelöscht.
 
+Die Kamera wird nur benutzt, während du den QR-Code eines Servers scannst; es wird kein Bild gespeichert oder gesendet. Eine [Sicherung der Einstellungen](../../guide/settings/#sicherung) geht nur dorthin, wohin du sie im Teilen-Menü schickst.
+
 ## Zugangsdaten bleiben bei deinem Server
 
 StashTube sendet deinen API-Schlüssel, dein Sitzungs-Cookie oder dein Passwort **nur an den eigenen Ursprung deines Servers** (Schema, Host und Port). Zeigt eine URL, die der Server liefert, oder eine Weiterleitung auf einen anderen Host, geht die Anfrage ohne Zugangsdaten raus. Siehe [Sicherheit](../security/).

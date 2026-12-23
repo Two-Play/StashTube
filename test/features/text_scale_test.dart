@@ -23,6 +23,9 @@ import 'package:stash_app_mobile/data/providers.dart';
 import 'package:stash_app_mobile/data/repositories/stash_repository.dart';
 import 'package:stash_app_mobile/features/auth/login_page.dart';
 import 'package:stash_app_mobile/features/auth/server_avatar.dart';
+import 'package:stash_app_mobile/features/backup/backup_page.dart';
+import 'package:stash_app_mobile/features/backup/settings_backup.dart';
+import 'package:stash_app_mobile/features/server_qr/server_qr_page.dart';
 import 'package:stash_app_mobile/features/home/home_page.dart';
 import 'package:stash_app_mobile/features/library/library_page.dart';
 import 'package:stash_app_mobile/features/performers/performer_page.dart';
@@ -389,6 +392,7 @@ void main() {
           l.sectionPlayback,
           l.sectionPreviewsCards,
           l.sectionPrivacy,
+          l.sectionBackup,
           l.sectionAbout,
         ]) {
           await tester.ensureVisible(find.text(category));
@@ -404,6 +408,41 @@ void main() {
           await tester.tap(find.byTooltip(back).last);
           await settle(tester);
         }
+      });
+
+      testScaled('server QR code', (tester) async {
+        const server = ServerProfile(
+          id: 'test-server',
+          name: 'A server with a rather long name',
+          baseUrl: 'http://media.example.local:9999',
+          apiKey: 'a-long-api-key',
+        );
+        await pumpPage(tester, const ServerQrPage(server: server), at: at);
+        expectNoOverflow(at, 'QR code');
+        await tester.ensureVisible(find.byType(SwitchListTile));
+        await settle(tester);
+        await tester.tap(find.byType(SwitchListTile));
+        await settle(tester);
+        expectNoOverflow(at, 'QR code, API key warning');
+        await tester.tap(find.text(l.qrKeyInclude).last);
+        await settle(tester);
+        expectNoOverflow(at, 'QR code with the API key');
+      });
+
+      testScaled('settings import dialog', (tester) async {
+        const server = ServerProfile(id: 's', name: 'A server with a rather long name', baseUrl: 'http://nas');
+        await pumpPage(
+          tester,
+          const ImportDialog(
+            plan: ImportPlan(
+              settings: [SettingChange('auto_pip', true), SettingChange('seek_cumulative', null)],
+              servers: [ServerChange(server: server, watchLater: ['1'], added: 1, shorts: {})],
+              unknownServers: ['Another server with a long name'],
+            ),
+          ),
+          at: at,
+        );
+        expectNoOverflow(at, 'import dialog');
       });
 
       testScaled('login steps 1 and 2', (tester) async {
