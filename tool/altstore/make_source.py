@@ -20,14 +20,15 @@ TINT = '3A8DFF'
 # before installing and refuses an app whose permissions differ.
 PRIVACY = {
     'NSCameraUsageDescription': 'Scan the QR code of a server to add it.',
-    'NSFaceIDUsageDescription': 'Unlock Stash with Face ID.',
+    'NSFaceIDUsageDescription': 'Unlock StashTube with Face ID.',
     'NSLocalNetworkUsageDescription':
-        'Stash connects to your media server and finds Chromecast devices '
-        'on the local network.',
+        'StashTube connects to your Stash server and finds Chromecast '
+        'devices on the local network.',
     'NSPhotoLibraryAddUsageDescription':
         'Save a frame of a video to your photos.',
     'NSPhotoLibraryUsageDescription':
-        'Choose photos to use as covers and images in Stash.',
+        (
+        'Choose photos to use as covers and images on your Stash server.'),
 }
 
 DESCRIPTION = (

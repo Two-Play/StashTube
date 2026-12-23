@@ -1309,7 +1309,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appIconCalculator => 'Rechner';
 
   @override
-  String get unlockReason => 'Stash entsperren';
+  String get unlockReason => 'StashTube entsperren';
 
   @override
   String get enterPin => 'PIN eingeben';

@@ -795,7 +795,7 @@
   "appIconStash": "StashTube",
   "appIconNotes": "Notes",
   "appIconCalculator": "Calculator",
-  "unlockReason": "Unlock Stash",
+  "unlockReason": "Unlock StashTube",
   "enterPin": "Enter PIN",
   "choosePin": "Choose a PIN",
   "repeatPin": "Repeat the PIN",

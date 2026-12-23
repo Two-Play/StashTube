@@ -338,7 +338,7 @@
   "appIconStash": "StashTube",
   "appIconNotes": "Notizen",
   "appIconCalculator": "Rechner",
-  "unlockReason": "Stash entsperren",
+  "unlockReason": "StashTube entsperren",
   "enterPin": "PIN eingeben",
   "choosePin": "PIN festlegen",
   "repeatPin": "PIN wiederholen",

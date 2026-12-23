@@ -2069,7 +2069,7 @@ abstract class AppLocalizations {
   /// No description provided for @unlockReason.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Stash'**
+  /// **'Unlock StashTube'**
   String get unlockReason;
 
   /// No description provided for @enterPin.
