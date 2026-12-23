@@ -183,6 +183,22 @@ void main() {
     await tester.pump(const Duration(minutes: 6));
   });
 
+  testWidgets('scrubbing past the end keeps hopping', (tester) async {
+    await pump(tester, streams: true);
+    await open(tester);
+    final player = alive().single;
+    final bar = tester.getRect(find.byType(PreviewSeekBar));
+    await tester.dragFrom(bar.centerLeft + const Offset(5, 0), Offset(bar.width * 1.2, 0));
+    await tester.pumpAndSettle();
+    expect(player.seeks, [const Duration(seconds: 57)]);
+    player.position.add(const Duration(seconds: 57));
+    player.position.add(const Duration(milliseconds: 200));
+    await tester.pump();
+    expect(player.seeks.last, const Duration(seconds: 6));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 6));
+  });
+
   testWidgets('a tap pauses; covered or hidden, nothing plays', (tester) async {
     await pump(tester, streams: true);
     await open(tester);

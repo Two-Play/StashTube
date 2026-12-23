@@ -93,7 +93,13 @@ class _CleanupPreviewState extends ConsumerState<CleanupPreview> {
       },
       onShow: () {
         _hidden = false;
-        _engine == null ? _open() : _apply();
+        // Only after a frame: the lock may have engaged while hidden, which
+        // [CleanupPreview.playing] tells once the page is rebuilt.
+        WidgetsBinding.instance
+          ..addPostFrameCallback((_) {
+            if (mounted) _engine == null ? _open() : _apply();
+          })
+          ..scheduleFrame();
       },
     );
     _delay = Timer(CleanupPreview.openDelay, _open);
@@ -142,6 +148,12 @@ class _CleanupPreviewState extends ConsumerState<CleanupPreview> {
     final target = _hops.onPosition(position);
     if (target != null) unawaited(_engine!.player.seek(target));
     if (_hops.current != before) setState(() {});
+  }
+
+  void _seekByHand(Duration target) {
+    late final Duration to;
+    setState(() => to = _hops.jump(target));
+    unawaited(_engine!.player.seek(to));
   }
 
   /// Plays or pauses as [CleanupPreview.playing] says, once opened.
@@ -211,7 +223,7 @@ class _CleanupPreviewState extends ConsumerState<CleanupPreview> {
                 visible: false,
                 stops: _hops.duration > Duration.zero ? PreviewHops.fractions : const [],
                 currentStop: _hops.current,
-                onSeek: (target) => setState(() => _hops.jump(target)),
+                onSeek: _seekByHand,
                 onInteractionStart: () => _scrubbing = true,
                 onInteractionEnd: () => _scrubbing = false,
               ),

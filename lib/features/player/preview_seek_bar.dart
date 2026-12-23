@@ -59,7 +59,8 @@ class PreviewSeekBar extends ConsumerStatefulWidget {
   /// The one of [stops] to stand out.
   final int? currentStop;
 
-  /// The user sought to a time (tap, scrub or a screen reader's step).
+  /// Takes over seeking: called with the time the user sought to (tap,
+  /// scrub or a screen reader's step) instead of seeking the [player].
   final ValueChanged<Duration>? onSeek;
 
   /// The scene whose sprite previews and markers the bar shows; null for a
@@ -215,7 +216,7 @@ class _PreviewSeekBarState extends ConsumerState<PreviewSeekBar> {
 
   void _seek(Duration target) {
     final remote = widget.remote;
-    widget.onSeek?.call(target);
+    if (widget.onSeek case final onSeek?) return onSeek(target);
     remote == null ? _player.seek(target - _offset) : remote.seek(target);
   }
 

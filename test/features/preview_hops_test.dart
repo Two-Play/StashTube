@@ -50,6 +50,15 @@ void main() {
     expect(hops.onPosition(s(0.2)), s(10));
   });
 
+  test('a jump to the very end stays a hop before it', () {
+    final hops = PreviewHops(s(100))..start();
+    expect(hops.jump(s(100)), s(97));
+    expect(hops.onPosition(s(97)), isNull);
+    expect(hops.onPosition(s(0.2)), s(10));
+    final short = PreviewHops(s(20));
+    expect(short.jump(s(20)), s(18));
+  });
+
   test('a short scene plays straight through, only the mark moves', () {
     final hops = PreviewHops(s(20));
     expect(hops.start(), isNull);

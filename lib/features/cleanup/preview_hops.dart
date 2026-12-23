@@ -47,11 +47,18 @@ class PreviewHops {
   }
 
   /// A seek to [target] is under way (a tap or scrub on the timeline): it
-  /// plays for a hop, then the next stop follows.
-  void jump(Duration target) {
+  /// plays for a hop, then the next stop follows. Returns where to seek:
+  /// not so close to the end that the player loops before a position near
+  /// the target arrives, which would end the hopping.
+  Duration jump(Duration target) {
+    if (duration > Duration.zero) {
+      final latest = duration - (hopping ? hop : duration * 0.1);
+      if (target > latest) target = latest;
+    }
     current = _stopAt(target);
     _from = target;
     _target = target;
+    return target;
   }
 
   /// The player is at [position]: where to seek now, or null to play on.
