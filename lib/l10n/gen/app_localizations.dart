@@ -5599,6 +5599,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unwatched'**
   String get filterUnwatched;
+
+  /// No description provided for @cleanupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean-up stack'**
+  String get cleanupTitle;
+
+  /// No description provided for @cleanupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go through scenes that aren\'t organized yet'**
+  String get cleanupSubtitle;
+
+  /// No description provided for @cleanupSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get cleanupSkip;
+
+  /// No description provided for @cleanupKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get cleanupKeep;
+
+  /// No description provided for @cleanupRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get cleanupRating;
+
+  /// No description provided for @cleanupMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked for deletion'**
+  String get cleanupMarked;
+
+  /// No description provided for @cleanupPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {total}'**
+  String cleanupPosition(int position, int total);
+
+  /// No description provided for @cleanupEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to clean up'**
+  String get cleanupEmpty;
+
+  /// No description provided for @cleanupEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every scene is marked organized.'**
+  String get cleanupEmptyHint;
+
+  /// No description provided for @cleanupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'That was the whole stack'**
+  String get cleanupDone;
+
+  /// No description provided for @cleanupDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped scenes are back the next time you open it.'**
+  String get cleanupDoneHint;
+
+  /// No description provided for @cleanupReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Review 1 marked scene} other{Review {count} marked scenes}}'**
+  String cleanupReview(int count);
+
+  /// No description provided for @cleanupReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked for deletion'**
+  String get cleanupReviewTitle;
+
+  /// No description provided for @cleanupNothingMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing marked for deletion'**
+  String get cleanupNothingMarked;
+
+  /// No description provided for @whatsNew8Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean-up and new filters'**
+  String get whatsNew8Title;
+
+  /// No description provided for @whatsNew8.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one'**
+  String get whatsNew8;
 }
 
 class _AppLocalizationsDelegate

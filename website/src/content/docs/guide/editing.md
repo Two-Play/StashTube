@@ -35,6 +35,18 @@ Back ends the selection.
 
 Scenes, images, galleries, performers, studios, tags and groups can be deleted. StashTube always asks first. For scenes, images and galleries you can also delete their **files** on the server; that box is off by default.
 
+## Clean-up stack
+
+**Clean-up stack** on the *You* page goes through the scenes that aren't marked organized, newest first, one card at a time:
+
+- **Swipe** (or tap *Skip*) to move on. Swipe back to return to a card.
+- **Rate** the scene and set its **studio**, **performers** and **tags**. Changes are saved right away.
+- **Organized** saves the mark and moves on.
+- **Delete** only marks the scene. Nothing is deleted while you go through the stack.
+- The bin at the top lists the marked scenes. Take marks back, or delete them after confirming. Deleting the **files** is off by default.
+
+Skipped scenes are back the next time you open the stack. Deletion marks are kept until you close the app or switch servers.
+
 ## Duplicates and merging
 
 - **Duplicates** on the *You* page finds scenes that look alike (by Stash's perceptual hash) and marks the best copy.

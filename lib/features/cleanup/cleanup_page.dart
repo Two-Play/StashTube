@@ -1,0 +1,516 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/config/haptics.dart';
+import '../../core/config/theme.dart';
+import '../../core/utils/format.dart';
+import '../../data/models/scene.dart';
+import '../../data/providers.dart';
+import '../../data/repositories/stash_repository.dart';
+import '../../l10n/l10n.dart';
+import '../../widgets/animated_previews.dart';
+import '../../widgets/preview_video.dart';
+import '../../widgets/stash_image.dart';
+import '../../widgets/status_views.dart';
+import '../edit/edit_common.dart';
+import '../player/player_providers.dart';
+import '../player/scene_actions.dart' show showRatingSheet;
+import '../player/scene_edits.dart';
+import '../settings/scene_card_config.dart';
+import '../tags/tag_editor.dart';
+import 'cleanup_providers.dart';
+import 'cleanup_review_page.dart';
+
+/// The clean-up stack (19.2): the scenes not marked organized, one card at a
+/// time. A swipe skips; rate, tag and organize a scene, or mark it for
+/// deletion. Nothing is deleted before the list of marks is confirmed.
+class CleanupPage extends ConsumerStatefulWidget {
+  const CleanupPage({super.key});
+
+  @override
+  ConsumerState<CleanupPage> createState() => _CleanupPageState();
+}
+
+class _CleanupPageState extends ConsumerState<CleanupPage> {
+  /// How many cards ahead of the end the next page loads.
+  static const _loadAhead = 4;
+
+  final _pages = PageController();
+  int _index = 0;
+  bool _busy = false;
+
+  /// The card shown, to stay on it when cards before it are removed.
+  String? _currentId;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  void _goTo(int page) {
+    if (!_pages.hasClients) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pages.jumpToPage(page);
+    } else {
+      _pages.animateToPage(page, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+    }
+  }
+
+  void _onPageChanged(int page) {
+    final scenes = ref.read(cleanupStackProvider).scenes;
+    setState(() {
+      _index = page;
+      _currentId = page < scenes.length ? scenes[page].id : null;
+    });
+    if (page >= scenes.length - _loadAhead) ref.read(cleanupStackProvider.notifier).loadMore();
+  }
+
+  /// Moves on from [scene], if it is still the card shown.
+  void _advancePast(Scene scene) {
+    final at = ref.read(cleanupStackProvider).scenes.indexWhere((s) => s.id == scene.id);
+    if (at >= 0 && at == _index) _goTo(at + 1);
+  }
+
+  /// Keeps the shown card when the stack changes around it (deletions).
+  void _keepCard(CleanupState state) {
+    final id = _currentId;
+    var at = id == null ? -1 : state.scenes.indexWhere((s) => s.id == id);
+    if (at < 0) at = _index.clamp(0, state.scenes.length);
+    _currentId = at < state.scenes.length ? state.scenes[at].id : null;
+    if (at == _index) return;
+    _index = at;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _pages.hasClients) _pages.jumpToPage(at);
+    });
+  }
+
+  void _showError(Object error) {
+    if (!mounted) return;
+    Haptics.error();
+    final l = context.l10n;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.saveFailed(errorText(l, error)))));
+  }
+
+  /// The scene as the server has it now: the player's edit form may have
+  /// changed it, and a picker must not start from old values.
+  Future<Scene?> _fresh(Scene scene) async {
+    try {
+      final found = await ref.read(stashRepositoryProvider).findScenesByIds([scene.id]);
+      if (!mounted) return null;
+      final fresh = found.firstOrNull;
+      if (fresh != null) _took(fresh);
+      return fresh;
+    } catch (e) {
+      _showError(e);
+      return null;
+    }
+  }
+
+  /// Puts a scene's new metadata everywhere it shows.
+  void _took(Scene scene) {
+    ref.read(cleanupStackProvider.notifier).replace(scene);
+    ref.read(cleanupMarksProvider.notifier).replace(scene);
+    ref.read(sceneEditsProvider.notifier).forget(scene.id);
+    ref.read(nowPlayingProvider.notifier).replaceScene(scene);
+  }
+
+  Future<bool> _save(Scene scene, Map<String, dynamic> changes) async {
+    // Read what's needed up front: the page may be gone once the server
+    // answers.
+    final container = ProviderScope.containerOf(context, listen: false);
+    setState(() => _busy = true);
+    try {
+      final updated = await container.read(stashRepositoryProvider).updateScene(scene.id, changes);
+      container.invalidate(sceneListProvider);
+      if (!mounted) return false;
+      _took(updated);
+      return true;
+    } catch (e) {
+      _showError(e);
+      return false;
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _toggleOrganized(Scene scene) async {
+    final organize = !scene.organized;
+    if (!await _save(scene, {'organized': organize})) return;
+    Haptics.medium();
+    if (!organize || !mounted) return;
+    // Organized and to be deleted would contradict each other.
+    ref.read(cleanupMarksProvider.notifier).unmark(scene.id);
+    _advancePast(scene);
+  }
+
+  void _toggleDelete(Scene scene) {
+    final marks = ref.read(cleanupMarksProvider.notifier);
+    if (marks.contains(scene.id)) {
+      Haptics.light();
+      marks.unmark(scene.id);
+    } else {
+      Haptics.medium();
+      marks.mark(scene);
+      _advancePast(scene);
+    }
+  }
+
+  Future<void> _pickStudio(Scene scene) async {
+    final current = await _fresh(scene);
+    if (current == null || !mounted) return;
+    final studio = await showStudioPicker(context);
+    if (studio == null || !mounted) return;
+    await _save(current, {'studio_id': studio.id});
+  }
+
+  Future<void> _pickPerformers(Scene scene) async {
+    final current = await _fresh(scene);
+    if (current == null || !mounted) return;
+    final picked = await showPerformerPicker(context, current.performers);
+    if (picked == null || !mounted) return;
+    await _save(current, {
+      'performer_ids': [for (final p in picked) p.id],
+    });
+  }
+
+  Future<void> _editTags(Scene scene) async {
+    final current = await _fresh(scene);
+    if (current == null || !mounted) return;
+    await showSceneTagEditor(context, current, current.tags);
+    // The other lists show tags on their cards.
+    if (mounted) ref.invalidate(sceneListProvider);
+  }
+
+  void _review() {
+    Haptics.selection();
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CleanupReviewPage()));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final state = ref.watch(cleanupStackProvider);
+    final marks = ref.watch(cleanupMarksProvider);
+    _keepCard(state);
+    final scene = _index < state.scenes.length ? state.scenes[_index] : null;
+    final marked = scene != null && marks.any((s) => s.id == scene.id);
+    // Hidden tabs and the covered page stop the preview.
+    final visible = TickerMode.valuesOf(context).enabled;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l.cleanupTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+        actions: [
+          if (marks.isNotEmpty)
+            IconButton(
+              tooltip: l.cleanupReview(marks.length),
+              onPressed: _review,
+              icon: Badge(label: Text('${marks.length}'), child: const Icon(Icons.delete_outline)),
+            ),
+        ],
+      ),
+      body: switch (state) {
+        CleanupState(scenes: [], :final error?) => ErrorView(
+          error: error,
+          onRetry: () => ref.read(cleanupStackProvider.notifier).loadMore(),
+        ),
+        CleanupState(scenes: [], loading: true) => const Center(child: CircularProgressIndicator()),
+        CleanupState(scenes: []) => _End(
+          message: l.cleanupEmpty,
+          hint: l.cleanupEmptyHint,
+          marked: marks.length,
+          onReview: _review,
+        ),
+        _ => PageView.builder(
+          controller: _pages,
+          onPageChanged: _onPageChanged,
+          itemCount: state.scenes.length + 1,
+          itemBuilder: (_, i) {
+            if (i >= state.scenes.length) {
+              if (state.error case final error?) {
+                return ErrorView(error: error, onRetry: () => ref.read(cleanupStackProvider.notifier).loadMore());
+              }
+              if (!state.atEnd) return const Center(child: CircularProgressIndicator());
+              return _End(message: l.cleanupDone, hint: l.cleanupDoneHint, marked: marks.length, onReview: _review);
+            }
+            final card = state.scenes[i];
+            return _Card(
+              key: ValueKey(card.id),
+              scene: card,
+              position: l.cleanupPosition(i + 1, state.total < state.scenes.length ? state.scenes.length : state.total),
+              marked: marks.any((s) => s.id == card.id),
+              current: i == _index && visible,
+              busy: _busy,
+              onPlay: () => ref.read(nowPlayingProvider.notifier).play(card),
+              onRate: () => showRatingSheet(context, scene: card, onError: _showError),
+              onStudio: () => _pickStudio(card),
+              onClearStudio: () => _save(card, {'studio_id': null}),
+              onPerformers: () => _pickPerformers(card),
+              onTags: () => _editTags(card),
+            );
+          },
+        ),
+      },
+      bottomNavigationBar: scene == null
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.s, AppSpacing.xs, AppSpacing.s, AppSpacing.s),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: _Action(
+                        icon: marked ? Icons.restore_from_trash_outlined : Icons.delete_outline,
+                        label: marked ? l.cleanupKeep : l.delete,
+                        color: Theme.of(context).colorScheme.error,
+                        onPressed: _busy ? null : () => _toggleDelete(scene),
+                      ),
+                    ),
+                    Expanded(
+                      child: _Action(
+                        icon: Icons.skip_next_outlined,
+                        label: l.cleanupSkip,
+                        onPressed: _busy ? null : () => _goTo(_index + 1),
+                      ),
+                    ),
+                    Expanded(
+                      child: _Action(
+                        icon: scene.organized ? Icons.check_circle : Icons.check_circle_outline,
+                        label: l.organized,
+                        color: Theme.of(context).colorScheme.primary,
+                        selected: scene.organized,
+                        onPressed: _busy ? null : () => _toggleOrganized(scene),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+}
+
+/// One button of the bar: an icon over its name.
+class _Action extends StatelessWidget {
+  const _Action({required this.icon, required this.label, required this.onPressed, this.color, this.selected});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+  final Color? color;
+
+  /// For a toggle: whether it is on.
+  final bool? selected;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    toggled: selected,
+    child: TextButton(
+      style: TextButton.styleFrom(
+        foregroundColor: color ?? Theme.of(context).colorScheme.onSurface,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs, vertical: AppSpacing.s),
+      ),
+      onPressed: onPressed,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 30),
+          const SizedBox(height: AppSpacing.xs),
+          Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center),
+        ],
+      ),
+    ),
+  );
+}
+
+/// What shows without a card: nothing to tidy, or through the stack.
+class _End extends StatelessWidget {
+  const _End({required this.message, required this.hint, required this.marked, required this.onReview});
+
+  final String message;
+  final String hint;
+  final int marked;
+  final VoidCallback onReview;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: SingleChildScrollView(
+      child: EmptyView(
+        message: message,
+        hint: hint,
+        icon: Icons.task_alt,
+        actionLabel: marked > 0 ? context.l10n.cleanupReview(marked) : null,
+        actionIcon: Icons.delete_outline,
+        onAction: onReview,
+      ),
+    ),
+  );
+}
+
+class _Card extends ConsumerWidget {
+  const _Card({
+    super.key,
+    required this.scene,
+    required this.position,
+    required this.marked,
+    required this.current,
+    required this.busy,
+    required this.onPlay,
+    required this.onRate,
+    required this.onStudio,
+    required this.onClearStudio,
+    required this.onPerformers,
+    required this.onTags,
+  });
+
+  final Scene scene;
+  final String position;
+  final bool marked;
+
+  /// Shown right now, so its preview may play.
+  final bool current;
+  final bool busy;
+  final VoidCallback onPlay;
+  final VoidCallback onRate;
+  final VoidCallback onStudio;
+  final VoidCallback onClearStudio;
+  final VoidCallback onPerformers;
+  final VoidCallback onTags;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final stars = effectiveStars(ref, scene);
+    final tags = effectiveTags(ref, scene);
+    final meta = [
+      if (scene.duration > 0) formatDuration(scene.duration),
+      if (scene.displayDate case final date?) formatDate(date),
+      if (scene.width != null && scene.height != null) '${scene.width}\u00d7${scene.height}',
+    ].join(' \u00b7 ');
+
+    Widget field(IconData icon, String label, String? value, VoidCallback onTap, {Widget? trailing}) => ListTile(
+      enabled: !busy,
+      leading: Icon(icon),
+      title: Text(label),
+      subtitle: Text(value == null || value.isEmpty ? '\u2014' : value, maxLines: 3, overflow: TextOverflow.ellipsis),
+      trailing: trailing ?? const Icon(Icons.chevron_right),
+      onTap: onTap,
+    );
+
+    return SingleChildScrollView(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Media(scene: scene, current: current, onPlay: onPlay),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.l, AppSpacing.m, AppSpacing.l, AppSpacing.xs),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (marked || scene.organized)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.s),
+                        child: Chip(
+                          avatar: Icon(
+                            marked ? Icons.delete_outline : Icons.check_circle,
+                            size: 18,
+                            color: marked ? colors.error : colors.primary,
+                          ),
+                          label: Text(marked ? l.cleanupMarked : l.organized),
+                        ),
+                      ),
+                    Text(scene.title, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      [position, if (meta.isNotEmpty) meta].join(' \u00b7 '),
+                      style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                    ),
+                  ],
+                ),
+              ),
+              field(
+                stars > 0 ? Icons.star_rounded : Icons.star_border_rounded,
+                l.cleanupRating,
+                stars > 0 ? '\u2605' * stars : null,
+                onRate,
+              ),
+              field(
+                Icons.subscriptions_outlined,
+                l.fieldStudio,
+                scene.studio?.name,
+                onStudio,
+                trailing: scene.studio == null
+                    ? null
+                    : IconButton(
+                        tooltip: l.clearField,
+                        icon: const Icon(Icons.clear),
+                        onPressed: busy ? null : onClearStudio,
+                      ),
+              ),
+              field(
+                Icons.people_outline,
+                l.fieldPerformers,
+                scene.performers.map((p) => p.name).join(', '),
+                onPerformers,
+              ),
+              field(Icons.sell_outlined, l.tagsTitle, tags.map((t) => '#${t.name}').join(' '), onTags),
+              const SizedBox(height: AppSpacing.l),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The still, with the looping preview on the card shown (by the lists'
+/// preview settings) and a button to play the scene.
+class _Media extends ConsumerWidget {
+  const _Media({required this.scene, required this.current, required this.onPlay});
+
+  final Scene scene;
+  final bool current;
+  final VoidCallback onPlay;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final video = ref.watch(previewSourceProvider) == PreviewSource.video;
+    final preview = video ? scene.previewUrl : scene.webpUrl;
+    final playPreview = current && preview != null && previewsPlay(context, ref, feedPreviewsProvider);
+    final fit = thumbnailFit(ref, scene.aspect, 16 / 9);
+    return ConstrainedBox(
+      // Not most of a landscape screen.
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.45),
+      child: AspectRatio(
+        aspectRatio: 16 / 9,
+        child: ColoredBox(
+          color: Colors.black,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              StashImage(scene.screenshotUrl, fit: fit, fallbackIcon: Icons.movie_outlined),
+              if (playPreview)
+                video ? PreviewVideo(preview, fit: fit) : StashImage(preview, fit: fit, standIn: const SizedBox.shrink()),
+              Center(
+                child: IconButton.filledTonal(
+                  iconSize: 40,
+                  tooltip: context.l10n.play,
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  onPressed: onPlay,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

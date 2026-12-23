@@ -951,5 +951,21 @@
   "filterStudiosAnyOf": "Studios (eines davon, mit Unterstudios)",
   "filterAddStudio": "Studio hinzufügen",
   "filterWatched": "Gesehen",
-  "filterUnwatched": "Ungesehen"
+  "filterUnwatched": "Ungesehen",
+  "cleanupTitle": "Aufräum-Stapel",
+  "cleanupSubtitle": "Noch nicht organisierte Szenen durchgehen",
+  "cleanupSkip": "Überspringen",
+  "cleanupKeep": "Behalten",
+  "cleanupRating": "Bewertung",
+  "cleanupMarked": "Zum Löschen vorgemerkt",
+  "cleanupPosition": "{position} von {total}",
+  "cleanupEmpty": "Nichts aufzuräumen",
+  "cleanupEmptyHint": "Alle Szenen sind als organisiert markiert.",
+  "cleanupDone": "Das war der ganze Stapel",
+  "cleanupDoneHint": "Übersprungene Szenen sind beim nächsten Öffnen wieder da.",
+  "cleanupReview": "{count, plural, =1{1 vorgemerkte Szene prüfen} other{{count} vorgemerkte Szenen prüfen}}",
+  "cleanupReviewTitle": "Zum Löschen vorgemerkt",
+  "cleanupNothingMarked": "Nichts zum Löschen vorgemerkt",
+  "whatsNew8Title": "Aufräumen und neue Filter",
+  "whatsNew8": "Szenen nach ungesehen, Darstellern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren"
 }
