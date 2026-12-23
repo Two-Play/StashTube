@@ -8,7 +8,7 @@ Stand 2026-12-23, geprüft gegen Apples Dokumentation (Links am Ende). TestFligh
 - [ ] **Google Cast sammelt Daten.** Das Privacy-Manifest des SDK (4.8.4) nennt Geräte-ID, Diagnosedaten und Produktinteraktion. „Keine Analyse“ auf der Website, in der App-Beschreibung und im AltStore-Text (`tool/altstore/make_source.py`) stimmt für iOS so nicht. Entweder die Texte korrigieren oder Cast aus dem iOS-Build nehmen.
 - [ ] **Exportbestimmungen / Frankreich.** `Info.plist` setzt `ITSAppUsesNonExemptEncryption=false`. Die App bringt aber eigene Standard-Verschlüsselung mit (Mbed TLS in libmpv, TLS in Flutter). Apple verlangt dafür beim Vertrieb in Frankreich eine französische Erklärung. Entweder diese besorgen oder Frankreich vorerst abwählen.
 - [ ] **Lizenzen.** AGPL-3.0 und die App-Store-Bedingungen vertragen sich nur, wenn alle Rechteinhaber zustimmen. Ein Commit stammt von einem externen Beitragenden (`a92305f`): Zustimmung einholen oder eine App-Store-Ausnahme zur Lizenz ergänzen. Auch die LGPL-Bibliotheken (mpv, FFmpeg) ansehen.
-- [ ] **Nach dem nächsten Upload** Apples Mail prüfen (ITMS-91053): Die media_kit-Frameworks (mpv, FFmpeg, Mbed TLS u. a.) nutzen `stat`, `mach_absolute_time` und `fstatfs`, haben aber kein eigenes Privacy-Manifest.
+- [ ] **Apples Mails** zu den bisherigen Uploads und zum nächsten prüfen (ITMS-91053): Die media_kit-Frameworks (mpv, FFmpeg, Mbed TLS u. a.) nutzen `stat`, `mach_absolute_time` und `fstatfs`, haben aber kein eigenes Privacy-Manifest.
 
 ## Version 1.0.0
 
@@ -45,8 +45,8 @@ Quelle ist das Manifest im SDK; Google verweist zusätzlich auf eine `NutritionL
 
 PNG oder JPG ohne Alphakanal, 1–10 je Größe, App in Benutzung. Nur Demo- oder Blender-Material.
 
-- [ ] iPhone 6,3″: 1206×2622 oder 1179×2556 (laut Apple Pflicht)
-- [ ] iPhone 6,9″: 1320×2868, 1290×2796 oder 1260×2736 (mitliefern; Apples Seite ist hier uneinheitlich)
+- [ ] iPhone mit Dynamic Island, „medium“: 1206×2622 oder 1179×2556 (laut Apple Pflicht)
+- [ ] iPhone mit Dynamic Island, „large“: 1320×2868, 1290×2796 oder 1260×2736 (mitliefern; Apples Seite ist hier uneinheitlich)
 - [ ] iPad 13″: 2064×2752 oder 2048×2732 (Pflicht, die App läuft auf dem iPad)
 
 ## App-Review-Angaben
