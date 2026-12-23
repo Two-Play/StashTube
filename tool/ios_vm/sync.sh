@@ -13,7 +13,7 @@ SHARE="/Volumes/$TAG"
 LOCAL="${STASH_LOCAL:-$HOME/StashTube}"
 
 if [ ! -d "$SHARE/lib" ]; then
-  echo "Mounting the host's repo ($TAG)…"
+  echo "Mounting the host's repo ($TAG)..."
   sudo mount_9p "$TAG"
 fi
 
@@ -34,7 +34,7 @@ echo "Mirrored to $LOCAL"
 
 if [ "${1:-}" = "--watch" ]; then
   command -v fswatch >/dev/null || { echo "brew install fswatch"; exit 1; }
-  echo "Watching for changes (Ctrl-C ends)…"
+  echo "Watching for changes (Ctrl-C ends)..."
   fswatch -o -l 0.5 -e '/build/' -e '/\.dart_tool/' -e '/\.git/' "$SHARE/lib" "$SHARE/assets" "$SHARE/ios" "$SHARE/pubspec.yaml" "$SHARE/pubspec.lock" \
     | while read -r _; do mirror; echo "$(date +%T) synced"; done
 fi

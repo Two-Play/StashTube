@@ -25,7 +25,7 @@ enum _AuthMethod { apiKey, password }
 /// (401/403) an API key or a username and password (2.7).
 /// Lists saved servers to pick from (2.6). Pushed from the settings with
 /// [addServer] to save another server, or with [edit] to change a saved
-/// one (2.7), which shows address and sign-in together.
+/// one (2.9), which shows address and sign-in together.
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key, this.addServer = false, this.edit});
 

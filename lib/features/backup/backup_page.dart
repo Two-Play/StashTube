@@ -21,6 +21,7 @@ import '../settings/scene_card_config.dart';
 import '../settings/settings_categories.dart';
 import '../shell/nav_bar_config.dart';
 import '../shorts/shorts_settings.dart';
+import '../settings/skip_settings.dart';
 import 'backup_files.dart';
 import 'settings_backup.dart';
 
@@ -115,6 +116,7 @@ class _BackupSettingsPageState extends ConsumerState<BackupSettingsPage> {
       seekSettingsProvider,
       shortsModeProvider,
       shortsSettingsProvider,
+      skipSettingsProvider,
       notificationSettingsProvider,
       appLockSettingsProvider,
       watchLaterProvider,
@@ -201,6 +203,7 @@ class ImportDialog extends StatelessWidget {
               heading(change.server.name),
               if (change.added > 0) Text('\u2022 ${l.backupWatchLaterAdded(change.added)}'),
               if (change.shorts != null) Text('\u2022 ${l.backupShortsSettings}'),
+              if (change.skip != null) Text('\u2022 ${l.skipSettingsTitle}'),
             ],
             if (plan.unknownServers.isNotEmpty) ...[
               heading(l.backupSkipped),

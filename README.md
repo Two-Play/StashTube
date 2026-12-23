@@ -69,7 +69,8 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 
 ### Watching
 
-- Feed with sort chips, filters (tags, rating, length, resolution) and Stash's saved filters
+- Feed with sort chips, filters (tags, performers, studios, rating, length, resolution, unwatched) and Stash's saved filters
+- Sort by date, title, rating, play count or duration (longest or shortest first)
 - Animated previews: the first fully shown video in a list plays its preview after a moment
 - Miniplayer that turns into the full player as you drag; swipe down to minimize
 - Back and forward between the videos you open in the player, like YouTube
@@ -79,6 +80,7 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
   - double tap to skip (5, 10, 20 s … per side; step and counting adjustable), hold for 2× speed, plus a speed menu
   - quality and transcode choice (HD)
   - pinch to zoom
+- Marker reel: a video's marked parts one after another; a Skip button (or automatic skipping) for parts tagged e.g. Intro
 - Fullscreen in the video's orientation; turning the phone to landscape enters it
 - Picture-in-picture, background playback, and optional lock screen controls
 - Resume position and play count are saved back to Stash
@@ -91,10 +93,11 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 - "Full video" continues the scene where the short or loop was
 - Your chosen tags show up more often, or exclusively
 - A performer's own shorts from their channel page
-- Four shorts on the home page, each with a queue of its own
+- A row of shorts on the home page, each continuing with a queue of its own
 
 ### Library
 
+- One tap on the library's title switches between scenes, images, galleries, markers, performers, studios, tags, groups, history, watch later and statistics
 - History, Watch later and groups, each played as a queue with autoplay
 - Markers: every marked moment, with a looping preview, played from the marker
 - Images and galleries, with a zoomable viewer
@@ -109,6 +112,7 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 - Select several scenes to tag, rate, set the studio, merge or delete them at once
 - Rate scenes and images, count O's and add markers right from the player or the image viewer
 - Save filters (shared with Stash's web UI), find duplicate scenes, merge performers and tags
+- Clean-up stack: go through unorganized scenes card by card, and delete the marked ones after confirming
 - Use a frame as the scene's cover, add chapters to galleries and pick their cover
 
 ### App

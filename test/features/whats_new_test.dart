@@ -62,23 +62,24 @@ void main() {
     final c = await pump(tester);
     expect(find.text(l.whatsNewTitle), findsOneWidget);
     expect(find.text(l.whatsNew10Title), findsOneWidget, reason: 'the newest first');
-    // The sheet builds its entries as they are scrolled to.
-    Future<void> scrollTo(String text) async {
-      await tester.scrollUntilVisible(find.text(text), 100, scrollable: find.byType(Scrollable).last);
+    Future<void> scrollTo(Finder finder) async {
+      await tester.scrollUntilVisible(finder, 100, scrollable: find.byType(Scrollable).last);
       await tester.pumpAndSettle();
     }
 
-    await scrollTo(l.whatsNew6Title);
+    // Older ones are further down the list, not built yet.
+    await scrollTo(find.text(l.whatsNew9Title));
+    await scrollTo(find.text(l.whatsNew8Title));
+    await scrollTo(find.text(l.whatsNew6Title));
     expect(find.byIcon(Icons.timer_outlined), findsOneWidget);
     expect(find.byIcon(Icons.auto_awesome), findsNothing);
-    await scrollTo(l.whatsNew5Title);
+    await scrollTo(find.text(l.whatsNew5Title));
     expect(find.byIcon(Icons.content_copy_outlined), findsOneWidget, reason: 'the duplicates item has its icon');
     final entry = changelog(l).firstWhere((e) => e.id == 5);
     expect(entry.more, hasLength(4));
     final more = entry.more.first.text;
     expect(find.text(more, skipOffstage: false), findsNothing, reason: 'the rest waits behind "show more"');
-    await tester.ensureVisible(find.text(l.whatsNewShowMore(4)));
-    await tester.pumpAndSettle();
+    await scrollTo(find.text(l.whatsNewShowMore(4)));
     await tester.tap(find.text(l.whatsNewShowMore(4)));
     await tester.pumpAndSettle();
     expect(find.text(more, skipOffstage: false), findsOneWidget);
@@ -99,7 +100,7 @@ void main() {
     expect(c.read(whatsNewSeenProvider), latestChangelogId(l), reason: 'counts as seen');
   });
 
-  testWidgets('fits with 2× text', (tester) async {
+  testWidgets('fits with 2\u00D7 text', (tester) async {
     tester.view
       ..physicalSize = const Size(360, 780)
       ..devicePixelRatio = 1;

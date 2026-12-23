@@ -5564,6 +5564,234 @@ abstract class AppLocalizations {
   /// **'Use the frame on screen as the scene\'s cover (More in the player).\nGallery chapters, and any image as the gallery\'s cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs.'**
   String get whatsNew5More;
 
+  /// No description provided for @filterPerformersAllOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Performers (all of)'**
+  String get filterPerformersAllOf;
+
+  /// No description provided for @filterChoosePerformers.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose performers'**
+  String get filterChoosePerformers;
+
+  /// No description provided for @filterStudiosAnyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Studios (any of, with sub-studios)'**
+  String get filterStudiosAnyOf;
+
+  /// No description provided for @filterAddStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Add studio'**
+  String get filterAddStudio;
+
+  /// No description provided for @filterWatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched'**
+  String get filterWatched;
+
+  /// No description provided for @filterUnwatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Unwatched'**
+  String get filterUnwatched;
+
+  /// No description provided for @cleanupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean-up stack'**
+  String get cleanupTitle;
+
+  /// No description provided for @cleanupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go through scenes that aren\'t organized yet'**
+  String get cleanupSubtitle;
+
+  /// No description provided for @cleanupSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get cleanupSkip;
+
+  /// No description provided for @cleanupOpenInPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in player'**
+  String get cleanupOpenInPlayer;
+
+  /// No description provided for @cleanupKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get cleanupKeep;
+
+  /// No description provided for @cleanupRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get cleanupRating;
+
+  /// No description provided for @cleanupMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked for deletion'**
+  String get cleanupMarked;
+
+  /// No description provided for @cleanupPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {total}'**
+  String cleanupPosition(int position, int total);
+
+  /// No description provided for @cleanupEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to clean up'**
+  String get cleanupEmpty;
+
+  /// No description provided for @cleanupEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every scene is marked organized.'**
+  String get cleanupEmptyHint;
+
+  /// No description provided for @cleanupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'That was the whole stack'**
+  String get cleanupDone;
+
+  /// No description provided for @cleanupDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped scenes are back the next time you open it.'**
+  String get cleanupDoneHint;
+
+  /// No description provided for @cleanupReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Review 1 marked scene} other{Review {count} marked scenes}}'**
+  String cleanupReview(int count);
+
+  /// No description provided for @cleanupReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked for deletion'**
+  String get cleanupReviewTitle;
+
+  /// No description provided for @cleanupNothingMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing marked for deletion'**
+  String get cleanupNothingMarked;
+
+  /// No description provided for @whatsNew8Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean-up and new filters'**
+  String get whatsNew8Title;
+
+  /// No description provided for @whatsNew8.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene'**
+  String get whatsNew8;
+
+  /// No description provided for @markerReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Marker reel'**
+  String get markerReel;
+
+  /// No description provided for @playMarkerReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Play marker reel'**
+  String get playMarkerReel;
+
+  /// No description provided for @reelPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Reel {index}/{total}'**
+  String reelPart(int index, int total);
+
+  /// No description provided for @previousPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous part'**
+  String get previousPart;
+
+  /// No description provided for @nextPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Next part'**
+  String get nextPart;
+
+  /// No description provided for @leaveReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full video'**
+  String get leaveReel;
+
+  /// No description provided for @skipMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipMarked;
+
+  /// No description provided for @skipSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip marked parts'**
+  String get skipSettingsTitle;
+
+  /// No description provided for @skipNoTags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags chosen'**
+  String get skipNoTags;
+
+  /// No description provided for @skipTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'While the video is inside a marker with one of these tags, the player shows a Skip button.'**
+  String get skipTagsHint;
+
+  /// No description provided for @skipChooseTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tags'**
+  String get skipChooseTags;
+
+  /// No description provided for @skipAutomatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip automatically'**
+  String get skipAutomatically;
+
+  /// No description provided for @skipAutomaticallySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumps over these parts without asking. Seek back into one to watch it.'**
+  String get skipAutomaticallySubtitle;
+
+  /// No description provided for @whatsNew9Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Marker reel and Skip'**
+  String get whatsNew9Title;
+
+  /// No description provided for @whatsNew9.
+  ///
+  /// In en, this message translates to:
+  /// **'Play only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.'**
+  String get whatsNew9;
+
   /// No description provided for @sectionBackup.
   ///
   /// In en, this message translates to:

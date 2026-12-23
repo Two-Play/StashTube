@@ -3401,6 +3401,137 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use the frame on screen as the scene\'s cover (More in the player).\nGallery chapters, and any image as the gallery\'s cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs.';
 
   @override
+  String get filterPerformersAllOf => 'Performers (all of)';
+
+  @override
+  String get filterChoosePerformers => 'Choose performers';
+
+  @override
+  String get filterStudiosAnyOf => 'Studios (any of, with sub-studios)';
+
+  @override
+  String get filterAddStudio => 'Add studio';
+
+  @override
+  String get filterWatched => 'Watched';
+
+  @override
+  String get filterUnwatched => 'Unwatched';
+
+  @override
+  String get cleanupTitle => 'Clean-up stack';
+
+  @override
+  String get cleanupSubtitle => 'Go through scenes that aren\'t organized yet';
+
+  @override
+  String get cleanupSkip => 'Skip';
+
+  @override
+  String get cleanupOpenInPlayer => 'Open in player';
+
+  @override
+  String get cleanupKeep => 'Keep';
+
+  @override
+  String get cleanupRating => 'Rating';
+
+  @override
+  String get cleanupMarked => 'Marked for deletion';
+
+  @override
+  String cleanupPosition(int position, int total) {
+    return '$position of $total';
+  }
+
+  @override
+  String get cleanupEmpty => 'Nothing to clean up';
+
+  @override
+  String get cleanupEmptyHint => 'Every scene is marked organized.';
+
+  @override
+  String get cleanupDone => 'That was the whole stack';
+
+  @override
+  String get cleanupDoneHint =>
+      'Skipped scenes are back the next time you open it.';
+
+  @override
+  String cleanupReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Review $count marked scenes',
+      one: 'Review 1 marked scene',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupReviewTitle => 'Marked for deletion';
+
+  @override
+  String get cleanupNothingMarked => 'Nothing marked for deletion';
+
+  @override
+  String get whatsNew8Title => 'Clean-up and new filters';
+
+  @override
+  String get whatsNew8 =>
+      'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene';
+
+  @override
+  String get markerReel => 'Marker reel';
+
+  @override
+  String get playMarkerReel => 'Play marker reel';
+
+  @override
+  String reelPart(int index, int total) {
+    return 'Reel $index/$total';
+  }
+
+  @override
+  String get previousPart => 'Previous part';
+
+  @override
+  String get nextPart => 'Next part';
+
+  @override
+  String get leaveReel => 'Full video';
+
+  @override
+  String get skipMarked => 'Skip';
+
+  @override
+  String get skipSettingsTitle => 'Skip marked parts';
+
+  @override
+  String get skipNoTags => 'No tags chosen';
+
+  @override
+  String get skipTagsHint =>
+      'While the video is inside a marker with one of these tags, the player shows a Skip button.';
+
+  @override
+  String get skipChooseTags => 'Choose tags';
+
+  @override
+  String get skipAutomatically => 'Skip automatically';
+
+  @override
+  String get skipAutomaticallySubtitle =>
+      'Jumps over these parts without asking. Seek back into one to watch it.';
+
+  @override
+  String get whatsNew9Title => 'Marker reel and Skip';
+
+  @override
+  String get whatsNew9 =>
+      'Play only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.';
+
+  @override
   String get sectionBackup => 'Backup';
 
   @override

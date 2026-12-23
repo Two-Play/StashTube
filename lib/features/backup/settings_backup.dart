@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/config/server_config.dart';
 import '../shorts/shorts_settings.dart';
+import '../settings/skip_settings.dart';
 
 /// The settings backup (19.5): the app's settings and the "Watch later"
 /// lists as a JSON file.
@@ -60,6 +61,7 @@ const backupSettings = <String, BackupType>{
 
 const _watchLaterKey = 'watch_later';
 const _shortsKey = 'shorts_settings';
+const _skipKey = 'skip_settings';
 
 /// The address two devices can know a server by: without user info, which is
 /// a secret, and normalized.
@@ -74,12 +76,14 @@ String exportBackup(SharedPreferences prefs, List<ServerProfile> servers, {DateT
   for (final server in servers) {
     final watchLater = prefs.getStringList('$_watchLaterKey:${server.id}');
     final shorts = _decodeShorts(prefs.getString('$_shortsKey:${server.id}'));
-    if ((watchLater == null || watchLater.isEmpty) && shorts == null) continue;
+    final skip = _decodeSkip(prefs.getString('$_skipKey:${server.id}'));
+    if ((watchLater == null || watchLater.isEmpty) && shorts == null && skip == null) continue;
     entries.add({
       'name': server.name,
       'url': backupAddress(server.baseUrl),
       'watchLater': watchLater ?? const <String>[],
       'shorts': ?shorts,
+      'skip': ?skip,
     });
   }
   return const JsonEncoder.withIndent('  ').convert({
@@ -97,6 +101,16 @@ Map<String, dynamic>? _decodeShorts(String? raw) {
   if (raw == null) return null;
   try {
     return ShortsSettings.fromJson(jsonDecode(raw) as Map<String, dynamic>).toJson();
+  } catch (_) {
+    return null;
+  }
+}
+
+/// The stored skip settings, like [_decodeShorts].
+Map<String, dynamic>? _decodeSkip(String? raw) {
+  if (raw == null) return null;
+  try {
+    return SkipSettings.fromJson(jsonDecode(raw) as Map<String, dynamic>).toJson();
   } catch (_) {
     return null;
   }
@@ -120,12 +134,13 @@ class BackupException implements Exception {
 /// One server's part of a backup.
 @immutable
 class BackupServer {
-  const BackupServer({required this.name, required this.url, required this.watchLater, this.shorts});
+  const BackupServer({required this.name, required this.url, required this.watchLater, this.shorts, this.skip});
 
   final String name;
   final String url;
   final List<String> watchLater;
   final Map<String, dynamic>? shorts;
+  final Map<String, dynamic>? skip;
 }
 
 @immutable
@@ -196,11 +211,22 @@ BackupServer _parseServer(Object? json) {
       throw invalid;
     }
   }
+  final skip = json['skip'];
+  Map<String, dynamic>? checkedSkip;
+  if (skip != null) {
+    if (skip is! Map<String, dynamic>) throw invalid;
+    try {
+      checkedSkip = SkipSettings.fromJson(skip).toJson();
+    } catch (_) {
+      throw invalid;
+    }
+  }
   return BackupServer(
     name: name,
     url: backupAddress(url),
     watchLater: List<String>.from(watchLater),
     shorts: checkedShorts,
+    skip: checkedSkip,
   );
 }
 
@@ -216,7 +242,7 @@ class SettingChange {
 /// What an import changes on a saved server.
 @immutable
 class ServerChange {
-  const ServerChange({required this.server, required this.watchLater, this.added = 0, this.shorts});
+  const ServerChange({required this.server, required this.watchLater, this.added = 0, this.shorts, this.skip});
 
   final ServerProfile server;
 
@@ -228,6 +254,9 @@ class ServerChange {
 
   /// The new shorts settings, or null if they stay.
   final Map<String, dynamic>? shorts;
+
+  /// The new skip settings, or null if they stay.
+  final Map<String, dynamic>? skip;
 }
 
 /// What importing [Backup] would do on this device, to show before doing it.
@@ -256,6 +285,7 @@ ImportPlan planImport(Backup backup, SharedPreferences prefs, List<ServerProfile
   final lists = <String, List<String>>{};
   final added = <String, int>{};
   final shortsChanges = <String, Map<String, dynamic>>{};
+  final skipChanges = <String, Map<String, dynamic>>{};
   final unknown = <String>[];
   for (final entry in backup.servers) {
     final matches = servers.where((s) => backupAddress(s.baseUrl) == entry.url).toList();
@@ -273,18 +303,23 @@ ImportPlan planImport(Backup backup, SharedPreferences prefs, List<ServerProfile
     if (shorts != null && jsonEncode(shorts) != jsonEncode(_decodeShorts(prefs.getString('$_shortsKey:$id')))) {
       shortsChanges[id] = shorts;
     }
+    final skip = entry.skip;
+    if (skip != null && jsonEncode(skip) != jsonEncode(_decodeSkip(prefs.getString('$_skipKey:$id')))) {
+      skipChanges[id] = skip;
+    }
   }
 
   return ImportPlan(
     settings: settings,
     servers: [
       for (final server in servers)
-        if ((added[server.id] ?? 0) > 0 || shortsChanges.containsKey(server.id))
+        if ((added[server.id] ?? 0) > 0 || shortsChanges.containsKey(server.id) || skipChanges.containsKey(server.id))
           ServerChange(
             server: server,
             watchLater: lists[server.id]!,
             added: added[server.id]!,
             shorts: shortsChanges[server.id],
+            skip: skipChanges[server.id],
           ),
     ],
     unknownServers: unknown,
@@ -314,5 +349,6 @@ Future<void> applyImport(ImportPlan plan, SharedPreferences prefs) async {
     final id = change.server.id;
     if (change.added > 0) await prefs.setStringList('$_watchLaterKey:$id', change.watchLater);
     if (change.shorts case final shorts?) await prefs.setString('$_shortsKey:$id', jsonEncode(shorts));
+    if (change.skip case final skip?) await prefs.setString('$_skipKey:$id', jsonEncode(skip));
   }
 }

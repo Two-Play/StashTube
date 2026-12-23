@@ -27,6 +27,11 @@ Der Filterbutton in Szenenlisten öffnet ein Blatt mit:
 - **Mindestbewertung**
 - **Dauer**
 - **Auflösung**
+- **Performer** (alle ausgewählten)
+- **Studios** (eines der ausgewählten, mit Unterstudios)
+- **Ungesehen**: nur Szenen, die du noch nie abgespielt hast
+
+Darsteller, Studios und *Ungesehen* gelten für Szenen, nicht für Bilder.
 
 Auf der Seite eines Tags gilt der Tag immer; der Filter kommt dazu.
 

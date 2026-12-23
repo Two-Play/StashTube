@@ -107,6 +107,24 @@ void main() {
     expect(planImport(parseBackup(content), prefs, const [_here]).isEmpty, isTrue);
   });
 
+  test('the skip settings travel with their server', () async {
+    final skip = jsonEncode({
+      'tags': [
+        {'id': '4', 'name': 'Intro'},
+      ],
+      'automatic': true,
+    });
+    final content = exportBackup(await _prefs({'skip_settings:there': skip}), const [_there]);
+    final prefs = await _prefs({});
+
+    final plan = planImport(parseBackup(content), prefs, const [_here]);
+    expect(plan.servers.single.skip, isNotNull);
+    await applyImport(plan, prefs);
+
+    expect(jsonDecode(prefs.getString('skip_settings:here')!), jsonDecode(skip));
+    expect(planImport(parseBackup(content), prefs, const [_here]).isEmpty, isTrue);
+  });
+
   test('data of a server not saved here is skipped and named', () async {
     final content = _file(servers: [
       {'name': 'Elsewhere', 'url': 'http://other', 'watchLater': ['1']},
