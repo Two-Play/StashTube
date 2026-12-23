@@ -27,7 +27,11 @@ class StudiosPage extends ConsumerWidget {
       appBar: AppBar(
         title: LibraryTitleScope.titleOr(context, Text(context.l10n.studiosTitle)),
         actions: [
-          IconButton(icon: const Icon(Icons.search), onPressed: () => openSearch(ref, scope: SearchScope.studios)),
+          IconButton(
+            tooltip: context.l10n.search,
+            icon: const Icon(Icons.search),
+            onPressed: () => openSearch(ref, scope: SearchScope.studios),
+          ),
           const ServerAvatarButton(),
         ],
       ),
