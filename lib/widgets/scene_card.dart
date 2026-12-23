@@ -57,10 +57,10 @@ String sceneMetaLine(BuildContext context, WidgetRef ref, Scene scene, {bool wit
   final stars = config.showRating ? effectiveStars(ref, scene) : 0;
   final parts = <String>[
     if (config.showPlays) l.playsCount(scene.playCount),
-    if (stars > 0) '★ $stars',
+    if (stars > 0) '\u2605 $stars',
     if (withDate && scene.displayDate != null) formatTimeAgo(l, scene.displayDate!, DateTime.now()),
   ];
-  return parts.join(' • ');
+  return parts.join(' \u2022 ');
 }
 
 /// [seconds] as a screen reader should say it: "12 minutes 5 seconds".
@@ -126,7 +126,7 @@ class SceneCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final channel = sceneChannel(context, ref, scene);
-    final meta = [channel.name, sceneMetaLine(context, ref, scene)].where((s) => s.isNotEmpty).join(' • ');
+    final meta = [channel.name, sceneMetaLine(context, ref, scene)].where((s) => s.isNotEmpty).join(' \u2022 ');
 
     final openChannel = channel.open;
     final select = SceneTileSelection.of(context, scene);

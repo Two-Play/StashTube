@@ -69,7 +69,7 @@ void main() {
 
   testWidgets('a blocked local network says where to allow it, in the explanation itself', (tester) async {
     await pump(tester, const StashApiException('x', isNetworkError: true, kind: StashErrorKind.localNetworkDenied));
-    expect(find.textContaining('Privacy & Security → Local Network → StashTube'), findsOneWidget);
+    expect(find.textContaining('Privacy & Security \u2192 Local Network \u2192 StashTube'), findsOneWidget);
   });
 
   testWidgets('other errors show their text only under "Details"', (tester) async {

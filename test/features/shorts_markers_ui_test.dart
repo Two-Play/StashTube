@@ -128,7 +128,7 @@ void main() {
     testWidgets('maps the bar to the clip and draws only the markers inside it', (tester) async {
       await pump(tester);
       final bar = painter(tester);
-      expect(bar.played, 0.5, reason: '0:40 is the middle of 0:30–0:50');
+      expect(bar.played, 0.5, reason: '0:40 is the middle of 0:30\u20130:50');
       expect(bar.chapters, [0.25], reason: 'the clip\'s own marker and those outside are left out');
       expect(bar.ranges, [(0.75, 1.0)], reason: 'a range reaching past the end is cut to the clip');
     });
@@ -161,10 +161,10 @@ void main() {
       await tester.pump();
       // 0:06 into the clip is 0:36 of the scene: the chapter there is found
       // at the absolute time.
-      expect(find.text('0:06 • Inside'), findsOneWidget);
+      expect(find.text('0:06 \u2022 Inside'), findsOneWidget);
       await gesture.moveTo(at(tester, 1.5));
       await tester.pump();
-      expect(find.text('0:20 • Overlapping'), findsOneWidget);
+      expect(find.text('0:20 \u2022 Overlapping'), findsOneWidget);
       await gesture.up();
       await tester.pumpAndSettle();
       expect(player.seeks, [const Duration(seconds: 50)]);

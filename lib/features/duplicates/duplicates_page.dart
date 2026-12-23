@@ -277,7 +277,7 @@ class _DuplicateTile extends ConsumerWidget {
                       if (scene.duration > 0) formatDuration(scene.duration),
                       l.playsCount(scene.playCount),
                       if (duplicate.files.length > 1) l.filesCount(duplicate.files.length),
-                    ].join(' · '),
+                    ].join(' \u00B7 '),
                     style: muted,
                   ),
                   if (best)

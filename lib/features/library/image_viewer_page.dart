@@ -502,7 +502,7 @@ class _Overlay extends ConsumerWidget {
     final meta = [
       image?.studio?.name ?? l.unknownStudio,
       if (image?.date != null) formatDate(image!.date!),
-    ].join(' • ');
+    ].join(' \u2022 ');
 
     final scrim = AppColors.of(context).videoScrim;
 

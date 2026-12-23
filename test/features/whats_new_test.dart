@@ -95,7 +95,7 @@ void main() {
     expect(c.read(whatsNewSeenProvider), latestChangelogId(l), reason: 'counts as seen');
   });
 
-  testWidgets('fits with 2× text', (tester) async {
+  testWidgets('fits with 2\u00D7 text', (tester) async {
     tester.view
       ..physicalSize = const Size(360, 780)
       ..devicePixelRatio = 1;

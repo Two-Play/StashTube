@@ -85,7 +85,7 @@ void main() {
     await tester.tap(find.text('Sunset'));
     expect(playing.played, [('s1', 83.0)]);
 
-    await tester.tap(find.text('A–Z'));
+    await tester.tap(find.text('A\u2013Z'));
     await settle(tester);
     expect(repo.queries.last.sort, MarkerSort.title);
     expect(repo.queries.last.direction, 'ASC');

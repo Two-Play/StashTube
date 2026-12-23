@@ -222,7 +222,7 @@ void main() {
     }
 
     await pick('#Outdoor');
-    await pick('4★');
+    await pick('4\u2605');
     await pick('Over 30 min');
     await pick('1080p+');
     await tester.tap(find.text('Apply'));
