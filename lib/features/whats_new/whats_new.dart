@@ -36,6 +36,7 @@ List<ChangelogEntry> changelog(AppLocalizations l) => [
           Icons.timer_outlined,
           Icons.history,
           Icons.bookmark_add_outlined,
+          Icons.privacy_tip_outlined,
         ]),
       ),
       (
