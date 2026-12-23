@@ -119,6 +119,9 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 - Thumbnails show portrait scenes whole, or filled if you prefer
 - Server tasks (scan, generate, auto tag, clean) with a check for missing previews, the server's version and log, database backup and optimization, and the database migration after a Stash update
 - Light and dark mode and accent colors
+- Back up settings and Watch later to a file and bring them to another device
+- Add a server on another device by scanning its QR code
+- Quick actions on the app icon: random scene, Shorts, Watch later, search
 - Layouts with several columns on tablets and in landscape
 - Haptic feedback (off, light, normal)
 - English and German
