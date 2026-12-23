@@ -113,6 +113,7 @@ class SceneQuery {
     this.playedOnly = false,
     this.createdAfter,
     this.tagId,
+    this.unorganizedOnly = false,
     int? seed,
   }) : seed = seed ?? (sort == SceneSort.random ? newRandomSeed() : 0);
 
@@ -155,6 +156,9 @@ class SceneQuery {
   /// so the filter sheet can't remove it.
   final String? tagId;
 
+  /// Only scenes not marked organized (the clean-up stack).
+  final bool unorganizedOnly;
+
   /// Seed for [SceneSort.random] so that pages are stable while scrolling.
   /// Always 0 for other sorts, so equal queries map to the same provider.
   final int seed;
@@ -164,21 +168,33 @@ class SceneQuery {
   String get direction => sort.direction;
 
   Map<String, dynamic>? toSceneFilter() {
-    final criteria = <String, dynamic>{
-      ...filter.toCriteria(),
-      if (performerId != null) 'performers': {'value': [performerId], 'modifier': 'INCLUDES'},
-      if (studioId != null)
-        'studios': {
-          'value': [studioId],
-          'modifier': 'INCLUDES',
-          'depth': includeSubStudios ? -1 : 0,
-        },
-      if (inProgressOnly) 'resume_time': {'value': 0, 'modifier': 'GREATER_THAN'},
-      if (favoritePerformersOnly) 'performer_favorite': true,
-      if (groupId != null) 'groups': {'value': [groupId], 'modifier': 'INCLUDES'},
-      if (playedOnly) 'play_count': {'value': 0, 'modifier': 'GREATER_THAN'},
-      if (createdAfter case final after?) 'created_at': {'value': stashTimestamp(after), 'modifier': 'GREATER_THAN'},
-    };
+    final criteria = filter.toCriteria();
+    // The page's own criteria come on top of the filter's: the filter sheet
+    // or a saved filter may use the same one (e.g. performers on a channel).
+    void require(String key, Object criterion) {
+      var target = criteria;
+      while (target.containsKey(key)) {
+        target = target.putIfAbsent('AND', () => <String, dynamic>{}) as Map<String, dynamic>;
+      }
+      target[key] = criterion;
+    }
+
+    if (performerId != null) require('performers', {'value': [performerId], 'modifier': 'INCLUDES'});
+    if (studioId != null) {
+      require('studios', {
+        'value': [studioId],
+        'modifier': 'INCLUDES',
+        'depth': includeSubStudios ? -1 : 0,
+      });
+    }
+    if (inProgressOnly) require('resume_time', {'value': 0, 'modifier': 'GREATER_THAN'});
+    if (favoritePerformersOnly) require('performer_favorite', true);
+    if (groupId != null) require('groups', {'value': [groupId], 'modifier': 'INCLUDES'});
+    if (playedOnly) require('play_count', {'value': 0, 'modifier': 'GREATER_THAN'});
+    if (createdAfter case final after?) {
+      require('created_at', {'value': stashTimestamp(after), 'modifier': 'GREATER_THAN'});
+    }
+    if (unorganizedOnly) require('organized', false);
     if (tagId case final tag?) _addTag(criteria, tag);
     return criteria.isEmpty ? null : criteria;
   }
@@ -200,12 +216,10 @@ class SceneQuery {
       return;
     }
     var target = criteria;
-    while (target['AND'] is Map<String, dynamic>) {
-      target = target['AND'] as Map<String, dynamic>;
+    while (target.containsKey('tags')) {
+      target = target.putIfAbsent('AND', () => <String, dynamic>{}) as Map<String, dynamic>;
     }
-    target['AND'] = <String, dynamic>{
-      'tags': {'value': [tag], 'modifier': 'INCLUDES_ALL', 'depth': 0},
-    };
+    target['tags'] = {'value': [tag], 'modifier': 'INCLUDES_ALL', 'depth': 0};
   }
 
   SceneQuery copyWith({SceneSort? sort, SceneFilter? filter, String? search, bool clearSearch = false}) => SceneQuery(
@@ -222,6 +236,7 @@ class SceneQuery {
         playedOnly: playedOnly,
         createdAfter: createdAfter,
         tagId: tagId,
+        unorganizedOnly: unorganizedOnly,
         // Picking a sort again (e.g. "Shuffle") starts a fresh shuffle.
         seed: sort == null ? seed : null,
       );
@@ -242,6 +257,7 @@ class SceneQuery {
       other.playedOnly == playedOnly &&
       other.createdAfter == createdAfter &&
       other.tagId == tagId &&
+      other.unorganizedOnly == unorganizedOnly &&
       other.seed == seed;
 
   @override
@@ -259,6 +275,7 @@ class SceneQuery {
         playedOnly,
         createdAfter,
         tagId,
+        unorganizedOnly,
         seed,
       );
 }

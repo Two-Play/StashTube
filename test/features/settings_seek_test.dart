@@ -51,19 +51,19 @@ void main() {
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Keep tapping to skip further'), 100);
     expect(find.text('Double-tap to seek'), findsOneWidget);
-    expect(find.text('In total: 5, 10, 20, 30 s …'), findsOneWidget);
+    expect(find.text('In total: 5, 10, 20, 30 s \u2026'), findsOneWidget);
 
     await tester.tap(find.text('5 s'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('10 s').last);
     await tester.pumpAndSettle();
     expect(c.read(seekSettingsProvider).step, const Duration(seconds: 10));
-    expect(find.text('In total: 10, 20, 40, 60 s …'), findsOneWidget);
+    expect(find.text('In total: 10, 20, 40, 60 s \u2026'), findsOneWidget);
 
     await tester.tap(find.text('Keep tapping to skip further'));
     await tester.pumpAndSettle();
     expect(c.read(seekSettingsProvider).cumulative, isFalse);
-    expect(find.text('In total: 10, 20, 30, 40 s …'), findsOneWidget);
+    expect(find.text('In total: 10, 20, 30, 40 s \u2026'), findsOneWidget);
 
     await tester.tap(find.text('Double-tap seeking'));
     await tester.pumpAndSettle();

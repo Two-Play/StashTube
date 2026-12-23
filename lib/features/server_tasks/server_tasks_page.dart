@@ -473,7 +473,7 @@ class _JobTile extends ConsumerWidget {
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text([job.state.label(l), if (progress != null) '${(progress * 100).round()} %'].join(' · ')),
+          Text([job.state.label(l), if (progress != null) '${(progress * 100).round()} %'].join(' \u00B7 ')),
           if (detail != null) Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis),
           if (job.isActive)
             Padding(

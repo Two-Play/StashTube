@@ -27,7 +27,11 @@ class StudiosPage extends ConsumerWidget {
       appBar: AppBar(
         title: LibraryTitleScope.titleOr(context, Text(context.l10n.studiosTitle)),
         actions: [
-          IconButton(icon: const Icon(Icons.search), onPressed: () => openSearch(ref, scope: SearchScope.studios)),
+          IconButton(
+            tooltip: context.l10n.search,
+            icon: const Icon(Icons.search),
+            onPressed: () => openSearch(ref, scope: SearchScope.studios),
+          ),
           const ServerAvatarButton(),
         ],
       ),
@@ -82,7 +86,7 @@ class StudioListTile extends ConsumerWidget {
         subtitle: Text([
           context.l10n.scenesCount(studio.sceneCount),
           if (studio.parent != null) context.l10n.partOf(studio.parent!.name),
-        ].join(' • ')),
+        ].join(' \u2022 ')),
         onTap: () => openStudio(ref, studio.id),
       );
 }

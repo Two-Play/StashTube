@@ -3565,4 +3565,85 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsNew10 =>
       'Back up your settings and Watch later lists to a file and import them on another device (Settings → Backup).\nAdd a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.';
+
+  @override
+  String get filterPerformersAllOf => 'Performers (all of)';
+
+  @override
+  String get filterChoosePerformers => 'Choose performers';
+
+  @override
+  String get filterStudiosAnyOf => 'Studios (any of, with sub-studios)';
+
+  @override
+  String get filterAddStudio => 'Add studio';
+
+  @override
+  String get filterWatched => 'Watched';
+
+  @override
+  String get filterUnwatched => 'Unwatched';
+
+  @override
+  String get cleanupTitle => 'Clean-up stack';
+
+  @override
+  String get cleanupSubtitle => 'Go through scenes that aren\'t organized yet';
+
+  @override
+  String get cleanupSkip => 'Skip';
+
+  @override
+  String get cleanupOpenInPlayer => 'Open in player';
+
+  @override
+  String get cleanupKeep => 'Keep';
+
+  @override
+  String get cleanupRating => 'Rating';
+
+  @override
+  String get cleanupMarked => 'Marked for deletion';
+
+  @override
+  String cleanupPosition(int position, int total) {
+    return '$position of $total';
+  }
+
+  @override
+  String get cleanupEmpty => 'Nothing to clean up';
+
+  @override
+  String get cleanupEmptyHint => 'Every scene is marked organized.';
+
+  @override
+  String get cleanupDone => 'That was the whole stack';
+
+  @override
+  String get cleanupDoneHint =>
+      'Skipped scenes are back the next time you open it.';
+
+  @override
+  String cleanupReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Review $count marked scenes',
+      one: 'Review 1 marked scene',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupReviewTitle => 'Marked for deletion';
+
+  @override
+  String get cleanupNothingMarked => 'Nothing marked for deletion';
+
+  @override
+  String get whatsNew8Title => 'Clean-up and new filters';
+
+  @override
+  String get whatsNew8 =>
+      'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene';
 }

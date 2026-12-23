@@ -105,10 +105,10 @@ void main() {
     await connect(tester, name: 'Home');
     expect(c.read(serverProfilesProvider).profiles, isEmpty);
     expect(find.text('This server needs a login'), findsOneWidget);
-    expect(find.text('Home · nas'), findsOneWidget, reason: 'the server being signed in to');
+    expect(find.text('Home \u00B7 nas'), findsOneWidget, reason: 'the server being signed in to');
     expect(find.widgetWithText(TextFormField, 'Name (optional)'), findsNothing, reason: 'asked in step 1');
     expect(find.byWidgetPredicate((w) => w is SegmentedButton), findsOneWidget);
-    expect(find.textContaining('Settings → Security'), findsOneWidget);
+    expect(find.textContaining('Settings \u2192 Security'), findsOneWidget);
     expect(find.text('Try the demo'), findsNothing);
 
     await tapText(tester, 'Sign in');
@@ -116,7 +116,7 @@ void main() {
 
     await tester.enterText(find.widgetWithText(TextFormField, 'API key'), 'wrong');
     await tapText(tester, 'Sign in');
-    expect(find.text('Not authorized – check the API key or login.'), findsOneWidget);
+    expect(find.text('Not authorized \u2013 check the API key or login.'), findsOneWidget);
     expect(c.read(serverProfilesProvider).profiles, isEmpty);
 
     await tester.enterText(find.widgetWithText(TextFormField, 'API key'), 'key');
@@ -160,7 +160,7 @@ void main() {
   testWidgets('a blocked local network (iOS) says where to allow it', (tester) async {
     final c = await pumpLogin(tester, needsAuth: false, localNetworkDenied: true);
     await connect(tester);
-    expect(find.textContaining('Settings → Privacy & Security → Local Network → StashTube'), findsOneWidget,
+    expect(find.textContaining('Settings \u2192 Privacy & Security \u2192 Local Network \u2192 StashTube'), findsOneWidget,
         reason: 'preferred over the other address just being unreachable');
     expect(c.read(serverProfilesProvider).profiles, isEmpty);
   });

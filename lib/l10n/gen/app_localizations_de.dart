@@ -3577,4 +3577,85 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whatsNew10 =>
       'Sichere deine Einstellungen und „Später ansehen“ in eine Datei und importiere sie auf einem anderen Gerät (Einstellungen → Sicherung).\nFüge einen Server hinzu, indem du seinen QR-Code scannst (Einstellungen → Server → QR-Code anzeigen).\nHalte das App-Symbol gedrückt für ein zufälliges Video, Shorts, Später ansehen oder die Suche.';
+
+  @override
+  String get filterPerformersAllOf => 'Performer (alle)';
+
+  @override
+  String get filterChoosePerformers => 'Performer wählen';
+
+  @override
+  String get filterStudiosAnyOf => 'Studios (eines davon, mit Unterstudios)';
+
+  @override
+  String get filterAddStudio => 'Studio hinzufügen';
+
+  @override
+  String get filterWatched => 'Gesehen';
+
+  @override
+  String get filterUnwatched => 'Ungesehen';
+
+  @override
+  String get cleanupTitle => 'Aufräum-Stapel';
+
+  @override
+  String get cleanupSubtitle => 'Noch nicht organisierte Szenen durchgehen';
+
+  @override
+  String get cleanupSkip => 'Überspringen';
+
+  @override
+  String get cleanupOpenInPlayer => 'Im Player öffnen';
+
+  @override
+  String get cleanupKeep => 'Behalten';
+
+  @override
+  String get cleanupRating => 'Bewertung';
+
+  @override
+  String get cleanupMarked => 'Zum Löschen vorgemerkt';
+
+  @override
+  String cleanupPosition(int position, int total) {
+    return '$position von $total';
+  }
+
+  @override
+  String get cleanupEmpty => 'Nichts aufzuräumen';
+
+  @override
+  String get cleanupEmptyHint => 'Alle Szenen sind als organisiert markiert.';
+
+  @override
+  String get cleanupDone => 'Das war der ganze Stapel';
+
+  @override
+  String get cleanupDoneHint =>
+      'Übersprungene Szenen sind beim nächsten Öffnen wieder da.';
+
+  @override
+  String cleanupReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vorgemerkte Szenen prüfen',
+      one: '1 vorgemerkte Szene prüfen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupReviewTitle => 'Zum Löschen vorgemerkt';
+
+  @override
+  String get cleanupNothingMarked => 'Nichts zum Löschen vorgemerkt';
+
+  @override
+  String get whatsNew8Title => 'Aufräumen und neue Filter';
+
+  @override
+  String get whatsNew8 =>
+      'Szenen nach ungesehen, Darstellern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt';
 }

@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stash_app_mobile/data/models/saved_filter.dart';
+import 'package:stash_app_mobile/data/models/studio.dart';
+import 'package:stash_app_mobile/data/models/performer.dart';
 import 'package:stash_app_mobile/data/models/scene_filter.dart';
 import 'package:stash_app_mobile/data/models/tag.dart';
 import '../fixtures.dart';
@@ -110,7 +112,9 @@ void main() {
       duration: DurationFilter.medium,
       resolution: ResolutionFilter.hd,
     );
-    final saved = toSavedSceneFilter(filter.toCriteria(), labels: {for (final t in filter.tags) t.id: t.name});
+    final saved = toSavedSceneFilter(filter.toCriteria(), labels: {
+      'tags': {for (final t in filter.tags) t.id: t.name},
+    });
     expect(saved['tags'], {
       'modifier': 'INCLUDES_ALL',
       'value': {
@@ -131,6 +135,31 @@ void main() {
       'value': {'value': 600, 'value2': 1800},
     });
     expect(saved['resolution'], {'modifier': 'GREATER_THAN', 'value': '540p'});
+
+    final back = convertSavedSceneFilter(saved);
+    expect(back.unsupported, isEmpty);
+    expect(back.filter, filter.toCriteria());
+  });
+
+  test('unwatched, performers and studios are saved in the web UI format and read back', () {
+    // The same id in all three: labels must not mix them up.
+    const filter = SceneFilter(
+      unwatched: true,
+      tags: [Tag(id: '3', name: 'Outdoor')],
+      performers: [Performer(id: '3', name: 'Ada')],
+      studios: [Studio(id: '3', name: 'Blender')],
+    );
+    final saved = toSavedSceneFilter(filter.toCriteria(), labels: {
+      'tags': {'3': 'Outdoor'},
+      'performers': {'3': 'Ada'},
+      'studios': {'3': 'Blender'},
+    });
+    String label(String key) => ((saved[key] as Map)['value'] as Map)['items'][0]['label'] as String;
+    expect([label('tags'), label('performers'), label('studios')], ['Outdoor', 'Ada', 'Blender']);
+    expect(saved['play_count'], {
+      'modifier': 'EQUALS',
+      'value': {'value': 0},
+    });
 
     final back = convertSavedSceneFilter(saved);
     expect(back.unsupported, isEmpty);
