@@ -26,4 +26,11 @@ It then uploads to **TestFlight** and deploys **this website together with the A
 
 ## What's new
 
-User-facing changes get an entry in `lib/features/whats_new/whats_new.dart` with texts in both ARB files. The app shows new entries once after an update.
+A pull request with a user-facing change adds a small file in `changes/` (icon, English and German text; see `changes/README.md`). Before a release, a script turns these files into one announcement; this goes into `develop` by pull request:
+
+```bash
+python3 tool/release/whats_new.py bundle --title-en "…" --title-de "…"
+flutter gen-l10n
+```
+
+The pull request from `develop` to `main` fails its check while files are left. The app shows new announcements once after an update.
