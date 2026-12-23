@@ -23,6 +23,7 @@ Switch server, change the address and access (*API key or login*), open [server 
 ## Playback
 
 - **Preferred quality**: original or a transcode
+- **Skip marked parts**: the tags of the parts the player offers to skip, and whether it skips them by itself (per server)
 - **Double-tap seeking**, step and whether taps add up
 - **Picture-in-picture when leaving the app**, **Background playback**, **Show on the lock screen**
 - **Buffer fully before playing**, for slow connections

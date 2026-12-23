@@ -22,6 +22,7 @@ fragment MarkerFields on SceneMarker {
   seconds
   screenshot
   primary_tag { ...TagRef }
+  tags { ...TagRef }
 }
 
 query FindScenes($filter: FindFilterType, $scene_filter: SceneFilterType) {

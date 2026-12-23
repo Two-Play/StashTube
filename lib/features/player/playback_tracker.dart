@@ -23,6 +23,10 @@ abstract interface class PlaybackActivityApi {
 /// * A play is counted once per session after watching [playThresholdFraction]
 ///   of the scene, capped at [maxPlayThreshold].
 /// * Near the end ([finishedFraction]) the resume position is reset to 0.
+/// * During a marker reel ([freeze]) the resume position stays where it was
+///   and no play is counted: jumping through the marked parts isn't watching
+///   the scene. [unfreeze] keeps that position until something is actually
+///   watched.
 class PlaybackTracker {
   PlaybackTracker({
     required this.api,
@@ -54,12 +58,41 @@ class PlaybackTracker {
   double _sessionWatched = 0;
   double? _lastSavedResume;
   bool _playCounted = false;
+  bool _reeling = false;
+  bool _releaseOnPlay = false;
+  double? _frozenResume;
 
   Scene? get scene => _scene;
+
+  /// The resume position held by a reel; null when positions count as usual.
+  double? get frozenResume => _frozenResume;
+
+  /// Keeps the resume position as it is now, until [unfreeze].
+  void freeze() {
+    if (_scene == null) return;
+    _frozenResume ??= resumeTimeFor(_position);
+    _reeling = true;
+    _releaseOnPlay = false;
+  }
+
+  /// Positions count again, from the next stretch of watching on. With
+  /// [onReplay] only once playback has stopped and started anew: after a
+  /// finished reel the player still reports positions until its pause lands.
+  void unfreeze({bool onReplay = false}) {
+    if (onReplay) {
+      _releaseOnPlay = true;
+    } else {
+      _reeling = false;
+      _releaseOnPlay = false;
+    }
+  }
 
   /// Starts a new session; saves the previous one first.
   Future<void> start(Scene scene) async {
     final previous = _flush();
+    _reeling = false;
+    _releaseOnPlay = false;
+    _frozenResume = null;
     _scene = scene;
     _position = scene.resumeTime;
     _duration = scene.duration;
@@ -74,6 +107,9 @@ class PlaybackTracker {
   /// Saves and ends the current session.
   Future<void> stop() async {
     final pending = _flush();
+    _reeling = false;
+    _releaseOnPlay = false;
+    _frozenResume = null;
     _scene = null;
     await pending;
   }
@@ -87,6 +123,7 @@ class PlaybackTracker {
 
   void onPlaying(bool playing) {
     final paused = _playing && !playing;
+    if (playing && !_playing && _releaseOnPlay) unfreeze();
     _playing = playing;
     if (paused) _flush();
   }
@@ -98,8 +135,11 @@ class PlaybackTracker {
     if (_scene == null || !_playing || delta <= 0 || delta > _maxTickSeconds) return;
 
     _unsavedWatched += delta;
-    _sessionWatched += delta;
-    _maybeCountPlay();
+    if (!_reeling) {
+      _frozenResume = null;
+      _sessionWatched += delta;
+      _maybeCountPlay();
+    }
     if (_unsavedWatched >= saveInterval.inMilliseconds / 1000) _flush();
   }
 
@@ -123,7 +163,7 @@ class PlaybackTracker {
   Future<void> _flush() async {
     final scene = _scene;
     if (scene == null) return;
-    final resume = resumeTimeFor(_position);
+    final resume = _frozenResume ?? resumeTimeFor(_position);
     final watched = _unsavedWatched;
     if (watched <= 0 && resume == _lastSavedResume) return;
 

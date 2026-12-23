@@ -3490,5 +3490,55 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whatsNew8 =>
-      'Szenen nach ungesehen, Darstellern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt';
+      'Szenen nach ungesehen, Performern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt';
+
+  @override
+  String get markerReel => 'Marker-Reel';
+
+  @override
+  String get playMarkerReel => 'Marker-Reel abspielen';
+
+  @override
+  String reelPart(int index, int total) {
+    return 'Reel $index/$total';
+  }
+
+  @override
+  String get previousPart => 'Vorheriger Abschnitt';
+
+  @override
+  String get nextPart => 'Nächster Abschnitt';
+
+  @override
+  String get leaveReel => 'Ganzes Video';
+
+  @override
+  String get skipMarked => 'Überspringen';
+
+  @override
+  String get skipSettingsTitle => 'Markierte Stellen überspringen';
+
+  @override
+  String get skipNoTags => 'Keine Tags gewählt';
+
+  @override
+  String get skipTagsHint =>
+      'Solange das Video in einem Marker mit einem dieser Tags läuft, zeigt der Player „Überspringen“.';
+
+  @override
+  String get skipChooseTags => 'Tags wählen';
+
+  @override
+  String get skipAutomatically => 'Automatisch überspringen';
+
+  @override
+  String get skipAutomaticallySubtitle =>
+      'Springt ohne Nachfrage darüber. Zum Ansehen zurück in die Stelle spulen.';
+
+  @override
+  String get whatsNew9Title => 'Marker-Reel und Überspringen';
+
+  @override
+  String get whatsNew9 =>
+      'Nur die markierten Stellen eines Videos nacheinander ansehen: Marker-Reel über den Markern.\nIntros und mehr überspringen: Tags in Einstellungen → Wiedergabe wählen.';
 }

@@ -5701,6 +5701,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene'**
   String get whatsNew8;
+
+  /// No description provided for @markerReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Marker reel'**
+  String get markerReel;
+
+  /// No description provided for @playMarkerReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Play marker reel'**
+  String get playMarkerReel;
+
+  /// No description provided for @reelPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Reel {index}/{total}'**
+  String reelPart(int index, int total);
+
+  /// No description provided for @previousPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous part'**
+  String get previousPart;
+
+  /// No description provided for @nextPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Next part'**
+  String get nextPart;
+
+  /// No description provided for @leaveReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full video'**
+  String get leaveReel;
+
+  /// No description provided for @skipMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipMarked;
+
+  /// No description provided for @skipSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip marked parts'**
+  String get skipSettingsTitle;
+
+  /// No description provided for @skipNoTags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags chosen'**
+  String get skipNoTags;
+
+  /// No description provided for @skipTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'While the video is inside a marker with one of these tags, the player shows a Skip button.'**
+  String get skipTagsHint;
+
+  /// No description provided for @skipChooseTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tags'**
+  String get skipChooseTags;
+
+  /// No description provided for @skipAutomatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip automatically'**
+  String get skipAutomatically;
+
+  /// No description provided for @skipAutomaticallySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumps over these parts without asking. Seek back into one to watch it.'**
+  String get skipAutomaticallySubtitle;
+
+  /// No description provided for @whatsNew9Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Marker reel and Skip'**
+  String get whatsNew9Title;
+
+  /// No description provided for @whatsNew9.
+  ///
+  /// In en, this message translates to:
+  /// **'Play only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.'**
+  String get whatsNew9;
 }
 
 class _AppLocalizationsDelegate

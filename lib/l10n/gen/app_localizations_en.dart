@@ -3480,4 +3480,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsNew8 =>
       'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene';
+
+  @override
+  String get markerReel => 'Marker reel';
+
+  @override
+  String get playMarkerReel => 'Play marker reel';
+
+  @override
+  String reelPart(int index, int total) {
+    return 'Reel $index/$total';
+  }
+
+  @override
+  String get previousPart => 'Previous part';
+
+  @override
+  String get nextPart => 'Next part';
+
+  @override
+  String get leaveReel => 'Full video';
+
+  @override
+  String get skipMarked => 'Skip';
+
+  @override
+  String get skipSettingsTitle => 'Skip marked parts';
+
+  @override
+  String get skipNoTags => 'No tags chosen';
+
+  @override
+  String get skipTagsHint =>
+      'While the video is inside a marker with one of these tags, the player shows a Skip button.';
+
+  @override
+  String get skipChooseTags => 'Choose tags';
+
+  @override
+  String get skipAutomatically => 'Skip automatically';
+
+  @override
+  String get skipAutomaticallySubtitle =>
+      'Jumps over these parts without asking. Seek back into one to watch it.';
+
+  @override
+  String get whatsNew9Title => 'Marker reel and Skip';
+
+  @override
+  String get whatsNew9 =>
+      'Play only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.';
 }

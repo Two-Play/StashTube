@@ -80,6 +80,7 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
   - double tap to skip (5, 10, 20 s … per side; step and counting adjustable), hold for 2× speed, plus a speed menu
   - quality and transcode choice (HD)
   - pinch to zoom
+- Marker reel: a video's marked parts one after another; a Skip button (or automatic skipping) for parts tagged e.g. Intro
 - Fullscreen in the video's orientation; turning the phone to landscape enters it
 - Picture-in-picture, background playback, and optional lock screen controls
 - Resume position and play count are saved back to Stash

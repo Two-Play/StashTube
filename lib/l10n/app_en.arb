@@ -1810,5 +1810,21 @@
   "cleanupReviewTitle": "Marked for deletion",
   "cleanupNothingMarked": "Nothing marked for deletion",
   "whatsNew8Title": "Clean-up and new filters",
-  "whatsNew8": "Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene"
+  "whatsNew8": "Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene",
+  "markerReel": "Marker reel",
+  "playMarkerReel": "Play marker reel",
+  "reelPart": "Reel {index}/{total}",
+  "@reelPart": {"placeholders": {"index": {"type": "int"}, "total": {"type": "int"}}},
+  "previousPart": "Previous part",
+  "nextPart": "Next part",
+  "leaveReel": "Full video",
+  "skipMarked": "Skip",
+  "skipSettingsTitle": "Skip marked parts",
+  "skipNoTags": "No tags chosen",
+  "skipTagsHint": "While the video is inside a marker with one of these tags, the player shows a Skip button.",
+  "skipChooseTags": "Choose tags",
+  "skipAutomatically": "Skip automatically",
+  "skipAutomaticallySubtitle": "Jumps over these parts without asking. Seek back into one to watch it.",
+  "whatsNew9Title": "Marker reel and Skip",
+  "whatsNew9": "Play only a video's marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback."
 }

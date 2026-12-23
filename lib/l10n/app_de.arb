@@ -968,5 +968,20 @@
   "cleanupReviewTitle": "Zum Löschen vorgemerkt",
   "cleanupNothingMarked": "Nichts zum Löschen vorgemerkt",
   "whatsNew8Title": "Aufräumen und neue Filter",
-  "whatsNew8": "Szenen nach ungesehen, Darstellern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt"
+  "whatsNew8": "Szenen nach ungesehen, Performern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt",
+  "markerReel": "Marker-Reel",
+  "playMarkerReel": "Marker-Reel abspielen",
+  "reelPart": "Reel {index}/{total}",
+  "previousPart": "Vorheriger Abschnitt",
+  "nextPart": "Nächster Abschnitt",
+  "leaveReel": "Ganzes Video",
+  "skipMarked": "Überspringen",
+  "skipSettingsTitle": "Markierte Stellen überspringen",
+  "skipNoTags": "Keine Tags gewählt",
+  "skipTagsHint": "Solange das Video in einem Marker mit einem dieser Tags läuft, zeigt der Player „Überspringen“.",
+  "skipChooseTags": "Tags wählen",
+  "skipAutomatically": "Automatisch überspringen",
+  "skipAutomaticallySubtitle": "Springt ohne Nachfrage darüber. Zum Ansehen zurück in die Stelle spulen.",
+  "whatsNew9Title": "Marker-Reel und Überspringen",
+  "whatsNew9": "Nur die markierten Stellen eines Videos nacheinander ansehen: Marker-Reel über den Markern.\nIntros und mehr überspringen: Tags in Einstellungen → Wiedergabe wählen."
 }
