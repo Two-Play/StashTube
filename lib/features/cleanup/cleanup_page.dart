@@ -206,7 +206,10 @@ class _CleanupPageState extends ConsumerState<CleanupPage> {
             IconButton(
               tooltip: l.cleanupReview(marks.length),
               onPressed: _review,
-              icon: Badge(label: Text('${marks.length}'), child: const Icon(Icons.delete_outline)),
+              // The tooltip says the count to screen readers.
+              icon: ExcludeSemantics(
+                child: Badge(label: Text('${marks.length}'), child: const Icon(Icons.delete_outline)),
+              ),
             ),
         ],
       ),
