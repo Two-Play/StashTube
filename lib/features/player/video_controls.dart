@@ -19,10 +19,13 @@ import '../cast/cast_ui.dart';
 import '../pip/pip.dart';
 import 'captions.dart';
 import 'gesture_hints.dart';
+import 'marker_reel.dart';
 import 'player_controls.dart' show playerVideoKey;
 import 'player_providers.dart';
 import 'preview_seek_bar.dart';
+import 'reel_ui.dart';
 import 'seek_settings.dart';
+import 'skip_segments.dart';
 import 'touch_lock.dart';
 import 'video_zoom.dart';
 import '../../l10n/l10n.dart';
@@ -528,10 +531,22 @@ class _StashVideoControlsState extends ConsumerState<StashVideoControls> {
           CastingControls(connection: casting, showMinimize: !fullscreen),
           if (seek.enabled) _castSeekZones(),
           if (_seekDirection != 0 || _feedbackFading) _seekFeedback(),
+          // Above the seek zones, in the top bar between its buttons.
+          const Positioned(
+            top: 0,
+            left: 56,
+            right: 56,
+            height: 48,
+            child: SafeArea(bottom: false, child: PlayerPartActions(showSteps: true)),
+          ),
         ],
       );
     }
     final error = ref.watch(playbackErrorProvider);
+    // The reel's bar and the Skip button: in the bottom row with the
+    // controls, on their own without them, never over an overlay.
+    final partActions = error == null && ref.watch(autoplayCountdownProvider) == null && !_tipsShowing && !_locked;
+    final hasPartAction = ref.watch(markerReelProvider) != null || ref.watch(skipSegmentProvider) != null;
 
     // Layers: gestures at the bottom, a purely visual scrim, buttons on top.
     // Buttons must not sit inside the double-tap detector, or every button
@@ -702,8 +717,19 @@ class _StashVideoControlsState extends ConsumerState<StashVideoControls> {
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         child: Row(
                           children: [
-                            IgnorePointer(child: _TimeLabel(player: player)),
-                            const Spacer(),
+                            // Beside the reel's bar or the Skip button the
+                            // time shrinks rather than pushing them out.
+                            if (_visible && partActions && hasPartAction) ...[
+                              Flexible(
+                                child: IgnorePointer(
+                                  child: FittedBox(fit: BoxFit.scaleDown, child: _TimeLabel(player: player)),
+                                ),
+                              ),
+                              const Expanded(child: PlayerPartActions(alignment: Alignment.centerRight)),
+                            ] else ...[
+                              IgnorePointer(child: _TimeLabel(player: player)),
+                              const Spacer(),
+                            ],
                             if (fullscreen)
                               IconButton(
                                 tooltip: context.l10n.lockTouch,
@@ -738,6 +764,12 @@ class _StashVideoControlsState extends ConsumerState<StashVideoControls> {
                 ),
               ),
             ),
+          ),
+          // Always there (empty with the controls), so the tree stays the same.
+          SafeArea(
+            top: fullscreen,
+            bottom: fullscreen,
+            child: !_visible && partActions ? const HiddenControlsPartActions() : const SizedBox.shrink(),
           ),
           // Always there (empty without an error), so the tree stays the same.
           _PlaybackErrorOverlay(error: error, sceneId: widget.scene.id, onQuality: widget.onQuality),
@@ -858,6 +890,36 @@ class _QueueButtons extends ConsumerWidget {
     final queue = ref.watch(playQueueProvider);
     final l = context.l10n;
     final notifier = ref.read(nowPlayingProvider.notifier);
+    // A marker reel steps through its parts instead of videos.
+    if (ref.watch(markerReelProvider) != null) {
+      final reel = ref.read(markerReelProvider.notifier);
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            iconSize: 36,
+            tooltip: l.previousPart,
+            icon: const Icon(Icons.skip_previous_rounded),
+            onPressed: () => act(() {
+              Haptics.light();
+              reel.previous();
+            }),
+          ),
+          const SizedBox(width: AppSpacing.l),
+          child,
+          const SizedBox(width: AppSpacing.l),
+          IconButton(
+            iconSize: 36,
+            tooltip: l.nextPart,
+            icon: const Icon(Icons.skip_next_rounded),
+            onPressed: () => act(() {
+              Haptics.light();
+              reel.next();
+            }),
+          ),
+        ],
+      );
+    }
     if (queue == null) {
       final history = ref.watch(playerHistoryProvider);
       if (history.isEmpty) return child;

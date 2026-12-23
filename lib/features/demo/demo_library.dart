@@ -470,6 +470,7 @@ class DemoLibrary {
       'screenshot': _media('covers/${scene.file}.jpg'),
       'preview': _media('previews/${scene.file}.webp'),
       'primary_tag': (Map<String, dynamic> _) => _tagObject(_tags.firstWhere((t) => t.id == m.tagId)),
+      'tags': const <Object>[],
       'scene': (Map<String, dynamic> _) => _sceneObject(scene),
     };
   }

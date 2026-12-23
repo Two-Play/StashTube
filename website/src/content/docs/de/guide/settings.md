@@ -23,6 +23,7 @@ Server wechseln, Adresse und Zugang ändern (*API-Schlüssel oder Login*), [Serv
 ## Wiedergabe
 
 - **Bevorzugte Qualität**: Original oder ein Transcode
+- **Markierte Stellen überspringen**: die Tags der Stellen, die der Player zum Überspringen anbietet, und ob er das selbst tut (pro Server)
 - **Spulen per Doppeltippen**, Sprungweite und ob sich Tipps aufaddieren
 - **Bild-in-Bild beim Verlassen der App**, **Hintergrundwiedergabe**, **Auf dem Sperrbildschirm anzeigen**
 - **Vor dem Abspielen vollständig puffern**, für langsame Verbindungen

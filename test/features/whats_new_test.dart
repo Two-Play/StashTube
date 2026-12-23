@@ -61,12 +61,13 @@ void main() {
   testWidgets('after an update: shown once', (tester) async {
     final c = await pump(tester);
     expect(find.text(l.whatsNewTitle), findsOneWidget);
-    expect(find.text(l.whatsNew7Title), findsOneWidget, reason: 'the newest first');
-    await tester.ensureVisible(find.text(l.whatsNew6Title));
+    expect(find.text(l.whatsNew9Title), findsOneWidget, reason: 'the newest first');
+    // Older ones are further down the list, not built yet.
+    await tester.scrollUntilVisible(find.text(l.whatsNew6Title), 100, scrollable: find.byType(Scrollable).last);
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.timer_outlined), findsOneWidget);
     expect(find.byIcon(Icons.auto_awesome), findsNothing);
-    await tester.ensureVisible(find.text(l.whatsNew5Title));
+    await tester.scrollUntilVisible(find.text(l.whatsNew5Title), 100, scrollable: find.byType(Scrollable).last);
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.content_copy_outlined), findsOneWidget, reason: 'the duplicates item has its icon');
     final entry = changelog(l).firstWhere((e) => e.id == 5);

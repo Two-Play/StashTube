@@ -931,6 +931,7 @@ class Fragment$MarkerFields {
     required this.seconds,
     required this.screenshot,
     required this.primary_tag,
+    required this.tags,
     this.$__typename = 'SceneMarker',
   });
 
@@ -940,6 +941,7 @@ class Fragment$MarkerFields {
     final l$seconds = json['seconds'];
     final l$screenshot = json['screenshot'];
     final l$primary_tag = json['primary_tag'];
+    final l$tags = json['tags'];
     final l$$__typename = json['__typename'];
     return Fragment$MarkerFields(
       id: (l$id as String),
@@ -949,6 +951,9 @@ class Fragment$MarkerFields {
       primary_tag: Fragment$TagRef.fromJson(
         (l$primary_tag as Map<String, dynamic>),
       ),
+      tags: (l$tags as List<dynamic>)
+          .map((e) => Fragment$TagRef.fromJson((e as Map<String, dynamic>)))
+          .toList(),
       $__typename: (l$$__typename as String),
     );
   }
@@ -962,6 +967,8 @@ class Fragment$MarkerFields {
   final String screenshot;
 
   final Fragment$TagRef primary_tag;
+
+  final List<Fragment$TagRef> tags;
 
   final String $__typename;
 
@@ -977,6 +984,8 @@ class Fragment$MarkerFields {
     _resultData['screenshot'] = l$screenshot;
     final l$primary_tag = primary_tag;
     _resultData['primary_tag'] = l$primary_tag.toJson();
+    final l$tags = tags;
+    _resultData['tags'] = l$tags.map((e) => e.toJson()).toList();
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -989,6 +998,7 @@ class Fragment$MarkerFields {
     final l$seconds = seconds;
     final l$screenshot = screenshot;
     final l$primary_tag = primary_tag;
+    final l$tags = tags;
     final l$$__typename = $__typename;
     return Object.hashAll([
       l$id,
@@ -996,6 +1006,7 @@ class Fragment$MarkerFields {
       l$seconds,
       l$screenshot,
       l$primary_tag,
+      Object.hashAll(l$tags.map((v) => v)),
       l$$__typename,
     ]);
   }
@@ -1032,6 +1043,18 @@ class Fragment$MarkerFields {
     final lOther$primary_tag = other.primary_tag;
     if (l$primary_tag != lOther$primary_tag) {
       return false;
+    }
+    final l$tags = tags;
+    final lOther$tags = other.tags;
+    if (l$tags.length != lOther$tags.length) {
+      return false;
+    }
+    for (int i = 0; i < l$tags.length; i++) {
+      final l$tags$entry = l$tags[i];
+      final lOther$tags$entry = lOther$tags[i];
+      if (l$tags$entry != lOther$tags$entry) {
+        return false;
+      }
     }
     final l$$__typename = $__typename;
     final lOther$$__typename = other.$__typename;
@@ -1080,6 +1103,27 @@ const fragmentDefinitionMarkerFields = FragmentDefinitionNode(
       ),
       FieldNode(
         name: NameNode(value: 'primary_tag'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: SelectionSetNode(
+          selections: [
+            FragmentSpreadNode(
+              name: NameNode(value: 'TagRef'),
+              directives: [],
+            ),
+            FieldNode(
+              name: NameNode(value: '__typename'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+          ],
+        ),
+      ),
+      FieldNode(
+        name: NameNode(value: 'tags'),
         alias: null,
         arguments: [],
         directives: [],

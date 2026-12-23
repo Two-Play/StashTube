@@ -27,6 +27,7 @@ import 'held_orientation.dart';
 import 'player_providers.dart';
 import 'video_zoom.dart';
 import 'preview_seek_bar.dart';
+import 'reel_ui.dart';
 import 'scene_actions.dart' show showMarkerMenu;
 import 'video_controls.dart';
 import '../../l10n/l10n.dart';
@@ -403,10 +404,7 @@ class ChapterList extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: Text(context.l10n.chapters, style: theme.textTheme.titleSmall),
-        ),
+        ChapterHeader(sceneId: sceneId, markers: details.markers),
         StreamBuilder<Duration>(
           stream: player.stream.position,
           initialData: player.state.position,
