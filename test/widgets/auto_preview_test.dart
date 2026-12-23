@@ -18,6 +18,7 @@ void main() {
     bool firstHasPreview = true,
     Duration delay = FeedPreviewDelayNotifier.standard,
     List<Override> overrides = const [],
+    ValueNotifier<bool>? ticking,
   }) =>
       tester.pumpWidget(ProviderScope(
         overrides: [
@@ -29,19 +30,23 @@ void main() {
         ],
         child: MaterialApp(
           home: Scaffold(
-            body: AutoPreviewScope(
-              delay: delay,
-              child: ListView(
-                children: [
-                  for (var i = 0; i < 20; i++)
-                    SizedBox(
-                      height: 200,
-                      child: AutoPreview(
-                        url: i == 0 && !firstHasPreview ? null : 'http://s/$i.webp',
-                        child: Text('still $i'),
+            body: ValueListenableBuilder(
+              valueListenable: ticking ?? ValueNotifier(true),
+              builder: (context, enabled, child) => TickerMode(enabled: enabled, child: child!),
+              child: AutoPreviewScope(
+                delay: delay,
+                child: ListView(
+                  children: [
+                    for (var i = 0; i < 20; i++)
+                      SizedBox(
+                        height: 200,
+                        child: AutoPreview(
+                          url: i == 0 && !firstHasPreview ? null : 'http://s/$i.webp',
+                          child: Text('still $i'),
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -57,6 +62,22 @@ void main() {
     expect(playing(tester), isEmpty, reason: 'not right away');
     await tester.pump(const Duration(milliseconds: 200));
     expect(playing(tester), ['http://s/0.webp']);
+  });
+
+  testWidgets('a hidden list (tickers off) plays nothing, and starts again when shown', (tester) async {
+    final ticking = ValueNotifier(false);
+    await pumpList(tester, ticking: ticking);
+    await tester.pump(const Duration(seconds: 3));
+    expect(playing(tester), isEmpty);
+
+    ticking.value = true;
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(playing(tester), ['http://s/0.webp']);
+
+    ticking.value = false;
+    await tester.pump();
+    expect(playing(tester), isEmpty, reason: 'hiding the list stops it');
   });
 
   testWidgets('the delay follows the setting', (tester) async {
