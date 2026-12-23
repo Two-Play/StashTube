@@ -939,10 +939,6 @@
   "logError": "Fehler",
   "refresh": "Aktualisieren",
   "stopAllJobs": "Alle stoppen",
-  "whatsNew7Title": "Alles in der Bibliothek",
-  "whatsNew7": "Tippe auf den Titel der Bibliothek, um zwischen Szenen, Bildern, Performern, Tags, deinem Verlauf und mehr zu wechseln.\nDie Bibliothek öffnet sich mit der zuletzt gewählten Ansicht.",
-  "whatsNew6Title": "Videos nach Dauer sortieren",
-  "whatsNew6": "Wähle in der Leiste über den Videos „Längste“ oder „Kürzeste“.\nSpeichere die Reihenfolge mit einem Filter, um sie in StashTube oder Stash wiederzuverwenden.",
   "whatsNew5Title": "Die Bibliothek verwalten",
   "whatsNew5": "Halte eine Szene gedrückt, um mehrere auszuwählen, und tagge, bewerte, setze das Studio oder lösche sie auf einmal.\nSzenen, Bilder, Galerien, Performer, Studios, Tags und Gruppen löschen, auf Wunsch mit den Dateien.\nBilder bewerten, O's zählen und ihre Angaben bearbeiten, über das ⋮ im Bildbetrachter.\nDen aktuellen Filter als Chip speichern (auch für die Web-Oberfläche); einen Chip halten zum Umbenennen oder Löschen.\nDoppelte Szenen: Kopien desselben Videos finden, die beste behalten oder sie zusammenführen.\nNach einem Stash-Update die Datenbank direkt in der App migrieren.",
   "whatsNew5More": "Das Bild auf dem Schirm als Cover der Szene verwenden (Mehr im Player).\nKapitel in Galerien, und jedes Bild als Galerie-Cover.\nPerformer oder Tags zu einem zusammenführen (Bearbeiten → Zusammenführen).\nServer-Aufgaben: Stash-Version und Updates, das Server-Log, Datenbank sichern und optimieren, alle Jobs stoppen.",
@@ -967,8 +963,6 @@
   "cleanupReview": "{count, plural, =1{1 vorgemerkte Szene prüfen} other{{count} vorgemerkte Szenen prüfen}}",
   "cleanupReviewTitle": "Zum Löschen vorgemerkt",
   "cleanupNothingMarked": "Nichts zum Löschen vorgemerkt",
-  "whatsNew8Title": "Aufräumen und neue Filter",
-  "whatsNew8": "Szenen nach ungesehen, Performern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt",
   "markerReel": "Marker-Reel",
   "playMarkerReel": "Marker-Reel abspielen",
   "reelPart": "Reel {index}/{total}",
@@ -982,8 +976,6 @@
   "skipChooseTags": "Tags wählen",
   "skipAutomatically": "Automatisch überspringen",
   "skipAutomaticallySubtitle": "Springt ohne Nachfrage darüber. Zum Ansehen zurück in die Stelle spulen.",
-  "whatsNew9Title": "Marker-Reel und Überspringen",
-  "whatsNew9": "Nur die markierten Stellen eines Videos nacheinander ansehen: Marker-Reel über den Markern.\nIntros und mehr überspringen: Tags in Einstellungen → Wiedergabe wählen.",
   "sectionBackup": "Sicherung",
   "backupSummary": "Einstellungen exportieren und importieren",
   "backupExport": "Einstellungen exportieren",
@@ -1026,6 +1018,7 @@
   "qrUnknown": "Dieser QR-Code beschreibt keinen Stash-Server.",
   "qrCameraDenied": "StashTube darf die Kamera nicht verwenden. Erlaube es in den Systemeinstellungen.",
   "qrCameraUnavailable": "Die Kamera lässt sich nicht öffnen.",
-  "whatsNew10Title": "Nimm deine Einrichtung mit",
-  "whatsNew10": "Sichere deine Einstellungen und „Später ansehen“ in eine Datei und importiere sie auf einem anderen Gerät (Einstellungen → Sicherung).\nFüge einen Server hinzu, indem du seinen QR-Code scannst (Einstellungen → Server → QR-Code anzeigen).\nHalte das App-Symbol gedrückt für ein zufälliges Video, Shorts, Später ansehen oder die Suche."
+  "whatsNew10Title": "Aufräumen, überspringen, mitnehmen",
+  "whatsNew10": "Szenen nach ungesehen, Performern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt\nNur die markierten Stellen eines Videos nacheinander ansehen: Marker-Reel über den Markern.\nIntros und mehr überspringen: Tags in Einstellungen → Wiedergabe wählen.\nTippe auf den Titel der Bibliothek, um zwischen Szenen, Bildern, Performern, Tags, deinem Verlauf und mehr zu wechseln.\nSichere deine Einstellungen und „Später ansehen“ in eine Datei und importiere sie auf einem anderen Gerät (Einstellungen → Sicherung).",
+  "whatsNew10More": "Füge einen Server hinzu, indem du seinen QR-Code scannst (Einstellungen → Server → QR-Code anzeigen).\nHalte das App-Symbol gedrückt für ein zufälliges Video, Shorts, Später ansehen oder die Suche.\nWähle in der Leiste über den Videos „Längste“ oder „Kürzeste“.\nDie Bibliothek öffnet sich mit der zuletzt gewählten Ansicht.\nSpeichere die Reihenfolge mit einem Filter, um sie in StashTube oder Stash wiederzuverwenden."
 }

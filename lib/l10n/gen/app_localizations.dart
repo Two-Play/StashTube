@@ -5522,30 +5522,6 @@ abstract class AppLocalizations {
   /// **'Stop all'**
   String get stopAllJobs;
 
-  /// No description provided for @whatsNew7Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything in the library'**
-  String get whatsNew7Title;
-
-  /// No description provided for @whatsNew7.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the library’s title to switch between scenes, images, performers, tags, your history and more.\nThe library opens on the view you picked last.'**
-  String get whatsNew7;
-
-  /// No description provided for @whatsNew6Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort videos by duration'**
-  String get whatsNew6Title;
-
-  /// No description provided for @whatsNew6.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose Longest or Shortest in the sort bar above the videos.\nSave the order with a filter to use it again in StashTube or Stash.'**
-  String get whatsNew6;
-
   /// No description provided for @whatsNew5Title.
   ///
   /// In en, this message translates to:
@@ -5690,18 +5666,6 @@ abstract class AppLocalizations {
   /// **'Nothing marked for deletion'**
   String get cleanupNothingMarked;
 
-  /// No description provided for @whatsNew8Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Clean-up and new filters'**
-  String get whatsNew8Title;
-
-  /// No description provided for @whatsNew8.
-  ///
-  /// In en, this message translates to:
-  /// **'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene'**
-  String get whatsNew8;
-
   /// No description provided for @markerReel.
   ///
   /// In en, this message translates to:
@@ -5779,18 +5743,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Jumps over these parts without asking. Seek back into one to watch it.'**
   String get skipAutomaticallySubtitle;
-
-  /// No description provided for @whatsNew9Title.
-  ///
-  /// In en, this message translates to:
-  /// **'Marker reel and Skip'**
-  String get whatsNew9Title;
-
-  /// No description provided for @whatsNew9.
-  ///
-  /// In en, this message translates to:
-  /// **'Play only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.'**
-  String get whatsNew9;
 
   /// No description provided for @sectionBackup.
   ///
@@ -6047,14 +5999,20 @@ abstract class AppLocalizations {
   /// No description provided for @whatsNew10Title.
   ///
   /// In en, this message translates to:
-  /// **'Take your setup with you'**
+  /// **'Clean up, skip and take along'**
   String get whatsNew10Title;
 
   /// No description provided for @whatsNew10.
   ///
   /// In en, this message translates to:
-  /// **'Back up your settings and Watch later lists to a file and import them on another device (Settings → Backup).\nAdd a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.'**
+  /// **'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene\nPlay only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.\nTap the library’s title to switch between scenes, images, performers, tags, your history and more.\nBack up your settings and Watch later lists to a file and import them on another device (Settings → Backup).'**
   String get whatsNew10;
+
+  /// No description provided for @whatsNew10More.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.\nChoose Longest or Shortest in the sort bar above the videos.\nThe library opens on the view you picked last.\nSave the order with a filter to use it again in StashTube or Stash.'**
+  String get whatsNew10More;
 }
 
 class _AppLocalizationsDelegate

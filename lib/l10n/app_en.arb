@@ -1779,10 +1779,6 @@
   "logError": "Error",
   "refresh": "Refresh",
   "stopAllJobs": "Stop all",
-  "whatsNew7Title": "Everything in the library",
-  "whatsNew7": "Tap the library’s title to switch between scenes, images, performers, tags, your history and more.\nThe library opens on the view you picked last.",
-  "whatsNew6Title": "Sort videos by duration",
-  "whatsNew6": "Choose Longest or Shortest in the sort bar above the videos.\nSave the order with a filter to use it again in StashTube or Stash.",
   "whatsNew5Title": "Manage your library",
   "whatsNew5": "Hold a scene to select several, then tag, rate, set the studio or delete them at once.\nDelete scenes, images, galleries, performers, studios, tags and groups, their files too if you like.\nRate images, count O's and edit their details from the image viewer's ⋮.\nSave the current filter as a chip (in the web UI too); hold a chip to rename or delete it.\nDuplicate scenes: find copies of the same video, then keep the best or merge them.\nAfter a Stash update, migrate its database right from the app.",
   "whatsNew5More": "Use the frame on screen as the scene's cover (More in the player).\nGallery chapters, and any image as the gallery's cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs.",
@@ -1809,8 +1805,6 @@
   "@cleanupReview": {"placeholders": {"count": {"type": "int"}}},
   "cleanupReviewTitle": "Marked for deletion",
   "cleanupNothingMarked": "Nothing marked for deletion",
-  "whatsNew8Title": "Clean-up and new filters",
-  "whatsNew8": "Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene",
   "markerReel": "Marker reel",
   "playMarkerReel": "Play marker reel",
   "reelPart": "Reel {index}/{total}",
@@ -1825,8 +1819,6 @@
   "skipChooseTags": "Choose tags",
   "skipAutomatically": "Skip automatically",
   "skipAutomaticallySubtitle": "Jumps over these parts without asking. Seek back into one to watch it.",
-  "whatsNew9Title": "Marker reel and Skip",
-  "whatsNew9": "Play only a video's marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.",
   "sectionBackup": "Backup",
   "backupSummary": "Export and import settings",
   "backupExport": "Export settings",
@@ -1874,6 +1866,7 @@
   "qrUnknown": "This QR code doesn’t describe a Stash server.",
   "qrCameraDenied": "StashTube may not use the camera. Allow it in the system settings.",
   "qrCameraUnavailable": "The camera can’t be opened.",
-  "whatsNew10Title": "Take your setup with you",
-  "whatsNew10": "Back up your settings and Watch later lists to a file and import them on another device (Settings → Backup).\nAdd a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search."
+  "whatsNew10Title": "Clean up, skip and take along",
+  "whatsNew10": "Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene\nPlay only a video's marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.\nTap the library’s title to switch between scenes, images, performers, tags, your history and more.\nBack up your settings and Watch later lists to a file and import them on another device (Settings → Backup).",
+  "whatsNew10More": "Add a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.\nChoose Longest or Shortest in the sort bar above the videos.\nThe library opens on the view you picked last.\nSave the order with a filter to use it again in StashTube or Stash."
 }

@@ -3387,20 +3387,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stopAllJobs => 'Alle stoppen';
 
   @override
-  String get whatsNew7Title => 'Alles in der Bibliothek';
-
-  @override
-  String get whatsNew7 =>
-      'Tippe auf den Titel der Bibliothek, um zwischen Szenen, Bildern, Performern, Tags, deinem Verlauf und mehr zu wechseln.\nDie Bibliothek öffnet sich mit der zuletzt gewählten Ansicht.';
-
-  @override
-  String get whatsNew6Title => 'Videos nach Dauer sortieren';
-
-  @override
-  String get whatsNew6 =>
-      'Wähle in der Leiste über den Videos „Längste“ oder „Kürzeste“.\nSpeichere die Reihenfolge mit einem Filter, um sie in StashTube oder Stash wiederzuverwenden.';
-
-  @override
   String get whatsNew5Title => 'Die Bibliothek verwalten';
 
   @override
@@ -3486,13 +3472,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cleanupNothingMarked => 'Nichts zum Löschen vorgemerkt';
 
   @override
-  String get whatsNew8Title => 'Aufräumen und neue Filter';
-
-  @override
-  String get whatsNew8 =>
-      'Szenen nach ungesehen, Performern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt';
-
-  @override
   String get markerReel => 'Marker-Reel';
 
   @override
@@ -3534,13 +3513,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get skipAutomaticallySubtitle =>
       'Springt ohne Nachfrage darüber. Zum Ansehen zurück in die Stelle spulen.';
-
-  @override
-  String get whatsNew9Title => 'Marker-Reel und Überspringen';
-
-  @override
-  String get whatsNew9 =>
-      'Nur die markierten Stellen eines Videos nacheinander ansehen: Marker-Reel über den Markern.\nIntros und mehr überspringen: Tags in Einstellungen → Wiedergabe wählen.';
 
   @override
   String get sectionBackup => 'Sicherung';
@@ -3703,9 +3675,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get qrCameraUnavailable => 'Die Kamera lässt sich nicht öffnen.';
 
   @override
-  String get whatsNew10Title => 'Nimm deine Einrichtung mit';
+  String get whatsNew10Title => 'Aufräumen, überspringen, mitnehmen';
 
   @override
   String get whatsNew10 =>
-      'Sichere deine Einstellungen und „Später ansehen“ in eine Datei und importiere sie auf einem anderen Gerät (Einstellungen → Sicherung).\nFüge einen Server hinzu, indem du seinen QR-Code scannst (Einstellungen → Server → QR-Code anzeigen).\nHalte das App-Symbol gedrückt für ein zufälliges Video, Shorts, Später ansehen oder die Suche.';
+      'Szenen nach ungesehen, Performern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt\nNur die markierten Stellen eines Videos nacheinander ansehen: Marker-Reel über den Markern.\nIntros und mehr überspringen: Tags in Einstellungen → Wiedergabe wählen.\nTippe auf den Titel der Bibliothek, um zwischen Szenen, Bildern, Performern, Tags, deinem Verlauf und mehr zu wechseln.\nSichere deine Einstellungen und „Später ansehen“ in eine Datei und importiere sie auf einem anderen Gerät (Einstellungen → Sicherung).';
+
+  @override
+  String get whatsNew10More =>
+      'Füge einen Server hinzu, indem du seinen QR-Code scannst (Einstellungen → Server → QR-Code anzeigen).\nHalte das App-Symbol gedrückt für ein zufälliges Video, Shorts, Später ansehen oder die Suche.\nWähle in der Leiste über den Videos „Längste“ oder „Kürzeste“.\nDie Bibliothek öffnet sich mit der zuletzt gewählten Ansicht.\nSpeichere die Reihenfolge mit einem Filter, um sie in StashTube oder Stash wiederzuverwenden.';
 }

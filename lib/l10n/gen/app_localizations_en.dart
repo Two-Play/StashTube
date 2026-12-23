@@ -3376,20 +3376,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stopAllJobs => 'Stop all';
 
   @override
-  String get whatsNew7Title => 'Everything in the library';
-
-  @override
-  String get whatsNew7 =>
-      'Tap the library’s title to switch between scenes, images, performers, tags, your history and more.\nThe library opens on the view you picked last.';
-
-  @override
-  String get whatsNew6Title => 'Sort videos by duration';
-
-  @override
-  String get whatsNew6 =>
-      'Choose Longest or Shortest in the sort bar above the videos.\nSave the order with a filter to use it again in StashTube or Stash.';
-
-  @override
   String get whatsNew5Title => 'Manage your library';
 
   @override
@@ -3475,13 +3461,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cleanupNothingMarked => 'Nothing marked for deletion';
 
   @override
-  String get whatsNew8Title => 'Clean-up and new filters';
-
-  @override
-  String get whatsNew8 =>
-      'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene';
-
-  @override
   String get markerReel => 'Marker reel';
 
   @override
@@ -3523,13 +3502,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get skipAutomaticallySubtitle =>
       'Jumps over these parts without asking. Seek back into one to watch it.';
-
-  @override
-  String get whatsNew9Title => 'Marker reel and Skip';
-
-  @override
-  String get whatsNew9 =>
-      'Play only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.';
 
   @override
   String get sectionBackup => 'Backup';
@@ -3691,9 +3663,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qrCameraUnavailable => 'The camera can’t be opened.';
 
   @override
-  String get whatsNew10Title => 'Take your setup with you';
+  String get whatsNew10Title => 'Clean up, skip and take along';
 
   @override
   String get whatsNew10 =>
-      'Back up your settings and Watch later lists to a file and import them on another device (Settings → Backup).\nAdd a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.';
+      'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene\nPlay only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.\nTap the library’s title to switch between scenes, images, performers, tags, your history and more.\nBack up your settings and Watch later lists to a file and import them on another device (Settings → Backup).';
+
+  @override
+  String get whatsNew10More =>
+      'Add a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.\nChoose Longest or Shortest in the sort bar above the videos.\nThe library opens on the view you picked last.\nSave the order with a filter to use it again in StashTube or Stash.';
 }
