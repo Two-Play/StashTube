@@ -1305,7 +1305,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appIconCalculator => 'Calculator';
 
   @override
-  String get unlockReason => 'Unlock Stash';
+  String get unlockReason => 'Unlock StashTube';
 
   @override
   String get enterPin => 'Enter PIN';
@@ -2442,6 +2442,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get websiteSubtitle => 'Downloads and documentation';
+
+  @override
+  String get privacyPolicyTitle => 'Privacy policy';
+
+  @override
+  String get privacyPolicySubtitle => 'What the app stores and sends';
 
   @override
   String get pinTooManyAttempts => 'Too many wrong PINs.';

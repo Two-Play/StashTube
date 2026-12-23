@@ -7,7 +7,7 @@ sidebar:
 
 StashTube ist eine mobile App für [Stash](https://github.com/stashapp/stash), die selbst gehostete Verwaltung für deine Videosammlung. Sie fühlt sich an wie die YouTube-App: ein Feed mit großen Vorschaubildern, ein Miniplayer, der weiterspielt, während du stöberst, Darsteller und Studios als Kanäle, kurze Hochkant-Videos in einem senkrechten Shorts-Feed und Szenen-Marker als Loops, die sich wiederholen.
 
-Die App spricht mit der GraphQL-API deines Servers und spielt die Streams direkt ab. Es gibt kein StashTube-Konto, keinen Cloud-Dienst und keine Analyse.
+Die App spricht mit der GraphQL-API deines Servers und spielt die Streams direkt ab. Es gibt kein StashTube-Konto, keinen Cloud-Dienst und keine eigene Analyse; das enthaltene Google Cast SDK [sendet Daten an Google](../../privacy/data/#google-cast).
 
 ## Was du brauchst
 

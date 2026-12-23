@@ -99,6 +99,10 @@ String websitePageUrl(BuildContext context, [String path = '']) {
   return '$websiteUrl${german ? 'de/' : ''}$path';
 }
 
+/// The privacy policy on the website (App Store guideline 5.1.1: reachable
+/// from within the app).
+const privacyPath = 'privacy/data/';
+
 /// Opens the guide on the website, in the app's language.
 Future<bool> openGuide(BuildContext context) => openExternalUrl(context, websitePageUrl(context, guidePath));
 

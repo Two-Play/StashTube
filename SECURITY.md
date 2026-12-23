@@ -47,7 +47,7 @@ This is how it is meant to work; reports that show otherwise are exactly what we
 - **App lock PIN:** only a salted SHA-256 hash is stored, never the PIN, in the same secure storage. After 5 wrong PINs the PIN pad is blocked for a growing time (30 seconds up to an hour), also across restarts.
 - **App switcher and lock:** with the app lock or "Hide in app switcher" on, the app is covered while inactive and in the app switcher; on Android, FLAG_SECURE also blocks screenshots.
 - **Backups:** Android cloud backups and device transfers are switched off, so server addresses and lists don't leave the device.
-- **Network:** StashTube connects only to the server you enter. It has no analytics and uses no other services.
+- **Network:** StashTube sends your library and credentials only to the server you enter (and the stream URL to a TV you cast to). It has no analytics of its own. Google's Cast SDK, which is not in the `-foss` APK or the F-Droid build, sends Google usage and diagnostic data.
 - **Releases:** every APK is signed with the same key (certificate fingerprint starting `F0:19:71:FF:8A:13:80:A8`) and listed with its checksum in `SHA256SUMS`.
 
 > [!WARNING]

@@ -1309,7 +1309,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appIconCalculator => 'Rechner';
 
   @override
-  String get unlockReason => 'Stash entsperren';
+  String get unlockReason => 'StashTube entsperren';
 
   @override
   String get enterPin => 'PIN eingeben';
@@ -2453,6 +2453,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get websiteSubtitle => 'Downloads und Dokumentation';
+
+  @override
+  String get privacyPolicyTitle => 'Datenschutzerklärung';
+
+  @override
+  String get privacyPolicySubtitle => 'Was die App speichert und sendet';
 
   @override
   String get pinTooManyAttempts => 'Zu viele falsche PINs.';
