@@ -7,7 +7,7 @@ sidebar:
 
 This is the privacy policy of the StashTube app for Android and iOS, an open source project published by [Two-Play](https://github.com/Two-Play/StashTube) on GitHub.
 
-StashTube has **no account, no ads, no analytics of its own and no servers of its own**. Its developers receive no data from the app. Your library goes only to the Stash servers you add. One third-party component, **Google Cast**, sends data to Google, [described below](#google-cast).
+StashTube has **no account, no ads, no analytics of its own and no servers of its own**. The app sends its developers no data; only crash reports or feedback you share through TestFlight or an app store reach them. Your library goes only to the Stash servers you add. One third-party component, **Google Cast**, sends data to Google, [described below](#google-cast).
 
 ## What goes where
 
@@ -31,7 +31,7 @@ StashTube has no switch to turn this collection off. The Android downloads endin
 ## Other third parties
 
 - **Links** you open from the app (this website, GitHub, a link in your library) open in your browser, under that site's own policy. This website and the downloads are hosted by GitHub.
-- **App stores and TestFlight:** Apple or Google handle downloads, and crash reports or feedback you choose to share, under their own policies.
+- **App stores and TestFlight:** Apple or Google handle downloads, and crash reports or feedback you choose to share, under their own policies. StashTube's developers can see those reports and that feedback.
 - **AirPlay** (iOS) is part of the system; the TV receives the stream URL.
 
 ## What stays on your phone
@@ -46,7 +46,7 @@ StashTube has no switch to turn this collection off. The Android downloads endin
 Data on your phone stays until you remove it:
 
 - **Removing a server** (*Settings → Server → Remove this server*) deletes its secrets, lists and cached images.
-- **Removing all servers, then deleting the app**, removes everything. On iOS, Keychain entries can survive deleting the app, so remove the servers first.
+- **To remove everything**, turn off the app lock (that deletes the PIN hash), remove all servers, then delete the app. On iOS, Keychain entries can survive deleting the app, so do it in this order.
 - **Files you saved or shared** (pictures, settings backups) stay where you put them.
 
 Play counts, ratings and edits are on **your Stash server**; delete them there. Data Google collects through Cast is kept by Google; StashTube can't access or delete it.

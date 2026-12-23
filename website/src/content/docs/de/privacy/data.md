@@ -7,7 +7,7 @@ sidebar:
 
 Dies ist die Datenschutzerklärung der App StashTube für Android und iOS, eines Open-Source-Projekts, das [Two-Play](https://github.com/Two-Play/StashTube) auf GitHub veröffentlicht.
 
-StashTube hat **kein Konto, keine Werbung, keine eigene Analyse und keine eigenen Server**. Die Entwickler bekommen keine Daten aus der App. Deine Bibliothek geht nur an die Stash-Server, die du hinzufügst. Ein Bestandteil eines Dritten, **Google Cast**, sendet Daten an Google, [siehe unten](#google-cast).
+StashTube hat **kein Konto, keine Werbung, keine eigene Analyse und keine eigenen Server**. Die App sendet den Entwicklern keine Daten; nur Absturzberichte oder Feedback, die du über TestFlight oder einen App-Store freigibst, erreichen sie. Deine Bibliothek geht nur an die Stash-Server, die du hinzufügst. Ein Bestandteil eines Dritten, **Google Cast**, sendet Daten an Google, [siehe unten](#google-cast).
 
 ## Was wohin geht
 
@@ -31,7 +31,7 @@ StashTube hat keinen Schalter, um diese Erhebung abzustellen. Die Android-Downlo
 ## Weitere Dritte
 
 - **Links**, die du aus der App öffnest (diese Website, GitHub, ein Link in deiner Bibliothek), öffnen sich im Browser; dort gilt die Erklärung der jeweiligen Seite. Diese Website und die Downloads liegen bei GitHub.
-- **App-Stores und TestFlight:** Apple bzw. Google wickeln Downloads ab, ebenso Absturzberichte oder Feedback, die du freigibst, nach ihren eigenen Erklärungen.
+- **App-Stores und TestFlight:** Apple bzw. Google wickeln Downloads ab, ebenso Absturzberichte oder Feedback, die du freigibst, nach ihren eigenen Erklärungen. Die Entwickler von StashTube können diese Berichte und das Feedback sehen.
 - **AirPlay** (iOS) gehört zum System; der Fernseher bekommt die Stream-URL.
 
 ## Was auf deinem Handy bleibt
@@ -46,7 +46,7 @@ StashTube hat keinen Schalter, um diese Erhebung abzustellen. Die Android-Downlo
 Daten auf deinem Handy bleiben, bis du sie entfernst:
 
 - **Einen Server entfernen** (*Einstellungen → Server → Diesen Server entfernen*) löscht seine Geheimnisse, Listen und zwischengespeicherten Bilder.
-- **Erst alle Server entfernen, dann die App löschen** entfernt alles. Unter iOS können Einträge im Schlüsselbund das Löschen der App überstehen, deshalb zuerst die Server entfernen.
+- **Um alles zu entfernen**, schalte die App-Sperre aus (das löscht den PIN-Hash), entferne alle Server und lösche dann die App. Unter iOS können Einträge im Schlüsselbund das Löschen der App überstehen, deshalb in dieser Reihenfolge.
 - **Gespeicherte oder geteilte Dateien** (Bilder, Sicherungen der Einstellungen) bleiben, wo du sie abgelegt hast.
 
 Wiedergabezähler, Bewertungen und Änderungen liegen auf **deinem Stash-Server**; dort kannst du sie löschen. Was Google über Cast erhebt, liegt bei Google; StashTube kann darauf weder zugreifen noch es löschen.

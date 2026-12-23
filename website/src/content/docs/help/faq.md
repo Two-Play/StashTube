@@ -15,7 +15,7 @@ No. StashTube is an independent project and isn't affiliated with or endorsed by
 
 ## Does StashTube collect any data?
 
-StashTube's developers collect nothing: there is no account and no server of theirs, and your library goes only to your server. The included Google Cast SDK does send Google usage and diagnostic data (on iOS including a device ID). See the [privacy policy](../../privacy/data/#google-cast).
+StashTube itself sends its developers nothing (only reports you share through TestFlight or an app store reach them): there is no account and no server of theirs, and your library goes only to your server. The included Google Cast SDK does send Google usage and diagnostic data (on iOS including a device ID). See the [privacy policy](../../privacy/data/#google-cast).
 
 ## Why isn't it in the App Store or Play Store?
 

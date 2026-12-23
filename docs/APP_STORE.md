@@ -20,7 +20,7 @@ Stand 2026-12-23, geprüft gegen Apples Dokumentation (Links am Ende). TestFligh
 - [ ] Name (max. 30 Zeichen), Untertitel, Primärsprache, Kategorie „Unterhaltung“.
 - [ ] Beschreibung, Keywords (max. 100 Byte), Copyright („2026 Name“). In den Texten nicht wie ein Angebot von Stash oder YouTube auftreten; „Stash“ nur als Name der Server-Software.
 - [ ] Support-URL: <https://two-play.github.io/StashTube/> (dort muss ein Kontakt leicht zu finden sein).
-- [ ] Datenschutz-URL: <https://two-play.github.io/StashTube/privacy/data/> (deutsch: `/de/privacy/data/`), erst nach der Ergänzung oben.
+- [ ] Datenschutz-URL: <https://two-play.github.io/StashTube/privacy/data/> (deutsch: `/de/privacy/data/`), erst wenn die Kontaktangaben ergänzt und die Website veröffentlicht sind (siehe oben).
 - [ ] Content Rights: Die App zeigt Inhalte vom Server der Nutzer; das Demo-Material ist Big Buck Bunny (CC BY 3.0).
 - [ ] Preis „kostenlos“, Länder (siehe Frankreich).
 
