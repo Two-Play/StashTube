@@ -39,7 +39,9 @@ class ShortsActiveNotifier extends Notifier<bool> {
   bool build() => false;
 
   void set(bool active) {
-    if (state != active) state = active;
+    // The shorts report leaving a moment after their disposal, which can be
+    // after the whole app went (the end of the screenshot run).
+    if (ref.mounted && state != active) state = active;
   }
 }
 
