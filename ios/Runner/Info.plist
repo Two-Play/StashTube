@@ -40,6 +40,8 @@
 		<key>NSAllowsArbitraryLoadsForMedia</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan the QR code of a server to add it.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Unlock Stash with Face ID.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

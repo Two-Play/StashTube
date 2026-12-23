@@ -14,6 +14,7 @@ import '../performers/performers_page.dart';
 import '../player/player_providers.dart';
 import '../player/player_view.dart';
 import '../player/sliding_panel.dart';
+import '../quick_actions/quick_actions.dart';
 import '../shorts/shorts_page.dart';
 import '../search/search_page.dart';
 import '../server_tasks/server_tasks_page.dart';
@@ -144,8 +145,9 @@ class _AppShellBodyState extends ConsumerState<_AppShellBody> {
           SystemNavigator.pop();
         }
       },
-      // The end of a visit (NOTIF-1) and finished server tasks.
-      child: LastVisitRecorder(
+      // The end of a visit (NOTIF-1), quick actions and finished server tasks.
+      child: QuickActionRunner(
+        child: LastVisitRecorder(
         child: JobFinishedListener(
           child: ShellLayout(
             destinations: [
@@ -200,6 +202,7 @@ class _AppShellBodyState extends ConsumerState<_AppShellBody> {
                         PlayerPanel(scene: scene, height: height, maxHeight: maxPlayerHeight),
                   ),
           ),
+        ),
         ),
       ),
     );

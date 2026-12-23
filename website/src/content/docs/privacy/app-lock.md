@@ -31,7 +31,7 @@ If the PIN is lost because the phone's secure storage was emptied (for example a
 
 ## App icon
 
-Under **App icon** you can disguise StashTube as **Notes** or **Calculator**. On Android the name on the home screen changes too; on iOS only the icon does, and the system shows a confirmation.
+Under **App icon** you can disguise StashTube as **Notes** or **Calculator**. On Android the name on the home screen changes too; on iOS only the icon does, and the system shows a confirmation. While disguised, the icon has no [quick actions](../../guide/navigation/#quick-actions).
 
 ## Lock screen and notifications
 

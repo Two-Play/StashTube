@@ -19,6 +19,7 @@ TINT = '3A8DFF'
 # The usage descriptions from ios/Runner/Info.plist; AltStore shows them
 # before installing and refuses an app whose permissions differ.
 PRIVACY = {
+    'NSCameraUsageDescription': 'Scan the QR code of a server to add it.',
     'NSFaceIDUsageDescription': 'Unlock Stash with Face ID.',
     'NSLocalNetworkUsageDescription':
         'Stash connects to your media server and finds Chromecast devices '

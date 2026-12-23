@@ -36,6 +36,12 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- The QR code scanner (19.6) follows the device; the library's
+             default is landscape. -->
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="fullSensor"
+            tools:replace="android:screenOrientation" />
         <!-- Launcher entries (11.3): exactly one is enabled at a time, switched
              from the app via the "stash/appicon" channel. The build type
              manifests (debug/profile/release) remove MainActivity's own
@@ -122,6 +128,10 @@
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Scanning a server's QR code (19.6); a camera is not required. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
     <!-- App lock: biometric unlock -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <!-- Cast media notification and lock screen controls -->

@@ -19,6 +19,16 @@ typedef ChangelogItem = ({IconData icon, String text});
 /// first, and an icon per line.
 List<ChangelogEntry> changelog(AppLocalizations l) => [
       (
+        id: 10,
+        title: l.whatsNew10Title,
+        items: _items(l.whatsNew10, const [
+          Icons.import_export, // backup
+          Icons.qr_code_2, // QR code
+          Icons.touch_app_outlined, // quick actions
+        ]),
+        more: const [],
+      ),
+      (
         id: 9,
         title: l.whatsNew9Title,
         items: _items(l.whatsNew9, const [Icons.auto_awesome_motion_outlined, Icons.next_plan_outlined]),

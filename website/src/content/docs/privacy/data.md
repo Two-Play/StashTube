@@ -25,6 +25,8 @@ No other service sees anything. (When *Server tasks* compares your Stash version
 
 Removing a server deletes its secrets, lists and cached images.
 
+The camera is used only while you scan a server's QR code; no picture is stored or sent. A [settings backup](../../guide/settings/#backup) goes only where you send it from the share sheet.
+
 ## Credentials stay with your server
 
 StashTube sends your API key, session cookie or password **only to your server's own origin** (scheme, host and port). If a URL that the server returns or a redirect points to another host, the request goes out without credentials. See [Security](../security/).

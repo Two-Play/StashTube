@@ -61,13 +61,14 @@ void main() {
   testWidgets('after an update: shown once', (tester) async {
     final c = await pump(tester);
     expect(find.text(l.whatsNewTitle), findsOneWidget);
-    expect(find.text(l.whatsNew9Title), findsOneWidget, reason: 'the newest first');
+    expect(find.text(l.whatsNew10Title), findsOneWidget, reason: 'the newest first');
     Future<void> scrollTo(Finder finder) async {
       await tester.scrollUntilVisible(finder, 100, scrollable: find.byType(Scrollable).last);
       await tester.pumpAndSettle();
     }
 
     // Older ones are further down the list, not built yet.
+    await scrollTo(find.text(l.whatsNew9Title));
     await scrollTo(find.text(l.whatsNew8Title));
     await scrollTo(find.text(l.whatsNew6Title));
     expect(find.byIcon(Icons.timer_outlined), findsOneWidget);

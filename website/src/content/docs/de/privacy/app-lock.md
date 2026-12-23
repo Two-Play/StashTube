@@ -31,7 +31,7 @@ Ist die PIN verloren, weil der sichere Speicher des Handys geleert wurde (zum Be
 
 ## App-Symbol
 
-Unter **App-Symbol** kannst du StashTube als **Notizen** oder **Rechner** tarnen. Unter Android ändert sich auch der Name auf dem Homescreen; unter iOS nur das Symbol, und das System zeigt eine Bestätigung.
+Unter **App-Symbol** kannst du StashTube als **Notizen** oder **Rechner** tarnen. Unter Android ändert sich auch der Name auf dem Homescreen; unter iOS nur das Symbol, und das System zeigt eine Bestätigung. Ein getarntes Symbol hat keine [Schnellaktionen](../../guide/navigation/#schnellaktionen).
 
 ## Sperrbildschirm und Benachrichtigungen
 

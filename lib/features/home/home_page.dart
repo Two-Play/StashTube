@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'random_scene.dart';
 import '../../core/config/haptics.dart';
 import '../../data/models/list_queries.dart';
 import '../../data/providers.dart';
-import '../../data/repositories/stash_repository.dart';
 import '../../widgets/app_logo.dart';
 import '../../widgets/scene_feed.dart';
 import '../../widgets/scene_shelf.dart';
@@ -47,30 +47,6 @@ class _HomePageState extends ConsumerState<HomePage> {
     final visible = n.metrics.pixels <= kToolbarHeight || (delta < -2 || (delta <= 2 && _barVisible));
     if (visible != _barVisible) setState(() => _barVisible = visible);
     return false;
-  }
-
-  /// The dice: plays one scene from the whole library, picked by Stash
-  /// (a single page of one, sorted `random_<seed>`).
-  Future<void> _playRandom() async {
-    Haptics.medium();
-    final l = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      final page = await ref
-          .read(stashRepositoryProvider)
-          .findScenes(SceneQuery(sort: SceneSort.random), perPage: 1);
-      if (!mounted) return;
-      final scene = page.items.firstOrNull;
-      if (scene == null) {
-        messenger.showSnackBar(SnackBar(content: Text(l.randomSceneNone)));
-      } else {
-        ref.read(nowPlayingProvider.notifier).play(scene);
-      }
-    } catch (e) {
-      if (!mounted) return;
-      Haptics.error();
-      messenger.showSnackBar(SnackBar(content: Text(errorText(l, e))));
-    }
   }
 
   void _refreshShelves() {
@@ -184,7 +160,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                           IconButton(
                             tooltip: context.l10n.randomScene,
                             icon: const Icon(Icons.casino_outlined),
-                            onPressed: _playRandom,
+                            onPressed: () => playRandomScene(context, ref),
                           ),
                           IconButton(
                             tooltip: context.l10n.search,

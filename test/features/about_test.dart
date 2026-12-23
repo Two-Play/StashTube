@@ -90,5 +90,8 @@ void main() {
     for (final library in nativeLibraries) {
       expect(find.text(library.name), findsOneWidget, reason: library.name);
     }
+    for (final name in scannerLibraries) {
+      expect(find.text(name), findsOneWidget, reason: name);
+    }
   });
 }

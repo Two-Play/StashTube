@@ -5791,6 +5791,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.'**
   String get whatsNew9;
+
+  /// No description provided for @sectionBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get sectionBackup;
+
+  /// No description provided for @backupSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Export and import settings'**
+  String get backupSummary;
+
+  /// No description provided for @backupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export settings'**
+  String get backupExport;
+
+  /// No description provided for @backupExportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save them and your Watch later lists to a file'**
+  String get backupExportSubtitle;
+
+  /// No description provided for @backupImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import settings'**
+  String get backupImport;
+
+  /// No description provided for @backupImportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From a file you exported before'**
+  String get backupImportSubtitle;
+
+  /// No description provided for @backupContents.
+  ///
+  /// In en, this message translates to:
+  /// **'The file holds your app settings, the Watch later lists and shorts settings, with the names and addresses of their servers.\nIt never holds API keys, passwords, logins or your PIN. The app lock, app icon and search history stay on this device.'**
+  String get backupContents;
+
+  /// No description provided for @backupImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import settings?'**
+  String get backupImportTitle;
+
+  /// No description provided for @backupApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get backupApply;
+
+  /// No description provided for @backupImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings imported'**
+  String get backupImported;
+
+  /// No description provided for @backupNothingToChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to change: this device already has it all.'**
+  String get backupNothingToChange;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn’t a StashTube backup, or it is damaged.'**
+  String get backupInvalid;
+
+  /// No description provided for @backupNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is from a newer version of StashTube. Update the app first.'**
+  String get backupNewer;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn’t work: {error}'**
+  String backupFailed(String error);
+
+  /// No description provided for @backupSettingsChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 setting changes} other{{count} settings change}}'**
+  String backupSettingsChange(int count);
+
+  /// No description provided for @backupWatchLaterAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 video is added to Watch later} other{{count} videos are added to Watch later}}'**
+  String backupWatchLaterAdded(int count);
+
+  /// No description provided for @backupShortsSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorts settings are replaced'**
+  String get backupShortsSettings;
+
+  /// No description provided for @backupSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get backupSkipped;
+
+  /// No description provided for @backupUnknownServers.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved on this device: {servers}. Add them with the same address, then import again.'**
+  String backupUnknownServers(String servers);
+
+  /// No description provided for @backupDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'default'**
+  String get backupDefault;
+
+  /// No description provided for @backupOn.
+  ///
+  /// In en, this message translates to:
+  /// **'on'**
+  String get backupOn;
+
+  /// No description provided for @backupOff.
+  ///
+  /// In en, this message translates to:
+  /// **'off'**
+  String get backupOff;
+
+  /// No description provided for @backupTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get backupTheme;
+
+  /// No description provided for @backupLibraryView.
+  ///
+  /// In en, this message translates to:
+  /// **'Library view'**
+  String get backupLibraryView;
+
+  /// No description provided for @backupSubtitleLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitle language'**
+  String get backupSubtitleLanguage;
+
+  /// No description provided for @backupShortsMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorts or loops'**
+  String get backupShortsMode;
+
+  /// No description provided for @qrShowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show QR code'**
+  String get qrShowTitle;
+
+  /// No description provided for @qrShowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this server on another device'**
+  String get qrShowSubtitle;
+
+  /// No description provided for @qrScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get qrScan;
+
+  /// No description provided for @qrScannerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a server’s QR code'**
+  String get qrScannerHint;
+
+  /// No description provided for @qrScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the other device, open StashTube and tap “Scan QR code”.'**
+  String get qrScanHint;
+
+  /// No description provided for @qrCodeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code of {name}'**
+  String qrCodeFor(String name);
+
+  /// No description provided for @qrKeyInclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Include API key'**
+  String get qrKeyInclude;
+
+  /// No description provided for @qrKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Include the API key?'**
+  String get qrKeyTitle;
+
+  /// No description provided for @qrKeyWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who scans or photographs this code gets full access to your server. Only show it to devices you trust.'**
+  String get qrKeyWarning;
+
+  /// No description provided for @qrKeyShown.
+  ///
+  /// In en, this message translates to:
+  /// **'This code contains your API key.'**
+  String get qrKeyShown;
+
+  /// No description provided for @qrNoPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Username and password are never part of the code. Sign in on the other device.'**
+  String get qrNoPassword;
+
+  /// No description provided for @qrFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in from the QR code. Check the address, then connect.'**
+  String get qrFilled;
+
+  /// No description provided for @qrFilledWithKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Address and API key filled in from the QR code. Check the address, then connect.'**
+  String get qrFilledWithKey;
+
+  /// No description provided for @qrUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR code doesn’t describe a Stash server.'**
+  String get qrUnknown;
+
+  /// No description provided for @qrCameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'StashTube may not use the camera. Allow it in the system settings.'**
+  String get qrCameraDenied;
+
+  /// No description provided for @qrCameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera can’t be opened.'**
+  String get qrCameraUnavailable;
+
+  /// No description provided for @whatsNew10Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Take your setup with you'**
+  String get whatsNew10Title;
+
+  /// No description provided for @whatsNew10.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your settings and Watch later lists to a file and import them on another device (Settings → Backup).\nAdd a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.'**
+  String get whatsNew10;
 }
 
 class _AppLocalizationsDelegate
