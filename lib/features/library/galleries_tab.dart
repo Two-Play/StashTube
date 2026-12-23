@@ -172,7 +172,7 @@ class GalleryTile extends ConsumerWidget {
               const SizedBox(height: 6),
               Text(gallery.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleSmall),
               Text(
-                meta.join(' • '),
+                meta.join(' \u2022 '),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),

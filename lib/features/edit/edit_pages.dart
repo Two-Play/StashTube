@@ -252,7 +252,7 @@ class _PerformerEditPageState extends ConsumerState<PerformerEditPage> with _Url
             initialValue: _gender,
             decoration: InputDecoration(labelText: context.l10n.fieldGender, border: const OutlineInputBorder()),
             items: [
-              const DropdownMenuItem(value: null, child: Text('—')),
+              const DropdownMenuItem(value: null, child: Text('\u2014')),
               for (final gender in _genders) DropdownMenuItem(value: gender, child: Text(_genderLabel(context.l10n, gender))),
             ],
             onChanged: (v) => setState(() => _gender = v),

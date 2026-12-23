@@ -36,7 +36,11 @@ class _PerformersPageState extends ConsumerState<PerformersPage> {
       appBar: AppBar(
         title: LibraryTitleScope.titleOr(context, Text(context.l10n.performersTitle)),
         actions: [
-          IconButton(icon: const Icon(Icons.search), onPressed: () => openSearch(ref, scope: SearchScope.performers)),
+          IconButton(
+            tooltip: context.l10n.search,
+            icon: const Icon(Icons.search),
+            onPressed: () => openSearch(ref, scope: SearchScope.performers),
+          ),
           const ServerAvatarButton(),
         ],
       ),

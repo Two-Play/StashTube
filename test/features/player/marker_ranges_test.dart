@@ -221,7 +221,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 150));
       await gesture.moveTo(Offset(rect.left + rect.width * 0.55, rect.center.dy));
       await tester.pump();
-      expect(find.text('0:55 • Chase'), findsOneWidget);
+      expect(find.text('0:55 \u2022 Chase'), findsOneWidget);
       await gesture.moveTo(Offset(rect.left + rect.width * 0.85, rect.center.dy));
       await tester.pump();
       expect(find.text('1:25'), findsOneWidget, reason: 'after the range, no marker');
@@ -249,7 +249,7 @@ void main() {
     testWidgets('a ranged marker shows its range and length', (tester) async {
       await pumpChapters(tester, position: Duration.zero);
       expect(find.text('0:10'), findsOneWidget);
-      expect(find.text('0:40–1:10 · 0:30'), findsOneWidget);
+      expect(find.text('0:40\u20131:10 \u00B7 0:30'), findsOneWidget);
     });
 
     testWidgets('the current marker follows the range', (tester) async {
@@ -306,7 +306,7 @@ void main() {
       await tester.tap(find.text('Set end to current position'));
       await tester.pump();
       // The player still stands at the start: a little after it.
-      expect(find.text('0:30–0:40'), findsOneWidget);
+      expect(find.text('0:30\u20130:40'), findsOneWidget);
 
       await tester.tap(find.byTooltip('End 5 seconds earlier'));
       await tester.tap(find.byTooltip('End 5 seconds earlier'));
@@ -319,7 +319,7 @@ void main() {
       await tester.tap(find.byTooltip('End 5 seconds later'));
       await tester.tap(find.byTooltip('End 5 seconds later'));
       await tester.pump();
-      expect(find.text('0:30–0:45'), findsOneWidget);
+      expect(find.text('0:30\u20130:45'), findsOneWidget);
       await tester.tap(add);
       await tester.pumpAndSettle();
       expect(repo.created.single, (30.0, 45.0));
@@ -382,7 +382,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Edit marker at 0:40'), findsOneWidget);
       expect(find.widgetWithText(InputChip, '#Action'), findsOneWidget);
-      expect(find.text('0:40–1:10'), findsOneWidget);
+      expect(find.text('0:40\u20131:10'), findsOneWidget);
 
       await tester.enterText(find.widgetWithText(TextField, 'Chase'), 'Escape');
       await tester.tap(find.byTooltip('Remove end'));
@@ -438,7 +438,7 @@ void main() {
       ),
     ));
     await tester.pump();
-    expect(find.text('0:40–1:10 · 0:30'), findsOneWidget);
+    expect(find.text('0:40\u20131:10 \u00B7 0:30'), findsOneWidget);
   });
 }
 

@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'performer.dart';
+import 'studio.dart';
 import 'tag.dart';
 
 enum DurationFilter {
@@ -41,6 +43,9 @@ class SceneFilter {
     this.duration = DurationFilter.any,
     this.resolution = ResolutionFilter.any,
     this.savedFilter,
+    this.unwatched = false,
+    this.performers = const [],
+    this.studios = const [],
     this.anyTag = false,
     this.portraitOnly = false,
     this.maxSeconds,
@@ -51,6 +56,16 @@ class SceneFilter {
   /// Scenes must have all of these tags, or with [anyTag] at least one.
   final List<Tag> tags;
   final bool anyTag;
+
+  /// Only scenes never played (Stash's play count is 0).
+  final bool unwatched;
+
+  /// Scenes must have all of these performers.
+  final List<Performer> performers;
+
+  /// Scenes of any of these studios or their sub-studios (a scene has only
+  /// one studio).
+  final List<Studio> studios;
 
   /// Only videos taller than wide (Stash's `orientation` criterion).
   final bool portraitOnly;
@@ -74,12 +89,18 @@ class SceneFilter {
       duration == DurationFilter.any &&
       resolution == ResolutionFilter.any &&
       savedFilter == null &&
+      !unwatched &&
+      performers.isEmpty &&
+      studios.isEmpty &&
       !portraitOnly &&
       maxSeconds == null;
 
   /// Number of active criteria, for the filter button badge (saved filters
   /// are shown as their own chip).
   int get activeCount =>
+      (unwatched ? 1 : 0) +
+      (performers.isEmpty ? 0 : 1) +
+      (studios.isEmpty ? 0 : 1) +
       (tags.isEmpty ? 0 : 1) +
       (minStars == 0 ? 0 : 1) +
       (duration == DurationFilter.any ? 0 : 1) +
@@ -93,6 +114,12 @@ class SceneFilter {
             'modifier': anyTag ? 'INCLUDES' : 'INCLUDES_ALL',
             'depth': 0,
           },
+        if (unwatched) 'play_count': {'value': 0, 'modifier': 'EQUALS'},
+        // `MultiCriterionInput`: performers have no depth.
+        if (performers.isNotEmpty)
+          'performers': {'value': [for (final p in performers) p.id], 'modifier': 'INCLUDES_ALL'},
+        if (studios.isNotEmpty)
+          'studios': {'value': [for (final s in studios) s.id], 'modifier': 'INCLUDES', 'depth': -1},
         if (minStars > 0) 'rating100': {'value': minStars * 20 - 1, 'modifier': 'GREATER_THAN'},
         'duration': ?(maxSeconds == null
             ? duration.toCriterion()
@@ -108,6 +135,9 @@ class SceneFilter {
     ResolutionFilter? resolution,
     Map<String, dynamic>? savedFilter,
     bool clearSavedFilter = false,
+    bool? unwatched,
+    List<Performer>? performers,
+    List<Studio>? studios,
     bool? anyTag,
     bool? portraitOnly,
     int? maxSeconds,
@@ -118,6 +148,9 @@ class SceneFilter {
         duration: duration ?? this.duration,
         resolution: resolution ?? this.resolution,
         savedFilter: clearSavedFilter ? null : (savedFilter ?? this.savedFilter),
+        unwatched: unwatched ?? this.unwatched,
+        performers: performers ?? this.performers,
+        studios: studios ?? this.studios,
         anyTag: anyTag ?? this.anyTag,
         portraitOnly: portraitOnly ?? this.portraitOnly,
         maxSeconds: maxSeconds ?? this.maxSeconds,
@@ -131,6 +164,9 @@ class SceneFilter {
       other.duration == duration &&
       other.resolution == resolution &&
       mapEquals(other.savedFilter, savedFilter) &&
+      other.unwatched == unwatched &&
+      listEquals([for (final p in performers) p.id], [for (final p in other.performers) p.id]) &&
+      listEquals([for (final s in studios) s.id], [for (final s in other.studios) s.id]) &&
       other.anyTag == anyTag &&
       other.portraitOnly == portraitOnly &&
       other.maxSeconds == maxSeconds;
@@ -142,6 +178,9 @@ class SceneFilter {
         duration,
         resolution,
         savedFilter == null ? null : Object.hashAllUnordered(savedFilter!.keys),
+        unwatched,
+        Object.hashAll([for (final p in performers) p.id]),
+        Object.hashAll([for (final s in studios) s.id]),
         anyTag,
         portraitOnly,
         maxSeconds,

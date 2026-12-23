@@ -200,7 +200,7 @@ class GroupPage extends ConsumerWidget {
                               if (g.duration > 0) formatLongDuration(g.duration),
                               if (g.date != null) formatDate(g.date!),
                               if (g.studio != null) g.studio!.name,
-                            ].join(' • '),
+                            ].join(' \u2022 '),
                             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                           ),
                           if (g.synopsis != null) ...[

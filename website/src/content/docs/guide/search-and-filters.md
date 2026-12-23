@@ -27,6 +27,11 @@ The filter button in scene lists opens a sheet with:
 - **Minimum rating**
 - **Duration**
 - **Resolution**
+- **Performers** (all of the chosen ones)
+- **Studios** (any of the chosen ones, including their sub-studios)
+- **Unwatched**: only scenes you never played
+
+Performers, studios and *Unwatched* apply to scenes, not to images.
 
 On a tag's page the tag always applies; the filter adds to it.
 
