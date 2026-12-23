@@ -3428,6 +3428,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cleanupSkip => 'Skip';
 
   @override
+  String get cleanupOpenInPlayer => 'Open in player';
+
+  @override
   String get cleanupKeep => 'Keep';
 
   @override
@@ -3476,5 +3479,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsNew8 =>
-      'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one';
+      'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene';
 }

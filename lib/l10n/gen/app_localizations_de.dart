@@ -3439,6 +3439,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cleanupSkip => 'Überspringen';
 
   @override
+  String get cleanupOpenInPlayer => 'Im Player öffnen';
+
+  @override
   String get cleanupKeep => 'Behalten';
 
   @override
@@ -3487,5 +3490,5 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whatsNew8 =>
-      'Szenen nach ungesehen, Darstellern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren';
+      'Szenen nach ungesehen, Darstellern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt';
 }

@@ -9,15 +9,18 @@ import '../../data/providers.dart';
 import '../../data/repositories/stash_repository.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/animated_previews.dart';
-import '../../widgets/preview_video.dart';
 import '../../widgets/stash_image.dart';
 import '../../widgets/status_views.dart';
 import '../edit/edit_common.dart';
+import '../pip/pip.dart' show playerPlayingProvider;
 import '../player/player_providers.dart';
 import '../player/scene_actions.dart' show showRatingSheet;
 import '../player/scene_edits.dart';
+import '../security/app_lock.dart';
 import '../settings/scene_card_config.dart';
+import '../settings/settings_button.dart' show settingsOpenProvider;
 import '../tags/tag_editor.dart';
+import 'cleanup_preview.dart';
 import 'cleanup_providers.dart';
 import 'cleanup_review_page.dart';
 
@@ -42,8 +45,30 @@ class _CleanupPageState extends ConsumerState<CleanupPage> {
   /// The card shown, to stay on it when cards before it are removed.
   String? _currentId;
 
+  /// The preview: sound stays as chosen for the following cards; a pause
+  /// and a start by hand hold for one card.
+  bool _muted = true;
+  bool _paused = false;
+  String? _startedId;
+
+  late final ValueNotifier<double> _miniplayerHeight;
+  bool _mainExpanded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _miniplayerHeight = ref.read(miniplayerHeightProvider)..addListener(_onMiniplayerHeight);
+    _mainExpanded = _miniplayerHeight.value > kMiniPlayerHeight + 1;
+  }
+
+  void _onMiniplayerHeight() {
+    final expanded = _miniplayerHeight.value > kMiniPlayerHeight + 1;
+    if (expanded != _mainExpanded) setState(() => _mainExpanded = expanded);
+  }
+
   @override
   void dispose() {
+    _miniplayerHeight.removeListener(_onMiniplayerHeight);
     _pages.dispose();
     super.dispose();
   }
@@ -61,6 +86,8 @@ class _CleanupPageState extends ConsumerState<CleanupPage> {
     final scenes = ref.read(cleanupStackProvider).scenes;
     setState(() {
       _index = page;
+      _paused = false;
+      _startedId = null;
       _currentId = page < scenes.length ? scenes[page].id : null;
     });
     if (page >= scenes.length - _loadAhead) ref.read(cleanupStackProvider.notifier).loadMore();
@@ -198,8 +225,22 @@ class _CleanupPageState extends ConsumerState<CleanupPage> {
     _keepCard(state);
     final scene = _index < state.scenes.length ? state.scenes[_index] : null;
     final marked = scene != null && marks.any((s) => s.id == scene.id);
-    // Hidden tabs and the covered page stop the preview.
-    final visible = TickerMode.valuesOf(context).enabled;
+    // Nothing plays behind another tab or page, the settings, the lock
+    // screen or the open player (the preview itself stops in the
+    // background).
+    final nowPlaying = ref.watch(nowPlayingProvider);
+    final visible =
+        TickerMode.valuesOf(context).enabled &&
+        (ModalRoute.of(context)?.isCurrent ?? true) &&
+        !ref.watch(settingsOpenProvider) &&
+        !ref.watch(appLockedProvider) &&
+        !(nowPlaying != null && _mainExpanded);
+    // The miniplayer was started: the preview gives way.
+    if (nowPlaying != null) {
+      ref.listen(playerPlayingProvider, (_, next) {
+        if (next.value == true && visible && !_paused) setState(() => _paused = true);
+      });
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -246,9 +287,25 @@ class _CleanupPageState extends ConsumerState<CleanupPage> {
               scene: card,
               position: l.cleanupPosition(i + 1, state.total < state.scenes.length ? state.scenes.length : state.total),
               marked: marks.any((s) => s.id == card.id),
-              current: i == _index && visible,
+              current: i == _index,
+              visible: visible,
+              paused: _paused,
+              muted: _muted,
+              started: _startedId == card.id,
               busy: _busy,
-              onPlay: () => ref.read(nowPlayingProvider.notifier).play(card),
+              onStart: () => setState(() {
+                _startedId = card.id;
+                _paused = false;
+              }),
+              onTogglePause: () {
+                Haptics.light();
+                setState(() => _paused = !_paused);
+              },
+              onToggleMute: () {
+                Haptics.selection();
+                setState(() => _muted = !_muted);
+              },
+              onOpen: () => ref.read(nowPlayingProvider.notifier).play(card),
               onRate: () => showRatingSheet(context, scene: card, onError: _showError),
               onStudio: () => _pickStudio(card),
               onClearStudio: () => _save(card, {'studio_id': null}),
@@ -363,8 +420,15 @@ class _Card extends ConsumerWidget {
     required this.position,
     required this.marked,
     required this.current,
+    required this.visible,
+    required this.paused,
+    required this.muted,
+    required this.started,
     required this.busy,
-    required this.onPlay,
+    required this.onStart,
+    required this.onTogglePause,
+    required this.onToggleMute,
+    required this.onOpen,
     required this.onRate,
     required this.onStudio,
     required this.onClearStudio,
@@ -376,10 +440,21 @@ class _Card extends ConsumerWidget {
   final String position;
   final bool marked;
 
-  /// Shown right now, so its preview may play.
+  /// The card shown; only it has a player.
   final bool current;
+
+  /// The page is on screen.
+  final bool visible;
+  final bool paused;
+  final bool muted;
+
+  /// Started by hand, for when previews don't start by themselves.
+  final bool started;
   final bool busy;
-  final VoidCallback onPlay;
+  final VoidCallback onStart;
+  final VoidCallback onTogglePause;
+  final VoidCallback onToggleMute;
+  final VoidCallback onOpen;
   final VoidCallback onRate;
   final VoidCallback onStudio;
   final VoidCallback onClearStudio;
@@ -415,7 +490,18 @@ class _Card extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _Media(scene: scene, current: current, onPlay: onPlay),
+              _Media(
+                scene: scene,
+                current: current,
+                visible: visible,
+                paused: paused,
+                muted: muted,
+                started: started,
+                onStart: onStart,
+                onTogglePause: onTogglePause,
+                onToggleMute: onToggleMute,
+                onOpen: onOpen,
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(AppSpacing.l, AppSpacing.m, AppSpacing.l, AppSpacing.xs),
                 child: Column(
@@ -477,21 +563,52 @@ class _Card extends ConsumerWidget {
   }
 }
 
-/// The still, with the looping preview on the card shown (by the lists'
-/// preview settings) and a button to play the scene.
+/// The still, with the scene playing over it on the card shown (by the
+/// lists' preview settings, else on a tap).
 class _Media extends ConsumerWidget {
-  const _Media({required this.scene, required this.current, required this.onPlay});
+  const _Media({
+    required this.scene,
+    required this.current,
+    required this.visible,
+    required this.paused,
+    required this.muted,
+    required this.started,
+    required this.onStart,
+    required this.onTogglePause,
+    required this.onToggleMute,
+    required this.onOpen,
+  });
 
   final Scene scene;
   final bool current;
-  final VoidCallback onPlay;
+  final bool visible;
+  final bool paused;
+  final bool muted;
+  final bool started;
+  final VoidCallback onStart;
+  final VoidCallback onTogglePause;
+  final VoidCallback onToggleMute;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final video = ref.watch(previewSourceProvider) == PreviewSource.video;
-    final preview = video ? scene.previewUrl : scene.webpUrl;
-    final playPreview = current && preview != null && previewsPlay(context, ref, feedPreviewsProvider);
+    final l = context.l10n;
     final fit = thumbnailFit(ref, scene.aspect, 16 / 9);
+    final playable = scene.streamUrl != null;
+    final wanted = previewsPlay(context, ref, feedPreviewsProvider) || started;
+    final preview = current && playable && wanted;
+    final buttonStyle = IconButton.styleFrom(
+      backgroundColor: AppColors.of(context).videoScrimSoft,
+      foregroundColor: Colors.white,
+    );
+    Widget still = StashImage(scene.screenshotUrl, fit: fit, fallbackIcon: Icons.movie_outlined);
+    if (preview) {
+      still = Semantics(
+        button: true,
+        label: paused ? l.play : l.pause,
+        child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTogglePause, child: still),
+      );
+    }
     return ConstrainedBox(
       // Not most of a landscape screen.
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.45),
@@ -502,17 +619,47 @@ class _Media extends ConsumerWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              StashImage(scene.screenshotUrl, fit: fit, fallbackIcon: Icons.movie_outlined),
-              if (playPreview)
-                video ? PreviewVideo(preview, fit: fit) : StashImage(preview, fit: fit, standIn: const SizedBox.shrink()),
-              Center(
-                child: IconButton.filledTonal(
-                  iconSize: 40,
-                  tooltip: context.l10n.play,
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  onPressed: onPlay,
+              still,
+              if (preview)
+                CleanupPreview(
+                  key: ValueKey(scene.streamUrl),
+                  scene: scene,
+                  playing: visible && !paused,
+                  muted: muted,
+                  fit: fit,
                 ),
-              ),
+              if (current && playable && (!wanted || paused))
+                Center(
+                  child: IconButton(
+                    style: buttonStyle,
+                    iconSize: 40,
+                    tooltip: l.play,
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    onPressed: wanted ? onTogglePause : onStart,
+                  ),
+                ),
+              if (current && playable)
+                Positioned(
+                  top: AppSpacing.xs,
+                  right: AppSpacing.xs,
+                  child: Row(
+                    children: [
+                      if (preview)
+                        IconButton(
+                          style: buttonStyle,
+                          tooltip: muted ? l.unmute : l.mute,
+                          icon: Icon(muted ? Icons.volume_off_rounded : Icons.volume_up_rounded),
+                          onPressed: onToggleMute,
+                        ),
+                      IconButton(
+                        style: buttonStyle,
+                        tooltip: l.cleanupOpenInPlayer,
+                        icon: const Icon(Icons.open_in_full_rounded),
+                        onPressed: onOpen,
+                      ),
+                    ],
+                  ),
+                ),
             ],
           ),
         ),

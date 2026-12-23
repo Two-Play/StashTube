@@ -5618,6 +5618,12 @@ abstract class AppLocalizations {
   /// **'Skip'**
   String get cleanupSkip;
 
+  /// No description provided for @cleanupOpenInPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in player'**
+  String get cleanupOpenInPlayer;
+
   /// No description provided for @cleanupKeep.
   ///
   /// In en, this message translates to:
@@ -5693,7 +5699,7 @@ abstract class AppLocalizations {
   /// No description provided for @whatsNew8.
   ///
   /// In en, this message translates to:
-  /// **'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one'**
+  /// **'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene'**
   String get whatsNew8;
 }
 

@@ -25,6 +25,7 @@ import 'package:stash_app_mobile/data/repositories/stash_repository.dart';
 import 'package:stash_app_mobile/features/auth/login_page.dart';
 import 'package:stash_app_mobile/features/auth/server_avatar.dart';
 import 'package:stash_app_mobile/features/cleanup/cleanup_page.dart';
+import 'package:stash_app_mobile/features/cleanup/cleanup_preview.dart';
 import 'package:stash_app_mobile/features/home/home_page.dart';
 import 'package:stash_app_mobile/features/library/library_page.dart';
 import 'package:stash_app_mobile/features/performers/performer_page.dart';
@@ -41,6 +42,7 @@ import 'package:stash_app_mobile/widgets/scene_filter_sheet.dart';
 import 'package:stash_app_mobile/widgets/sliver_columns.dart';
 
 import '../helpers.dart';
+import 'fake_player.dart';
 import 'app_lock_test.dart' show FakeBiometrics;
 
 /// Every list full of long names, so text has to wrap or fade.
@@ -175,6 +177,17 @@ class _Case {
 /// phone, at 100 % and 200 % on a narrow 320×640 one and on a 1024×768
 /// tablet (columns, navigation rail; NAV-4), in English and German (longer
 /// labels), without overflow.
+class _PreviewEngine implements PreviewEngine {
+  @override
+  final FakePlayer player = FakePlayer();
+
+  @override
+  Widget view(BoxFit fit) => const SizedBox.expand();
+
+  @override
+  Future<void> get firstFrame => Future.value();
+}
+
 void main() {
   const screens = [
     (Size(360, 780), [1.0, 1.5, 2.0]),
@@ -348,7 +361,15 @@ void main() {
       });
 
       testScaled('clean-up stack and its list of marks', (tester) async {
-        await pumpPage(tester, const CleanupPage(), at: at);
+        await pumpPage(
+          tester,
+          const CleanupPage(),
+          at: at,
+          overrides: [previewEngineProvider.overrideWithValue(_PreviewEngine.new)],
+        );
+        // The preview with its timeline and buttons, too.
+        await tester.pump(CleanupPreview.openDelay);
+        await settle(tester);
         expect(find.textContaining('A scene title'), findsWidgets);
         expectNoOverflow(at, 'clean-up');
         await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -600));

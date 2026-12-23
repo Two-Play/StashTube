@@ -955,6 +955,7 @@
   "cleanupTitle": "Aufräum-Stapel",
   "cleanupSubtitle": "Noch nicht organisierte Szenen durchgehen",
   "cleanupSkip": "Überspringen",
+  "cleanupOpenInPlayer": "Im Player öffnen",
   "cleanupKeep": "Behalten",
   "cleanupRating": "Bewertung",
   "cleanupMarked": "Zum Löschen vorgemerkt",
@@ -967,5 +968,5 @@
   "cleanupReviewTitle": "Zum Löschen vorgemerkt",
   "cleanupNothingMarked": "Nichts zum Löschen vorgemerkt",
   "whatsNew8Title": "Aufräumen und neue Filter",
-  "whatsNew8": "Szenen nach ungesehen, Darstellern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren"
+  "whatsNew8": "Szenen nach ungesehen, Darstellern und Studios filtern\nAufräum-Stapel auf „Du“: Szenen einzeln bewerten, taggen und organisieren, mit einer Vorschau, die durch die Szene springt"
 }

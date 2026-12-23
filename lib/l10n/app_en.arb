@@ -1795,6 +1795,7 @@
   "cleanupTitle": "Clean-up stack",
   "cleanupSubtitle": "Go through scenes that aren't organized yet",
   "cleanupSkip": "Skip",
+  "cleanupOpenInPlayer": "Open in player",
   "cleanupKeep": "Keep",
   "cleanupRating": "Rating",
   "cleanupMarked": "Marked for deletion",
@@ -1809,5 +1810,5 @@
   "cleanupReviewTitle": "Marked for deletion",
   "cleanupNothingMarked": "Nothing marked for deletion",
   "whatsNew8Title": "Clean-up and new filters",
-  "whatsNew8": "Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one"
+  "whatsNew8": "Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene"
 }
