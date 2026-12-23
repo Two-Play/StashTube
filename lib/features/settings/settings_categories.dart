@@ -231,7 +231,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
         ListTile(
           leading: const Icon(Icons.space_dashboard_outlined),
           title: Text(l.navBarTitle),
-          subtitle: Text(ref.watch(navBarConfigProvider).visible.map((t) => t.label(context.l10n)).join(' · ')),
+          subtitle: Text(ref.watch(navBarConfigProvider).visible.map((t) => t.label(context.l10n)).join(' \u00B7 ')),
           trailing: const Icon(Icons.chevron_right),
           // Inside the settings sheet.
           onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const NavBarSettingsPage())),

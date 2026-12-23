@@ -47,7 +47,7 @@ final hasCaptionsProvider = Provider.autoDispose.family<bool, String>(
 /// "Unknown language" for Stash's "00".
 String captionLabel(BuildContext context, SceneCaption caption, {bool withType = false}) {
   final language = caption.languageKnown ? caption.languageCode.toUpperCase() : context.l10n.captionUnknownLanguage;
-  return withType ? '$language · ${caption.type.toUpperCase()}' : language;
+  return withType ? '$language \u00B7 ${caption.type.toUpperCase()}' : language;
 }
 
 /// Bottom sheet to switch the subtitles of [sceneId] on or off.

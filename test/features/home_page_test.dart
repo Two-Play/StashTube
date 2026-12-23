@@ -119,7 +119,7 @@ void main() {
     expect(find.byType(ShortsShelf), findsOneWidget);
     final row = find.descendant(of: find.byType(ShortsShelf), matching: find.byType(ListView));
     expect(tester.widget<ListView>(row).scrollDirection, Axis.horizontal);
-    expect(tester.getSize(row).height, ShortsShelf.height, reason: 'a row, not a 2×2 grid');
+    expect(tester.getSize(row).height, ShortsShelf.height, reason: 'a row, not a 2\u00D72 grid');
     final tile = tester.getSize(find.ancestor(of: find.text('Short 0'), matching: find.byType(ClipRRect)).first);
     expect(tile.width / tile.height, closeTo(9 / 16, 0.01));
     final tiles = find.descendant(of: row, matching: find.byType(ShortTile));

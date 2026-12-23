@@ -422,7 +422,7 @@ class _PreviewSeekBarState extends ConsumerState<PreviewSeekBar> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     child: Text(
-                      chapter == null ? formatDuration(label) : '${formatDuration(label)} • $chapter',
+                      chapter == null ? formatDuration(label) : '${formatDuration(label)} \u2022 $chapter',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: AppTextSize.overlayBody),

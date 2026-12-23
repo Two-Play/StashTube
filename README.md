@@ -70,6 +70,7 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 ### Watching
 
 - Feed with sort chips, filters (tags, performers, studios, rating, length, resolution, unwatched) and Stash's saved filters
+- Sort by date, title, rating, play count or duration (longest or shortest first)
 - Animated previews: the first fully shown video in a list plays its preview after a moment
 - Miniplayer that turns into the full player as you drag; swipe down to minimize
 - Back and forward between the videos you open in the player, like YouTube
@@ -91,10 +92,11 @@ The screenshots show a demo library made from Blender's open movies *Tears of St
 - "Full video" continues the scene where the short or loop was
 - Your chosen tags show up more often, or exclusively
 - A performer's own shorts from their channel page
-- Four shorts on the home page, each with a queue of its own
+- A row of shorts on the home page, each continuing with a queue of its own
 
 ### Library
 
+- One tap on the library's title switches between scenes, images, galleries, markers, performers, studios, tags, groups, history, watch later and statistics
 - History, Watch later and groups, each played as a queue with autoplay
 - Markers: every marked moment, with a looping preview, played from the marker
 - Images and galleries, with a zoomable viewer

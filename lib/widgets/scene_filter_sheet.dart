@@ -134,7 +134,7 @@ class _SceneFilterSheetState extends ConsumerState<SceneFilterSheet> {
                     children: [
                       for (var stars = 0; stars <= 5; stars++)
                         ChoiceChip(
-                          label: Text(stars == 0 ? context.l10n.ratingAny : '$stars★'),
+                          label: Text(stars == 0 ? context.l10n.ratingAny : '$stars\u2605'),
                           selected: _filter.minStars == stars,
                           onSelected: (_) => setState(() => _filter = _filter.copyWith(minStars: stars)),
                         ),

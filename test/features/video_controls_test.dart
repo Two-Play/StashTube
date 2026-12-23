@@ -137,7 +137,7 @@ void main() {
     expect(controlsVisible(tester), isFalse, reason: 'hides again after the scrub');
   });
 
-  testWidgets('double tap right/left seeks ±5 s (more in seek_sequence_test)', (tester) async {
+  testWidgets('double tap right/left seeks \u00B15 s (more in seek_sequence_test)', (tester) async {
     await pump(tester);
     final rect = tester.getRect(find.byType(StashVideoControls));
     final right = Offset(rect.right - 30, rect.center.dy);
@@ -179,20 +179,20 @@ void main() {
     final gesture = await tester.startGesture(Offset(rect.left + 100, rect.center.dy));
     await tester.pump(kHoldDelay + const Duration(milliseconds: 50));
     expect(player.rates, [2.0]);
-    expect(find.text('2× speed'), findsOneWidget);
+    expect(find.text('2\u00D7 speed'), findsOneWidget);
     await gesture.up();
     await tester.pump();
     expect(player.rates, [2.0, 1.0]);
-    expect(find.text('2× speed'), findsNothing);
+    expect(find.text('2\u00D7 speed'), findsNothing);
   });
 
   testWidgets('the speed button picks a playback speed', (tester) async {
     await pump(tester);
     await tapVideo(tester);
-    await tester.tap(find.text('1×'));
+    await tester.tap(find.text('1\u00D7'));
     await tester.pumpAndSettle();
     expect(find.text('Normal'), findsOneWidget);
-    await tester.tap(find.text('1.5×'));
+    await tester.tap(find.text('1.5\u00D7'));
     await tester.pumpAndSettle();
     expect(player.rates, [1.5]);
   });

@@ -97,7 +97,7 @@ String fileSummary(AppLocalizations l, SceneFile file) => [
       ?file.videoCodec,
       if (file.size != null) formatBytes(file.size!),
       if (file.bitRate != null) _bitRate(l, file.bitRate!),
-    ].join(' · ');
+    ].join(' \u00B7 ');
 
 String _bitRate(AppLocalizations l, int bitsPerSecond) =>
     l.megabitsPerSecond((bitsPerSecond / 1000000).toStringAsFixed(1));
@@ -115,7 +115,7 @@ class _FileDetails extends StatelessWidget {
       (l.filePath, file.path),
       if (file.size != null) (l.fileSize, formatBytes(file.size!)),
       if (file.format != null) (l.fileFormat, file.format!),
-      if (file.width != null && file.height != null) (l.fileResolution, '${file.width} × ${file.height}'),
+      if (file.width != null && file.height != null) (l.fileResolution, '${file.width} \u00D7 ${file.height}'),
       if (file.duration != null) (l.fileDuration, formatDuration(file.duration!)),
       if (file.videoCodec != null) (l.fileVideoCodec, file.videoCodec!),
       if (file.audioCodec != null) (l.fileAudioCodec, file.audioCodec!),
