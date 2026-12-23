@@ -259,3 +259,17 @@ Was Stash verwalten kann, ohne die Web-Oberfläche zu öffnen: löschen, mehrere
 | 18.8 | Als Nutzer möchte ich Performer und Tags zusammenführen. | Unten im Bearbeiten-Formular eines Performers bzw. Tags: „Andere … hier zusammenführen“ wählt die anderen aus (ohne den eigenen), fragt nach und führt sie zusammen (`performerMerge`, `tagsMerge`); alles, wo sie zugeordnet waren, geht an diesen. | Later | 🟡 Ungetestet auf Gerät |
 | 18.9 | Als Nutzer möchte ich den Server aus der App warten: Version, Updates, Log, Datenbank. | Server-Aufgaben → „Server“: die Stash-Version mit „Update verfügbar“ (tippen öffnet die Release-Seite auf GitHub, nicht den Download, den Stash als `url` meldet) oder „Aktuell“, die Schema-Version der Datenbank, „Datenbank sichern“ (in Stashs Backup-Ordner), „Datenbank optimieren“ (Job), das Server-Log (Stufe Debug/Info/Warnung/Fehler, neueste zuerst, Text auswählbar). Bei den laufenden Jobs „Alle stoppen“, sobald mehr als einer läuft. | Later | 🟡 Ungetestet auf Gerät |
 | 18.10 | Als Nutzer möchte ich nach einem Stash-Update die Datenbank aus der App migrieren. | Meldet der Server `NEEDS_MIGRATION`, lässt sich der Server trotzdem hinzufügen, und über der App steht ein Hinweis mit „Migrieren“ (auch in den Server-Aufgaben): eine Rückfrage mit den Schema-Versionen, dann `migrate` (Stash sichert die Datenbank vorher an den Standardort) und ein Dialog, der wartet, bis der Server wieder bereit ist; danach laden die Listen neu. Die Statusabfrage dafür läuft still: sie meldet keinen unerreichbaren Server und wiederholt nichts. | Next | 🟡 Ungetestet auf Gerät |
+
+---
+
+## Epic 19 – Aufräumen, Abspielen, Übertragen
+
+| # | User Story | Akzeptanzkriterien | Prio | Status |
+|---|---|---|---|---|
+| 19.1 | Als Nutzer möchte ich nach ungesehenen Videos, Performern und Studios filtern. | Filter-Sheet zusätzlich mit „Ungesehen“, Performern und Studios; auch in gespeicherten Filtern. | Next | ⬜ |
+| 19.2 | Als Nutzer möchte ich nicht organisierte Szenen nacheinander durchgehen und aufräumen. | „Aufräum-Stapel“ auf der Du-Seite: Szene für Szene wischen, ansehen, bewerten, taggen, als organisiert markieren, überspringen oder zum Löschen vormerken. Gelöscht wird erst nach Bestätigung der gesammelten Liste. | Next | ⬜ |
+| 19.3 | Als Nutzer möchte ich die markierten Stellen einer Szene direkt hintereinander sehen. | Marker-Reel im normalen Player (nicht im Shorts- oder Loops-Format): von Marker zu Marker, mit vor/zurück und Weiter im ganzen Video. | Next | ⬜ |
+| 19.4 | Als Nutzer möchte ich Intros und Ähnliches überspringen. | In den Einstellungen gewählte Tags; während eines solchen Markers erscheint „Überspringen“. | Next | ⬜ |
+| 19.5 | Als Nutzer möchte ich meine Einstellungen sichern und auf ein anderes Gerät übertragen. | Export und Import als Datei, mit „Später ansehen“; ohne API-Keys, Passwörter und PIN. | Next | ⬜ |
+| 19.6 | Als Nutzer möchte ich einen Server per QR-Code hinzufügen. | QR-Code anzeigen und auf der Anmeldeseite scannen; der API-Key nur auf ausdrücklichen Wunsch. | Next | ⬜ |
+| 19.7 | Als Nutzer möchte ich häufige Aktionen direkt am App-Icon starten. | Schnellaktionen: Zufallsvideo, Shorts, Später ansehen, Suche; nicht bei getarntem Icon. | Next | ⬜ |
