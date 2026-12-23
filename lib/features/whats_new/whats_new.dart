@@ -13,44 +13,30 @@ typedef ChangelogEntry = ({int id, String title, List<ChangelogItem> items, List
 
 typedef ChangelogItem = ({IconData icon, String text});
 
-/// The announcements, newest first. Add one per release with a higher [id]
-/// (not the version: the pipeline picks that only when it releases) and
-/// its texts in both ARB files, one change per line, the most relevant
-/// first, and an icon per line.
+/// The announcements, newest first, one per release. Don't add to them by
+/// hand: a change brings a file in `changes/`, and
+/// `tool/release/whats_new.py bundle` turns those into the next entry (see
+/// `changes/README.md`). The [id] only has to rise; it is not the version,
+/// which the pipeline picks when it releases.
 List<ChangelogEntry> changelog(AppLocalizations l) => [
       (
         id: 10,
         title: l.whatsNew10Title,
         items: _items(l.whatsNew10, const [
-          Icons.import_export, // backup
-          Icons.qr_code_2, // QR code
-          Icons.touch_app_outlined, // quick actions
+          Icons.filter_alt_outlined,
+          Icons.cleaning_services_outlined,
+          Icons.auto_awesome_motion_outlined,
+          Icons.next_plan_outlined,
+          Icons.arrow_drop_down_circle_outlined,
+          Icons.import_export,
         ]),
-        more: const [],
-      ),
-      (
-        id: 9,
-        title: l.whatsNew9Title,
-        items: _items(l.whatsNew9, const [Icons.auto_awesome_motion_outlined, Icons.next_plan_outlined]),
-        more: const [],
-      ),
-      (
-        id: 8,
-        title: l.whatsNew8Title,
-        items: _items(l.whatsNew8, const [Icons.filter_alt_outlined, Icons.cleaning_services_outlined]),
-        more: const [],
-      ),
-      (
-        id: 7,
-        title: l.whatsNew7Title,
-        items: _items(l.whatsNew7, const [Icons.arrow_drop_down_circle_outlined, Icons.history]),
-        more: const [],
-      ),
-      (
-        id: 6,
-        title: l.whatsNew6Title,
-        items: _items(l.whatsNew6, const [Icons.timer_outlined, Icons.bookmark_add_outlined]),
-        more: const [],
+        more: _items(l.whatsNew10More, const [
+          Icons.qr_code_2,
+          Icons.touch_app_outlined,
+          Icons.timer_outlined,
+          Icons.history,
+          Icons.bookmark_add_outlined,
+        ]),
       ),
       (
         id: 5,

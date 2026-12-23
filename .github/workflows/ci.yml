@@ -70,8 +70,18 @@ jobs:
         with:
           project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
           coverage-reports: coverage/lcov.info
-      # The release tools (tool/release: version numbering, certificate cleanup).
+      # The release tools (tool/release: version numbering, certificate cleanup,
+      # What's new), including a check of the fragments in changes/.
       - run: python3 -m unittest discover -s tool/release
+
+  # The release pull request skips the jobs above, so this one is its own.
+  whats-new:
+    name: What's new is bundled
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tool/release/whats_new.py released
 
   website:
     name: Website

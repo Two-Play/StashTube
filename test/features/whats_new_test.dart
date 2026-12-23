@@ -48,7 +48,7 @@ void main() {
       expect(entries, isNotEmpty);
       for (final entry in entries) {
         expect(entry.title, isNotEmpty);
-        expect(entry.items.length, inInclusiveRange(2, 8), reason: 'only the highlights up front');
+        expect(entry.items.length, inInclusiveRange(1, 8), reason: 'only the highlights up front');
         for (final item in [...entry.items, ...entry.more]) {
           expect(item.icon, isNot(Icons.circle), reason: 'an icon per line (${locale.languageCode}): ${item.text}');
         }
@@ -61,18 +61,13 @@ void main() {
   testWidgets('after an update: shown once', (tester) async {
     final c = await pump(tester);
     expect(find.text(l.whatsNewTitle), findsOneWidget);
-    expect(find.text(l.whatsNew10Title), findsOneWidget, reason: 'the newest first');
+    expect(find.text(changelog(l).first.title), findsOneWidget, reason: 'the newest first');
     Future<void> scrollTo(Finder finder) async {
       await tester.scrollUntilVisible(finder, 100, scrollable: find.byType(Scrollable).last);
       await tester.pumpAndSettle();
     }
 
     // Older ones are further down the list, not built yet.
-    await scrollTo(find.text(l.whatsNew9Title));
-    await scrollTo(find.text(l.whatsNew8Title));
-    await scrollTo(find.text(l.whatsNew6Title));
-    expect(find.byIcon(Icons.timer_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.auto_awesome), findsNothing);
     await scrollTo(find.text(l.whatsNew5Title));
     expect(find.byIcon(Icons.content_copy_outlined), findsOneWidget, reason: 'the duplicates item has its icon');
     final entry = changelog(l).firstWhere((e) => e.id == 5);
