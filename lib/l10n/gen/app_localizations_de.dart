@@ -3689,5 +3689,5 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whatsNew10More =>
-      'Füge einen Server hinzu, indem du seinen QR-Code scannst (Einstellungen → Server → QR-Code anzeigen).\nHalte das App-Symbol gedrückt für ein zufälliges Video, Shorts, Später ansehen oder die Suche.\nWähle in der Leiste über den Videos „Längste“ oder „Kürzeste“.\nDie Bibliothek öffnet sich mit der zuletzt gewählten Ansicht.\nSpeichere die Reihenfolge mit einem Filter, um sie in StashTube oder Stash wiederzuverwenden.';
+      'Füge einen Server hinzu, indem du seinen QR-Code scannst (Einstellungen → Server → QR-Code anzeigen).\nHalte das App-Symbol gedrückt für ein zufälliges Video, Shorts, Später ansehen oder die Suche.\nWähle in der Leiste über den Videos „Längste“ oder „Kürzeste“.\nDie Bibliothek öffnet sich mit der zuletzt gewählten Ansicht.\nSpeichere die Reihenfolge mit einem Filter, um sie in StashTube oder Stash wiederzuverwenden.\nUnter Einstellungen → Über die App steht jetzt ein Link zur Datenschutzerklärung.';
 }
