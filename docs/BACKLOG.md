@@ -266,10 +266,10 @@ Was Stash verwalten kann, ohne die Web-Oberfläche zu öffnen: löschen, mehrere
 
 | # | User Story | Akzeptanzkriterien | Prio | Status |
 |---|---|---|---|---|
-| 19.1 | Als Nutzer möchte ich nach ungesehenen Videos, Performern und Studios filtern. | Filter-Sheet zusätzlich mit „Ungesehen“, Performern und Studios; auch in gespeicherten Filtern. | Next | ⬜ |
-| 19.2 | Als Nutzer möchte ich nicht organisierte Szenen nacheinander durchgehen und aufräumen. | „Aufräum-Stapel“ auf der Du-Seite: Szene für Szene wischen, ansehen, bewerten, taggen, als organisiert markieren, überspringen oder zum Löschen vormerken. Gelöscht wird erst nach Bestätigung der gesammelten Liste. | Next | ⬜ |
-| 19.3 | Als Nutzer möchte ich die markierten Stellen einer Szene direkt hintereinander sehen. | Marker-Reel im normalen Player (nicht im Shorts- oder Loops-Format): von Marker zu Marker, mit vor/zurück und Weiter im ganzen Video. | Next | ⬜ |
-| 19.4 | Als Nutzer möchte ich Intros und Ähnliches überspringen. | In den Einstellungen gewählte Tags; während eines solchen Markers erscheint „Überspringen“. | Next | ⬜ |
-| 19.5 | Als Nutzer möchte ich meine Einstellungen sichern und auf ein anderes Gerät übertragen. | Export und Import als Datei, mit „Später ansehen“; ohne API-Keys, Passwörter und PIN. | Next | ⬜ |
-| 19.6 | Als Nutzer möchte ich einen Server per QR-Code hinzufügen. | QR-Code anzeigen und auf der Anmeldeseite scannen; der API-Key nur auf ausdrücklichen Wunsch. | Next | ⬜ |
-| 19.7 | Als Nutzer möchte ich häufige Aktionen direkt am App-Icon starten. | Schnellaktionen: Zufallsvideo, Shorts, Später ansehen, Suche; nicht bei getarntem Icon. | Next | ⬜ |
+| 19.1 | Als Nutzer möchte ich nach ungesehenen Videos, Performern und Studios filtern. | Filter-Sheet zusätzlich mit „Ungesehen“, Performern und Studios; auch in gespeicherten Filtern. | Next | 🟡 Ungetestet auf Gerät |
+| 19.2 | Als Nutzer möchte ich nicht organisierte Szenen nacheinander durchgehen und aufräumen. | „Aufräum-Stapel“ auf der Du-Seite: Szene für Szene wischen, ansehen, bewerten, taggen, als organisiert markieren, überspringen oder zum Löschen vormerken. Gelöscht wird erst nach Bestätigung der gesammelten Liste. | Next | 🟡 Ungetestet auf Gerät |
+| 19.3 | Als Nutzer möchte ich die markierten Stellen einer Szene direkt hintereinander sehen. | Marker-Reel im normalen Player (nicht im Shorts- oder Loops-Format): von Marker zu Marker, mit vor/zurück und Weiter im ganzen Video. | Next | 🟡 Ungetestet auf Gerät |
+| 19.4 | Als Nutzer möchte ich Intros und Ähnliches überspringen. | In den Einstellungen gewählte Tags; während eines solchen Markers erscheint „Überspringen“. | Next | 🟡 Ungetestet auf Gerät |
+| 19.5 | Als Nutzer möchte ich meine Einstellungen sichern und auf ein anderes Gerät übertragen. | Export und Import als Datei, mit „Später ansehen“; ohne API-Keys, Passwörter und PIN. | Next | 🟡 Ungetestet auf Gerät |
+| 19.6 | Als Nutzer möchte ich einen Server per QR-Code hinzufügen. | QR-Code anzeigen und auf der Anmeldeseite scannen; der API-Key nur auf ausdrücklichen Wunsch. | Next | 🟡 Ungetestet auf Gerät |
+| 19.7 | Als Nutzer möchte ich häufige Aktionen direkt am App-Icon starten. | Schnellaktionen: Zufallsvideo, Shorts, Später ansehen, Suche; nicht bei getarntem Icon. | Next | 🟡 Ungetestet auf Gerät |
