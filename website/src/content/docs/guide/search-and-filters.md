@@ -15,7 +15,9 @@ The search button in the library opens the search on the section you're in.
 
 ## Sorting
 
-Lists have sort chips at the top: newest, title, rating, most played, duration, random and more. The random order stays stable while you scroll; pull down to shuffle again.
+Use the chips at the top of a scene list to sort by date, title, rating, play count or duration. Choose **Longest** for longer videos first or **Shortest** for shorter ones first. The order applies across pages and is saved with your filters.
+
+**Shuffle** keeps the same random order while you scroll. Pull down to shuffle again.
 
 ## Filters
 
@@ -25,6 +27,11 @@ The filter button in scene lists opens a sheet with:
 - **Minimum rating**
 - **Duration**
 - **Resolution**
+- **Performers** (all of the chosen ones)
+- **Studios** (any of the chosen ones, including their sub-studios)
+- **Unwatched**: only scenes you never played
+
+Performers, studios and *Unwatched* apply to scenes, not to images.
 
 On a tag's page the tag always applies; the filter adds to it.
 

@@ -39,7 +39,9 @@ class ShortsActiveNotifier extends Notifier<bool> {
   bool build() => false;
 
   void set(bool active) {
-    if (state != active) state = active;
+    // The shorts report leaving a moment after their disposal, which can be
+    // after the whole app went (the end of the screenshot run).
+    if (ref.mounted && state != active) state = active;
   }
 }
 
@@ -107,8 +109,8 @@ class _ShortsPageState extends ConsumerState<ShortsPage> {
   NotifierProvider<ShortsFeedNotifier, ShortsFeedState> get _feed => shortsFeedFamily(_source);
 
   /// The tab this page lives in; it stays mounted (IndexedStack) while
-  /// another tab is shown. Found through the tab's navigator, because a tab
-  /// root is built at startup while another tab is selected.
+  /// another tab is shown. Found through the tab's navigator, because the
+  /// page can be a tab's root or pushed onto any tab.
   AppTab? _tabOf(BuildContext context) {
     final navigator = Navigator.maybeOf(context);
     for (final entry in ref.watch(tabNavigatorKeysProvider).entries) {
@@ -991,7 +993,7 @@ class _ShortViewState extends ConsumerState<_ShortView> {
                       markerTimeLabel(l, marker!.seconds, end, withLength: true)
                     else if (short.duration > 0)
                       formatDuration(short.duration),
-                  ].join(' • '),
+                  ].join(' \u2022 '),
                   style: const TextStyle(color: Colors.white70, fontSize: AppTextSize.overlayLabel, shadows: _shadow),
                 ),
               ],

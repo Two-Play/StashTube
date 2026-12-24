@@ -222,7 +222,7 @@ void main() {
     }
 
     await pick('#Outdoor');
-    await pick('4★');
+    await pick('4\u2605');
     await pick('Over 30 min');
     await pick('1080p+');
     await tester.tap(find.text('Apply'));
@@ -232,6 +232,72 @@ void main() {
     expect(result?.minStars, 4);
     expect(result?.duration, DurationFilter.long);
     expect(result?.resolution, ResolutionFilter.fullHd);
+  });
+
+  testWidgets('filter sheet offers unwatched, performers and studios, but not for images', (tester) async {
+    SceneFilter? result;
+    var forImages = false;
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: container(),
+      child: MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () async =>
+                result = await showSceneFilterSheet(context, SceneFilter.none, forImages: forImages),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    ));
+    Future<void> scrollTo(Finder finder) async {
+      await tester.scrollUntilVisible(finder, 200, scrollable: find.descendant(of: find.byType(SceneFilterSheet), matching: find.byType(Scrollable)).first);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await scrollTo(find.text('Unwatched'));
+    expect(find.text('Choose performers'), findsOneWidget);
+    expect(find.text('Add studio'), findsOneWidget);
+    await tester.tap(find.text('Unwatched'));
+    await tester.tap(find.text('Apply'));
+    await tester.pumpAndSettle();
+    expect(result?.unwatched, isTrue);
+
+    forImages = true;
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.descendant(of: find.byType(SceneFilterSheet), matching: find.byType(Scrollable)).first, const Offset(0, -2000));
+    await tester.pumpAndSettle();
+    expect(find.text('Unwatched'), findsNothing);
+    expect(find.text('Choose performers'), findsNothing);
+  });
+
+  testWidgets('duration chips change the order and a saved filter restores shortest first', (tester) async {
+    repo.saved = [
+      const SavedFilter(id: '1', name: 'Quick picks', sceneFilter: {}, sort: 'duration', direction: 'ASC'),
+    ];
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: container(),
+      child: MaterialApp(
+        home: Scaffold(body: SceneFeedView(initialQuery: SceneQuery(), showSavedFilters: true)),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.drag(find.text('Newest'), const Offset(-350, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Shortest'));
+    await tester.pumpAndSettle();
+    expect(repo.sceneQueries.last.sort, SceneSort.shortest);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Longest'));
+    await tester.pumpAndSettle();
+    expect(repo.sceneQueries.last.sort, SceneSort.longest);
+
+    await tester.tap(find.text('Quick picks'));
+    await tester.pumpAndSettle();
+    expect(repo.sceneQueries.last.sort, SceneSort.shortest);
   });
 
   testWidgets('feed applies a saved filter and turns it off again', (tester) async {

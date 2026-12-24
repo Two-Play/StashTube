@@ -53,6 +53,10 @@ const nativeLibraries = [
   ),
 ];
 
+/// The QR code scanner on Android, a Gradle dependency the license page can't
+/// find either.
+const scannerLibraries = ['ZXing', 'ZXing Android Embedded'];
+
 /// Adds what the license page can't find in the Dart packages: StashTube's own
 /// license and the [nativeLibraries]. Called once in `main`.
 void registerAppLicenses() {
@@ -66,6 +70,11 @@ void registerAppLicenses() {
         'and linked dynamically. Source code: ${library.source}\n\n${texts.join('\n\n')}',
       );
     }
+    yield LicenseEntryWithLineBreaks(
+      scannerLibraries,
+      'The QR code scanner on Android (Apache-2.0). Source code: https://github.com/zxing/zxing and '
+      'https://github.com/journeyapps/zxing-android-embedded\n\n${await rootBundle.loadString('assets/licenses/apache-2.0.txt')}',
+    );
     yield const LicenseEntryWithLineBreaks(
       ['Big Buck Bunny'],
       'The demo\'s videos and pictures are shortened, cropped and re-encoded clips and stills from '
@@ -89,6 +98,10 @@ String websitePageUrl(BuildContext context, [String path = '']) {
   final german = Localizations.maybeLocaleOf(context)?.languageCode == 'de';
   return '$websiteUrl${german ? 'de/' : ''}$path';
 }
+
+/// The privacy policy on the website (App Store guideline 5.1.1: reachable
+/// from within the app).
+const privacyPath = 'privacy/data/';
 
 /// Opens the guide on the website, in the app's language.
 Future<bool> openGuide(BuildContext context) => openExternalUrl(context, websitePageUrl(context, guidePath));

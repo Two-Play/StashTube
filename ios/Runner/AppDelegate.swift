@@ -10,6 +10,7 @@ import UserNotifications
   private var pictureInPicture: PictureInPictureController?
   private var privacyCover: PrivacyCoverController?
   private var deviceOrientation: DeviceOrientationStream?
+  private var qrScanner: QrScannerChannel?
 
   override func application(
     _ application: UIApplication,
@@ -28,6 +29,9 @@ import UserNotifications
     }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "StashPrivacy") {
       privacyCover = PrivacyCoverController(messenger: registrar.messenger())
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "StashQrScanner") {
+      qrScanner = QrScannerChannel(messenger: registrar.messenger())
     }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "StashDeviceOrientation") {
       deviceOrientation = DeviceOrientationStream(messenger: registrar.messenger())
@@ -592,5 +596,184 @@ final class RunnerViewController: FlutterViewController {
     coordinator.animate(alongsideTransition: nil) { _ in
       UIView.setAnimationsEnabled(true)
     }
+  }
+}
+
+/// Scanning a server's QR code (19.6) on `stash/qrscan`: "scan" {hint,
+/// cancel} answers with the code's text, or nil when the user goes back.
+/// Video only, so no microphone is involved.
+final class QrScannerChannel: NSObject {
+  private var pending: FlutterResult?
+
+  init(messenger: FlutterBinaryMessenger) {
+    super.init()
+    FlutterMethodChannel(name: "stash/qrscan", binaryMessenger: messenger)
+      .setMethodCallHandler { [weak self] call, result in
+        guard let self = self, call.method == "scan" else {
+          result(FlutterMethodNotImplemented)
+          return
+        }
+        let arguments = call.arguments as? [String: Any]
+        self.pending?(nil)
+        self.pending = result
+        self.scan(
+          hint: arguments?["hint"] as? String ?? "",
+          cancel: arguments?["cancel"] as? String ?? "Cancel")
+      }
+  }
+
+  private func scan(hint: String, cancel: String) {
+    switch AVCaptureDevice.authorizationStatus(for: .video) {
+    case .authorized:
+      present(hint: hint, cancel: cancel)
+    case .notDetermined:
+      AVCaptureDevice.requestAccess(for: .video) { granted in
+        DispatchQueue.main.async {
+          if granted {
+            self.present(hint: hint, cancel: cancel)
+          } else {
+            self.finish(FlutterError(code: "denied", message: "Camera access refused", details: nil))
+          }
+        }
+      }
+    default:
+      finish(FlutterError(code: "denied", message: "Camera access refused", details: nil))
+    }
+  }
+
+  private func present(hint: String, cancel: String) {
+    let windows = UIApplication.shared.connectedScenes
+      .compactMap { $0 as? UIWindowScene }
+      .flatMap { $0.windows }
+    var top = windows.first { $0.isKeyWindow }?.rootViewController
+    while let presented = top?.presentedViewController { top = presented }
+    guard let host = top,
+      let camera = AVCaptureDevice.default(for: .video),
+      let input = try? AVCaptureDeviceInput(device: camera),
+      let scanner = QrScannerViewController(input: input, hint: hint, cancel: cancel)
+    else {
+      finish(FlutterError(code: "unavailable", message: "No camera", details: nil))
+      return
+    }
+    scanner.onFinish = { [weak self] text in self?.finish(text) }
+    scanner.modalPresentationStyle = .fullScreen
+    host.present(scanner, animated: true)
+  }
+
+  private func finish(_ value: Any?) {
+    pending?(value)
+    pending = nil
+  }
+}
+
+/// The camera picture with a hint and a way back; reports the first QR code.
+final class QrScannerViewController: UIViewController, AVCaptureMetadataOutputObjectsDelegate {
+  var onFinish: ((String?) -> Void)?
+
+  private let session = AVCaptureSession()
+  private let preview: AVCaptureVideoPreviewLayer
+  private let hint: String
+  private let cancel: String
+  private var done = false
+
+  init?(input: AVCaptureDeviceInput, hint: String, cancel: String) {
+    self.hint = hint
+    self.cancel = cancel
+    preview = AVCaptureVideoPreviewLayer(session: session)
+    super.init(nibName: nil, bundle: nil)
+    let output = AVCaptureMetadataOutput()
+    guard session.canAddInput(input), session.canAddOutput(output) else { return nil }
+    session.addInput(input)
+    session.addOutput(output)
+    output.setMetadataObjectsDelegate(self, queue: .main)
+    guard output.availableMetadataObjectTypes.contains(.qr) else { return nil }
+    output.metadataObjectTypes = [.qr]
+  }
+
+  required init?(coder: NSCoder) { nil }
+
+  override func viewDidLoad() {
+    super.viewDidLoad()
+    view.backgroundColor = .black
+    preview.videoGravity = .resizeAspectFill
+    view.layer.addSublayer(preview)
+
+    let label = UILabel()
+    label.text = hint
+    label.textColor = .white
+    label.textAlignment = .center
+    label.numberOfLines = 0
+    label.font = .preferredFont(forTextStyle: .body)
+    label.adjustsFontForContentSizeCategory = true
+    label.shadowColor = .black
+
+    let button = UIButton(type: .system)
+    button.setTitle(cancel, for: .normal)
+    button.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+    button.tintColor = .white
+    button.addTarget(self, action: #selector(close), for: .touchUpInside)
+
+    for child in [label, button] as [UIView] {
+      child.translatesAutoresizingMaskIntoConstraints = false
+      view.addSubview(child)
+    }
+    let safe = view.safeAreaLayoutGuide
+    NSLayoutConstraint.activate([
+      label.topAnchor.constraint(equalTo: safe.topAnchor, constant: 24),
+      label.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 24),
+      label.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -24),
+      button.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -24),
+      button.centerXAnchor.constraint(equalTo: safe.centerXAnchor),
+      button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44)
+    ])
+    // startRunning blocks, so not on the main thread.
+    DispatchQueue.global(qos: .userInitiated).async { [session] in session.startRunning() }
+  }
+
+  override func viewDidLayoutSubviews() {
+    super.viewDidLayoutSubviews()
+    preview.frame = view.bounds
+    // Upright also on an iPad held sideways.
+    guard let connection = preview.connection,
+      let orientation = view.window?.windowScene?.interfaceOrientation
+    else { return }
+    let video: AVCaptureVideoOrientation
+    switch orientation {
+    case .landscapeLeft: video = .landscapeLeft
+    case .landscapeRight: video = .landscapeRight
+    case .portraitUpsideDown: video = .portraitUpsideDown
+    default: video = .portrait
+    }
+    if connection.isVideoOrientationSupported { connection.videoOrientation = video }
+  }
+
+  override func viewDidDisappear(_ animated: Bool) {
+    super.viewDidDisappear(animated)
+    DispatchQueue.global(qos: .userInitiated).async { [session] in session.stopRunning() }
+    // Dismissed some other way.
+    report(nil)
+  }
+
+  func metadataOutput(
+    _ output: AVCaptureMetadataOutput, didOutput metadataObjects: [AVMetadataObject],
+    from connection: AVCaptureConnection
+  ) {
+    guard !done,
+      let code = metadataObjects.first as? AVMetadataMachineReadableCodeObject,
+      let text = code.stringValue
+    else { return }
+    report(text)
+    dismiss(animated: true)
+  }
+
+  @objc private func close() {
+    report(nil)
+    dismiss(animated: true)
+  }
+
+  private func report(_ text: String?) {
+    guard !done else { return }
+    done = true
+    onFinish?(text)
   }
 }

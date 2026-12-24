@@ -18,6 +18,7 @@ import '../player/gesture_hints.dart';
 import '../player/lock_screen.dart';
 import '../player/player_providers.dart';
 import '../player/seek_settings.dart';
+import '../edit/edit_common.dart' show showTagPicker;
 import '../security/app_icon.dart';
 import '../security/app_lock.dart';
 import '../security/app_lock_gate.dart';
@@ -27,8 +28,10 @@ import '../intro/intro_tour.dart';
 import '../whats_new/whats_new.dart';
 import 'about.dart';
 import 'appearance_picker.dart';
+import '../server_qr/server_qr_page.dart';
 import 'nav_bar_settings_page.dart';
 import 'scene_card_config.dart';
+import 'skip_settings.dart';
 import '../../widgets/scroll_to_top.dart';
 
 /// The sub-pages of the settings (SET-1), pushed inside the settings sheet's
@@ -178,6 +181,16 @@ class ServerSettingsPage extends ConsumerWidget {
           trailing: const Icon(Icons.edit_outlined),
           onTap: server == null ? null : () => openServerEditor(context, server),
         ),
+        if (server != null && canShowQr(server))
+          ListTile(
+            leading: const Icon(Icons.qr_code_2),
+            title: Text(l.qrShowTitle),
+            subtitle: Text(l.qrShowSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => ServerQrPage(server: server)),
+            ),
+          ),
         ListTile(
           leading: const Icon(Icons.task_alt),
           title: Text(l.serverTasks),
@@ -231,7 +244,7 @@ class AppearanceSettingsPage extends ConsumerWidget {
         ListTile(
           leading: const Icon(Icons.space_dashboard_outlined),
           title: Text(l.navBarTitle),
-          subtitle: Text(ref.watch(navBarConfigProvider).visible.map((t) => t.label(context.l10n)).join(' · ')),
+          subtitle: Text(ref.watch(navBarConfigProvider).visible.map((t) => t.label(context.l10n)).join(' \u00B7 ')),
           trailing: const Icon(Icons.chevron_right),
           // Inside the settings sheet.
           onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const NavBarSettingsPage())),
@@ -316,8 +329,52 @@ class PlaybackSettingsPage extends ConsumerWidget {
         },
       ),
       const _SeekSettingsTiles(),
+      const _SkipSettingsTiles(),
     ],
   );
+}
+
+/// "Skip marked parts" (19.4): the tags that mark them and whether they are
+/// skipped without asking.
+class _SkipSettingsTiles extends ConsumerWidget {
+  const _SkipSettingsTiles();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final skip = ref.watch(skipSettingsProvider);
+    final notifier = ref.read(skipSettingsProvider.notifier);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SettingsSectionTitle(l.skipSettingsTitle),
+        ListTile(
+          leading: const Icon(Icons.sell_outlined),
+          title: Text(l.skipChooseTags),
+          subtitle: Text(skip.tags.isEmpty ? l.skipNoTags : skip.tags.map((t) => '#${t.name}').join(' \u00b7 ')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () async {
+            final tags = await showTagPicker(context, skip.tags);
+            // Read again: the switch may have changed meanwhile.
+            if (tags != null && context.mounted) {
+              await notifier.set(ref.read(skipSettingsProvider).copyWith(tags: tags));
+            }
+          },
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(l.skipTagsHint, style: Theme.of(context).textTheme.bodySmall),
+        ),
+        SwitchListTile(
+          secondary: const Icon(Icons.next_plan_outlined),
+          title: Text(l.skipAutomatically),
+          subtitle: Text(l.skipAutomaticallySubtitle),
+          value: skip.automatic,
+          onChanged: skip.tags.isEmpty ? null : withHaptic((v) => notifier.set(skip.copyWith(automatic: v))),
+        ),
+      ],
+    );
+  }
 }
 
 /// "Double-tap to seek": on/off, the step and whether further taps grow
@@ -562,6 +619,13 @@ class AboutSettingsPage extends StatelessWidget {
             subtitle: Text(context.l10n.websiteSubtitle),
             trailing: const Icon(Icons.open_in_new),
             onTap: () => openExternalUrl(context, websitePageUrl(context)),
+          ),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(context.l10n.privacyPolicyTitle),
+            subtitle: Text(context.l10n.privacyPolicySubtitle),
+            trailing: const Icon(Icons.open_in_new),
+            onTap: () => openExternalUrl(context, websitePageUrl(context, privacyPath)),
           ),
           const AboutSettings(),
         ],

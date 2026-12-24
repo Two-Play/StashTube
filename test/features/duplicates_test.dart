@@ -83,10 +83,14 @@ void main() {
     );
 
     await tester.tap(find.text('Medium'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Same length'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(repo.searches, hasLength(1), reason: 'waits for further taps');
+    await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     expect(repo.searches.last, (8, null));
+    expect(repo.searches, hasLength(2), reason: 'one search for both taps');
   });
 
   testWidgets('merges the group into the copy picked to keep', (tester) async {

@@ -15,7 +15,9 @@ Der Suchbutton in der Bibliothek öffnet die Suche im Bereich, in dem du gerade 
 
 ## Sortierung
 
-Listen haben oben Sortier-Chips: Neueste, Titel, Bewertung, Meistgespielt, Dauer, Zufällig und mehr. Die zufällige Reihenfolge bleibt beim Scrollen stabil; zieh nach unten, um neu zu mischen.
+Mit den Chips oben in einer Szenenliste sortierst du nach Datum, Titel, Bewertung, Anzahl der Wiedergaben oder Dauer. Wähle **Längste**, um längere Videos zuerst zu sehen, oder **Kürzeste** für kürzere zuerst. Die Reihenfolge gilt über alle Seiten und wird mit deinen Filtern gespeichert.
+
+**Zufällig** behält die Reihenfolge beim Scrollen bei. Zieh nach unten, um neu zu mischen.
 
 ## Filter
 
@@ -25,6 +27,11 @@ Der Filterbutton in Szenenlisten öffnet ein Blatt mit:
 - **Mindestbewertung**
 - **Dauer**
 - **Auflösung**
+- **Performer** (alle ausgewählten)
+- **Studios** (eines der ausgewählten, mit Unterstudios)
+- **Ungesehen**: nur Szenen, die du noch nie abgespielt hast
+
+Darsteller, Studios und *Ungesehen* gelten für Szenen, nicht für Bilder.
 
 Auf der Seite eines Tags gilt der Tag immer; der Filter kommt dazu.
 

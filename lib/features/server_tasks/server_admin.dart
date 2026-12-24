@@ -225,7 +225,7 @@ class ServerAdminTiles extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.storage_outlined),
             title: Text(l.databaseLabel),
-            subtitle: Text(status?.databaseSchema == null ? '—' : l.databaseSchema(status!.databaseSchema!)),
+            subtitle: Text(status?.databaseSchema == null ? '\u2014' : l.databaseSchema(status!.databaseSchema!)),
           ),
         ListTile(
           leading: const Icon(Icons.backup_outlined),
@@ -381,7 +381,7 @@ class _LogList extends StatelessWidget {
                     _levelLabel(l, e.level),
                     if (time != null)
                       '${formatDate(time)} ${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}:${time.second.toString().padLeft(2, '0')}',
-                  ].join(' · '),
+                  ].join(' \u00B7 '),
                   style: theme.textTheme.labelSmall?.copyWith(color: color),
                 ),
                 SelectableText(e.message, style: theme.textTheme.bodySmall?.copyWith(fontFamily: 'monospace')),

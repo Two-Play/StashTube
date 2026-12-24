@@ -16,7 +16,9 @@ import '../cast/cast_providers.dart';
 import '../cast/cast_service.dart' show CastKind;
 import '../pip/pip.dart' show playbackModesProvider;
 import 'captions.dart';
+import 'marker_reel.dart';
 import 'playback_tracker.dart';
+import 'skip_segments.dart';
 import 'sliding_panel.dart';
 import 'video_zoom.dart';
 
@@ -46,13 +48,20 @@ final miniplayerHeightProvider = Provider<ValueNotifier<double>>((ref) {
 /// Resume positions saved during this app session, by scene id. Lists use
 /// them so progress bars are current without refetching.
 class ResumeTimesNotifier extends Notifier<Map<String, double>> {
+  String? _serverId;
+
   @override
   Map<String, double> build() {
-    ref.watch(activeServerIdProvider); // scene ids are per server
+    _serverId = ref.watch(activeServerIdProvider); // scene ids are per server
     return const {};
   }
 
-  void set(String sceneId, double resumeTime) => state = {...state, sceneId: resumeTime};
+  /// Ignored once the app is torn down, and for a [serverId] that is no
+  /// longer the list's server: a save can finish after either.
+  void set(String sceneId, double resumeTime, {String? serverId}) {
+    if (!ref.mounted || (serverId != null && serverId != _serverId)) return;
+    state = {...state, sceneId: resumeTime};
+  }
 }
 
 final resumeTimesProvider = NotifierProvider<ResumeTimesNotifier, Map<String, double>>(ResumeTimesNotifier.new);
@@ -64,9 +73,18 @@ double effectiveResumeTime(WidgetRef ref, Scene scene) =>
 /// Connects the player's streams to a [PlaybackTracker] (resume + play count).
 final playbackTrackerProvider = Provider<PlaybackTracker>((ref) {
   final player = ref.watch(playerProvider);
+  // The last save runs while this provider is disposed, when `ref` can't be
+  // used any more: everything it needs is read here.
+  final serverId = ref.watch(activeServerIdProvider);
+  final resumeTimes = ref.read(resumeTimesProvider.notifier);
+  var disposing = false;
   final tracker = PlaybackTracker(
     api: ref.watch(stashRepositoryProvider),
-    onResumeSaved: (id, time) => ref.read(resumeTimesProvider.notifier).set(id, time),
+    onResumeSaved: (id, time) {
+      void update() => resumeTimes.set(id, time, serverId: serverId);
+      // A provider can't be changed from within `onDispose`.
+      disposing ? scheduleMicrotask(update) : update();
+    },
   );
   // While casting, the TV plays and the local player only waits (paused):
   // the tracker then follows the cast device instead.
@@ -96,6 +114,7 @@ final playbackTrackerProvider = Provider<PlaybackTracker>((ref) {
       s.cancel();
     }
     lifecycle.dispose();
+    disposing = true;
     unawaited(tracker.stop());
   });
   return tracker;
@@ -347,7 +366,12 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     });
     ref.listen(castPlaybackProvider, (_, next) {
       final position = next.value?.position;
-      if (position != null && position > Duration.zero && ref.read(isCastingProvider)) _lastCastPosition = position;
+      if (position != null && position > Duration.zero && ref.read(isCastingProvider)) {
+        _lastCastPosition = position;
+        // Here, as this listener is alive with or without the controls.
+        ref.read(markerReelProvider.notifier).onPosition(position);
+        ref.read(skipSegmentProvider.notifier).onPosition(position);
+      }
     });
     ref.listen(isCastingProvider, (wasCasting, casting) {
       final scene = state;
@@ -356,9 +380,11 @@ class NowPlayingNotifier extends Notifier<Scene?> {
       if (casting && wasCasting != true) {
         // Hand the current scene over to the cast device.
         player.pause();
+        ref.read(markerReelProvider.notifier).expect(player.state.position);
         unawaited(_castScene(scene, player.state.position));
       } else if (!casting && wasCasting == true) {
         // Continue locally where the cast device was (paused).
+        ref.read(markerReelProvider.notifier).expect(_lastCastPosition);
         player.seek(_lastCastPosition);
       }
     });
@@ -377,6 +403,8 @@ class NowPlayingNotifier extends Notifier<Scene?> {
       if (next.value != true) return;
       final queue = ref.read(playQueueProvider);
       if (queue == null || !queue.hasNext) return;
+      // A marker reel ending with the file is not the scene's end.
+      if (ref.read(markerReelProvider.notifier).holdsCompletion()) return;
       ref.read(autoplayCountdownProvider.notifier).start(queue.scenes[queue.index + 1]);
     });
     final queue = PlayQueue(title: title, scenes: scenes, index: start.clamp(0, scenes.length - 1));
@@ -442,6 +470,8 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     if (state?.id != scene.id) {
       // A zoom belongs to its video; mpv would keep it for the next file.
       ref.read(videoZoomProvider.notifier).resetZoom();
+      ref.read(markerReelProvider.notifier).clear();
+      ref.read(skipSegmentProvider.notifier).start(scene.id, chosen: at != null);
       // Prefer the position saved in this session over the (possibly stale) list data.
       final resume = at ?? ref.read(resumeTimesProvider)[scene.id] ?? scene.resumeTime;
       unawaited(ref.read(playbackTrackerProvider).start(scene.copyWith(resumeTime: resume)));
@@ -548,6 +578,7 @@ class NowPlayingNotifier extends Notifier<Scene?> {
       );
       if (state?.id != scene.id) return;
       await ref.read(castServiceProvider).load(media);
+      if (ref.mounted && state?.id == scene.id) ref.read(skipSegmentProvider.notifier).opened();
     } catch (e) {
       debugPrint('Casting failed: $e');
       if (ref.mounted) {
@@ -582,11 +613,21 @@ class NowPlayingNotifier extends Notifier<Scene?> {
   Duration currentPosition() =>
       ref.read(isCastingProvider) ? _lastCastPosition : ref.read(playerProvider).state.position;
 
-  void seekTo(double seconds) =>
-      ref.read(playerProvider).seek(Duration(milliseconds: (seconds * 1000).round()));
+  /// Seeks the video that plays: on the cast device while casting.
+  void seekTo(double seconds) {
+    final target = Duration(milliseconds: (seconds * 1000).round());
+    if (ref.read(isCastingProvider)) {
+      unawaited(ref.read(castServiceProvider).seek(target));
+    } else {
+      ref.read(playerProvider).seek(target);
+    }
+  }
 
   void _open(String url, Duration start, {bool play = true}) {
     _openedAt = start;
+    ref.read(markerReelProvider.notifier).expect(start);
+    // While casting, only once the TV has the file (_castScene).
+    if (!ref.read(isCastingProvider)) ref.read(skipSegmentProvider.notifier).opened();
     final player = ref.read(playerProvider);
     final buffering = play && ref.read(playbackModesProvider).fullBuffer;
     _bufferWait?.cancel();
@@ -645,7 +686,10 @@ class NowPlayingNotifier extends Notifier<Scene?> {
   /// The current scene and position, for the history.
   PlayerHistoryEntry? get _here {
     final scene = state;
-    return scene == null ? null : (scene: scene, at: currentPosition().inMilliseconds / 1000);
+    if (scene == null) return null;
+    // A reel's position isn't where the user was watching.
+    final kept = ref.read(playbackTrackerProvider).frozenResume;
+    return (scene: scene, at: kept ?? currentPosition().inMilliseconds / 1000);
   }
 
   /// Back to the scene left last in the open player, where it was; false
@@ -724,6 +768,8 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     _autoplay?.close();
     _autoplay = null;
     unawaited(ref.read(playbackTrackerProvider).stop());
+    ref.read(markerReelProvider.notifier).clear();
+    ref.read(skipSegmentProvider.notifier).stop();
     ref.read(videoZoomProvider.notifier).reset();
     _pendingCaption = null;
     ref.read(activeCaptionProvider.notifier).set(null);

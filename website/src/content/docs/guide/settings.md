@@ -23,6 +23,7 @@ Switch server, change the address and access (*API key or login*), open [server 
 ## Playback
 
 - **Preferred quality**: original or a transcode
+- **Skip marked parts**: the tags of the parts the player offers to skip, and whether it skips them by itself (per server)
 - **Double-tap seeking**, step and whether taps add up
 - **Picture-in-picture when leaving the app**, **Background playback**, **Show on the lock screen**
 - **Buffer fully before playing**, for slow connections
@@ -39,6 +40,12 @@ Switch server, change the address and access (*API key or login*), open [server 
 ## Privacy & security
 
 App lock, unlock with Face ID or fingerprint, *Hide in app switcher*, the app icon and notifications. See [App lock and discretion](../../privacy/app-lock/).
+
+## Backup
+
+**Export settings** saves your app settings, *Watch later* lists, shorts settings and the tags to skip to a file and hands it to the share sheet. **Import settings** reads such a file on another device: StashTube lists what will change and asks first, and adds the file's videos to the lists you already have. Lists belong to a server by its address, so add the server with the same address before importing.
+
+The file holds server names and addresses, but never API keys, passwords, logins or the PIN. The app lock, the app icon and the search history aren't included.
 
 ## About
 

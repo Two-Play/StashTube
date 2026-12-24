@@ -9,6 +9,7 @@ import '../../widgets/paged_sliver.dart';
 import '../../widgets/performer_tile.dart';
 import '../search/search_page.dart';
 import '../edit/create_dialog.dart';
+import '../library/library_title.dart';
 import '../shell/navigation.dart';
 import '../../l10n/l10n.dart';
 import '../auth/server_avatar.dart';
@@ -33,9 +34,13 @@ class _PerformersPageState extends ConsumerState<PerformersPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.performersTitle),
+        title: LibraryTitleScope.titleOr(context, Text(context.l10n.performersTitle)),
         actions: [
-          IconButton(icon: const Icon(Icons.search), onPressed: () => openSearch(ref, scope: SearchScope.performers)),
+          IconButton(
+            tooltip: context.l10n.search,
+            icon: const Icon(Icons.search),
+            onPressed: () => openSearch(ref, scope: SearchScope.performers),
+          ),
           const ServerAvatarButton(),
         ],
       ),

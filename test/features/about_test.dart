@@ -61,6 +61,13 @@ void main() {
     expect(await tapOnAbout(tester, 'Website', locale: de), [Uri.parse('${websiteUrl}de/')]);
   });
 
+  testWidgets('the privacy policy opens in the app\'s language', (tester) async {
+    expect(await tapOnAbout(tester, 'Privacy policy'), [Uri.parse('${websiteUrl}privacy/data/')]);
+    expect(await tapOnAbout(tester, 'Datenschutzerklärung', locale: const Locale('de')), [
+      Uri.parse('${websiteUrl}de/privacy/data/'),
+    ]);
+  });
+
   test('the website is StashTube\'s GitHub Pages site', () {
     expect(websiteUrl, 'https://two-play.github.io/StashTube/');
   });
@@ -89,6 +96,9 @@ void main() {
     expect(find.text('StashTube'), findsWidgets);
     for (final library in nativeLibraries) {
       expect(find.text(library.name), findsOneWidget, reason: library.name);
+    }
+    for (final name in scannerLibraries) {
+      expect(find.text(name), findsOneWidget, reason: name);
     }
   });
 }

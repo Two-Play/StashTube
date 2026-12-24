@@ -115,4 +115,85 @@ void main() {
     await tracker.stop();
     expect(api.saves.single.watched, closeTo(6, 0.01));
   });
+
+  test('a reel keeps the resume position and counts no play', () async {
+    await tracker.start(scene);
+    tracker.onPlaying(true);
+    watch(tracker, 0, 20);
+    await pumpEventQueue();
+    expect(api.plays, isEmpty, reason: 'the threshold is 60 s');
+
+    tracker.freeze();
+    tracker.onPosition(const Duration(seconds: 400));
+    watch(tracker, 400, 50);
+    await pumpEventQueue();
+    tracker.onPlaying(false);
+    await pumpEventQueue();
+
+    expect(api.saves.map((s) => s.resume).skip(1), everyElement(closeTo(20, 0.01)));
+    expect(api.plays, isEmpty);
+    expect(resumed['s1'], closeTo(20, 0.01));
+    await tracker.stop();
+    expect(api.saves.last.resume, closeTo(20, 0.01));
+  });
+
+  test('a reel to the very end does not reset the resume position', () async {
+    await tracker.start(scene);
+    tracker.onPlaying(true);
+    watch(tracker, 0, 20);
+    tracker.freeze();
+    tracker.onPosition(const Duration(seconds: 590));
+    watch(tracker, 590, 9);
+    await tracker.stop();
+    await pumpEventQueue();
+    expect(api.saves.last.resume, closeTo(20, 0.01));
+  });
+
+  test('after a reel the position counts once something is watched', () async {
+    await tracker.start(scene);
+    tracker.freeze();
+    tracker.onPosition(const Duration(seconds: 300));
+    tracker.unfreeze();
+    await tracker.flush();
+    expect(api.saves, isEmpty, reason: 'nothing watched: the old position stays');
+
+    tracker.onPlaying(true);
+    watch(tracker, 300, 3);
+    tracker.onPlaying(false);
+    await pumpEventQueue();
+    expect(api.saves.last.resume, closeTo(303, 0.01));
+  });
+
+  test('another scene saves the reel\'s kept position and starts afresh', () async {
+    await tracker.start(scene);
+    tracker.onPlaying(true);
+    watch(tracker, 0, 5);
+    tracker.freeze();
+    tracker.onPosition(const Duration(seconds: 300));
+    await tracker.start(const Scene(id: 's2', title: 'B', duration: 600));
+    expect(api.saves.last, (id: 's1', resume: 5.0, watched: 5.0));
+    expect(tracker.frozenResume, isNull);
+  });
+
+  test('after a finished reel, positions before the pause lands change nothing', () async {
+    await tracker.start(scene);
+    tracker.onPlaying(true);
+    watch(tracker, 0, 20);
+    tracker.freeze();
+    tracker.onPosition(const Duration(seconds: 590));
+    tracker.unfreeze(onReplay: true);
+    watch(tracker, 590, 1);
+    tracker.onPlaying(false);
+    await pumpEventQueue();
+    expect(api.saves.last.resume, closeTo(20, 0.01));
+    expect(tracker.frozenResume, 20);
+
+    // Playing on counts again.
+    tracker.onPlaying(true);
+    tracker.onPosition(const Duration(seconds: 300));
+    watch(tracker, 300, 2);
+    tracker.onPlaying(false);
+    await pumpEventQueue();
+    expect(api.saves.last.resume, closeTo(302, 0.01));
+  });
 }

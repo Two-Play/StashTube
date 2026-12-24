@@ -210,7 +210,7 @@ class DateField extends StatelessWidget {
                 ? const Icon(Icons.calendar_today_outlined)
                 : IconButton(tooltip: context.l10n.clearField, icon: const Icon(Icons.clear), onPressed: () => onChanged(null)),
           ),
-          child: Text(value == null ? '—' : formatDate(value!)),
+          child: Text(value == null ? '\u2014' : formatDate(value!)),
         ),
       );
 }
@@ -236,7 +236,7 @@ class PickerField extends StatelessWidget {
                 ? IconButton(tooltip: context.l10n.clearField, icon: const Icon(Icons.clear), onPressed: onClear)
                 : const Icon(Icons.chevron_right),
           ),
-          child: Text(text ?? '—', maxLines: 1, overflow: TextOverflow.ellipsis),
+          child: Text(text ?? '\u2014', maxLines: 1, overflow: TextOverflow.ellipsis),
         ),
       );
 }

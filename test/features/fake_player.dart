@@ -91,6 +91,18 @@ class FakePlayer implements Player {
   @override
   Future<void> stop() async {}
 
+  final volumes = <double>[];
+  bool disposed = false;
+
+  @override
+  Future<void> setVolume(double volume) async => volumes.add(volume);
+
+  @override
+  Future<void> setPlaylistMode(PlaylistMode playlistMode) async {}
+
+  @override
+  Future<void> dispose() async => disposed = true;
+
   @override
   PlatformPlayer? get platform => null;
 

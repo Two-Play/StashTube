@@ -144,7 +144,7 @@ void main() {
     });
   });
 
-  group('player ↔ cast', () {
+  group('player \u2194 cast', () {
     late FakePlayer player;
     late FakeCastService cast;
     late ProviderContainer container;

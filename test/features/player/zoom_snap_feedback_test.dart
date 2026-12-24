@@ -62,7 +62,7 @@ void main() {
 
     container.read(videoZoomProvider.notifier).set(const VideoZoom(scale: 1.5));
     await tester.pumpAndSettle();
-    expect(find.text('1.5×'), findsOneWidget);
+    expect(find.text('1.5\u00D7'), findsOneWidget);
     expect(pillColor(tester), isNot(primary));
 
     container.read(videoZoomProvider.notifier).set(const VideoZoom(scale: 1.33, fill: true, snaps: VideoZoom.snapScale));

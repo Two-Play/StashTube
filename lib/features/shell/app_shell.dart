@@ -14,6 +14,7 @@ import '../performers/performers_page.dart';
 import '../player/player_providers.dart';
 import '../player/player_view.dart';
 import '../player/sliding_panel.dart';
+import '../quick_actions/quick_actions.dart';
 import '../shorts/shorts_page.dart';
 import '../search/search_page.dart';
 import '../server_tasks/server_tasks_page.dart';
@@ -64,14 +65,26 @@ class AppShell extends StatelessWidget {
       );
 }
 
-class _AppShellBody extends ConsumerWidget {
+class _AppShellBody extends ConsumerStatefulWidget {
   const _AppShellBody({required this.pageBuilder, required this.panelBuilder});
 
   final Widget Function(AppTab tab)? pageBuilder;
   final Widget Function(double height)? panelBuilder;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_AppShellBody> createState() => _AppShellBodyState();
+}
+
+class _AppShellBodyState extends ConsumerState<_AppShellBody> {
+  /// The tabs selected at least once. Only these build their navigator and
+  /// root page: building every tab at launch sent all their queries to the
+  /// server at once. Once built, a tab stays (the [IndexedStack] keeps it).
+  final _built = <AppTab>{};
+
+  @override
+  Widget build(BuildContext context) {
+    final pageBuilder = widget.pageBuilder;
+    final panelBuilder = widget.panelBuilder;
     final currentTab = ref.watch(currentTabProvider);
     final tabs = ref.watch(navBarConfigProvider).visible;
     final navigatorKeys = ref.watch(tabNavigatorKeysProvider);
@@ -94,6 +107,7 @@ class _AppShellBody extends ConsumerWidget {
 
     final scrollControllers = ref.watch(tabScrollControllersProvider);
     final selected = tabs.indexOf(currentTab).clamp(0, tabs.length - 1);
+    _built.add(tabs[selected]);
 
     void selectTab(AppTab tab) {
       if (ref.read(tabDoubleTapProvider).tap(tab, DateTime.now()) && tab == AppTab.you) {
@@ -131,8 +145,9 @@ class _AppShellBody extends ConsumerWidget {
           SystemNavigator.pop();
         }
       },
-      // The end of a visit (NOTIF-1) and finished server tasks.
-      child: LastVisitRecorder(
+      // The end of a visit (NOTIF-1), quick actions and finished server tasks.
+      child: QuickActionRunner(
+        child: LastVisitRecorder(
         child: JobFinishedListener(
           child: ShellLayout(
             destinations: [
@@ -148,8 +163,9 @@ class _AppShellBody extends ConsumerWidget {
             // The connection banner (STATE-1) sits above the tabs, below the
             // player, which covers it when expanded.
             content: ConnectionBannerScope(
-              // Only the tabs in the bar; the GlobalKeys keep each navigator's
-              // pages when the tabs are reordered.
+              // Only the tabs in the bar, each built on its first selection;
+              // the GlobalKeys keep each navigator's pages when the tabs are
+              // reordered.
               child: IndexedStack(
                 index: selected,
                 children: [
@@ -158,15 +174,17 @@ class _AppShellBody extends ConsumerWidget {
                       shown: tab == tabs[selected],
                       playerHeight: playerHeight,
                       maxPlayerHeight: maxPlayerHeight,
-                      child: Navigator(
-                        key: navigatorKeys[tab],
-                        onGenerateRoute: (_) => MaterialPageRoute(
-                          builder: (_) => PrimaryScrollController(
-                            controller: scrollControllers[tab]!,
-                            child: (pageBuilder ?? AppShell.rootPage)(tab),
-                          ),
-                        ),
-                      ),
+                      child: !_built.contains(tab)
+                          ? const SizedBox.shrink()
+                          : Navigator(
+                              key: navigatorKeys[tab],
+                              onGenerateRoute: (_) => MaterialPageRoute(
+                                builder: (_) => PrimaryScrollController(
+                                  controller: scrollControllers[tab]!,
+                                  child: (pageBuilder ?? AppShell.rootPage)(tab),
+                                ),
+                              ),
+                            ),
                     ),
                 ],
               ),
@@ -184,6 +202,7 @@ class _AppShellBody extends ConsumerWidget {
                         PlayerPanel(scene: scene, height: height, maxHeight: maxPlayerHeight),
                   ),
           ),
+        ),
         ),
       ),
     );

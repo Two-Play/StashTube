@@ -1,4 +1,5 @@
 import 'dart:collection';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -100,6 +101,7 @@ class ShortsSource {
         lane = null,
         markers = null,
         images = null,
+        shelf = false,
         loops = false,
         startPage = 1;
 
@@ -112,6 +114,7 @@ class ShortsSource {
         lane = null,
         markers = null,
         images = null,
+        shelf = false,
         loops = true,
         startPage = 1;
 
@@ -120,6 +123,7 @@ class ShortsSource {
         lane = null,
         markers = null,
         images = null,
+        shelf = false,
         loops = false,
         startPage = 1;
 
@@ -129,17 +133,33 @@ class ShortsSource {
         lane = null,
         markers = null,
         images = null,
+        shelf = false,
         loops = false,
         startPage = 1;
 
-  /// One of the home shelf's queues: videos like the feed, but shuffled on
-  /// its own, so every tile continues differently.
+  /// The home shelf's one feed of videos (shuffled, with the preferred tags
+  /// like the tab's feed), which its [ShortsSource.lane]s reorder.
+  const ShortsSource.shelf()
+      : performerId = null,
+        studioId = null,
+        title = null,
+        lane = null,
+        markers = null,
+        images = null,
+        shelf = true,
+        loops = false,
+        startPage = 1;
+
+  /// One of the home shelf's queues ([ShortsShelf.count]): the shorts of
+  /// [ShortsSource.shelf] in an order of its own, so every tile continues
+  /// differently, while the server is asked only for the one feed.
   const ShortsSource.lane(int this.lane)
       : performerId = null,
         studioId = null,
         title = null,
         markers = null,
         images = null,
+        shelf = false,
         loops = false,
         startPage = 1;
 
@@ -151,6 +171,7 @@ class ShortsSource {
         studioId = null,
         lane = null,
         images = null,
+        shelf = false,
         loops = false;
 
   /// The video files of an image grid (a gallery's clips, #64), in its
@@ -160,6 +181,7 @@ class ShortsSource {
         studioId = null,
         lane = null,
         markers = null,
+        shelf = false,
         loops = false;
 
   final String? performerId;
@@ -167,6 +189,9 @@ class ShortsSource {
 
   /// Which of the home shelf's queues (0–3).
   final int? lane;
+
+  /// [ShortsSource.shelf].
+  final bool shelf;
 
   /// The markers grid's query, for [ShortsSource.markers].
   final MarkerQuery? markers;
@@ -188,7 +213,8 @@ class ShortsSource {
 
   /// The shorts tab's own feed (videos or loops), which the shorts/loops
   /// switch changes.
-  bool get isFeed => performerId == null && studioId == null && lane == null && markers == null && images == null;
+  bool get isFeed =>
+      performerId == null && studioId == null && lane == null && !shelf && markers == null && images == null;
 
   /// A channel's videos that fit the shorts settings' [filter] (length and
   /// orientation); null for the mixed feeds.
@@ -206,13 +232,14 @@ class ShortsSource {
       other.performerId == performerId &&
       other.studioId == studioId &&
       other.lane == lane &&
+      other.shelf == shelf &&
       other.markers == markers &&
       other.images == images &&
       other.loops == loops &&
       other.startPage == startPage;
 
   @override
-  int get hashCode => Object.hash(performerId, studioId, lane, markers, images, loops, startPage);
+  int get hashCode => Object.hash(performerId, studioId, lane, shelf, markers, images, loops, startPage);
 }
 
 /// Where a tapped marker is in the shorts of [ShortsSource.markers]: the
@@ -286,8 +313,16 @@ class ShortsFeedNotifier extends Notifier<ShortsFeedState> {
   int _generation = 0;
   bool _loading = false;
 
+  /// [ShortsSource.lane]: its order of the shelf's shorts, and how many of
+  /// the shelf's it holds.
+  final _laneItems = <Short>[];
+  int _laneTaken = 0;
+
+  static const _shelf = ShortsSource.shelf();
+
   @override
   ShortsFeedState build() {
+    if (source.lane case final lane?) return _buildLane(lane);
     ref.watch(stashRepositoryProvider);
     // A markers or image grid's items: no settings apply.
     final settings =
@@ -333,7 +368,38 @@ class ShortsFeedNotifier extends Notifier<ShortsFeedState> {
     return const ShortsFeedState(isLoading: true);
   }
 
-  void refresh() => ref.invalidateSelf();
+  /// A shelf lane asks the server nothing itself: it follows
+  /// [ShortsSource.shelf], each page of which it takes in an order of its
+  /// own (lane 0 in the shelf's), so the lanes differ and stay stable.
+  ShortsFeedState _buildLane(int lane) {
+    _laneItems.clear();
+    _laneTaken = 0;
+    final shelf = shortsFeedFamily(_shelf);
+    ref.listen(shelf, (_, next) => state = _laneState(lane, next));
+    return _laneState(lane, ref.read(shelf));
+  }
+
+  ShortsFeedState _laneState(int lane, ShortsFeedState shelf) {
+    // The shelf started over (refresh, settings, server).
+    if (shelf.items.length < _laneTaken) {
+      _laneItems.clear();
+      _laneTaken = 0;
+    }
+    if (shelf.items.length > _laneTaken) {
+      final added = shelf.items.sublist(_laneTaken);
+      if (lane > 0) added.shuffle(Random(lane * 7919 + _laneTaken));
+      _laneItems.addAll(added);
+      _laneTaken = shelf.items.length;
+    }
+    return ShortsFeedState(
+      items: List.unmodifiable(_laneItems),
+      isLoading: shelf.isLoading,
+      error: shelf.error,
+      hasMore: shelf.hasMore,
+    );
+  }
+
+  void refresh() => source.lane == null ? ref.invalidateSelf() : ref.invalidate(shortsFeedFamily(_shelf));
 
   bool get _needsMarkers => !_markersDone && _markers.length < 2;
 
@@ -342,6 +408,7 @@ class ShortsFeedNotifier extends Notifier<ShortsFeedState> {
   bool get _isExhausted => _mixer.isExhausted && _markersDone && _markers.isEmpty && _clipsDone && _clips.isEmpty;
 
   Future<void> loadMore() async {
+    if (source.lane != null) return ref.read(shortsFeedFamily(_shelf).notifier).loadMore();
     final generation = _generation;
     if (_loading || !state.hasMore) return;
     _loading = true;

@@ -54,7 +54,7 @@ void main() {
   });
 
   for (final locale in const [Locale('en'), Locale('de')]) {
-    testWidgets('every step fits with 2× text (${locale.languageCode})', (tester) async {
+    testWidgets('every step fits with 2\u00D7 text (${locale.languageCode})', (tester) async {
       await open(tester, locale: locale, textScale: 2);
       for (var i = 0; i < 6; i++) {
         expect(tester.takeException(), isNull, reason: 'step ${i + 1}');

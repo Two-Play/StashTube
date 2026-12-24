@@ -40,14 +40,16 @@
 		<key>NSAllowsArbitraryLoadsForMedia</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan the QR code of a server to add it.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Unlock Stash with Face ID.</string>
+	<string>Unlock StashTube with Face ID.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Choose photos to use as covers and images in Stash.</string>
+	<string>Choose photos to use as covers and images on your Stash server.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Save a frame of a video to your photos.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Stash connects to your media server and finds Chromecast devices on the local network.</string>
+	<string>StashTube connects to your Stash server and finds Chromecast devices on the local network.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_googlecast._tcp</string>

@@ -77,6 +77,7 @@ class SceneMarker {
     this.screenshotUrl,
     this.tag,
     this.ownTitle = '',
+    this.otherTagIds = const [],
   });
 
   final String id;
@@ -89,6 +90,9 @@ class SceneMarker {
 
   /// The primary tag; null in older test data.
   final Tag? tag;
+
+  /// The marker's further tags, beside [tag].
+  final List<String> otherTagIds;
   final double seconds;
 
   /// The end of a ranged marker; null for a marked moment. Only set when
@@ -100,6 +104,9 @@ class SceneMarker {
   final String? screenshotUrl;
 
   bool get isRange => endSeconds != null;
+
+  /// Whether the primary or a further tag is one of [ids].
+  bool hasAnyTag(Set<String> ids) => ids.contains(tag?.id) || otherTagIds.any(ids.contains);
 
   /// Length of a ranged marker in seconds; null for a moment.
   double? get rangeSeconds => endSeconds == null ? null : endSeconds! - seconds;
@@ -116,6 +123,7 @@ class SceneMarker {
         screenshotUrl: screenshotUrl,
         tag: tag,
         ownTitle: ownTitle,
+        otherTagIds: otherTagIds,
       );
 
   factory SceneMarker.fromFields(Fragment$MarkerFields m) => SceneMarker(
@@ -123,6 +131,7 @@ class SceneMarker {
         title: nonEmpty(m.title) ?? nonEmpty(m.primary_tag.name) ?? 'Marker',
         ownTitle: m.title,
         tag: Tag.fromRef(m.primary_tag),
+        otherTagIds: [for (final t in m.tags) t.id],
         seconds: m.seconds,
         screenshotUrl: nonEmpty(m.screenshot),
       );

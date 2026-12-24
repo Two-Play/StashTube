@@ -20,7 +20,7 @@ String sceneMetaText(AppLocalizations l, Scene scene) => [
       if (scene.playCount > 0) l.playsCount(scene.playCount),
       if (scene.date != null) formatDate(scene.date!),
       ?resolutionLabel(scene.height),
-    ].join(' · ');
+    ].join(' \u00B7 ');
 
 /// Opens the description sheet (WATCH-2) over the whole app: the full
 /// title, the description, tags, file info and "Edit scene" — what used to

@@ -1210,7 +1210,11 @@ class StashRepository implements PlaybackActivityApi {
             ),
             object_filter: toSavedSceneFilter(
               filter.toCriteria(),
-              labels: {for (final t in filter.tags) t.id: t.name},
+              labels: {
+                'tags': {for (final t in filter.tags) t.id: t.name},
+                'performers': {for (final p in filter.performers) p.id: p.name},
+                'studios': {for (final s in filter.studios) s.id: s.name},
+              },
             ),
           ),
         ),
@@ -1376,7 +1380,7 @@ class StashRepository implements PlaybackActivityApi {
         _ => null,
       };
       if (status == 401 || status == 403) {
-        throw const StashApiException('Not authorized – check the API key.', kind: StashErrorKind.unauthorized);
+        throw const StashApiException('Not authorized \u2013 check the API key.', kind: StashErrorKind.unauthorized);
       }
       if (link is HttpLinkParserException && status != null && status >= 300) {
         // Not a Stash answer (wrong address, a proxy's error page): retrying

@@ -163,6 +163,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryTitle => 'Library';
 
   @override
+  String get librarySectionMenu => 'Choose what the library shows';
+
+  @override
+  String get libraryMenuTipTitle => 'More in your library';
+
+  @override
+  String get libraryMenuTipBody =>
+      'Tap the title to switch between scenes, images, galleries, markers, performers, studios, tags, groups and your own lists.';
+
+  @override
   String get libraryScenes => 'Scenes';
 
   @override
@@ -418,6 +428,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sortTopRated => 'Top rated';
+
+  @override
+  String get sortLongest => 'Longest';
+
+  @override
+  String get sortShortest => 'Shortest';
 
   @override
   String get sortMostPlayed => 'Most played';
@@ -1289,7 +1305,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appIconCalculator => 'Calculator';
 
   @override
-  String get unlockReason => 'Unlock Stash';
+  String get unlockReason => 'Unlock StashTube';
 
   @override
   String get enterPin => 'Enter PIN';
@@ -2428,6 +2444,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get websiteSubtitle => 'Downloads and documentation';
 
   @override
+  String get privacyPolicyTitle => 'Privacy policy';
+
+  @override
+  String get privacyPolicySubtitle => 'What the app stores and sends';
+
+  @override
   String get pinTooManyAttempts => 'Too many wrong PINs.';
 
   @override
@@ -3369,4 +3391,291 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsNew5More =>
       'Use the frame on screen as the scene\'s cover (More in the player).\nGallery chapters, and any image as the gallery\'s cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs.';
+
+  @override
+  String get filterPerformersAllOf => 'Performers (all of)';
+
+  @override
+  String get filterChoosePerformers => 'Choose performers';
+
+  @override
+  String get filterStudiosAnyOf => 'Studios (any of, with sub-studios)';
+
+  @override
+  String get filterAddStudio => 'Add studio';
+
+  @override
+  String get filterWatched => 'Watched';
+
+  @override
+  String get filterUnwatched => 'Unwatched';
+
+  @override
+  String get cleanupTitle => 'Clean-up stack';
+
+  @override
+  String get cleanupSubtitle => 'Go through scenes that aren\'t organized yet';
+
+  @override
+  String get cleanupSkip => 'Skip';
+
+  @override
+  String get cleanupOpenInPlayer => 'Open in player';
+
+  @override
+  String get cleanupKeep => 'Keep';
+
+  @override
+  String get cleanupRating => 'Rating';
+
+  @override
+  String get cleanupMarked => 'Marked for deletion';
+
+  @override
+  String cleanupPosition(int position, int total) {
+    return '$position of $total';
+  }
+
+  @override
+  String get cleanupEmpty => 'Nothing to clean up';
+
+  @override
+  String get cleanupEmptyHint => 'Every scene is marked organized.';
+
+  @override
+  String get cleanupDone => 'That was the whole stack';
+
+  @override
+  String get cleanupDoneHint =>
+      'Skipped scenes are back the next time you open it.';
+
+  @override
+  String cleanupReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Review $count marked scenes',
+      one: 'Review 1 marked scene',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cleanupReviewTitle => 'Marked for deletion';
+
+  @override
+  String get cleanupNothingMarked => 'Nothing marked for deletion';
+
+  @override
+  String get markerReel => 'Marker reel';
+
+  @override
+  String get playMarkerReel => 'Play marker reel';
+
+  @override
+  String reelPart(int index, int total) {
+    return 'Reel $index/$total';
+  }
+
+  @override
+  String get previousPart => 'Previous part';
+
+  @override
+  String get nextPart => 'Next part';
+
+  @override
+  String get leaveReel => 'Full video';
+
+  @override
+  String get skipMarked => 'Skip';
+
+  @override
+  String get skipSettingsTitle => 'Skip marked parts';
+
+  @override
+  String get skipNoTags => 'No tags chosen';
+
+  @override
+  String get skipTagsHint =>
+      'While the video is inside a marker with one of these tags, the player shows a Skip button.';
+
+  @override
+  String get skipChooseTags => 'Choose tags';
+
+  @override
+  String get skipAutomatically => 'Skip automatically';
+
+  @override
+  String get skipAutomaticallySubtitle =>
+      'Jumps over these parts without asking. Seek back into one to watch it.';
+
+  @override
+  String get sectionBackup => 'Backup';
+
+  @override
+  String get backupSummary => 'Export and import settings';
+
+  @override
+  String get backupExport => 'Export settings';
+
+  @override
+  String get backupExportSubtitle =>
+      'Save them and your Watch later lists to a file';
+
+  @override
+  String get backupImport => 'Import settings';
+
+  @override
+  String get backupImportSubtitle => 'From a file you exported before';
+
+  @override
+  String get backupContents =>
+      'The file holds your app settings, the Watch later lists and shorts settings, with the names and addresses of their servers.\nIt never holds API keys, passwords, logins or your PIN. The app lock, app icon and search history stay on this device.';
+
+  @override
+  String get backupImportTitle => 'Import settings?';
+
+  @override
+  String get backupApply => 'Import';
+
+  @override
+  String get backupImported => 'Settings imported';
+
+  @override
+  String get backupNothingToChange =>
+      'Nothing to change: this device already has it all.';
+
+  @override
+  String get backupInvalid =>
+      'This file isn’t a StashTube backup, or it is damaged.';
+
+  @override
+  String get backupNewer =>
+      'This backup is from a newer version of StashTube. Update the app first.';
+
+  @override
+  String backupFailed(String error) {
+    return 'That didn’t work: $error';
+  }
+
+  @override
+  String backupSettingsChange(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count settings change',
+      one: '1 setting changes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupWatchLaterAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count videos are added to Watch later',
+      one: '1 video is added to Watch later',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupShortsSettings => 'Shorts settings are replaced';
+
+  @override
+  String get backupSkipped => 'Skipped';
+
+  @override
+  String backupUnknownServers(String servers) {
+    return 'Not saved on this device: $servers. Add them with the same address, then import again.';
+  }
+
+  @override
+  String get backupDefault => 'default';
+
+  @override
+  String get backupOn => 'on';
+
+  @override
+  String get backupOff => 'off';
+
+  @override
+  String get backupTheme => 'Theme';
+
+  @override
+  String get backupLibraryView => 'Library view';
+
+  @override
+  String get backupSubtitleLanguage => 'Subtitle language';
+
+  @override
+  String get backupShortsMode => 'Shorts or loops';
+
+  @override
+  String get qrShowTitle => 'Show QR code';
+
+  @override
+  String get qrShowSubtitle => 'Add this server on another device';
+
+  @override
+  String get qrScan => 'Scan QR code';
+
+  @override
+  String get qrScannerHint => 'Point the camera at a server’s QR code';
+
+  @override
+  String get qrScanHint =>
+      'On the other device, open StashTube and tap “Scan QR code”.';
+
+  @override
+  String qrCodeFor(String name) {
+    return 'QR code of $name';
+  }
+
+  @override
+  String get qrKeyInclude => 'Include API key';
+
+  @override
+  String get qrKeyTitle => 'Include the API key?';
+
+  @override
+  String get qrKeyWarning =>
+      'Anyone who scans or photographs this code gets full access to your server. Only show it to devices you trust.';
+
+  @override
+  String get qrKeyShown => 'This code contains your API key.';
+
+  @override
+  String get qrNoPassword =>
+      'Username and password are never part of the code. Sign in on the other device.';
+
+  @override
+  String get qrFilled =>
+      'Filled in from the QR code. Check the address, then connect.';
+
+  @override
+  String get qrFilledWithKey =>
+      'Address and API key filled in from the QR code. Check the address, then connect.';
+
+  @override
+  String get qrUnknown => 'This QR code doesn’t describe a Stash server.';
+
+  @override
+  String get qrCameraDenied =>
+      'StashTube may not use the camera. Allow it in the system settings.';
+
+  @override
+  String get qrCameraUnavailable => 'The camera can’t be opened.';
+
+  @override
+  String get whatsNew10Title => 'Clean up, skip and take along';
+
+  @override
+  String get whatsNew10 =>
+      'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene\nPlay only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.\nTap the library’s title to switch between scenes, images, performers, tags, your history and more.\nBack up your settings and Watch later lists to a file and import them on another device (Settings → Backup).';
+
+  @override
+  String get whatsNew10More =>
+      'Add a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.\nChoose Longest or Shortest in the sort bar above the videos.\nThe library opens on the view you picked last.\nSave the order with a filter to use it again in StashTube or Stash.\nSettings → About now links to the privacy policy.';
 }

@@ -8,6 +8,7 @@ import '../../data/models/scene_details.dart';
 import '../../data/providers.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/animated_previews.dart';
+import '../backup/backup_page.dart';
 import '../pip/pip.dart';
 import '../player/player_providers.dart';
 import '../security/app_icon.dart';
@@ -41,7 +42,7 @@ class SettingsPage extends ConsumerWidget {
     final cards = ref.watch(sceneCardConfigProvider);
     final appInfo = ref.watch(appInfoProvider).value;
 
-    String join(Iterable<String?> parts) => parts.whereType<String>().join(' · ');
+    String join(Iterable<String?> parts) => parts.whereType<String>().join(' \u00B7 ');
 
     return Scaffold(
       appBar: AppBar(
@@ -123,6 +124,12 @@ class SettingsPage extends ConsumerWidget {
               ref.watch(appIconProvider).label(l),
             ]),
             page: const PrivacySettingsPage(),
+          ),
+          _CategoryTile(
+            icon: Icons.import_export,
+            title: l.sectionBackup,
+            summary: l.backupSummary,
+            page: const BackupSettingsPage(),
           ),
           _CategoryTile(
             icon: Icons.info_outline,

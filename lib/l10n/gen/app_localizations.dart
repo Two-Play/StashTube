@@ -188,6 +188,24 @@ abstract class AppLocalizations {
   /// **'Library'**
   String get libraryTitle;
 
+  /// No description provided for @librarySectionMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the library shows'**
+  String get librarySectionMenu;
+
+  /// No description provided for @libraryMenuTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More in your library'**
+  String get libraryMenuTipTitle;
+
+  /// No description provided for @libraryMenuTipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the title to switch between scenes, images, galleries, markers, performers, studios, tags, groups and your own lists.'**
+  String get libraryMenuTipBody;
+
   /// No description provided for @libraryScenes.
   ///
   /// In en, this message translates to:
@@ -607,6 +625,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Top rated'**
   String get sortTopRated;
+
+  /// No description provided for @sortLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest'**
+  String get sortLongest;
+
+  /// No description provided for @sortShortest.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest'**
+  String get sortShortest;
 
   /// No description provided for @sortMostPlayed.
   ///
@@ -2039,7 +2069,7 @@ abstract class AppLocalizations {
   /// No description provided for @unlockReason.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Stash'**
+  /// **'Unlock StashTube'**
   String get unlockReason;
 
   /// No description provided for @enterPin.
@@ -3998,6 +4028,18 @@ abstract class AppLocalizations {
   /// **'Downloads and documentation'**
   String get websiteSubtitle;
 
+  /// No description provided for @privacyPolicyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyTitle;
+
+  /// No description provided for @privacyPolicySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What the app stores and sends'**
+  String get privacyPolicySubtitle;
+
   /// No description provided for @pinTooManyAttempts.
   ///
   /// In en, this message translates to:
@@ -5509,6 +5551,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use the frame on screen as the scene\'s cover (More in the player).\nGallery chapters, and any image as the gallery\'s cover.\nMerge performers or tags into one (edit → merge).\nServer tasks: Stash version and updates, the server log, database backup and optimization, stop all jobs.'**
   String get whatsNew5More;
+
+  /// No description provided for @filterPerformersAllOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Performers (all of)'**
+  String get filterPerformersAllOf;
+
+  /// No description provided for @filterChoosePerformers.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose performers'**
+  String get filterChoosePerformers;
+
+  /// No description provided for @filterStudiosAnyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Studios (any of, with sub-studios)'**
+  String get filterStudiosAnyOf;
+
+  /// No description provided for @filterAddStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Add studio'**
+  String get filterAddStudio;
+
+  /// No description provided for @filterWatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched'**
+  String get filterWatched;
+
+  /// No description provided for @filterUnwatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Unwatched'**
+  String get filterUnwatched;
+
+  /// No description provided for @cleanupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean-up stack'**
+  String get cleanupTitle;
+
+  /// No description provided for @cleanupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go through scenes that aren\'t organized yet'**
+  String get cleanupSubtitle;
+
+  /// No description provided for @cleanupSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get cleanupSkip;
+
+  /// No description provided for @cleanupOpenInPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in player'**
+  String get cleanupOpenInPlayer;
+
+  /// No description provided for @cleanupKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get cleanupKeep;
+
+  /// No description provided for @cleanupRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get cleanupRating;
+
+  /// No description provided for @cleanupMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked for deletion'**
+  String get cleanupMarked;
+
+  /// No description provided for @cleanupPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {total}'**
+  String cleanupPosition(int position, int total);
+
+  /// No description provided for @cleanupEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to clean up'**
+  String get cleanupEmpty;
+
+  /// No description provided for @cleanupEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every scene is marked organized.'**
+  String get cleanupEmptyHint;
+
+  /// No description provided for @cleanupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'That was the whole stack'**
+  String get cleanupDone;
+
+  /// No description provided for @cleanupDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped scenes are back the next time you open it.'**
+  String get cleanupDoneHint;
+
+  /// No description provided for @cleanupReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Review 1 marked scene} other{Review {count} marked scenes}}'**
+  String cleanupReview(int count);
+
+  /// No description provided for @cleanupReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked for deletion'**
+  String get cleanupReviewTitle;
+
+  /// No description provided for @cleanupNothingMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing marked for deletion'**
+  String get cleanupNothingMarked;
+
+  /// No description provided for @markerReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Marker reel'**
+  String get markerReel;
+
+  /// No description provided for @playMarkerReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Play marker reel'**
+  String get playMarkerReel;
+
+  /// No description provided for @reelPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Reel {index}/{total}'**
+  String reelPart(int index, int total);
+
+  /// No description provided for @previousPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous part'**
+  String get previousPart;
+
+  /// No description provided for @nextPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Next part'**
+  String get nextPart;
+
+  /// No description provided for @leaveReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full video'**
+  String get leaveReel;
+
+  /// No description provided for @skipMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipMarked;
+
+  /// No description provided for @skipSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip marked parts'**
+  String get skipSettingsTitle;
+
+  /// No description provided for @skipNoTags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags chosen'**
+  String get skipNoTags;
+
+  /// No description provided for @skipTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'While the video is inside a marker with one of these tags, the player shows a Skip button.'**
+  String get skipTagsHint;
+
+  /// No description provided for @skipChooseTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tags'**
+  String get skipChooseTags;
+
+  /// No description provided for @skipAutomatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip automatically'**
+  String get skipAutomatically;
+
+  /// No description provided for @skipAutomaticallySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumps over these parts without asking. Seek back into one to watch it.'**
+  String get skipAutomaticallySubtitle;
+
+  /// No description provided for @sectionBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get sectionBackup;
+
+  /// No description provided for @backupSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Export and import settings'**
+  String get backupSummary;
+
+  /// No description provided for @backupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export settings'**
+  String get backupExport;
+
+  /// No description provided for @backupExportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save them and your Watch later lists to a file'**
+  String get backupExportSubtitle;
+
+  /// No description provided for @backupImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import settings'**
+  String get backupImport;
+
+  /// No description provided for @backupImportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From a file you exported before'**
+  String get backupImportSubtitle;
+
+  /// No description provided for @backupContents.
+  ///
+  /// In en, this message translates to:
+  /// **'The file holds your app settings, the Watch later lists and shorts settings, with the names and addresses of their servers.\nIt never holds API keys, passwords, logins or your PIN. The app lock, app icon and search history stay on this device.'**
+  String get backupContents;
+
+  /// No description provided for @backupImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import settings?'**
+  String get backupImportTitle;
+
+  /// No description provided for @backupApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get backupApply;
+
+  /// No description provided for @backupImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings imported'**
+  String get backupImported;
+
+  /// No description provided for @backupNothingToChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to change: this device already has it all.'**
+  String get backupNothingToChange;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn’t a StashTube backup, or it is damaged.'**
+  String get backupInvalid;
+
+  /// No description provided for @backupNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is from a newer version of StashTube. Update the app first.'**
+  String get backupNewer;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn’t work: {error}'**
+  String backupFailed(String error);
+
+  /// No description provided for @backupSettingsChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 setting changes} other{{count} settings change}}'**
+  String backupSettingsChange(int count);
+
+  /// No description provided for @backupWatchLaterAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 video is added to Watch later} other{{count} videos are added to Watch later}}'**
+  String backupWatchLaterAdded(int count);
+
+  /// No description provided for @backupShortsSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorts settings are replaced'**
+  String get backupShortsSettings;
+
+  /// No description provided for @backupSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get backupSkipped;
+
+  /// No description provided for @backupUnknownServers.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved on this device: {servers}. Add them with the same address, then import again.'**
+  String backupUnknownServers(String servers);
+
+  /// No description provided for @backupDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'default'**
+  String get backupDefault;
+
+  /// No description provided for @backupOn.
+  ///
+  /// In en, this message translates to:
+  /// **'on'**
+  String get backupOn;
+
+  /// No description provided for @backupOff.
+  ///
+  /// In en, this message translates to:
+  /// **'off'**
+  String get backupOff;
+
+  /// No description provided for @backupTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get backupTheme;
+
+  /// No description provided for @backupLibraryView.
+  ///
+  /// In en, this message translates to:
+  /// **'Library view'**
+  String get backupLibraryView;
+
+  /// No description provided for @backupSubtitleLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtitle language'**
+  String get backupSubtitleLanguage;
+
+  /// No description provided for @backupShortsMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorts or loops'**
+  String get backupShortsMode;
+
+  /// No description provided for @qrShowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show QR code'**
+  String get qrShowTitle;
+
+  /// No description provided for @qrShowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this server on another device'**
+  String get qrShowSubtitle;
+
+  /// No description provided for @qrScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get qrScan;
+
+  /// No description provided for @qrScannerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a server’s QR code'**
+  String get qrScannerHint;
+
+  /// No description provided for @qrScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the other device, open StashTube and tap “Scan QR code”.'**
+  String get qrScanHint;
+
+  /// No description provided for @qrCodeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code of {name}'**
+  String qrCodeFor(String name);
+
+  /// No description provided for @qrKeyInclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Include API key'**
+  String get qrKeyInclude;
+
+  /// No description provided for @qrKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Include the API key?'**
+  String get qrKeyTitle;
+
+  /// No description provided for @qrKeyWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who scans or photographs this code gets full access to your server. Only show it to devices you trust.'**
+  String get qrKeyWarning;
+
+  /// No description provided for @qrKeyShown.
+  ///
+  /// In en, this message translates to:
+  /// **'This code contains your API key.'**
+  String get qrKeyShown;
+
+  /// No description provided for @qrNoPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Username and password are never part of the code. Sign in on the other device.'**
+  String get qrNoPassword;
+
+  /// No description provided for @qrFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in from the QR code. Check the address, then connect.'**
+  String get qrFilled;
+
+  /// No description provided for @qrFilledWithKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Address and API key filled in from the QR code. Check the address, then connect.'**
+  String get qrFilledWithKey;
+
+  /// No description provided for @qrUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR code doesn’t describe a Stash server.'**
+  String get qrUnknown;
+
+  /// No description provided for @qrCameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'StashTube may not use the camera. Allow it in the system settings.'**
+  String get qrCameraDenied;
+
+  /// No description provided for @qrCameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera can’t be opened.'**
+  String get qrCameraUnavailable;
+
+  /// No description provided for @whatsNew10Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean up, skip and take along'**
+  String get whatsNew10Title;
+
+  /// No description provided for @whatsNew10.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene\nPlay only a video\'s marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.\nTap the library’s title to switch between scenes, images, performers, tags, your history and more.\nBack up your settings and Watch later lists to a file and import them on another device (Settings → Backup).'**
+  String get whatsNew10;
+
+  /// No description provided for @whatsNew10More.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.\nChoose Longest or Shortest in the sort bar above the videos.\nThe library opens on the view you picked last.\nSave the order with a filter to use it again in StashTube or Stash.\nSettings → About now links to the privacy policy.'**
+  String get whatsNew10More;
 }
 
 class _AppLocalizationsDelegate
