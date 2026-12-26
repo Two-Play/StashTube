@@ -119,9 +119,20 @@ jobs:
 
       - run: flutter pub get --enforce-lockfile
 
-      # Generates the Flutter build settings (version, build number) and the
-      # pods; the signed archive comes from xcodebuild, which can sign in with
-      # the API key.
+      # The CocoaPods specs of an earlier run, so that "pod install" downloads
+      # less from GitHub, which limits it. No restore-keys: CocoaPods doesn't
+      # refresh a cached version index, so it must match the lock files.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cocoapods/repos
+          key: cocoapods-${{ hashFiles('pubspec.lock', 'ios/Podfile.lock') }}
+
+      - name: Pods
+        run: tool/release/pod_install.sh --release
+
+      # Generates the Flutter build settings (version, build number); the
+      # signed archive comes from xcodebuild, which can sign in with the API
+      # key.
       - name: Build
         run: |
           flutter build ios --release --no-codesign \
