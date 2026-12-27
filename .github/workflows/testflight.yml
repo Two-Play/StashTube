@@ -54,7 +54,7 @@ jobs:
           # The tags, for the version of a run by hand.
           fetch-depth: 0
           fetch-tags: true
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
