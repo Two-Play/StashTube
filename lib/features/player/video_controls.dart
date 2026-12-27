@@ -539,6 +539,7 @@ class _StashVideoControlsState extends ConsumerState<StashVideoControls> {
             height: 48,
             child: PlayerPartActions(showSteps: true),
           ),
+          const _AutoplayOverlay(),
         ],
       );
     }

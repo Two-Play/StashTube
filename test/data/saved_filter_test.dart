@@ -165,4 +165,49 @@ void main() {
     expect(back.unsupported, isEmpty);
     expect(back.filter, filter.toCriteria());
   });
+
+  group('extending a saved filter', () {
+    Map<String, dynamic> all(List<String> ids, {String modifier = 'INCLUDES_ALL', List<String> excluded = const []}) => {
+      'modifier': modifier,
+      'value': {
+        'items': [for (final id in ids) {'id': id, 'label': 'Label $id'}],
+        'excluded': [for (final id in excluded) {'id': id, 'label': 'Label $id'}],
+        'depth': 0,
+      },
+    };
+
+    test('keeps what the app does not know, and the names', () {
+      final base = {
+        'something_new': {'modifier': 'EQUALS', 'value': {'weird': 1}},
+        'tags': all(['1'], excluded: ['8']),
+      };
+      final result = extendSavedFilter(base, {
+        'tags': all(['1', '2']),
+        'rating100': {'modifier': 'GREATER_THAN', 'value': {'value': 79}},
+      });
+      expect(result['something_new'], base['something_new']);
+      expect(result['tags'], all(['1', '2'], excluded: ['8']));
+      expect(result['rating100'], isNotNull);
+    });
+
+    test('the same criterion twice is no conflict', () {
+      final rating = {'modifier': 'GREATER_THAN', 'value': {'value': 79}};
+      expect(extendSavedFilter({'rating100': rating}, {'rating100': rating}), {'rating100': rating});
+    });
+
+    test('refuses what one criterion cannot say', () {
+      void refused(String key, Object base, Object added) => expect(
+        () => extendSavedFilter({key: base}, {key: added}),
+        throwsA(isA<SavedFilterConflict>().having((e) => e.criteria, 'criteria', [key])),
+      );
+      refused('tags', all(['1', '2'], modifier: 'INCLUDES'), all(['3']));
+      refused('tags', all(['1'], modifier: 'EXCLUDES'), all(['3']));
+      refused('studios', all(['1'], modifier: 'INCLUDES'), all(['3'], modifier: 'INCLUDES'));
+      refused(
+        'rating100',
+        {'modifier': 'LESS_THAN', 'value': {'value': 40}},
+        {'modifier': 'GREATER_THAN', 'value': {'value': 79}},
+      );
+    });
+  });
 }

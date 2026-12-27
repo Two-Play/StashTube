@@ -1540,6 +1540,13 @@ const documentNodeQuerySavedSceneFilters = DocumentNode(
                   selectionSet: null,
                 ),
                 FieldNode(
+                  name: NameNode(value: 'ui_options'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
                   name: NameNode(value: '__typename'),
                   alias: null,
                   arguments: [],
@@ -1697,6 +1704,7 @@ class Query$SavedSceneFilters$findSavedFilters {
     required this.name,
     this.find_filter,
     this.object_filter,
+    this.ui_options,
     this.$__typename = 'SavedFilter',
   });
 
@@ -1707,6 +1715,7 @@ class Query$SavedSceneFilters$findSavedFilters {
     final l$name = json['name'];
     final l$find_filter = json['find_filter'];
     final l$object_filter = json['object_filter'];
+    final l$ui_options = json['ui_options'];
     final l$$__typename = json['__typename'];
     return Query$SavedSceneFilters$findSavedFilters(
       id: (l$id as String),
@@ -1717,6 +1726,7 @@ class Query$SavedSceneFilters$findSavedFilters {
               (l$find_filter as Map<String, dynamic>),
             ),
       object_filter: (l$object_filter as Map<String, dynamic>?),
+      ui_options: (l$ui_options as Map<String, dynamic>?),
       $__typename: (l$$__typename as String),
     );
   }
@@ -1728,6 +1738,8 @@ class Query$SavedSceneFilters$findSavedFilters {
   final Query$SavedSceneFilters$findSavedFilters$find_filter? find_filter;
 
   final Map<String, dynamic>? object_filter;
+
+  final Map<String, dynamic>? ui_options;
 
   final String $__typename;
 
@@ -1741,6 +1753,8 @@ class Query$SavedSceneFilters$findSavedFilters {
     _resultData['find_filter'] = l$find_filter?.toJson();
     final l$object_filter = object_filter;
     _resultData['object_filter'] = l$object_filter;
+    final l$ui_options = ui_options;
+    _resultData['ui_options'] = l$ui_options;
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -1752,12 +1766,14 @@ class Query$SavedSceneFilters$findSavedFilters {
     final l$name = name;
     final l$find_filter = find_filter;
     final l$object_filter = object_filter;
+    final l$ui_options = ui_options;
     final l$$__typename = $__typename;
     return Object.hashAll([
       l$id,
       l$name,
       l$find_filter,
       l$object_filter,
+      l$ui_options,
       l$$__typename,
     ]);
   }
@@ -1789,6 +1805,11 @@ class Query$SavedSceneFilters$findSavedFilters {
     final l$object_filter = object_filter;
     final lOther$object_filter = other.object_filter;
     if (l$object_filter != lOther$object_filter) {
+      return false;
+    }
+    final l$ui_options = ui_options;
+    final lOther$ui_options = other.ui_options;
+    if (l$ui_options != lOther$ui_options) {
       return false;
     }
     final l$$__typename = $__typename;

@@ -105,6 +105,7 @@ class TagTile extends ConsumerWidget {
       button: true,
       label: '${tag.name}, ${context.l10n.scenesCount(tag.sceneCount)}',
       excludeSemantics: true,
+      onTap: () => openTag(ref, tag.id),
       child: Material(
         color: colors.primaryContainer,
         borderRadius: AppRadius.cardBorder,

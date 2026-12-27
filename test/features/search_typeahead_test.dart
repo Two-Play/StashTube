@@ -235,6 +235,16 @@ void main() {
       expect(_rows(), ['Animals']);
     });
 
+    testWidgets('a screen reader can tap a completion', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpSearch(tester);
+      await typeOnly(tester, 'an');
+      tester.semantics.tap(find.semantics.byLabel('Search for Anna 1'));
+      await tester.pumpAndSettle();
+      expect(resultTerm(tester), 'Anna 1');
+      handle.dispose();
+    });
+
     testWidgets('tapping a completion searches it and records it', (tester) async {
       final c = await pumpSearch(tester);
       await typeOnly(tester, 'an');

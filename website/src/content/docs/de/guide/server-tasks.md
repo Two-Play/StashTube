@@ -30,4 +30,4 @@ StashTube prüft ein paar zufällige Szenen und Marker auf fehlende Vorschaudate
 
 ## Nach einem Stash-Update
 
-Braucht ein Stash-Update eine Datenbank-Migration, zeigt StashTube einen Hinweis. **Migrieren** führt sie aus (Stash macht vorher ein Backup) und wartet, bis der Server wieder bereit ist.
+Braucht ein Stash-Update eine Datenbank-Migration, zeigt StashTube einen Hinweis. **Migrieren** führt sie aus (Stash macht vorher ein Backup) und wartet, bis der Server wieder bereit ist. Dauert das lange, kannst du die Meldung schließen; die Migration läuft auf dem Server weiter.

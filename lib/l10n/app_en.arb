@@ -226,6 +226,8 @@
   "homeEmptyTitle": "Your library is still empty",
   "homeEmptyHint": "Stash has to scan your media folders before scenes show up here. Start a scan in the server tasks.",
   "openServerTasks": "Open server tasks",
+  "savedFilterConflict": "Not saved: \"{name}\" already has its own setting for {criteria}, and a saved filter can only hold one. Remove yours, or change the filter in Stash.",
+  "@savedFilterConflict": {"placeholders": {"name": {"type": "String"}, "criteria": {"type": "String"}}},
   "savedFilterUnsupported": "\"{name}\": ignored unsupported criteria ({criteria})",
   "@savedFilterUnsupported": {
     "placeholders": {
@@ -1679,6 +1681,9 @@
   "selectAllLoaded": "Select all loaded",
   "bulkMoreActions": "More actions",
   "bulkRemoveTags": "Remove tags",
+  "bulkRemoveCount": "{count, plural, =0{Remove} other{Remove {count}}}",
+  "@bulkRemoveCount": {"placeholders": {"count": {"type": "int"}}},
+  "bulkNothingToRemove": "The selected scenes have none.",
   "bulkAddPerformers": "Add performers",
   "bulkRemovePerformers": "Remove performers",
   "bulkSetStudio": "Set studio",
@@ -1759,6 +1764,8 @@
   "migrateAction": "Migrate",
   "migrateRunning": "Migrating the database…",
   "migrateRunningHint": "Keep Stash running. The app goes on once the server is ready.",
+  "migrateLeaveHint": "This is taking a while. You can close this; the migration goes on on the server.",
+  "migrateLeft": "The migration may still be running on the server.",
   "migrateDone": "Database migrated",
   "migrateFailed": "The migration failed: {error}",
   "@migrateFailed": {"placeholders": {"error": {"type": "String"}}},

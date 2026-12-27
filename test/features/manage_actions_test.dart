@@ -18,6 +18,7 @@ import 'package:stash_app_mobile/features/edit/edit_common.dart';
 import 'package:stash_app_mobile/features/edit/edit_pages.dart';
 import 'package:stash_app_mobile/features/library/gallery_page.dart';
 import 'package:stash_app_mobile/features/library/groups.dart';
+import 'package:stash_app_mobile/features/player/player_providers.dart';
 import 'package:stash_app_mobile/widgets/scene_feed.dart';
 
 import '../helpers.dart';
@@ -27,6 +28,7 @@ class _Repository implements StashRepository {
   final calls = <String>[];
   final bulk = <Map<String, dynamic>>[];
   final merged = <(List<String>, String)>[];
+  final bases = <(String?, bool)>[];
   final savedFilters = <SavedFilter>[
     const SavedFilter(id: 'f1', name: 'Favorites', sceneFilter: {}, objectFilter: {'organized': {'value': 'true'}}),
   ];
@@ -41,7 +43,7 @@ class _Repository implements StashRepository {
   }
 
   static final _scenes = PageResult(
-    items: [for (var i = 0; i < 3; i++) Scene(id: '$i', title: 'Scene $i', tags: const [Tag(id: 't1', name: 'Red')])],
+    items: [for (var i = 0; i < 3; i++) Scene(id: '$i', title: 'Scene $i', tags: const [Tag(id: 't1', name: 'Red'), Tag(id: 't3', name: 'Green')])],
     totalCount: 3,
   );
 
@@ -89,6 +91,13 @@ class _Repository implements StashRepository {
   @override
   Future<void> bulkUpdateScenes(List<String> ids, Map<String, dynamic> changes) async => bulk.add({'ids': ids, ...changes});
 
+  /// As after a change on the server.
+  @override
+  Future<List<Scene>> findScenesByIds(List<String> ids) async => [
+    for (final id in ids)
+      Scene(id: id, title: 'Scene $id', streamUrl: 'http://s/$id', tags: const [Tag(id: 'new', name: 'New')]),
+  ];
+
   @override
   Future<Group> findGroup(String id) async => Group(id: id, name: 'Trip');
 
@@ -121,7 +130,14 @@ class _Repository implements StashRepository {
   Future<List<SavedFilter>> savedSceneFilters() async => savedFilters;
 
   @override
-  Future<String> saveSceneFilter({String? id, required String name, required SceneQuery query}) async {
+  Future<String> saveSceneFilter({
+    String? id,
+    required String name,
+    required SceneQuery query,
+    SavedFilter? base,
+    bool keepSort = false,
+  }) async {
+    bases.add((base?.id, keepSort));
     calls.add('saveFilter ${id ?? 'new'} $name');
     savedFilters.add(
       SavedFilter(
@@ -145,12 +161,13 @@ class _Repository implements StashRepository {
 
 void main() {
   late _Repository repo;
+  late ProviderContainer container;
 
   Future<void> pump(WidgetTester tester, Widget home) async {
     repo = _Repository();
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    final container = ProviderContainer(
+    container = ProviderContainer(
       retry: (_, _) => null,
       overrides: [
         stashRepositoryProvider.overrideWithValue(repo),
@@ -346,14 +363,45 @@ void main() {
       expect(find.text('2 scenes changed'), findsOneWidget);
     });
 
-    testWidgets('removes the tags the selection has', (tester) async {
+    testWidgets('removes only the tags picked from those the selection has', (tester) async {
       await pump(tester, feed());
-      await select(tester, ['Scene 2']);
+      await select(tester, ['Scene 0', 'Scene 2']);
       await action(tester, 'Remove tags');
-      // Their tags are picked already.
-      await tester.tap(find.text('Done'));
+      // Only their tags are offered, and none is picked yet.
+      final tiles = tester.widgetList<CheckboxListTile>(find.byType(CheckboxListTile));
+      expect(tiles.map((t) => ((t.title! as Text).data, t.value)), [('#Green', false), ('#Red', false)]);
+      expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Remove')).onPressed, isNull);
+
+      await tester.tap(find.text('#Red'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove 1'));
       await _settle(tester);
       expect(repo.bulk.single['tag_ids'], {'ids': ['t1'], 'mode': 'REMOVE'});
+    });
+
+    testWidgets('says when there are no performers to remove', (tester) async {
+      await pump(tester, feed());
+      await select(tester, ['Scene 0']);
+      await action(tester, 'Remove performers');
+      expect(find.text('The selected scenes have none.'), findsOneWidget);
+      expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Remove')).onPressed, isNull);
+    });
+
+    testWidgets("the player's scenes show what a bulk edit changed", (tester) async {
+      await pump(tester, feed());
+      Scene old(String id) => Scene(id: id, title: 'Scene $id', streamUrl: 'http://s/$id');
+      container.read(nowPlayingProvider.notifier).state = old('0');
+      container.read(playQueueProvider.notifier).set(PlayQueue(title: 'q', scenes: [old('0'), old('1')]));
+      container.read(playerHistoryProvider.notifier).push((scene: old('2'), at: 7));
+
+      await select(tester, ['Scene 0', 'Scene 1', 'Scene 2']);
+      await action(tester, 'Mark as organized');
+      await _settle(tester);
+      expect(container.read(nowPlayingProvider)!.tags.map((t) => t.id), contains('new'));
+      final queue = container.read(playQueueProvider)!;
+      expect(queue.scenes.map((s) => s.tags.length), [1, 1]);
+      final left = container.read(playerHistoryProvider).back.single;
+      expect((left.scene.tags.single.id, left.at), ('new', 7));
     });
 
     testWidgets('adds performers, sets the studio and rates', (tester) async {
@@ -406,6 +454,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Save as new'));
       await _settle(tester);
       expect(repo.calls.last, 'saveFilter new Best');
+      expect(repo.bases.last, ('f1', true), reason: 'it builds on the saved filter that is on');
       expect(find.text('Filter "Best" saved'), findsOneWidget);
       // The list now shows the saved filter alone, nothing unsaved on top.
       final selected = tester.widgetList<FilterChip>(find.byType(FilterChip)).where((c) => c.selected);

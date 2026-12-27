@@ -1,7 +1,16 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
+
+/// How long connecting may take before a server counts as unreachable. Apart
+/// from the time it may take to answer, which can be long.
+const connectTimeout = Duration(seconds: 8);
+
+/// A client that gives up connecting after [connectTimeout].
+http.Client createHttpClient() => IOClient(HttpClient()..connectionTimeout = connectTimeout);
 
 /// Headers that carry the server's credentials: never sent to another
 /// origin (another scheme, host or port), e.g. a media URL the server

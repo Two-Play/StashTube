@@ -3,14 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/config/haptics.dart';
 import '../../core/config/theme.dart';
-import '../../data/models/performer.dart';
 import '../../data/models/scene.dart';
-import '../../data/models/tag.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/stash_repository.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/scene_selection.dart';
 import '../../widgets/stash_image.dart';
+import '../library/watch_later.dart';
+import '../player/player_providers.dart';
 import '../player/scene_actions.dart' show showStarsSheet;
 import '../player/scene_edits.dart';
 import 'edit_common.dart';
@@ -182,44 +182,129 @@ Future<void> _apply(BuildContext context, SceneSelection selection, Map<String, 
   for (final s in scenes) {
     edits.forget(s.id);
   }
-  container.invalidate(sceneListProvider);
+  container
+    ..invalidate(sceneListProvider)
+    ..invalidate(watchLaterScenesProvider);
   selection.clear();
   messenger?.showSnackBar(SnackBar(content: Text(l.bulkSaved(scenes.length))));
+  await container.read(nowPlayingProvider.notifier).refreshScenes({for (final s in scenes) s.id});
 }
 
 Future<void> _changeTags(BuildContext context, SceneSelection selection, {required bool add}) async {
-  // To remove: offer the tags the selected scenes have.
-  final initial = add
-      ? const <Tag>[]
-      : {
-          for (final s in selection.scenes)
-            for (final t in s.tags) t.id: t,
-        }.values.toList();
-  final tags = await showTagPicker(context, add ? const [] : initial);
-  if (tags == null || tags.isEmpty || !context.mounted) return;
+  final List<String>? ids;
+  if (add) {
+    ids = (await showTagPicker(context, const []))?.map((t) => t.id).toList();
+  } else {
+    // As shown: with the tags changed in this session.
+    final edits = ProviderScope.containerOf(context, listen: false).read(sceneEditsProvider);
+    ids = await _pickToRemove(context, context.l10n.bulkRemoveTags, [
+      for (final s in selection.scenes)
+        for (final t in edits[s.id]?.tags ?? s.tags) (id: t.id, name: '#${t.name}'),
+    ]);
+  }
+  if (ids == null || ids.isEmpty || !context.mounted) return;
   await _apply(context, selection, {
-    'tag_ids': {
-      'ids': [for (final t in tags) t.id],
-      'mode': add ? 'ADD' : 'REMOVE',
-    },
+    'tag_ids': {'ids': ids, 'mode': add ? 'ADD' : 'REMOVE'},
   });
 }
 
 Future<void> _changePerformers(BuildContext context, SceneSelection selection, {required bool add}) async {
-  final initial = add
-      ? const <Performer>[]
-      : {
+  final ids = add
+      ? (await showPerformerPicker(context, const []))?.map((p) => p.id).toList()
+      : await _pickToRemove(context, context.l10n.bulkRemovePerformers, [
           for (final s in selection.scenes)
-            for (final p in s.performers) p.id: p,
-        }.values.toList();
-  final performers = await showPerformerPicker(context, initial);
-  if (performers == null || performers.isEmpty || !context.mounted) return;
+            for (final p in s.performers) (id: p.id, name: p.name),
+        ]);
+  if (ids == null || ids.isEmpty || !context.mounted) return;
   await _apply(context, selection, {
-    'performer_ids': {
-      'ids': [for (final p in performers) p.id],
-      'mode': add ? 'ADD' : 'REMOVE',
-    },
+    'performer_ids': {'ids': ids, 'mode': add ? 'ADD' : 'REMOVE'},
   });
+}
+
+typedef _Removable = ({String id, String name});
+
+/// Asks which of the selection's tags or performers to remove; nothing is
+/// ticked at first. [found] has one entry for each scene that has it.
+/// Null when closed without removing anything.
+Future<List<String>?> _pickToRemove(BuildContext context, String title, List<_Removable> found) =>
+    showModalBottomSheet<List<String>>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _RemoveSheet(title: title, found: found),
+    );
+
+class _RemoveSheet extends StatefulWidget {
+  const _RemoveSheet({required this.title, required this.found});
+
+  final String title;
+  final List<_Removable> found;
+
+  @override
+  State<_RemoveSheet> createState() => _RemoveSheetState();
+}
+
+class _RemoveSheetState extends State<_RemoveSheet> {
+  final _picked = <String>{};
+  final _counts = <String, int>{};
+  late final List<_Removable> _options;
+
+  @override
+  void initState() {
+    super.initState();
+    for (final f in widget.found) {
+      _counts.update(f.id, (n) => n + 1, ifAbsent: () => 1);
+    }
+    _options = {for (final f in widget.found) f.id: f}.values.toList()
+      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.7),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.l, 0, AppSpacing.l, AppSpacing.s),
+              child: Text(widget.title, style: Theme.of(context).textTheme.titleMedium),
+            ),
+            if (_options.isEmpty)
+              Padding(padding: const EdgeInsets.all(AppSpacing.l), child: Text(l.bulkNothingToRemove))
+            else
+              Flexible(
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    for (final o in _options)
+                      CheckboxListTile(
+                        value: _picked.contains(o.id),
+                        title: Text(o.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        subtitle: Text(l.scenesCount(_counts[o.id]!)),
+                        onChanged: withHaptic(
+                          (on) => setState(() => on == true ? _picked.add(o.id) : _picked.remove(o.id)),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.l),
+              child: FilledButton(
+                onPressed: _picked.isEmpty ? null : () => Navigator.pop(context, _picked.toList()),
+                child: Text(l.bulkRemoveCount(_picked.length)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 Future<void> _setStudio(BuildContext context, SceneSelection selection) async {

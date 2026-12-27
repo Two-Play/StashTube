@@ -13,7 +13,7 @@ import '../../data/repositories/stash_repository.dart';
 import '../../data/repositories/stash_session.dart';
 import '../cast/cast_media.dart';
 import '../cast/cast_providers.dart';
-import '../cast/cast_service.dart' show CastKind;
+import '../cast/cast_service.dart';
 import '../pip/pip.dart' show playbackModesProvider;
 import 'captions.dart';
 import 'marker_reel.dart';
@@ -242,6 +242,12 @@ class PlayerHistoryNotifier extends Notifier<PlayerHistory> {
     if (!state.isEmpty) state = const PlayerHistory();
   }
 
+  /// Shows edited scenes as they are now.
+  void replace(Map<String, Scene> scenes) {
+    PlayerHistoryEntry now(PlayerHistoryEntry e) => (scene: scenes[e.scene.id] ?? e.scene, at: e.at);
+    state = PlayerHistory(back: state.back.map(now).toList(), forward: state.forward.map(now).toList());
+  }
+
   /// Drops deleted scenes.
   void remove(Set<String> sceneIds) {
     bool keep(PlayerHistoryEntry e) => !sceneIds.contains(e.scene.id);
@@ -358,13 +364,39 @@ class NowPlayingNotifier extends Notifier<Scene?> {
   /// before playing.
   Duration _openedAt = Duration.zero;
 
+  /// Counts the seeks asked for here (not by dragging the bar): whoever
+  /// predicts the position (`backgroundPlaybackProvider`) notices them.
+  int seekCount() => _seeks;
+  int _seeks = 0;
+
+  /// Whether the cast device last reported the scene's end.
+  bool _castCompleted = false;
+
   @override
   Scene? build() {
+    ref.onDispose(_endBufferWait);
     // Switching servers: the scene belongs to the old server.
     ref.listen(activeServerIdProvider, (previous, next) {
       if (previous != next && state != null) close();
     });
     ref.listen(castPlaybackProvider, (_, next) {
+      final playback = next.value;
+      final completed = playback?.completed ?? false;
+      // The TV may report nothing or an idle player after the end: only
+      // playing on, or a position further back, means that the user went
+      // back into the scene.
+      final wentBack =
+          playback != null &&
+          (playback.playing ||
+              playback.loading ||
+              (playback.position > Duration.zero &&
+                  playback.position < _lastCastPosition - const Duration(seconds: 2)));
+      if (completed != _castCompleted && (completed || wentBack)) {
+        _castCompleted = completed;
+        if (state != null && ref.read(isCastingProvider) && !ref.read(playbackTrackerProvider).isOpening) {
+          _onCompleted(completed);
+        }
+      }
       final position = next.value?.position;
       if (position != null && position > Duration.zero && ref.read(isCastingProvider)) {
         _lastCastPosition = position;
@@ -380,11 +412,15 @@ class NowPlayingNotifier extends Notifier<Scene?> {
       if (casting && wasCasting != true) {
         // Hand the current scene over to the cast device.
         player.pause();
-        ref.read(markerReelProvider.notifier).expect(player.state.position);
-        unawaited(_castScene(scene, player.state.position));
+        final position = _localPosition;
+        ref.read(markerReelProvider.notifier).expect(position);
+        unawaited(_castScene(scene, position));
       } else if (!casting && wasCasting == true) {
         // Continue locally where the cast device was (paused).
         ref.read(markerReelProvider.notifier).expect(_lastCastPosition);
+        // The local file has been open all along, also if casting failed.
+        final tracker = ref.read(playbackTrackerProvider);
+        tracker.opened(tracker.opening());
         player.seek(_lastCastPosition);
       }
     });
@@ -400,16 +436,25 @@ class NowPlayingNotifier extends Notifier<Scene?> {
   void playQueue(List<Scene> scenes, {required String title, int start = 0}) {
     if (scenes.isEmpty) return;
     _autoplay ??= ref.listen(playerCompletedProvider, (_, next) {
-      if (next.value != true) return;
-      final queue = ref.read(playQueueProvider);
-      if (queue == null || !queue.hasNext) return;
-      // A marker reel ending with the file is not the scene's end.
-      if (ref.read(markerReelProvider.notifier).holdsCompletion()) return;
-      ref.read(autoplayCountdownProvider.notifier).start(queue.scenes[queue.index + 1]);
+      // While casting, the TV's end counts, not the waiting local file's.
+      if (next.value case final completed? when !ref.read(isCastingProvider)) _onCompleted(completed);
     });
     final queue = PlayQueue(title: title, scenes: scenes, index: start.clamp(0, scenes.length - 1));
     ref.read(playQueueProvider.notifier).set(queue);
     play(queue.scenes[queue.index], remember: false);
+  }
+
+  /// The scene [completed], here or on the TV: the queue's next one follows
+  /// after a countdown, unless the user goes back into the scene meanwhile
+  /// (then it is no longer completed).
+  void _onCompleted(bool completed) {
+    final countdown = ref.read(autoplayCountdownProvider.notifier);
+    if (!completed) return countdown.cancel();
+    final queue = ref.read(playQueueProvider);
+    if (queue == null || !queue.hasNext) return;
+    // A marker reel ending with the file is not the scene's end.
+    if (ref.read(markerReelProvider.notifier).holdsCompletion()) return;
+    countdown.start(queue.scenes[queue.index + 1]);
   }
 
   /// Next scene of the queue, if any.
@@ -430,11 +475,7 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     if (state == null) return;
     final queue = ref.read(playQueueProvider);
     if (queue == null || !queue.hasPrevious || currentPosition() > restartThreshold) {
-      if (ref.read(isCastingProvider)) {
-        unawaited(ref.read(castServiceProvider).seek(Duration.zero));
-      } else {
-        ref.read(playerProvider).seek(Duration.zero);
-      }
+      seekTo(0);
       return;
     }
     ref.read(playQueueProvider.notifier).set(queue.at(queue.index - 1));
@@ -479,6 +520,9 @@ class NowPlayingNotifier extends Notifier<Scene?> {
       ref.read(activeCaptionProvider.notifier).set(null);
       _restoreCaption(scene);
       final start = Duration(milliseconds: (resume * 1000).round());
+      // The previous video may go on while the stream list loads.
+      ref.read(playbackTrackerProvider).opening();
+      _openedAt = start;
       unawaited(_openPreferredStream(scene, url, start));
       if (ref.read(isCastingProvider)) unawaited(_castScene(scene, start));
     } else if (at != null) {
@@ -513,6 +557,11 @@ class NowPlayingNotifier extends Notifier<Scene?> {
         details.close();
       }
     }();
+    _watchCaptions();
+  }
+
+  /// Shows the [_pendingCaption] once the file that opens is loaded.
+  void _watchCaptions() {
     if (_captionWatch != null) return;
     _captionWatch = ref.read(playerProvider).stream.duration.listen((duration) async {
       final pending = _pendingCaption;
@@ -567,6 +616,8 @@ class NowPlayingNotifier extends Notifier<Scene?> {
   Future<void> _castScene(Scene scene, Duration start) async {
     // Until the device reports its own: not the position of an earlier scene.
     _lastCastPosition = start;
+    final tracker = ref.read(playbackTrackerProvider);
+    final opening = tracker.opening();
     final details = ref.listen(sceneDetailsProvider(scene.id).future, (_, _) {});
     try {
       final media = castMediaFor(
@@ -577,7 +628,11 @@ class NowPlayingNotifier extends Notifier<Scene?> {
         kind: ref.read(castConnectionProvider).value?.kind ?? CastKind.googleCast,
       );
       if (state?.id != scene.id) return;
-      await ref.read(castServiceProvider).load(media);
+      final service = ref.read(castServiceProvider);
+      await service.load(media);
+      // Closed while the TV was loading it.
+      if (ref.mounted && state == null) return await service.stop();
+      tracker.opened(opening);
       if (ref.mounted && state?.id == scene.id) ref.read(skipSegmentProvider.notifier).opened();
     } catch (e) {
       debugPrint('Casting failed: $e');
@@ -593,7 +648,7 @@ class NowPlayingNotifier extends Notifier<Scene?> {
   /// remembers the choice for future scenes.
   Future<void> selectStream(SceneStream stream) async {
     if (state == null) return;
-    _open(stream.url, ref.read(playerProvider).state.position, play: !ref.read(isCastingProvider));
+    _open(stream.url, _localPosition, play: !ref.read(isCastingProvider));
     ref.read(currentStreamProvider.notifier).set(stream.isDirect ? null : stream);
     await ref.read(preferredStreamProvider.notifier).set(stream.isDirect ? null : stream.label);
   }
@@ -608,6 +663,16 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     _open(url, start ?? _openedAt, play: !ref.read(isCastingProvider));
   }
 
+  /// Where the local player is; while a file opens, where that starts (the
+  /// player itself reports 0 then).
+  Duration get _localPosition {
+    final tracker = ref.read(playbackTrackerProvider);
+    final position = ref.read(playerProvider).state.position;
+    return tracker.isOpening || position == Duration.zero
+        ? Duration(milliseconds: (tracker.position * 1000).round())
+        : position;
+  }
+
   /// Where playback is: on the cast device while casting, else in the
   /// local player.
   Duration currentPosition() =>
@@ -615,6 +680,7 @@ class NowPlayingNotifier extends Notifier<Scene?> {
 
   /// Seeks the video that plays: on the cast device while casting.
   void seekTo(double seconds) {
+    _seeks++;
     final target = Duration(milliseconds: (seconds * 1000).round());
     if (ref.read(isCastingProvider)) {
       unawaited(ref.read(castServiceProvider).seek(target));
@@ -625,20 +691,25 @@ class NowPlayingNotifier extends Notifier<Scene?> {
 
   void _open(String url, Duration start, {bool play = true}) {
     _openedAt = start;
+    // The same scene in another quality, or once more: mpv drops an added
+    // subtitle file with the old video.
+    if (ref.read(activeCaptionProvider) case final caption?) {
+      _pendingCaption = Future.value(caption);
+      _watchCaptions();
+    }
     ref.read(markerReelProvider.notifier).expect(start);
     // While casting, only once the TV has the file (_castScene).
     if (!ref.read(isCastingProvider)) ref.read(skipSegmentProvider.notifier).opened();
     final player = ref.read(playerProvider);
     final buffering = play && ref.read(playbackModesProvider).fullBuffer;
-    _bufferWait?.cancel();
-    _bufferWait = null;
+    _endBufferWait();
     final platform = player.platform;
     if (platform is NativePlayer) {
       // Room for a whole video, else mpv stops reading ahead at its default.
       unawaited(platform.setProperty('demuxer-max-bytes', buffering ? '$_fullBufferBytes' : '$_defaultBufferBytes'));
       unawaited(platform.setProperty('demuxer-readahead-secs', buffering ? '86400' : '1'));
     }
-    player.open(
+    final opened = player.open(
       Media(
         url,
         httpHeaders: ref.read(authHeadersProvider).forUrl(url),
@@ -646,6 +717,12 @@ class NowPlayingNotifier extends Notifier<Scene?> {
       ),
       play: play && !buffering,
     );
+    // While casting, the tracker follows the TV (_castScene).
+    if (!ref.read(isCastingProvider)) {
+      final tracker = ref.read(playbackTrackerProvider);
+      final opening = tracker.opening();
+      unawaited(opened.then((_) => tracker.opened(opening)));
+    }
     if (buffering) _playWhenBuffered(player);
   }
 
@@ -653,12 +730,14 @@ class NowPlayingNotifier extends Notifier<Scene?> {
   static const _fullBufferBytes = 1024 * 1024 * 1024;
   StreamSubscription<Duration>? _bufferWait;
 
+  /// Watches for mpv having stopped reading ahead before the end.
+  Timer? _bufferFull;
+
   /// Starts [player] once everything is buffered (the playback setting
   /// "buffer fully"); the play button starts it earlier.
   void _playWhenBuffered(Player player) {
     void start() {
-      _bufferWait?.cancel();
-      _bufferWait = null;
+      _endBufferWait();
       if (ref.mounted && !ref.read(isCastingProvider)) unawaited(player.play());
     }
 
@@ -670,14 +749,34 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     _bufferWait = player.stream.buffer.listen((buffer) {
       if (done(buffer)) start();
     });
+    // A video larger than the buffer never gets there: mpv stops reading
+    // once it is full.
+    final platform = player.platform;
+    if (platform is NativePlayer) {
+      var buffered = Duration.zero;
+      _bufferFull = Timer.periodic(const Duration(seconds: 2), (timer) async {
+        final now = player.state.buffer;
+        final still = now > Duration.zero && now == buffered;
+        buffered = now;
+        if (!still) return;
+        final idle = await platform.getProperty('demuxer-cache-idle');
+        if (idle == 'yes' && timer.isActive) start();
+      });
+    }
     // The play button ends the wait.
     late final StreamSubscription<bool> playing;
     playing = player.stream.playing.listen((on) {
       if (!on) return;
-      _bufferWait?.cancel();
-      _bufferWait = null;
+      _endBufferWait();
       playing.cancel();
     });
+  }
+
+  void _endBufferWait() {
+    _bufferWait?.cancel();
+    _bufferWait = null;
+    _bufferFull?.cancel();
+    _bufferFull = null;
   }
 
   /// Whether the panel is open, not just the mini bar.
@@ -689,7 +788,8 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     if (scene == null) return null;
     // A reel's position isn't where the user was watching.
     final kept = ref.read(playbackTrackerProvider).frozenResume;
-    return (scene: scene, at: kept ?? currentPosition().inMilliseconds / 1000);
+    final here = ref.read(isCastingProvider) ? _lastCastPosition : _localPosition;
+    return (scene: scene, at: kept ?? here.inMilliseconds / 1000);
   }
 
   /// Back to the scene left last in the open player, where it was; false
@@ -722,13 +822,50 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     if (state?.id == scene.id) state = scene;
   }
 
+  /// Loads those of [ids] again that the player holds (playing, in the queue
+  /// or the history) after they changed on the server: editing them from
+  /// here would otherwise start from the old tags and undo the change.
+  Future<void> refreshScenes(Set<String> ids) async {
+    final history = ref.read(playerHistoryProvider);
+    final held = {
+      ?state?.id,
+      for (final s in ref.read(playQueueProvider)?.scenes ?? const <Scene>[]) s.id,
+      for (final e in history.back) e.scene.id,
+      for (final e in history.forward) e.scene.id,
+    }.intersection(ids);
+    if (held.isEmpty) return;
+    final List<Scene> loaded;
+    try {
+      loaded = await ref.read(stashRepositoryProvider).findScenesByIds(held.toList());
+    } on StashApiException catch (e) {
+      debugPrint('Reloading the player\'s scenes failed: $e');
+      return;
+    }
+    if (!ref.mounted) return;
+    final byId = {for (final s in loaded) s.id: s};
+    if (byId[state?.id] case final playing?) replaceScene(playing);
+    // Read again: they may have moved on meanwhile.
+    if (ref.read(playQueueProvider) case final queue?) {
+      ref.read(playQueueProvider.notifier).set(
+            PlayQueue(title: queue.title, scenes: [for (final s in queue.scenes) byId[s.id] ?? s], index: queue.index),
+          );
+    }
+    ref.read(playerHistoryProvider.notifier).replace(byId);
+  }
+
   /// Closes with an animation: pauses right away, the shell slides the
   /// miniplayer down and then calls [close].
   void dismiss() {
     if (state == null) return;
     ref.read(playerProvider).pause();
+    if (ref.read(isCastingProvider)) _toTv((tv) => tv.pause());
     ref.read(playerClosingProvider.notifier).set(true);
   }
+
+  /// Sends the cast device a command that may fail quietly: it can be gone.
+  void _toTv(Future<void> Function(CastService service) command) => unawaited(
+    command(ref.read(castServiceProvider)).catchError((Object e) => debugPrint('Cast command failed: $e')),
+  );
 
   /// Deleted scenes leave the queue and the history at once; when the one
   /// playing is among them, the queue goes on with the scene that took its
@@ -746,7 +883,8 @@ class NowPlayingNotifier extends Notifier<Scene?> {
       if (left.isEmpty) {
         ref.read(playQueueProvider.notifier).set(null);
       } else if (current != null && ids.contains(current.id)) {
-        final next = queue.index.clamp(0, left.length - 1);
+        final before = queue.scenes.take(queue.index).where((s) => !ids.contains(s.id)).length;
+        final next = before.clamp(0, left.length - 1);
         ref.read(playQueueProvider.notifier).set(PlayQueue(title: queue.title, scenes: left, index: next));
         play(left[next], remember: false);
         return;
@@ -767,7 +905,10 @@ class NowPlayingNotifier extends Notifier<Scene?> {
     ref.read(playerHistoryProvider.notifier).clear();
     _autoplay?.close();
     _autoplay = null;
+    _endBufferWait();
     unawaited(ref.read(playbackTrackerProvider).stop());
+    // The TV would play on, with nothing in the app to stop it.
+    if (ref.read(isCastingProvider)) _toTv((tv) => tv.stop());
     ref.read(markerReelProvider.notifier).clear();
     ref.read(skipSegmentProvider.notifier).stop();
     ref.read(videoZoomProvider.notifier).reset();

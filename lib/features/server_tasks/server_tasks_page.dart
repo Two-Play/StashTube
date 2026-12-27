@@ -278,7 +278,7 @@ class _ServerTasksView extends ConsumerWidget {
                       } catch (_) {
                         // The queue shows whether they stopped.
                       }
-                      await ref.read(jobQueueProvider.notifier).refresh();
+                      if (context.mounted) await ref.read(jobQueueProvider.notifier).refresh();
                     },
                   )
                 : null,
@@ -301,15 +301,20 @@ Future<void> _start(
 ) async {
   final messenger = ScaffoldMessenger.of(context);
   final l = context.l10n;
+  // The page may be closed before the server answers: its `ref` is gone
+  // then, but the job's end should still be reported.
+  final container = ProviderScope.containerOf(context, listen: false);
   try {
-    final id = await task(ref.read(stashRepositoryProvider));
-    ref.read(startedJobsProvider.notifier).add(id, name);
+    final id = await task(container.read(stashRepositoryProvider));
+    container.read(startedJobsProvider.notifier).add(id, name);
     Haptics.medium();
+    // The page has a messenger of its own, gone with it.
+    if (!context.mounted) return;
     messenger.showSnackBar(SnackBar(content: Text(l.taskStarted)));
     await ref.read(jobQueueProvider.notifier).refresh();
   } catch (e) {
     Haptics.error();
-    messenger.showSnackBar(SnackBar(content: Text(errorText(l, e))));
+    if (context.mounted) messenger.showSnackBar(SnackBar(content: Text(errorText(l, e))));
   }
 }
 
@@ -493,7 +498,7 @@ class _JobTile extends ConsumerWidget {
                 } catch (_) {
                   // The queue shows whether it stopped.
                 }
-                await ref.read(jobQueueProvider.notifier).refresh();
+                if (context.mounted) await ref.read(jobQueueProvider.notifier).refresh();
               },
             )
           : null,

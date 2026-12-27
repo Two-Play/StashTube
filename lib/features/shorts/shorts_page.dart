@@ -67,9 +67,9 @@ class _FastPageScrollPhysics extends PageScrollPhysics {
 /// start). Without a position a marker opens at its start and a whole
 /// video at its resume point.
 void playFullVideo(WidgetRef ref, Short short, {Duration? position}) {
-  final offset = short.marker?.seconds ?? 0;
-  final at = position == null ? short.marker?.seconds : offset + position.inMilliseconds / 1000;
-  ref.read(nowPlayingProvider.notifier).play(short.scene, at: at);
+  final start = short.start;
+  final at = position == null && start == null ? null : (start ?? Duration.zero) + (position ?? Duration.zero);
+  ref.read(nowPlayingProvider.notifier).play(short.scene, at: at == null ? null : at.inMilliseconds / 1000);
 }
 
 /// Whether the app's main player is playing.

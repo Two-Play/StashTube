@@ -246,6 +246,56 @@ void main() {
       expect(sent.skip(count).map((r) => r.operation.operationName), ['SceneGroups']);
     });
 
+    test('groups ticked quickly one after another are all kept', () async {
+      // A slow server that remembers the scene's groups; saving into group
+      // "bad" fails.
+      var saved = ['1'];
+      Response respond(Map<String, dynamic> data) => Response(data: data, response: const {});
+      final r = StashRepository(
+        GraphQLClient(
+          cache: GraphQLCache(),
+          defaultPolicies: stashGraphQLPolicies,
+          link: Link.function((request, [forward]) async* {
+            Map<String, dynamic> scene() => {
+              '__typename': 'Scene',
+              'id': 's1',
+              'groups': [for (final id in saved) entry(id, 1)],
+            };
+            final name = request.operation.operationName;
+            if (name == 'SceneSetGroups') {
+              final groups = (jsonDecode(jsonEncode(request.variables)) as Map)['groups'] as List;
+              final ids = [for (final g in groups) (g as Map)['group_id'] as String];
+              await Future<void>.delayed(const Duration(milliseconds: 5));
+              if (ids.contains('bad')) {
+                yield const Response(errors: [GraphQLError(message: 'no')], response: {});
+                return;
+              }
+              saved = ids;
+              yield respond({'__typename': 'Mutation', 'sceneUpdate': scene()});
+            } else if (name == 'SceneGroups') {
+              final now = scene();
+              await Future<void>.delayed(const Duration(milliseconds: 5));
+              yield respond({'__typename': 'Query', 'findScene': now});
+            } else {
+              yield respond({
+                '__typename': 'Query',
+                'findScenes': {'__typename': 'FindScenesResultType', 'scenes': <Object>[]},
+              });
+            }
+          }),
+        ),
+      );
+
+      final failing = expectLater(r.addSceneToGroup('s1', 'bad'), throwsA(isA<StashApiException>()));
+      await Future.wait([
+        failing,
+        r.addSceneToGroup('s1', '2'),
+        r.addSceneToGroup('s1', '3'),
+        r.removeSceneFromGroup('s1', '1'),
+      ]);
+      expect(saved, ['2', '3']);
+    });
+
     test('an empty group starts at 1; new groups are created by name', () async {
       final r = repo({
         'LastGroupScene': {

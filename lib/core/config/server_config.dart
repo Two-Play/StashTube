@@ -48,11 +48,30 @@ class ServerConfig {
   @override
   int get hashCode => Object.hash(baseUrl, apiKey, username, password);
 
-  /// The API key header for every request to the server: GraphQL, images,
-  /// streams. A login's session cookie comes from `authHeadersProvider`.
+  /// The credential headers for every request to the server: GraphQL, images,
+  /// streams: the API key, and the basic auth of a URL with user info (a
+  /// proxy's), which the media URLs the server returns don't carry. A login's
+  /// session cookie comes from `authHeadersProvider`.
   Map<String, String> get authHeaders {
     final key = apiKey;
-    return key == null || key.isEmpty ? const {} : {'ApiKey': key};
+    final basic = basicAuth;
+    return {
+      if (key != null && key.isNotEmpty) 'ApiKey': key,
+      'Authorization': ?basic,
+    };
+  }
+
+  /// The `Authorization` header for the user info in [baseUrl], null without.
+  String? get basicAuth {
+    final info = Uri.tryParse(baseUrl)?.userInfo;
+    if (info == null || info.isEmpty) return null;
+    String decoded;
+    try {
+      decoded = Uri.decodeComponent(info);
+    } on ArgumentError {
+      decoded = info;
+    }
+    return 'Basic ${base64Encode(utf8.encode(decoded.contains(':') ? decoded : '$decoded:'))}';
   }
 
   /// [baseUrl] without the user info (`user:password@`) a URL may carry
@@ -66,6 +85,11 @@ class ServerConfig {
     if (uri == null || uri.userInfo.isEmpty) return url;
     return uri.replace(userInfo: '').toString();
   }
+
+  /// [text] without the user info of the URLs in it: network errors name the
+  /// address they failed on, password included.
+  static String redactUserInfo(String text) =>
+      text.replaceAllMapped(RegExp(r'([a-z][a-z0-9+.-]*://)[^/?#\s]*@', caseSensitive: false), (m) => m.group(1)!);
 
   /// [url] with [userInfo] (`user:password`) put back, as stored apart
   /// from it.

@@ -589,6 +589,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 /// something else may answer on one of them (e.g. a proxy). If none works,
 /// the error of one that reached a server (e.g. a wrong API key) is shown
 /// rather than failing to connect, or else a blocked local network; [verify] is replaceable for tests.
+/// An address that redirects to HTTPS ([ServerMovedException]) is tried, and
+/// returned, there.
 Future<ServerConfig> findServer(
   List<ServerConfig> candidates, {
   Future<void> Function(ServerConfig) verify = StashRepository.verifyServer,
@@ -596,8 +598,19 @@ Future<ServerConfig> findServer(
   final errors = <(Object, StackTrace)>[];
   for (final config in candidates) {
     try {
-      await verify(config);
-      return config;
+      try {
+        await verify(config);
+        return config;
+      } on ServerMovedException catch (e) {
+        final moved = ServerConfig(
+          baseUrl: e.baseUrl,
+          apiKey: config.apiKey,
+          username: config.username,
+          password: config.password,
+        );
+        await verify(moved);
+        return moved;
+      }
     } catch (e, stack) {
       errors.add((e, stack));
     }

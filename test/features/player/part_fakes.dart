@@ -31,6 +31,8 @@ class FakeCast implements CastService {
   @override
   Future<void> pause() async => pauses++;
   @override
+  Future<void> stop() async {}
+  @override
   Future<void> seek(Duration position) async => seeks.add(position);
 }
 

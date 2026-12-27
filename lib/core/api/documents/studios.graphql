@@ -41,6 +41,12 @@ query StudioFavorite($id: ID!) {
   findStudio(id: $id) { id favorite }
 }
 
+# The studio's further URLs, on servers that have more than one (`url` is
+# only the first there).
+query StudioUrls($id: ID!) {
+  findStudio(id: $id) { id urls }
+}
+
 mutation StudioSetFavorite($id: ID!, $favorite: Boolean!) {
   studioUpdate(input: { id: $id, favorite: $favorite }) { id favorite }
 }

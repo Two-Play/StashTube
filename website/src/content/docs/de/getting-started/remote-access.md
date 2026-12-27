@@ -42,4 +42,4 @@ Caddy leitet diese Header standardmäßig weiter (`reverse_proxy 127.0.0.1:9999`
 
 ## Benutzername und Passwort in der Adresse
 
-Du kannst Zugangsdaten auch in die Adresse schreiben (`https://user:password@host`). StashTube bewahrt sie im sicheren Speicher des Systems auf, nicht bei den anderen Einstellungen, und zeigt die Adresse ohne sie an.
+Du kannst Zugangsdaten auch in die Adresse schreiben (`https://user:password@host`). StashTube bewahrt sie im sicheren Speicher des Systems auf, nicht bei den anderen Einstellungen, und zeigt die Adresse ohne sie an. Sie gehen bei jeder Anfrage mit, auch bei Bildern und Videos, aber nicht an einen Fernseher ([Streamen](../../guide/casting/)).

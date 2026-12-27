@@ -1,0 +1,6 @@
+{
+  "icon": "bug_report_outlined",
+  "highlight": false,
+  "en": "Many fixes: subtitles stay on when you change the quality, back ends a selection instead of leaving the app, long lists no longer skip entries, and more works with a screen reader.",
+  "de": "Viele Korrekturen: Untertitel bleiben beim Wechsel der Qualität an, Zurück beendet eine Auswahl statt die App, lange Listen überspringen keine Einträge mehr, und mehr lässt sich mit dem Screenreader bedienen."
+}

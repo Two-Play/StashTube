@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
@@ -53,14 +54,24 @@ class Short {
   /// Unique in a feed: a scene can be a short and have markers in it.
   String get key => marker == null ? scene.id : 'marker:${marker!.id}';
 
-  /// Where playback starts and loops back to; null for a whole video.
-  Duration? get start => marker == null ? null : _duration(marker!.seconds);
+  /// Where playback starts and loops back to; null for a whole video. A
+  /// marker at or behind the video's end (its file was replaced by a shorter
+  /// one) plays the last seconds: the clip would have no length.
+  Duration? get start {
+    final marker = this.marker;
+    if (marker == null) return null;
+    final latest = scene.duration - 1;
+    if (scene.duration <= 0 || marker.seconds <= latest) return _duration(marker.seconds);
+    return _duration(math.max(0, scene.duration - markerClipSeconds));
+  }
 
   /// Where a marker clip loops; null for a whole video.
   Duration? get end {
     final marker = this.marker;
     if (marker == null) return null;
-    var seconds = marker.endSeconds ?? marker.seconds + markerClipSeconds;
+    final start = this.start!.inMilliseconds / 1000;
+    final end = marker.endSeconds;
+    var seconds = end != null && end > start ? end : start + markerClipSeconds;
     if (scene.duration > 0 && seconds > scene.duration) seconds = scene.duration;
     return _duration(seconds);
   }
