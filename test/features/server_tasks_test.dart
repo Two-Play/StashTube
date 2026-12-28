@@ -72,7 +72,7 @@ void main() {
     expect(repo.generated.single, GenerateOption.animatedPreviews);
     expect(find.text('Task started on the server'), findsOneWidget);
     expect(find.text('Generating...'), findsOneWidget);
-    expect(find.text('Running · 25 %'), findsOneWidget);
+    expect(find.text('Running \u00B7 25 %'), findsOneWidget);
 
     // The job finished: the check runs again.
     repo.check = const PreviewCheck(scenes: 8, animated: 8, videos: 8, markers: 4, markerAnimated: 4);

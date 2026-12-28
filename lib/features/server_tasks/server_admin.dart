@@ -8,6 +8,7 @@ import '../../core/config/theme.dart';
 import '../../core/utils/external_links.dart';
 import '../../core/utils/format.dart';
 import '../../data/models/server_info.dart';
+import '../../data/models/server_task.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/stash_repository.dart';
 import '../../l10n/l10n.dart';
@@ -54,8 +55,9 @@ Future<void> migrateDatabaseAsked(BuildContext context, WidgetRef ref, ServerSta
   );
   if (ok != true || !context.mounted) return;
   final repo = ref.read(stashRepositoryProvider);
+  final String jobId;
   try {
-    await repo.migrateDatabase();
+    jobId = await repo.migrateDatabase();
   } catch (e) {
     Haptics.error();
     messenger?.showSnackBar(SnackBar(content: Text(l.migrateFailed(errorText(l, e)))));
@@ -66,11 +68,13 @@ Future<void> migrateDatabaseAsked(BuildContext context, WidgetRef ref, ServerSta
     context: context,
     useRootNavigator: true,
     barrierDismissible: false,
-    builder: (_) => _MigrationProgress(repo: repo),
+    builder: (_) => _MigrationProgress(repo: repo, jobId: jobId),
   );
   if (!context.mounted) return;
   ref.invalidate(serverStatusProvider);
-  if (done == true) {
+  if (done == _leftRunning) {
+    messenger?.showSnackBar(SnackBar(content: Text(l.migrateLeft)));
+  } else if (done == true) {
     Haptics.medium();
     reloadLists(ref);
     messenger?.showSnackBar(SnackBar(content: Text(l.migrateDone)));
@@ -80,12 +84,20 @@ Future<void> migrateDatabaseAsked(BuildContext context, WidgetRef ref, ServerSta
   }
 }
 
+/// [_MigrationProgress] was closed by the user; the migration may go on.
+const _leftRunning = 'left running';
+
 /// Waits for the migration: polls the server's status until it is ready
-/// (pops true) or the server reports an error (pops it).
+/// (pops true), or the server reports an error or the job failed (pops the
+/// error). After [exitAfter] it can be closed (pops [_leftRunning]): the
+/// server may never come back.
 class _MigrationProgress extends StatefulWidget {
-  const _MigrationProgress({required this.repo});
+  const _MigrationProgress({required this.repo, required this.jobId});
 
   final StashRepository repo;
+  final String jobId;
+
+  static const exitAfter = Duration(seconds: 20);
 
   @override
   State<_MigrationProgress> createState() => _MigrationProgressState();
@@ -93,29 +105,51 @@ class _MigrationProgress extends StatefulWidget {
 
 class _MigrationProgressState extends State<_MigrationProgress> {
   Timer? _timer;
+  Timer? _exitTimer;
   bool _checking = false;
+  bool _canLeave = false;
+
+  /// Polls in a row that found the job over but the database not migrated.
+  int _ended = 0;
 
   @override
   void initState() {
     super.initState();
+    _exitTimer = Timer(_MigrationProgress.exitAfter, () => setState(() => _canLeave = true));
     _timer = Timer.periodic(const Duration(seconds: 2), (_) => _check());
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _exitTimer?.cancel();
     super.dispose();
+  }
+
+  /// Closes the dialog, once: a poll may still be under way.
+  void _close(Object result) {
+    if (!mounted || !(ModalRoute.of(context)?.isActive ?? false)) return;
+    _timer?.cancel();
+    Navigator.pop(context, result);
   }
 
   Future<void> _check() async {
     if (_checking) return;
     _checking = true;
     try {
+      // The job first: a status read after it ended is final.
+      final job = (await widget.repo.jobQueue()).where((j) => j.id == widget.jobId).firstOrNull;
       final status = await widget.repo.systemStatus();
-      if (mounted && status.state == ServerState.ok) Navigator.pop(context, true);
+      if (status.state == ServerState.ok) return _close(true);
+      final running = job != null && (job.isActive || job.state == JobState.stopping);
+      // Twice, as Stash may list a job only a moment after starting it.
+      _ended = running ? 0 : _ended + 1;
+      if (job?.state == JobState.failed || _ended >= 2) {
+        _close(StashApiException(job?.error ?? 'The database still needs migrating; see the server log.'));
+      }
     } on StashApiException catch (e) {
       // Busy migrating, the server may not answer for a moment.
-      if (!e.isNetworkError && mounted) Navigator.pop(context, e);
+      if (!e.isNetworkError) _close(e);
     } finally {
       _checking = false;
     }
@@ -133,9 +167,12 @@ class _MigrationProgressState extends State<_MigrationProgress> {
           children: [
             const LinearProgressIndicator(),
             const SizedBox(height: AppSpacing.l),
-            Text(l.migrateRunningHint),
+            Text(_canLeave ? '${l.migrateRunningHint}\n\n${l.migrateLeaveHint}' : l.migrateRunningHint),
           ],
         ),
+        actions: [
+          if (_canLeave) TextButton(onPressed: () => _close(_leftRunning), child: Text(l.close)),
+        ],
       ),
     );
   }
@@ -225,7 +262,7 @@ class ServerAdminTiles extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.storage_outlined),
             title: Text(l.databaseLabel),
-            subtitle: Text(status?.databaseSchema == null ? '—' : l.databaseSchema(status!.databaseSchema!)),
+            subtitle: Text(status?.databaseSchema == null ? '\u2014' : l.databaseSchema(status!.databaseSchema!)),
           ),
         ListTile(
           leading: const Icon(Icons.backup_outlined),
@@ -381,7 +418,7 @@ class _LogList extends StatelessWidget {
                     _levelLabel(l, e.level),
                     if (time != null)
                       '${formatDate(time)} ${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}:${time.second.toString().padLeft(2, '0')}',
-                  ].join(' · '),
+                  ].join(' \u00B7 '),
                   style: theme.textTheme.labelSmall?.copyWith(color: color),
                 ),
                 SelectableText(e.message, style: theme.textTheme.bodySmall?.copyWith(fontFamily: 'monospace')),

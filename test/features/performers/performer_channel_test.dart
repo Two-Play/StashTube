@@ -239,7 +239,7 @@ void main() {
     expect(playing.played, [('v1', 61.0)]);
 
     // The sort chips keep the performer.
-    await tester.tap(find.text('A–Z'));
+    await tester.tap(find.text('A\u2013Z'));
     await tester.pumpAndSettle();
     expect(repo.markerQueries.last.sort, MarkerSort.title);
     expect(repo.markerQueries.last.performerId, '1');

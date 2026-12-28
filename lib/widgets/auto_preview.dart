@@ -162,8 +162,23 @@ class _AutoPreviewState extends ConsumerState<AutoPreview> {
     if (scope == _scope) return;
     _scope?._unregister(this);
     _scope = scope;
-    // Registered with either URL: the preview source can change later.
-    if (widget.url != null || widget.videoUrl != null) scope?._register(this);
+    if (_hasPreview) scope?._register(this);
+  }
+
+  /// With either URL: the preview source can change later.
+  bool get _hasPreview => widget.url != null || widget.videoUrl != null;
+
+  /// A list that changes (a scene deleted, reloaded) gives the thumbnail
+  /// another scene.
+  @override
+  void didUpdateWidget(AutoPreview old) {
+    super.didUpdateWidget(old);
+    if (old.url == widget.url && old.videoUrl == widget.videoUrl) return;
+    if (_hasPreview == (old.url != null || old.videoUrl != null)) return;
+    // Not while building: the scope's pick rebuilds the thumbnails.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _hasPreview ? _scope?._register(this) : _scope?._unregister(this);
+    });
   }
 
   @override
@@ -188,7 +203,7 @@ class _AutoPreviewState extends ConsumerState<AutoPreview> {
           // Loops by itself; the thumbnail shows until it loaded, and if
           // it fails.
           if (active == this)
-            video ? PreviewVideo(url, fit: widget.fit) : StashImage(url, fit: widget.fit, standIn: const SizedBox.shrink()),
+            video ? PreviewVideo(url, key: ValueKey(url), fit: widget.fit) : StashImage(url, fit: widget.fit, standIn: const SizedBox.shrink()),
         ],
       ),
     );

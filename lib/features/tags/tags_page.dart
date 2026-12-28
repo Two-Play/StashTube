@@ -8,6 +8,7 @@ import '../../data/providers.dart';
 import '../../widgets/chip_bar.dart';
 import '../../widgets/paged_sliver.dart';
 import '../../widgets/stash_image.dart';
+import '../library/library_title.dart';
 import '../shell/navigation.dart';
 import 'tag_editor.dart';
 import '../../l10n/l10n.dart';
@@ -28,7 +29,10 @@ class _TagsPageState extends ConsumerState<TagsPage> {
   Widget build(BuildContext context) {
     final provider = tagListProvider(_query);
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.tagsTitle), actions: const [ServerAvatarButton()]),
+      appBar: AppBar(
+        title: LibraryTitleScope.titleOr(context, Text(context.l10n.tagsTitle)),
+        actions: const [ServerAvatarButton()],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.add),
         label: Text(context.l10n.newTag),
@@ -101,6 +105,7 @@ class TagTile extends ConsumerWidget {
       button: true,
       label: '${tag.name}, ${context.l10n.scenesCount(tag.sceneCount)}',
       excludeSemantics: true,
+      onTap: () => openTag(ref, tag.id),
       child: Material(
         color: colors.primaryContainer,
         borderRadius: AppRadius.cardBorder,

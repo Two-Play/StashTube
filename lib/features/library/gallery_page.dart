@@ -103,7 +103,7 @@ class GalleryPage extends ConsumerWidget {
                       [
                         context.l10n.imagesCount(g.imageCount),
                         if (g.date != null) formatDate(g.date!),
-                      ].join(' • '),
+                      ].join(' \u2022 '),
                       style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                     ),
                     if (g.details != null) ...[
@@ -232,7 +232,7 @@ class _ChapterRow extends ConsumerWidget {
                     onLongPress: () => _menu(context, ref, chapter),
                     child: ActionChip(
                       avatar: const Icon(Icons.bookmark_outline, size: 16),
-                      label: Text('${chapter.title} · ${chapter.imageIndex}'),
+                      label: Text('${chapter.title} \u00B7 ${chapter.imageIndex}'),
                       onPressed: () => openImageViewerAt(context, ref, query, chapter.imageIndex - 1),
                     ),
                   ),

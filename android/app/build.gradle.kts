@@ -79,6 +79,8 @@ flutter {
 dependencies {
     // AppCompat launch theme, required by local_auth's biometric dialog on Android 8 and below.
     implementation("androidx.appcompat:appcompat:1.7.0")
+    // QR code scanner (19.6): ZXing, without Google Play Services or ML Kit.
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     // Java 8+ APIs on older Android for flutter_local_notifications.
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

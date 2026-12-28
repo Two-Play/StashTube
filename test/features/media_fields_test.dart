@@ -108,7 +108,7 @@ void main() {
 
     await tester.tap(find.text('From URL'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextField, 'https://…'), 'https://img.example/a.jpg');
+    await tester.enterText(find.widgetWithText(TextField, 'https://\u2026'), 'https://img.example/a.jpg');
     await tester.tap(find.text('Use'));
     await tester.pumpAndSettle();
 

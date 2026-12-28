@@ -30,4 +30,4 @@ StashTube checks a few random scenes and markers for missing preview files and t
 
 ## After a Stash update
 
-When a Stash update needs a database migration, StashTube shows a banner. **Migrate** runs it (Stash makes a backup first) and waits until the server is ready again.
+When a Stash update needs a database migration, StashTube shows a banner. **Migrate** runs it (Stash makes a backup first) and waits until the server is ready again. If that takes long, you can close the message; the migration goes on on the server.

@@ -40,14 +40,20 @@ Future<bool> openEditor(BuildContext context, WidgetRef ref, Widget form) async 
       ),
     );
   } finally {
+    result.closed = true;
     covered.set(false);
   }
   return result.deleted;
 }
 
-/// Whether the form in [openEditor]'s sheet deleted its object.
+/// How the form in [openEditor]'s sheet ended.
 class _EditorResult {
+  /// It deleted its object.
   bool deleted = false;
+
+  /// The sheet is gone or on its way out (its form is still mounted while
+  /// it slides down): closing it once more would close the page below.
+  bool closed = false;
 }
 
 class _EditorResultScope extends InheritedWidget {
@@ -101,9 +107,10 @@ class _EditScaffoldState extends State<EditScaffold> {
     final navigator = Navigator.of(context);
     final l = context.l10n;
     final inSheet = CupertinoSheetRoute.hasParentSheet(context);
+    final result = context.getInheritedWidgetOfExactType<_EditorResultScope>()?.result;
     try {
       final saved = await widget.onSave();
-      if (!mounted) return;
+      if (!mounted || (result?.closed ?? false)) return;
       inSheet ? CupertinoSheetRoute.popSheet(context) : navigator.pop();
       if (saved) messenger.showSnackBar(SnackBar(content: Text(l.saved)));
     } catch (e) {
@@ -125,6 +132,7 @@ class _EditScaffoldState extends State<EditScaffold> {
     setState(() => _deleting = false);
     if (!deleted) return;
     result?.deleted = true;
+    if (result?.closed ?? false) return;
     inSheet ? CupertinoSheetRoute.popSheet(context) : navigator.pop();
   }
 
@@ -142,7 +150,8 @@ class _EditScaffoldState extends State<EditScaffold> {
               ? IconButton(
                   tooltip: context.l10n.close,
                   icon: const Icon(Icons.close),
-                  onPressed: () => CupertinoSheetRoute.popSheet(context),
+                  // Stays until a save or delete is through, like back.
+                  onPressed: _saving || _deleting ? null : () => CupertinoSheetRoute.popSheet(context),
                 )
               : null,
           title: Text(widget.title, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -210,7 +219,7 @@ class DateField extends StatelessWidget {
                 ? const Icon(Icons.calendar_today_outlined)
                 : IconButton(tooltip: context.l10n.clearField, icon: const Icon(Icons.clear), onPressed: () => onChanged(null)),
           ),
-          child: Text(value == null ? '—' : formatDate(value!)),
+          child: Text(value == null ? '\u2014' : formatDate(value!)),
         ),
       );
 }
@@ -236,7 +245,7 @@ class PickerField extends StatelessWidget {
                 ? IconButton(tooltip: context.l10n.clearField, icon: const Icon(Icons.clear), onPressed: onClear)
                 : const Icon(Icons.chevron_right),
           ),
-          child: Text(text ?? '—', maxLines: 1, overflow: TextOverflow.ellipsis),
+          child: Text(text ?? '\u2014', maxLines: 1, overflow: TextOverflow.ellipsis),
         ),
       );
 }

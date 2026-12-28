@@ -10,12 +10,29 @@ import 'stash_repository.dart';
 
 /// Stash's session cookie after signing in (2.7).
 class StashSessionCookie {
-  const StashSessionCookie(this.value, {this.expires});
+  const StashSessionCookie(this.value, {this.expires, this.lifetime});
 
   final String value;
 
   /// From the cookie's `Max-Age`; null when the server sent none.
   final DateTime? expires;
+
+  /// How long the cookie was valid when it was issued.
+  final Duration? lifetime;
+
+  /// Renewed this long before it expires, so a stream opened with it
+  /// doesn't lose it right away.
+  static const renewBefore = Duration(minutes: 10);
+
+  /// Whether to sign in again at [now]: [renewBefore] it expires, but not
+  /// before half its lifetime is over. A session as short as that would
+  /// otherwise be renewed with every request.
+  bool needsRenewal(DateTime now) {
+    final expires = this.expires;
+    if (expires == null) return false;
+    final half = lifetime == null ? renewBefore : lifetime! ~/ 2;
+    return !expires.isAfter(now.add(half < renewBefore ? half : renewBefore));
+  }
 
   String get header => 'session=$value';
 }
@@ -38,6 +55,7 @@ Future<StashSessionCookie> stashLogin(
 }) async {
   final request = http.Request('POST', Uri.parse('${config.baseUrl}/login'))
     ..followRedirects = false
+    ..headers.addAll({'Authorization': ?config.basicAuth})
     ..bodyFields = {'username': config.username ?? '', 'password': config.password ?? ''};
   final http.StreamedResponse response;
   try {
@@ -59,9 +77,11 @@ StashSessionCookie? parseSessionCookie(String setCookie, {DateTime Function()? n
   final rest = setCookie.substring(match.end);
   final end = RegExp(r',\s*[^\s;=,]+=').firstMatch(rest)?.start ?? rest.length;
   final maxAge = RegExp(r'Max-Age=(\d+)', caseSensitive: false).firstMatch(rest.substring(0, end));
+  final lifetime = maxAge == null ? null : Duration(seconds: int.parse(maxAge.group(1)!));
   return StashSessionCookie(
     match.group(1)!,
-    expires: maxAge == null ? null : (now ?? DateTime.now)().add(Duration(seconds: int.parse(maxAge.group(1)!))),
+    expires: lifetime == null ? null : (now ?? DateTime.now)().add(lifetime),
+    lifetime: lifetime,
   );
 }
 
@@ -69,10 +89,6 @@ StashSessionCookie? parseSessionCookie(String setCookie, {DateTime Function()? n
 /// username and password instead of an API key; null otherwise or before
 /// the first request.
 class StashSessionNotifier extends Notifier<StashSessionCookie?> {
-  /// Renewed this long before it expires, so a stream opened with it
-  /// doesn't lose it right away.
-  static const renewBefore = Duration(minutes: 10);
-
   Future<StashSessionCookie?>? _pending;
 
   /// How long a rejected username or password is answered from memory
@@ -86,7 +102,7 @@ class StashSessionNotifier extends Notifier<StashSessionCookie?> {
 
   /// Injectable for tests.
   @visibleForTesting
-  http.Client Function() createClient = http.Client.new;
+  http.Client Function() createClient = createHttpClient;
   @visibleForTesting
   DateTime Function() now = DateTime.now;
 
@@ -104,8 +120,7 @@ class StashSessionNotifier extends Notifier<StashSessionCookie?> {
     final config = ref.read(serverConfigProvider);
     if (config == null || !config.usesSession) return null;
     final cookie = state;
-    final expires = cookie?.expires;
-    if (cookie != null && (expires == null || expires.isAfter(now().add(renewBefore)))) return cookie;
+    if (cookie != null && !cookie.needsRenewal(now())) return cookie;
     return renew();
   }
 
@@ -187,17 +202,28 @@ class StashSessionClient extends http.BaseClient {
 /// session cookie where needed (the API key is a default header), and
 /// keeps both on the server's origin, redirects included
 /// ([OriginGuardClient]).
+///
+/// A replaced client (server switch, teardown) still has a request to send:
+/// the last playback position, saved while the providers are disposed. So it
+/// is not closed (idle connections time out by themselves) and its callbacks
+/// don't use `ref` any more, only the cookie it last had for its own server.
 final stashHttpClientProvider = Provider<http.Client>((ref) {
   final config = ref.watch(serverConfigProvider);
   final origin = Uri.parse(config?.baseUrl ?? ServerConfig.demoUrl);
-  final client = StashSessionClient(
-    OriginGuardClient(http.Client(), origin: origin),
+  final usesSession = config?.usesSession ?? false;
+  StashSessionCookie? last;
+  return StashSessionClient(
+    OriginGuardClient(createHttpClient(), origin: origin),
     origin: origin,
-    ensure: () => ref.read(stashSessionProvider.notifier).ensure(),
-    renew: () => ref.read(stashSessionProvider.notifier).renew(),
+    ensure: () async {
+      if (!usesSession || !ref.mounted) return last;
+      return last = await ref.read(stashSessionProvider.notifier).ensure();
+    },
+    renew: () async {
+      if (!usesSession || !ref.mounted) return null;
+      return last = await ref.read(stashSessionProvider.notifier).renew();
+    },
   );
-  ref.onDispose(client.close);
-  return client;
 });
 
 /// Auth headers for the current server, for image and video requests:

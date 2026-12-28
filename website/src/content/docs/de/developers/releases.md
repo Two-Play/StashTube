@@ -26,4 +26,11 @@ Danach lädt es zu **TestFlight** hoch und veröffentlicht **diese Website zusam
 
 ## Neu in StashTube
 
-Änderungen, die Nutzer betreffen, bekommen einen Eintrag in `lib/features/whats_new/whats_new.dart` mit Texten in beiden ARB-Dateien. Die App zeigt neue Einträge nach einem Update einmal an.
+Ein Pull Request mit einer Änderung, die Nutzer betrifft, legt eine kleine Datei in `changes/` an (Icon, englischer und deutscher Text; siehe `changes/README.md`). Vor einem Release macht ein Skript daraus eine Ankündigung, die per Pull Request nach `develop` kommt:
+
+```bash
+python3 tool/release/whats_new.py bundle --title-en "…" --title-de "…"
+flutter gen-l10n
+```
+
+Der Pull Request von `develop` nach `main` schlägt fehl, solange noch Dateien da sind. Die App zeigt neue Ankündigungen nach einem Update einmal an.

@@ -233,6 +233,18 @@ void main() {
       expect(Short.video(_scene('a')).start, isNull);
     });
 
+    test('a marker past the end of its video still has a clip', () {
+      for (final short in [
+        Short.marker(_marker('1', seconds: 700)),
+        Short.marker(_marker('2', seconds: 600, end: 640)),
+      ]) {
+        expect(short.start, const Duration(seconds: 580));
+        expect(short.end, const Duration(seconds: 600));
+      }
+      final backwards = Short.marker(_marker('3', seconds: 30, end: 20));
+      expect(backwards.end, const Duration(seconds: 50), reason: 'an end before the start is none');
+    });
+
     test('marker queries filter by any of the tags', () {
       expect(MarkerQuery().toMarkerFilter(), isNull);
       expect(MarkerQuery(tagIds: ['1', '2']).toMarkerFilter(), {

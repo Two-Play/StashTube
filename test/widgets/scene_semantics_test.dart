@@ -50,7 +50,7 @@ void main() {
 
   const gridLabel = 'My scene, Studio X, 12 minutes 5 seconds, 3 plays, 4 stars, 40% watched';
 
-  testWidgets('a grid tile is one button with the whole label, its ⋮ a button of its own', (tester) async {
+  testWidgets('a grid tile is one button with the whole label, its \u22EE a button of its own', (tester) async {
     final handle = tester.ensureSemantics();
     await pump(tester, const SizedBox(width: 200, height: 230, child: SceneGridTile(scene: scene)));
 
@@ -69,7 +69,7 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('every scene tile shows the ⋮', (tester) async {
+  testWidgets('every scene tile shows the \u22EE', (tester) async {
     await pump(
       tester,
       const Column(

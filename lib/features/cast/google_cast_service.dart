@@ -85,6 +85,8 @@ class GoogleCastService implements CastService {
         playing: state == CastMediaPlayerState.playing,
         loading: state == CastMediaPlayerState.buffering || state == CastMediaPlayerState.loading,
         position: client.playerPosition,
+        completed:
+            state == CastMediaPlayerState.idle && client.mediaStatus?.idleReason == GoogleCastMediaIdleReason.finished,
       ));
     }
 
@@ -143,6 +145,9 @@ class GoogleCastService implements CastService {
 
   @override
   Future<void> pause() => GoogleCastRemoteMediaClient.instance.pause();
+
+  @override
+  Future<void> stop() => GoogleCastRemoteMediaClient.instance.stop();
 
   @override
   Future<void> seek(Duration position) =>

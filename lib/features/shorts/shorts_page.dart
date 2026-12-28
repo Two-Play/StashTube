@@ -39,7 +39,9 @@ class ShortsActiveNotifier extends Notifier<bool> {
   bool build() => false;
 
   void set(bool active) {
-    if (state != active) state = active;
+    // The shorts report leaving a moment after their disposal, which can be
+    // after the whole app went (the end of the screenshot run).
+    if (ref.mounted && state != active) state = active;
   }
 }
 
@@ -65,9 +67,9 @@ class _FastPageScrollPhysics extends PageScrollPhysics {
 /// start). Without a position a marker opens at its start and a whole
 /// video at its resume point.
 void playFullVideo(WidgetRef ref, Short short, {Duration? position}) {
-  final offset = short.marker?.seconds ?? 0;
-  final at = position == null ? short.marker?.seconds : offset + position.inMilliseconds / 1000;
-  ref.read(nowPlayingProvider.notifier).play(short.scene, at: at);
+  final start = short.start;
+  final at = position == null && start == null ? null : (start ?? Duration.zero) + (position ?? Duration.zero);
+  ref.read(nowPlayingProvider.notifier).play(short.scene, at: at == null ? null : at.inMilliseconds / 1000);
 }
 
 /// Whether the app's main player is playing.
@@ -991,7 +993,7 @@ class _ShortViewState extends ConsumerState<_ShortView> {
                       markerTimeLabel(l, marker!.seconds, end, withLength: true)
                     else if (short.duration > 0)
                       formatDuration(short.duration),
-                  ].join(' • '),
+                  ].join(' \u2022 '),
                   style: const TextStyle(color: Colors.white70, fontSize: AppTextSize.overlayLabel, shadows: _shadow),
                 ),
               ],

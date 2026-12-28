@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/config/server_config.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../quick_actions/quick_action_service.dart';
 
 /// Launcher icons (11.3). On Android the name changes too; iOS can only
 /// change the icon (and shows a system confirmation).
@@ -51,19 +52,29 @@ class PlatformAppIconSwitcher implements AppIconSwitcher {
 final appIconSwitcherProvider = Provider<AppIconSwitcher>((ref) => PlatformAppIconSwitcher());
 
 class AppIconNotifier extends Notifier<AppIconChoice> {
-  static const _key = 'app_icon';
+  /// Also kept by a reset of the app, which leaves the icon as it is.
+  static const prefsKey = 'app_icon';
 
   @override
   AppIconChoice build() {
-    final name = ref.watch(sharedPreferencesProvider).getString(_key);
+    final name = ref.watch(sharedPreferencesProvider).getString(prefsKey);
     return AppIconChoice.values.firstWhere((c) => c.name == name, orElse: () => AppIconChoice.stash);
   }
 
   /// Applies [choice]; throws (and keeps the old icon) if the platform refuses.
   Future<void> set(AppIconChoice choice) async {
     if (choice == state) return;
-    await ref.read(appIconSwitcherProvider).apply(choice);
-    await ref.read(sharedPreferencesProvider).setString(_key, choice.name);
+    // The quick actions (19.7) name the app: gone before it is disguised.
+    final actions = ref.read(quickActionServiceProvider);
+    final disguising = choice != AppIconChoice.stash;
+    if (disguising) await actions.clear();
+    try {
+      await ref.read(appIconSwitcherProvider).apply(choice);
+    } catch (_) {
+      if (disguising && state == AppIconChoice.stash) await actions.restore();
+      rethrow;
+    }
+    await ref.read(sharedPreferencesProvider).setString(prefsKey, choice.name);
     state = choice;
   }
 }

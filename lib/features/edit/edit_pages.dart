@@ -35,6 +35,9 @@ mixin _UrlsLoader<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   List<String>? originalUrls;
   List<String>? urls;
 
+  /// The server answered that it has no URL list (not: it didn't answer).
+  bool urlsUnsupported = false;
+
   Future<List<String>?> loadUrls(StashRepository repo);
 
   @override
@@ -42,7 +45,11 @@ mixin _UrlsLoader<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     super.initState();
     // Future.sync: errors thrown synchronously also end up in onError.
     Future.sync(() => loadUrls(ref.read(stashRepositoryProvider))).then((value) {
-      if (mounted) setState(() => originalUrls = urls = value);
+      if (!mounted) return;
+      setState(() {
+        originalUrls = urls = value;
+        urlsUnsupported = value == null;
+      });
     }, onError: (_) {});
   }
 
@@ -252,7 +259,7 @@ class _PerformerEditPageState extends ConsumerState<PerformerEditPage> with _Url
             initialValue: _gender,
             decoration: InputDecoration(labelText: context.l10n.fieldGender, border: const OutlineInputBorder()),
             items: [
-              const DropdownMenuItem(value: null, child: Text('—')),
+              const DropdownMenuItem(value: null, child: Text('\u2014')),
               for (final gender in _genders) DropdownMenuItem(value: gender, child: Text(_genderLabel(context.l10n, gender))),
             ],
             onChanged: (v) => setState(() => _gender = v),
@@ -290,12 +297,18 @@ class StudioEditPage extends ConsumerStatefulWidget {
   ConsumerState<StudioEditPage> createState() => _StudioEditPageState();
 }
 
-class _StudioEditPageState extends ConsumerState<StudioEditPage> {
+class _StudioEditPageState extends ConsumerState<StudioEditPage> with _UrlsLoader {
   late final _name = TextEditingController(text: widget.studio.name);
   late final _details = TextEditingController(text: widget.studio.details ?? '');
   late Studio? _parent = widget.studio.parent;
+
+  /// Only for servers without a URL list: elsewhere `url` replaces the
+  /// whole list.
   late final _url = TextEditingController(text: widget.studio.url ?? '');
   ImageChoice? _image;
+
+  @override
+  Future<List<String>?> loadUrls(StashRepository repo) => repo.studioUrls(widget.studio.id);
 
   @override
   void dispose() {
@@ -312,7 +325,8 @@ class _StudioEditPageState extends ConsumerState<StudioEditPage> {
     _diff(changes, 'name', s.name, _name.text.trim());
     _diff(changes, 'details', s.details, _blankToNull(_details.text));
     _diff(changes, 'parent_id', s.parent?.id, _parent?.id);
-    _diff(changes, 'url', s.url, _blankToNull(_url.text));
+    diffUrls(changes);
+    if (urlsUnsupported) _diff(changes, 'url', s.url, _blankToNull(_url.text));
     if (_image != null) changes['image'] = _image!.value;
     if (changes.isEmpty) return false;
 
@@ -355,11 +369,13 @@ class _StudioEditPageState extends ConsumerState<StudioEditPage> {
             },
             onClear: () => setState(() => _parent = null),
           ),
-          TextField(
-            controller: _url,
-            keyboardType: TextInputType.url,
-            decoration: InputDecoration(labelText: context.l10n.fieldWebsite, border: const OutlineInputBorder()),
-          ),
+          ?urlsField(),
+          if (urlsUnsupported)
+            TextField(
+              controller: _url,
+              keyboardType: TextInputType.url,
+              decoration: InputDecoration(labelText: context.l10n.fieldWebsite, border: const OutlineInputBorder()),
+            ),
           TextField(
             controller: _details,
             minLines: 3,

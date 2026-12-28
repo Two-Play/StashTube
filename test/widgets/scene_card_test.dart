@@ -28,7 +28,7 @@ void main() {
     ));
 
     expect(find.text('My scene'), findsOneWidget);
-    expect(find.text('Alice • No plays'), findsOneWidget);
+    expect(find.text('Alice \u2022 No plays'), findsOneWidget);
     expect(find.text('2:05'), findsOneWidget);
     expect(find.text('1080p'), findsOneWidget);
   });
@@ -103,13 +103,13 @@ void main() {
 
     testWidgets('show the studio, plays and stars by default', (tester) async {
       await pump(tester, const SceneCardConfig());
-      expect(find.text('Studio X • 12 plays • ★ 4'), findsOneWidget);
-      expect(find.text('12 plays • ★ 4'), findsOneWidget, reason: 'list tile meta line');
+      expect(find.text('Studio X \u2022 12 plays \u2022 \u2605 4'), findsOneWidget);
+      expect(find.text('12 plays \u2022 \u2605 4'), findsOneWidget, reason: 'list tile meta line');
     });
 
     testWidgets('can name the performers instead', (tester) async {
       await pump(tester, const SceneCardConfig(channel: CardChannel.performers));
-      expect(find.text('Alice, Bea • 12 plays • ★ 4'), findsOneWidget);
+      expect(find.text('Alice, Bea \u2022 12 plays \u2022 \u2605 4'), findsOneWidget);
     });
 
     testWidgets('fall back to the studio without performers', (tester) async {
@@ -125,7 +125,7 @@ void main() {
       await pump(tester, const SceneCardConfig(showPlays: false, showRating: false));
       expect(find.text('Studio X'), findsNWidgets(2));
       expect(find.textContaining('plays'), findsNothing);
-      expect(find.textContaining('★'), findsNothing);
+      expect(find.textContaining('\u2605'), findsNothing);
     });
   });
 }

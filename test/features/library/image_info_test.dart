@@ -177,7 +177,7 @@ void main() {
       'Photographer',
       'Jo Lens',
       'Dimensions',
-      '4000 × 3000',
+      '4000 \u00D7 3000',
       'Size',
       'Format',
       'JPEG',

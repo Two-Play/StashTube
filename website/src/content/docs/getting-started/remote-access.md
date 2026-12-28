@@ -42,4 +42,4 @@ Caddy forwards these headers by default (`reverse_proxy 127.0.0.1:9999`).
 
 ## Usernames and passwords in the address
 
-You can also write credentials into the address (`https://user:password@host`). StashTube keeps them in the system's secure storage, not with the other settings, and shows the address without them.
+You can also write credentials into the address (`https://user:password@host`). StashTube keeps them in the system's secure storage, not with the other settings, and shows the address without them. They are sent with every request, images and videos included, but not to a TV ([casting](../../guide/casting/)).

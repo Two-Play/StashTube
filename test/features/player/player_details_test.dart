@@ -161,12 +161,12 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('the details fit with 2× text on a 320 dp wide screen (WATCH-4)', (tester) async {
+  testWidgets('the details fit with 2\u00D7 text on a 320 dp wide screen (WATCH-4)', (tester) async {
     await pumpDetails(tester, textScale: 2);
     expect(tester.takeException(), isNull, reason: 'no overflow');
 
     // Chip rows and chapter tiles grow with the text instead of clipping it.
-    for (final text in ['First Performer', 'O · 0', 'The middle part', 'Some Studio']) {
+    for (final text in ['First Performer', 'O \u00B7 0', 'The middle part', 'Some Studio']) {
       final label = find.text(text).first;
       final box = tester.renderObject<RenderBox>(label);
       expect(box.size.height, greaterThan(30), reason: '$text is drawn at the larger size');
@@ -199,10 +199,10 @@ void main() {
       (tester) async {
     container.read(playQueueProvider.notifier).set(null);
     await pumpDetails(tester);
-    expect(find.text('3 plays · 1080p'), findsNothing, reason: 'the meta line ends with "...more"');
-    expect(find.textContaining('3 plays · 1080p', findRichText: true), findsOneWidget);
+    expect(find.text('3 plays \u00B7 1080p'), findsNothing, reason: 'the meta line ends with "...more"');
+    expect(find.textContaining('3 plays \u00B7 1080p', findRichText: true), findsOneWidget);
     expect(find.text('Some Studio'), findsOneWidget);
-    expect(find.text('O · 0'), findsOneWidget);
+    expect(find.text('O \u00B7 0'), findsOneWidget);
     // Not on the page anymore.
     for (final text in ['Some description of the scene.', 'File info', 'Edit tags']) {
       expect(find.text(text), findsNothing, reason: text);
@@ -244,7 +244,7 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('"Up next" starts within the first screen on a 360×780 phone (WATCH-2)', (tester) async {
+  testWidgets('"Up next" starts within the first screen on a 360\u00D7780 phone (WATCH-2)', (tester) async {
     container.read(playQueueProvider.notifier).set(null);
     // Status bar plus a 16:9 video, as in the player.
     await pumpDetails(tester, size: const Size(360, 780), videoHeight: 24 + 360 * 9 / 16);
@@ -307,7 +307,7 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('the tags stay in one line with 2× text', (tester) async {
+  testWidgets('the tags stay in one line with 2\u00D7 text', (tester) async {
     container.read(playQueueProvider.notifier).set(null);
     await pumpDetails(tester, size: const Size(320, 640), textScale: 2);
     expect(tester.takeException(), isNull, reason: 'no overflow');

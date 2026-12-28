@@ -186,10 +186,12 @@ class _GroupCard extends ConsumerWidget {
         if (d.scene.id != keep.id) d.scene.id,
     ];
     try {
-      await ref.read(stashRepositoryProvider).mergeScenes(sources, keep.id);
+      // The page may be closed by now or while it runs (merging takes a
+      // while): no `ref` here.
+      await container.read(stashRepositoryProvider).mergeScenes(sources, keep.id);
       Haptics.medium();
       await scenesGone(container, sources);
-      onChanged();
+      if (context.mounted) onChanged();
       messenger.showSnackBar(SnackBar(content: Text(l.merged(sources.length, keep.title))));
     } catch (e) {
       Haptics.error();
@@ -213,7 +215,7 @@ class _GroupCard extends ConsumerWidget {
                 duplicate: d,
                 best: identical(d, best),
                 onDelete: () async {
-                  if (await deleteScenesAsked(context, [d.scene])) onChanged();
+                  if (await deleteScenesAsked(context, [d.scene]) && context.mounted) onChanged();
                 },
               ),
             Padding(
@@ -277,7 +279,7 @@ class _DuplicateTile extends ConsumerWidget {
                       if (scene.duration > 0) formatDuration(scene.duration),
                       l.playsCount(scene.playCount),
                       if (duplicate.files.length > 1) l.filesCount(duplicate.files.length),
-                    ].join(' · '),
+                    ].join(' \u00B7 '),
                     style: muted,
                   ),
                   if (best)

@@ -7,9 +7,9 @@ sidebar:
 
 ## Chromecast
 
-Tap the cast button in the player and pick a device. StashTube pauses on your phone and continues the scene on the TV at the same position. The seek bar, double tap and play/pause then control the TV. When you disconnect, the phone continues where the TV was.
+Tap the cast button in the player and pick a device. StashTube pauses on your phone and continues the scene on the TV at the same position. The seek bar, double tap and play/pause then control the TV. When you disconnect, the phone continues where the TV was. Closing the player ends the video on the TV. With a list (watch later, a group), the next video follows on the TV too.
 
-Cast devices can't send headers, so StashTube puts your **API key into the stream URL** for them, and only for your server's own address. Signing in with username and password isn't enough for casting: add an API key under *Settings → Server → API key or login*.
+Cast devices can't send headers, so StashTube puts your **API key into the stream URL** for them, and only for your server's own address. Signing in with username and password isn't enough for casting: add an API key under *Settings → Server → API key or login*. A username and password in the address (`https://user:password@host`, for a proxy's own login) can't be passed on to a TV either, so casting doesn't work through such a proxy.
 
 The `-foss` Android build has no Chromecast support (it needs Google Play Services).
 

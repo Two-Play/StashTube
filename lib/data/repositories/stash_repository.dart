@@ -63,8 +63,14 @@ enum StashErrorKind {
 }
 
 class StashApiException implements Exception {
-  const StashApiException(this.message,
-      {this.isNetworkError = false, this.kind = StashErrorKind.server, this.detail, this.serverBusy = false});
+  const StashApiException(
+    this.message, {
+    this.isNetworkError = false,
+    this.isTimeout = false,
+    this.serverBusy = false,
+    this.kind = StashErrorKind.server,
+    this.detail,
+  });
 
   final String message;
   final StashErrorKind kind;
@@ -81,6 +87,10 @@ class StashApiException implements Exception {
   /// ([stashRetry] doesn't).
   final bool serverBusy;
 
+  /// True when the server took the request but didn't answer in time: it may
+  /// still be working on it, so asking again only adds to its load.
+  final bool isTimeout;
+
   @override
   String toString() => message;
 }
@@ -90,13 +100,57 @@ class StashApiException implements Exception {
 /// On iOS a denied "Local Network" permission makes connections into the
 /// LAN fail like an unreachable host; that gets its own
 /// [StashErrorKind.localNetworkDenied], so the user learns what to switch on.
-StashApiException unreachableException(Object cause, {String? host, String prefix = 'Could not reach the server: '}) =>
-    StashApiException(
-      '$prefix$cause',
-      isNetworkError: true,
-      kind: isLocalNetworkDenied('$cause', host: host) ? StashErrorKind.localNetworkDenied : StashErrorKind.unreachable,
-      detail: '$cause',
-    );
+///
+/// A [StashApiException] stays as it is: signing in for the session cookie
+/// happens inside the request ([StashSessionClient]), and a rejected password
+/// is not an unreachable server. A password in the address is left out.
+StashApiException unreachableException(Object cause, {String? host, String prefix = 'Could not reach the server: '}) {
+  if (cause is StashApiException) return cause;
+  final text = ServerConfig.redactUserInfo('$cause');
+  return StashApiException(
+    '$prefix$text',
+    isNetworkError: true,
+    isTimeout: cause is TimeoutException,
+    kind: isLocalNetworkDenied(text, host: host) ? StashErrorKind.localNetworkDenied : StashErrorKind.unreachable,
+    detail: text,
+  );
+}
+
+/// The server answered at [config]'s address with a redirect to HTTPS on the
+/// same host: it is to be used at [baseUrl].
+class ServerMovedException implements Exception {
+  const ServerMovedException(this.baseUrl);
+
+  final String baseUrl;
+}
+
+/// Where an `http://` [config] redirects to HTTPS on the same host, else
+/// null. A redirected POST becomes a GET without a body, and the credentials
+/// stay behind on the old origin, so such an address never works itself.
+/// Asked without credentials. Other redirects are left alone: a login must
+/// not be sent to a host the user didn't enter.
+Future<String?> httpsRedirect(ServerConfig config, {http.Client? client, Duration timeout = _verifyTimeout}) async {
+  final url = Uri.parse(config.graphqlEndpoint);
+  if (url.scheme != 'http') return null;
+  final used = client ?? createHttpClient();
+  try {
+    final request = http.Request('GET', url.replace(userInfo: ''))..followRedirects = false;
+    final response = await used.send(request).timeout(timeout);
+    unawaited(response.stream.listen(null).cancel());
+    final location = response.headers['location'];
+    if (response.statusCode < 300 || response.statusCode >= 400 || location == null) return null;
+    final target = url.resolve(location);
+    if (target.scheme != 'https' || target.host.toLowerCase() != url.host.toLowerCase()) return null;
+    if (!target.path.endsWith('/graphql')) return null;
+    return ServerConfig.normalizeUrl(target.replace(userInfo: url.userInfo).toString());
+  } on FormatException {
+    return null;
+  } catch (e) {
+    throw unreachableException(e, host: url.host);
+  } finally {
+    if (client == null) used.close();
+  }
+}
 
 /// Whether [error] (a network error's text) looks like iOS blocking the
 /// connection to [host] for lack of the local network permission: a host in
@@ -132,12 +186,13 @@ bool _isLoopbackOrVpn(String host) {
 
 /// Retry policy for failed providers (Riverpod 3 retries by default, up to
 /// 10 times). Only retry when the server was unreachable, a few times with
-/// backoff; errors the server reports (bad query, wrong API key) and HTTP 5xx
+/// backoff; errors the server reports (bad query, wrong API key), HTTP 5xx
 /// answers (a failing or overloaded server, [StashApiException.serverBusy])
-/// are shown right away instead of hammering the server.
+/// and requests it didn't answer in time ([StashApiException.isTimeout]) are
+/// shown right away instead of hammering it.
 Duration? stashRetry(int retryCount, Object error) {
   if (retryCount >= 3) return null;
-  if (error is! StashApiException || !error.isNetworkError || error.serverBusy) return null;
+  if (error is! StashApiException || !error.isNetworkError || error.serverBusy || error.isTimeout) return null;
   return Duration(milliseconds: 500 * (1 << retryCount));
 }
 
@@ -152,12 +207,30 @@ final stashGraphQLPolicies = DefaultPolicies(
   watchMutation: Policies(fetch: FetchPolicy.noCache),
 );
 
-GraphQLClient createGraphQLClient(ServerConfig config, {http.Client? httpClient, StashSessionCookie? session}) =>
+/// How long to wait for an answer: the client's own default of 5 s gave up on
+/// slow servers and large libraries while they were still working. A server
+/// that can't be reached at all shows sooner ([connectTimeout]).
+const stashRequestTimeout = Duration(seconds: 45);
+
+/// For what can take minutes on a large library and must not be reported as
+/// failed meanwhile: backup, duplicate search, merging, deleting, bulk edits.
+const stashSlowRequestTimeout = Duration(minutes: 10);
+
+/// For checking an address at the login, where several are tried in turn.
+const _verifyTimeout = Duration(seconds: 15);
+
+GraphQLClient createGraphQLClient(
+  ServerConfig config, {
+  http.Client? httpClient,
+  StashSessionCookie? session,
+  Duration timeout = stashRequestTimeout,
+}) =>
     GraphQLClient(
+      queryRequestTimeout: timeout,
       link: HttpLink(
         config.graphqlEndpoint,
         defaultHeaders: {...config.authHeaders, if (session != null) 'Cookie': session.header},
-        httpClient: httpClient ?? OriginGuardClient(http.Client(), origin: Uri.parse(config.baseUrl)),
+        httpClient: httpClient ?? OriginGuardClient(createHttpClient(), origin: Uri.parse(config.baseUrl)),
       ),
       // Required by the client; stays empty with these policies.
       cache: GraphQLCache(),
@@ -174,6 +247,9 @@ class StashRepository implements PlaybackActivityApi {
 
   final GraphQLClient _client;
 
+  /// The same client with [stashSlowRequestTimeout].
+  late final _slowClient = _client.copyWith(queryRequestTimeout: stashSlowRequestTimeout);
+
   /// Told after every call whether the server answered (true) or couldn't be
   /// reached (false); feeds [connectionStatusProvider]. Server and auth
   /// errors aren't reported.
@@ -187,17 +263,22 @@ class StashRepository implements PlaybackActivityApi {
 
   /// Checks that [config] points to a reachable, set-up Stash server and,
   /// with a login, that it signs in.
+  ///
+  /// Throws a [ServerMovedException] when the address redirects to HTTPS
+  /// ([httpsRedirect]), before any credentials are sent.
   static Future<void> verifyServer(ServerConfig config) async {
+    final moved = await httpsRedirect(config);
+    if (moved != null) throw ServerMovedException(moved);
     StashSessionCookie? session;
     if (config.usesSession) {
-      final client = http.Client();
+      final client = createHttpClient();
       try {
         session = await stashLogin(client, config);
       } finally {
         client.close();
       }
     }
-    final repo = StashRepository(createGraphQLClient(config, session: session));
+    final repo = StashRepository(createGraphQLClient(config, session: session, timeout: _verifyTimeout));
     final data = await repo._query(Options$Query$SystemStatus());
     final status = toJson$Enum$SystemStatusEnum(data.systemStatus.status);
     // After a Stash update the database needs migrating: the app can still
@@ -548,24 +629,43 @@ class StashRepository implements PlaybackActivityApi {
     return (index ?? 0) + 1;
   }
 
+  /// The last change of each scene's groups still running (see [_changeGroups]).
+  final _groupChanges = <String, Future<void>>{};
+
+  /// Runs [change] once the scene's earlier group changes are done: each one
+  /// reads the groups and writes them all back, so two at once would undo
+  /// each other.
+  Future<void> _changeGroups(String sceneId, Future<void> Function() change) async {
+    final earlier = _groupChanges[sceneId];
+    final done = Completer<void>();
+    _groupChanges[sceneId] = done.future;
+    try {
+      if (earlier != null) await earlier;
+      await change();
+    } finally {
+      done.complete();
+      if (identical(_groupChanges[sceneId], done.future)) _groupChanges.remove(sceneId);
+    }
+  }
+
   /// Appends [sceneId] to the group, keeping the scene's other groups.
   /// Reads the scene's groups fresh, so a stale list can't drop any.
-  Future<void> addSceneToGroup(String sceneId, String groupId) async {
+  Future<void> addSceneToGroup(String sceneId, String groupId) => _changeGroups(sceneId, () async {
     final current = await sceneGroups(sceneId);
     if (current.any((g) => g.groupId == groupId)) return;
     final index = await nextGroupIndex(groupId);
     await setSceneGroups(sceneId, [...current, (groupId: groupId, sceneIndex: index)]);
-  }
+  });
 
   /// Removes [sceneId] from the group, keeping its other groups.
-  Future<void> removeSceneFromGroup(String sceneId, String groupId) async {
+  Future<void> removeSceneFromGroup(String sceneId, String groupId) => _changeGroups(sceneId, () async {
     final current = await sceneGroups(sceneId);
     if (!current.any((g) => g.groupId == groupId)) return;
     await setSceneGroups(sceneId, [
       for (final g in current)
         if (g.groupId != groupId) g,
     ]);
-  }
+  });
 
   Future<Group> createGroup(String name) async {
     final data = await _mutate(Options$Mutation$GroupCreate(variables: Variables$Mutation$GroupCreate(name: name)));
@@ -725,6 +825,11 @@ class StashRepository implements PlaybackActivityApi {
     () async => (await _query(
       Options$Query$PerformerUrls(variables: Variables$Query$PerformerUrls(id: id)),
     )).findPerformer?.urls,
+  );
+
+  Future<List<String>?> studioUrls(String id) => _urls(
+    () async =>
+        (await _query(Options$Query$StudioUrls(variables: Variables$Query$StudioUrls(id: id)))).findStudio?.urls,
   );
 
   Future<List<String>?> galleryUrls(String id) => _urls(
@@ -986,6 +1091,7 @@ class StashRepository implements PlaybackActivityApi {
           input: Input$ScenesDestroyInput(ids: ids, delete_file: deleteFiles, delete_generated: true),
         ),
       ),
+      slow: true,
     );
     if (!data.scenesDestroy) _notSaved();
   }
@@ -998,6 +1104,7 @@ class StashRepository implements PlaybackActivityApi {
           input: Input$ImagesDestroyInput(ids: ids, delete_file: deleteFiles, delete_generated: true),
         ),
       ),
+      slow: true,
     );
     if (!data.imagesDestroy) _notSaved();
   }
@@ -1011,28 +1118,40 @@ class StashRepository implements PlaybackActivityApi {
           input: Input$GalleryDestroyInput(ids: [id], delete_file: deleteFiles, delete_generated: true),
         ),
       ),
+      slow: true,
     );
     if (!data.galleryDestroy) _notSaved();
   }
 
   Future<void> deletePerformer(String id) async {
-    final data =
-        await _mutate(Options$Mutation$PerformerDestroy(variables: Variables$Mutation$PerformerDestroy(id: id)));
+    final data = await _mutate(
+      Options$Mutation$PerformerDestroy(variables: Variables$Mutation$PerformerDestroy(id: id)),
+      slow: true,
+    );
     if (!data.performerDestroy) _notSaved();
   }
 
   Future<void> deleteStudio(String id) async {
-    final data = await _mutate(Options$Mutation$StudioDestroy(variables: Variables$Mutation$StudioDestroy(id: id)));
+    final data = await _mutate(
+      Options$Mutation$StudioDestroy(variables: Variables$Mutation$StudioDestroy(id: id)),
+      slow: true,
+    );
     if (!data.studioDestroy) _notSaved();
   }
 
   Future<void> deleteTag(String id) async {
-    final data = await _mutate(Options$Mutation$TagDestroy(variables: Variables$Mutation$TagDestroy(id: id)));
+    final data = await _mutate(
+      Options$Mutation$TagDestroy(variables: Variables$Mutation$TagDestroy(id: id)),
+      slow: true,
+    );
     if (!data.tagDestroy) _notSaved();
   }
 
   Future<void> deleteGroup(String id) async {
-    final data = await _mutate(Options$Mutation$GroupDestroy(variables: Variables$Mutation$GroupDestroy(id: id)));
+    final data = await _mutate(
+      Options$Mutation$GroupDestroy(variables: Variables$Mutation$GroupDestroy(id: id)),
+      slow: true,
+    );
     if (!data.groupDestroy) _notSaved();
   }
 
@@ -1129,6 +1248,7 @@ class StashRepository implements PlaybackActivityApi {
     Options$Mutation$SceneGenerateScreenshot(
       variables: Variables$Mutation$SceneGenerateScreenshot(id: sceneId, at: seconds),
     ),
+    slow: true,
   )).sceneGenerateScreenshot;
 
   /// Applies [changes] to all of [ids]: `rating100`, `organized`,
@@ -1141,6 +1261,7 @@ class StashRepository implements PlaybackActivityApi {
           input: _input({'ids': ids, ...changes}, Input$BulkSceneUpdateInput.fromJson, (i) => i.toJson())!,
         ),
       ),
+      slow: true,
     );
     if (data.bulkSceneUpdate == null) _notSaved();
   }
@@ -1159,6 +1280,7 @@ class StashRepository implements PlaybackActivityApi {
           ),
         ),
       ),
+      slow: true,
     );
     if (data.sceneMerge == null) _notSaved();
   }
@@ -1170,6 +1292,7 @@ class StashRepository implements PlaybackActivityApi {
         input: Input$PerformerMergeInput(source: sources, destination: destination),
       ),
     ),
+    slow: true,
   );
 
   Future<void> mergeTags(List<String> sources, String destination) async {
@@ -1177,6 +1300,7 @@ class StashRepository implements PlaybackActivityApi {
       Options$Mutation$TagsMerge(
         variables: Variables$Mutation$TagsMerge(input: Input$TagsMergeInput(source: sources, destination: destination)),
       ),
+      slow: true,
     );
     if (data.tagsMerge == null) _notSaved();
   }
@@ -1189,6 +1313,7 @@ class StashRepository implements PlaybackActivityApi {
       Options$Query$FindDuplicateScenes(
         variables: Variables$Query$FindDuplicateScenes(distance: distance, duration_diff: durationDiff ?? -1),
       ),
+      slow: true,
     );
     return [
       for (final group in data.findDuplicateScenes)
@@ -1201,8 +1326,28 @@ class StashRepository implements PlaybackActivityApi {
   /// Saves [query]'s filter, search and sort as a scene filter named [name],
   /// in the web UI's format so both can use it; with [id] it replaces that
   /// filter. Returns the saved filter's id.
-  Future<String> saveSceneFilter({String? id, required String name, required SceneQuery query}) async {
+  ///
+  /// [base] is the saved filter the list shows, if any: all of it is kept,
+  /// also what the app can't show, with the picked criteria on top; throws a
+  /// [SavedFilterConflict] when they don't fit together. With [keepSort] its
+  /// sort stays as well, which the app may not know.
+  Future<String> saveSceneFilter({
+    String? id,
+    required String name,
+    required SceneQuery query,
+    SavedFilter? base,
+    bool keepSort = false,
+  }) async {
     final filter = query.filter;
+    final direction = keepSort ? base?.direction : query.direction;
+    final picked = toSavedSceneFilter(
+      filter.toOwnCriteria(),
+      labels: {
+        'tags': {for (final t in filter.tags) t.id: t.name},
+        'performers': {for (final p in filter.performers) p.id: p.name},
+        'studios': {for (final s in filter.studios) s.id: s.name},
+      },
+    );
     final data = await _mutate(
       Options$Mutation$SaveFilter(
         variables: Variables$Mutation$SaveFilter(
@@ -1212,13 +1357,14 @@ class StashRepository implements PlaybackActivityApi {
             name: name,
             find_filter: Input$FindFilterType(
               q: query.search == null || query.search!.isEmpty ? null : query.search,
-              sort: query.sortField,
-              direction: fromJson$Enum$SortDirectionEnum(query.direction),
+              sort: keepSort ? base?.sort : query.sortField,
+              direction: direction == null ? null : fromJson$Enum$SortDirectionEnum(direction),
             ),
-            object_filter: toSavedSceneFilter(
-              filter.toCriteria(),
-              labels: {for (final t in filter.tags) t.id: t.name},
+            object_filter: extendSavedFilter(
+              base?.objectFilter ?? toSavedSceneFilter(filter.savedFilter ?? const {}),
+              picked,
             ),
+            ui_options: base?.uiOptions,
           ),
         ),
       ),
@@ -1240,6 +1386,7 @@ class StashRepository implements PlaybackActivityApi {
             direction: filter.direction == null ? null : fromJson$Enum$SortDirectionEnum(filter.direction!),
           ),
           object_filter: filter.objectFilter,
+          ui_options: filter.uiOptions,
         ),
       ),
     ),
@@ -1296,7 +1443,7 @@ class StashRepository implements PlaybackActivityApi {
       (await _mutate(Options$Mutation$Migrate(variables: Variables$Mutation$Migrate(backupPath: '')))).migrate;
 
   /// Backs up the database on the server (its backup directory).
-  Future<void> backupDatabase() => _mutate(Options$Mutation$BackupDatabase());
+  Future<void> backupDatabase() => _mutate(Options$Mutation$BackupDatabase(), slow: true);
 
   /// Stash's database maintenance (`VACUUM`, `ANALYZE`) as a job.
   Future<String> optimiseDatabase() async => (await _mutate(Options$Mutation$OptimiseDatabase())).optimiseDatabase;
@@ -1338,9 +1485,12 @@ class StashRepository implements PlaybackActivityApi {
     return fromJson(map);
   }
 
-  Future<T> _query<T>(QueryOptions<T> options) => _run(() => _client.query(options));
+  /// [slow] waits up to [stashSlowRequestTimeout].
+  Future<T> _query<T>(QueryOptions<T> options, {bool slow = false}) =>
+      _run(() => (slow ? _slowClient : _client).query(options));
 
-  Future<T> _mutate<T>(MutationOptions<T> options) => _run(() => _client.mutate(options));
+  Future<T> _mutate<T>(MutationOptions<T> options, {bool slow = false}) =>
+      _run(() => (slow ? _slowClient : _client).mutate(options));
 
   Future<T> _run<T>(Future<QueryResult<T>> Function() request) async {
     try {
@@ -1383,7 +1533,7 @@ class StashRepository implements PlaybackActivityApi {
         _ => null,
       };
       if (status == 401 || status == 403) {
-        throw const StashApiException('Not authorized – check the API key.', kind: StashErrorKind.unauthorized);
+        throw const StashApiException('Not authorized \u2013 check the API key.', kind: StashErrorKind.unauthorized);
       }
       if (link is HttpLinkParserException && status != null && status >= 300) {
         // Not a Stash answer (wrong address, a proxy's error page): retrying

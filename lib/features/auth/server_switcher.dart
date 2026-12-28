@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/config/server_config.dart';
 import 'login_page.dart';
+import '../server_qr/server_qr_page.dart';
 import '../../l10n/l10n.dart';
 
 /// Sheet listing saved servers (2.6): switch, rename, remove, add.
@@ -14,7 +15,7 @@ Future<void> showServerSwitcher(BuildContext context) => showModalBottomSheet<vo
       builder: (_) => const ServerSwitcher(),
     );
 
-/// URL, API key and name of a saved server (2.7), above the shell.
+/// URL, API key and name of a saved server (2.9), above the shell.
 Future<void> openServerEditor(BuildContext context, ServerProfile server) => Navigator.of(context, rootNavigator: true)
     .push(MaterialPageRoute<void>(builder: (_) => LoginPage(edit: server)));
 
@@ -76,6 +77,11 @@ class ServerSwitcher extends ConsumerWidget {
                         if (action == 'edit') {
                           Navigator.pop(context);
                           await openServerEditor(context, server);
+                        } else if (action == 'qr') {
+                          final navigator = Navigator.of(context, rootNavigator: true);
+                          Navigator.pop(context);
+                          await navigator
+                              .push(MaterialPageRoute<void>(builder: (_) => ServerQrPage(server: server)));
                         } else if (action == 'rename') {
                           await _rename(context, ref, server);
                         } else if (action == 'remove' && await confirmRemoveServer(context, server)) {
@@ -85,6 +91,7 @@ class ServerSwitcher extends ConsumerWidget {
                       itemBuilder: (_) => [
                         PopupMenuItem(value: 'edit', child: Text(context.l10n.edit)),
                         PopupMenuItem(value: 'rename', child: Text(context.l10n.rename)),
+                        if (canShowQr(server)) PopupMenuItem(value: 'qr', child: Text(context.l10n.qrShowTitle)),
                         PopupMenuItem(value: 'remove', child: Text(context.l10n.remove)),
                       ],
                     ),

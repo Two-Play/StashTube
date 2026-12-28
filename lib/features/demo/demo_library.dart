@@ -162,6 +162,8 @@ class DemoLibrary {
           // The film's order, the shorts last: "recently added" starts with them.
           createdAt: _now.subtract(Duration(hours: 12 * (scenes.length - i))),
           groupIndex: studio == '2' ? i + 1 : null,
+          // The shorts are still to be tidied up (the clean-up stack).
+          organized: studio != '3',
         ),
       );
     }
@@ -339,7 +341,8 @@ class DemoLibrary {
     'id': s.id,
     'name': s.name,
     'image_path': null,
-    'url': s.url,
+    'url': s.urls.firstOrNull,
+    'urls': s.urls,
     'details': s.details,
     'favorite': s.favorite,
     'rating100': s.rating100,
@@ -470,6 +473,7 @@ class DemoLibrary {
       'screenshot': _media('covers/${scene.file}.jpg'),
       'preview': _media('previews/${scene.file}.webp'),
       'primary_tag': (Map<String, dynamic> _) => _tagObject(_tags.firstWhere((t) => t.id == m.tagId)),
+      'tags': const <Object>[],
       'scene': (Map<String, dynamic> _) => _sceneObject(scene),
     };
   }
@@ -1108,7 +1112,9 @@ class DemoLibrary {
       final s = _studios.where((s) => s.id == input['id']).firstOrNull;
       if (s == null) return null;
       if (input['name'] case final String name) s.name = name;
-      if (input.containsKey('url')) s.url = input['url'] as String?;
+      // Like Stash: the old `url` replaces the list.
+      if (input.containsKey('url')) s.urls = [?input['url'] as String?];
+      if (input['urls'] case final List urls) s.urls = [for (final u in urls) '$u'];
       if (input.containsKey('details')) s.details = input['details'] as String?;
       if (input.containsKey('parent_id')) s.parentId = input['parent_id'] as String?;
       if (input['favorite'] case final bool favorite) s.favorite = favorite;
@@ -1373,13 +1379,13 @@ class DemoLibrary {
 }
 
 class _Studio {
-  _Studio(this.id, this.name, {this.parentId, this.details, this.url});
+  _Studio(this.id, this.name, {this.parentId, this.details, String? url}) : urls = [?url];
 
   final String id;
   String name;
   String? parentId;
   String? details;
-  String? url;
+  List<String> urls;
   bool favorite = false;
   int? rating100;
 }
@@ -1441,6 +1447,7 @@ class _Scene {
     required this.rating100,
     required this.createdAt,
     int? groupIndex,
+    this.organized = true,
   }) : groups = {'1': ?groupIndex};
 
   final String id;
@@ -1459,7 +1466,7 @@ class _Scene {
 
   /// When it was played, oldest first.
   List<DateTime> playHistory = [];
-  bool organized = true;
+  bool organized;
   String? studioId;
   List<String> performerIds;
   List<String> tagIds;

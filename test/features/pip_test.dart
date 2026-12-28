@@ -27,6 +27,9 @@ class FakePipService implements PipService {
   @override
   final bool canAutoEnter;
   final bool startResult;
+
+  /// The start waits for this, if set.
+  Completer<void>? startGate;
   final events$ = StreamController<PipEvent>.broadcast();
   final autoEnter = <bool>[];
   final autoEnterAspects = <double>[];
@@ -63,6 +66,7 @@ class FakePipService implements PipService {
     double? aspect,
   }) async {
     started.add((url: url, headers: headers, start: start, aspect: aspect));
+    await startGate?.future;
     return startResult;
   }
 
@@ -128,6 +132,19 @@ class _Playing extends NowPlayingNotifier {
 
   @override
   Scene? build() => scene;
+
+  void change(Scene? scene) => state = scene;
+
+  @override
+  void seekTo(double seconds) {
+    ref.read(playerProvider).seek(Duration(milliseconds: (seconds * 1000).round()));
+    _seekCount++;
+  }
+
+  int _seekCount = 0;
+
+  @override
+  int seekCount() => _seekCount;
 }
 
 const _scene = Scene(id: '1', title: 'A', streamUrl: 'http://s/scene/1/stream');
@@ -311,6 +328,30 @@ void main() {
     });
   });
 
+  group('another scene while iOS picture-in-picture starts', () {
+    for (final startResult in [true, false]) {
+      test('ends it and leaves the new scene alone (started: $startResult)', () async {
+        final pip = FakePipService(canAutoEnter: false, startResult: startResult)..startGate = Completer();
+        final player = FakePlayer(playing: true);
+        final c = container(pip, player, playing: false);
+
+        final entering = c.read(pipProvider.notifier).enter();
+        await pumpEventQueue();
+        expect(pip.started, hasLength(1));
+        (c.read(nowPlayingProvider.notifier) as _Playing).change(
+          const Scene(id: '2', title: 'B', streamUrl: 'http://s/scene/2/stream'),
+        );
+        await pumpEventQueue();
+        expect(pip.stops, 1, reason: 'its sound already plays');
+
+        pip.startGate!.complete();
+        expect(await entering, isFalse);
+        expect(c.read(pipProvider), isFalse);
+        expect(player.playCalls, 0);
+      });
+    }
+  });
+
   group('background playback', () {
     Future<void> leaveApp(WidgetTester tester) async {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -344,6 +385,50 @@ void main() {
       comeBack(tester);
       c.dispose();
       await tester.pump();
+    });
+
+    // Comes back after [away] did something, and returns the player's seeks.
+    Future<List<Duration>> returnAfter(
+      WidgetTester tester,
+      void Function(FakePlayer player, _Playing nowPlaying) away,
+    ) async {
+      final player = FakePlayer(playing: true, position: const Duration(seconds: 100));
+      final c = container(FakePipService(canAutoEnter: true), player);
+      await c.read(playbackModesProvider.notifier).setBackground(true);
+      c.read(backgroundPlaybackProvider);
+      await leaveApp(tester);
+      away(player, c.read(nowPlayingProvider.notifier) as _Playing);
+      await tester.pump();
+      comeBack(tester);
+      await tester.pump(const Duration(seconds: 1));
+      c.dispose();
+      await tester.pump();
+      return player.seeks;
+    }
+
+    testWidgets('a jump while hidden is corrected', (tester) async {
+      final seeks = await returnAfter(tester, (player, _) => player.report(position: Duration.zero));
+      expect(seeks.last.inSeconds, 100);
+    });
+
+    testWidgets('a position the user caused while hidden is kept', (tester) async {
+      // Paused from the lock screen later on.
+      var seeks = await returnAfter(
+        tester,
+        (player, _) => player.report(position: const Duration(seconds: 160), playing: false),
+      );
+      expect(seeks.where((s) => s.inSeconds != 160), isEmpty);
+
+      // Another scene.
+      seeks = await returnAfter(tester, (player, nowPlaying) {
+        nowPlaying.change(const Scene(id: '2', title: 'B', streamUrl: 'http://s/scene/2/stream'));
+        player.report(position: const Duration(seconds: 5));
+      });
+      expect(seeks.where((s) => s.inSeconds != 5), isEmpty);
+
+      // A seek on the lock screen.
+      seeks = await returnAfter(tester, (_, nowPlaying) => nowPlaying.seekTo(30));
+      expect(seeks.where((s) => s.inSeconds != 30), isEmpty);
     });
 
     testWidgets('keeps playing in picture-in-picture', (tester) async {

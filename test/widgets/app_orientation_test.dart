@@ -28,7 +28,7 @@ void main() {
   });
 
   for (final (size, phone) in [(const Size(390, 844), true), (const Size(844, 390), true), (const Size(1024, 768), false)]) {
-    testWidgets('a ${size.width.round()}×${size.height.round()} window is ${phone ? 'a phone' : 'a tablet'}',
+    testWidgets('a ${size.width.round()}\u00D7${size.height.round()} window is ${phone ? 'a phone' : 'a tablet'}',
         (tester) async {
       await tester.pumpWidget(ProviderScope(
         child: MediaQuery(

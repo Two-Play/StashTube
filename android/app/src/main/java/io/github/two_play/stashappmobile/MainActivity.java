@@ -2,6 +2,9 @@ package io.github.two_play.stashappmobile;
 
 import android.app.PictureInPictureParams;
 import android.content.ComponentName;
+import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Rect;
@@ -17,6 +20,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import com.journeyapps.barcodescanner.ScanContract;
+import com.journeyapps.barcodescanner.ScanIntentResult;
+import com.journeyapps.barcodescanner.ScanOptions;
 import com.ryanheise.audioservice.AudioServiceFragmentActivity;
 
 import io.flutter.embedding.engine.FlutterEngine;
@@ -24,6 +30,7 @@ import io.flutter.plugin.common.EventChannel;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // A FlutterFragmentActivity (required by local_auth for biometric prompts)
@@ -33,6 +40,8 @@ public class MainActivity extends AudioServiceFragmentActivity {
     private static final String APP_ICON_CHANNEL = "stash/appicon";
     private static final String PIP_CHANNEL = "stash/pip";
     private static final String ORIENTATION_CHANNEL = "stash/device_orientation";
+    private static final String QR_CHANNEL = "stash/qrscan";
+    private static final int QR_REQUEST = 0x51c4;
     // activity-alias names in AndroidManifest.xml.
     private static final String[] ICON_ALIASES = {"DefaultIcon", "NotesIcon", "CalculatorIcon"};
 
@@ -41,6 +50,7 @@ public class MainActivity extends AudioServiceFragmentActivity {
     private boolean autoPip = false;
     private Rational pipAspect = new Rational(16, 9);
     private OrientationEventListener orientationListener;
+    private MethodChannel.Result scanResult;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -102,7 +112,30 @@ public class MainActivity extends AudioServiceFragmentActivity {
                         pm.setComponentEnabledSetting(new ComponentName(this, base + alias),
                                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
                     }
+                    showPinnedShortcuts("DefaultIcon".equals(chosen));
                     result.success(null);
+                });
+
+        // Scanning a server's QR code (19.6) with ZXing: {hint} -> the text,
+        // null when the user went back.
+        new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), QR_CHANNEL)
+                .setMethodCallHandler((call, result) -> {
+                    if (!"scan".equals(call.method)) {
+                        result.notImplemented();
+                        return;
+                    }
+                    if (!getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
+                        result.error("unavailable", "No camera", null);
+                        return;
+                    }
+                    if (scanResult != null) scanResult.success(null);
+                    scanResult = result;
+                    ScanOptions options = new ScanOptions()
+                            .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                            .setPrompt(call.argument("hint"))
+                            .setBeepEnabled(false)
+                            .setOrientationLocked(false);
+                    startActivityForResult(new ScanContract().createIntent(this, options), QR_REQUEST);
                 });
 
         // How the phone is held (4.19): "portrait", "turnedLeft" (top to the
@@ -179,6 +212,40 @@ public class MainActivity extends AudioServiceFragmentActivity {
                     result.notImplemented();
             }
         });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != QR_REQUEST || scanResult == null) return;
+        MethodChannel.Result result = scanResult;
+        scanResult = null;
+        ScanIntentResult scan = new ScanContract().parseResult(resultCode, data);
+        if (scan.getContents() == null && data != null && data.hasExtra("MISSING_CAMERA_PERMISSION")) {
+            result.error("denied", "Camera permission refused", null);
+        } else {
+            result.success(scan.getContents());
+        }
+    }
+
+    // Shortcuts pinned to the home screen survive removing the app's quick
+    // actions (19.7) and would give a disguised icon away: disabled with it.
+    private void showPinnedShortcuts(boolean show) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1) return;
+        ShortcutManager manager = getSystemService(ShortcutManager.class);
+        if (manager == null) return;
+        List<String> ids = new ArrayList<>();
+        for (ShortcutInfo shortcut : manager.getPinnedShortcuts()) ids.add(shortcut.getId());
+        if (ids.isEmpty()) return;
+        try {
+            if (show) {
+                manager.enableShortcuts(ids);
+            } else {
+                manager.disableShortcuts(ids);
+            }
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            // A shortcut the system manages itself; the icon still changes.
+        }
     }
 
     /** Whether the system may turn apps (its rotation lock is off). */

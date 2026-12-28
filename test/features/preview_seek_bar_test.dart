@@ -89,7 +89,7 @@ void main() {
     await tester.pump();
     await gesture.moveTo(at(tester, 0.8));
     await tester.pump();
-    expect(find.text('1:20 • Intro'), findsOneWidget, reason: 'preview shows the target time and chapter');
+    expect(find.text('1:20 \u2022 Intro'), findsOneWidget, reason: 'preview shows the target time and chapter');
     expect(player.seeks, isEmpty, reason: 'no seek while dragging');
 
     await gesture.up();

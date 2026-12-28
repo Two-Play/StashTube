@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stash_app_mobile/data/models/saved_filter.dart';
+import 'package:stash_app_mobile/data/models/studio.dart';
+import 'package:stash_app_mobile/data/models/performer.dart';
 import 'package:stash_app_mobile/data/models/scene_filter.dart';
 import 'package:stash_app_mobile/data/models/tag.dart';
 import '../fixtures.dart';
@@ -110,7 +112,9 @@ void main() {
       duration: DurationFilter.medium,
       resolution: ResolutionFilter.hd,
     );
-    final saved = toSavedSceneFilter(filter.toCriteria(), labels: {for (final t in filter.tags) t.id: t.name});
+    final saved = toSavedSceneFilter(filter.toCriteria(), labels: {
+      'tags': {for (final t in filter.tags) t.id: t.name},
+    });
     expect(saved['tags'], {
       'modifier': 'INCLUDES_ALL',
       'value': {
@@ -135,5 +139,75 @@ void main() {
     final back = convertSavedSceneFilter(saved);
     expect(back.unsupported, isEmpty);
     expect(back.filter, filter.toCriteria());
+  });
+
+  test('unwatched, performers and studios are saved in the web UI format and read back', () {
+    // The same id in all three: labels must not mix them up.
+    const filter = SceneFilter(
+      unwatched: true,
+      tags: [Tag(id: '3', name: 'Outdoor')],
+      performers: [Performer(id: '3', name: 'Ada')],
+      studios: [Studio(id: '3', name: 'Blender')],
+    );
+    final saved = toSavedSceneFilter(filter.toCriteria(), labels: {
+      'tags': {'3': 'Outdoor'},
+      'performers': {'3': 'Ada'},
+      'studios': {'3': 'Blender'},
+    });
+    String label(String key) => ((saved[key] as Map)['value'] as Map)['items'][0]['label'] as String;
+    expect([label('tags'), label('performers'), label('studios')], ['Outdoor', 'Ada', 'Blender']);
+    expect(saved['play_count'], {
+      'modifier': 'EQUALS',
+      'value': {'value': 0},
+    });
+
+    final back = convertSavedSceneFilter(saved);
+    expect(back.unsupported, isEmpty);
+    expect(back.filter, filter.toCriteria());
+  });
+
+  group('extending a saved filter', () {
+    Map<String, dynamic> all(List<String> ids, {String modifier = 'INCLUDES_ALL', List<String> excluded = const []}) => {
+      'modifier': modifier,
+      'value': {
+        'items': [for (final id in ids) {'id': id, 'label': 'Label $id'}],
+        'excluded': [for (final id in excluded) {'id': id, 'label': 'Label $id'}],
+        'depth': 0,
+      },
+    };
+
+    test('keeps what the app does not know, and the names', () {
+      final base = {
+        'something_new': {'modifier': 'EQUALS', 'value': {'weird': 1}},
+        'tags': all(['1'], excluded: ['8']),
+      };
+      final result = extendSavedFilter(base, {
+        'tags': all(['1', '2']),
+        'rating100': {'modifier': 'GREATER_THAN', 'value': {'value': 79}},
+      });
+      expect(result['something_new'], base['something_new']);
+      expect(result['tags'], all(['1', '2'], excluded: ['8']));
+      expect(result['rating100'], isNotNull);
+    });
+
+    test('the same criterion twice is no conflict', () {
+      final rating = {'modifier': 'GREATER_THAN', 'value': {'value': 79}};
+      expect(extendSavedFilter({'rating100': rating}, {'rating100': rating}), {'rating100': rating});
+    });
+
+    test('refuses what one criterion cannot say', () {
+      void refused(String key, Object base, Object added) => expect(
+        () => extendSavedFilter({key: base}, {key: added}),
+        throwsA(isA<SavedFilterConflict>().having((e) => e.criteria, 'criteria', [key])),
+      );
+      refused('tags', all(['1', '2'], modifier: 'INCLUDES'), all(['3']));
+      refused('tags', all(['1'], modifier: 'EXCLUDES'), all(['3']));
+      refused('studios', all(['1'], modifier: 'INCLUDES'), all(['3'], modifier: 'INCLUDES'));
+      refused(
+        'rating100',
+        {'modifier': 'LESS_THAN', 'value': {'value': 40}},
+        {'modifier': 'GREATER_THAN', 'value': {'value': 79}},
+      );
+    });
   });
 }

@@ -43,6 +43,8 @@ class _FakeCast implements CastService {
   @override
   Future<void> play() async {}
   @override
+  Future<void> stop() async {}
+  @override
   Future<void> pause() async {}
   @override
   Future<void> seek(Duration position) async => seeks.add(position);
@@ -304,7 +306,7 @@ void main() {
   });
 
   group('settings', () {
-    test('cumulative totals: step, then 2 × step × (taps − 1)', () {
+    test('cumulative totals: step, then 2 \u00D7 step \u00D7 (taps \u2212 1)', () {
       List<int> totals(SeekSettings s) => [for (var t = 1; t <= 5; t++) s.total(t).inSeconds];
       expect(totals(const SeekSettings()), [5, 10, 20, 30, 40], reason: 'the default is the old sequence');
       expect(totals(const SeekSettings(step: Duration(seconds: 10))), [10, 20, 40, 60, 80]);

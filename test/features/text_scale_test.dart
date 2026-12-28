@@ -15,6 +15,7 @@ import 'package:stash_app_mobile/data/models/page_result.dart';
 import 'package:stash_app_mobile/data/models/performer.dart';
 import 'package:stash_app_mobile/data/models/saved_filter.dart';
 import 'package:stash_app_mobile/data/models/scene.dart';
+import 'package:stash_app_mobile/data/models/scene_filter.dart';
 import 'package:stash_app_mobile/data/models/server_task.dart';
 import 'package:stash_app_mobile/data/models/stats.dart';
 import 'package:stash_app_mobile/data/models/studio.dart';
@@ -23,6 +24,11 @@ import 'package:stash_app_mobile/data/providers.dart';
 import 'package:stash_app_mobile/data/repositories/stash_repository.dart';
 import 'package:stash_app_mobile/features/auth/login_page.dart';
 import 'package:stash_app_mobile/features/auth/server_avatar.dart';
+import 'package:stash_app_mobile/features/backup/backup_page.dart';
+import 'package:stash_app_mobile/features/backup/settings_backup.dart';
+import 'package:stash_app_mobile/features/server_qr/server_qr_page.dart';
+import 'package:stash_app_mobile/features/cleanup/cleanup_page.dart';
+import 'package:stash_app_mobile/features/cleanup/cleanup_preview.dart';
 import 'package:stash_app_mobile/features/home/home_page.dart';
 import 'package:stash_app_mobile/features/library/library_page.dart';
 import 'package:stash_app_mobile/features/performers/performer_page.dart';
@@ -35,9 +41,11 @@ import 'package:stash_app_mobile/features/shorts/shorts_settings_sheet.dart';
 import 'package:stash_app_mobile/features/subscriptions/subscriptions_page.dart';
 import 'package:stash_app_mobile/features/you/you_page.dart';
 import 'package:stash_app_mobile/l10n/gen/app_localizations.dart';
+import 'package:stash_app_mobile/widgets/scene_filter_sheet.dart';
 import 'package:stash_app_mobile/widgets/sliver_columns.dart';
 
 import '../helpers.dart';
+import 'fake_player.dart';
 import 'app_lock_test.dart' show FakeBiometrics;
 
 /// Every list full of long names, so text has to wrap or fade.
@@ -172,6 +180,17 @@ class _Case {
 /// phone, at 100 % and 200 % on a narrow 320×640 one and on a 1024×768
 /// tablet (columns, navigation rail; NAV-4), in English and German (longer
 /// labels), without overflow.
+class _PreviewEngine implements PreviewEngine {
+  @override
+  final FakePlayer player = FakePlayer();
+
+  @override
+  Widget view(BoxFit fit) => const SizedBox.expand();
+
+  @override
+  Future<void> get firstFrame => Future.value();
+}
+
 void main() {
   const screens = [
     (Size(360, 780), [1.0, 1.5, 2.0]),
@@ -307,9 +326,12 @@ void main() {
 
       testScaled('library', (tester) async {
         await pumpPage(tester, const LibraryPage(), at: at);
-        expect(find.byType(TabBar), findsOneWidget);
+        expect(find.byType(LibrarySectionMenu), findsOneWidget);
         expect(find.textContaining('A scene title'), findsWidgets);
         expectNoOverflow(at, 'library');
+        await tester.tap(find.byType(LibrarySectionMenu));
+        await settle(tester);
+        expectNoOverflow(at, 'library section menu');
       });
 
       testScaled('you', (tester) async {
@@ -339,6 +361,50 @@ void main() {
         await tester.drag(find.byType(CustomScrollView).first, const Offset(0, -800));
         await settle(tester);
         expectNoOverflow(at, 'performer, scrolled');
+      });
+
+      testScaled('clean-up stack and its list of marks', (tester) async {
+        await pumpPage(
+          tester,
+          const CleanupPage(),
+          at: at,
+          overrides: [previewEngineProvider.overrideWithValue(_PreviewEngine.new)],
+        );
+        // The preview with its timeline and buttons, too.
+        await tester.pump(CleanupPreview.openDelay);
+        await settle(tester);
+        expect(find.textContaining('A scene title'), findsWidgets);
+        expectNoOverflow(at, 'clean-up');
+        await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -600));
+        await settle(tester);
+        expectNoOverflow(at, 'clean-up, scrolled');
+        await tester.tap(find.text(l.delete));
+        await settle(tester);
+        await tester.tap(find.byTooltip(l.cleanupReview(1)));
+        await settle(tester);
+        expectNoOverflow(at, 'clean-up, marked scenes');
+      });
+
+      testScaled('scene filter sheet', (tester) async {
+        await pumpPage(
+          tester,
+          Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => showSceneFilterSheet(context, SceneFilter.none),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+          at: at,
+        );
+        await tester.tap(find.text('open'));
+        await settle(tester);
+        expectNoOverflow(at, 'filter sheet');
+        final list = find.descendant(of: find.byType(SceneFilterSheet), matching: find.byType(Scrollable)).first;
+        await tester.drag(list, const Offset(0, -2000));
+        await settle(tester);
+        expectNoOverflow(at, 'filter sheet, scrolled');
       });
 
       // The shorts page itself needs real players; its settings sheet doesn't.
@@ -386,6 +452,7 @@ void main() {
           l.sectionPlayback,
           l.sectionPreviewsCards,
           l.sectionPrivacy,
+          l.sectionBackup,
           l.sectionAbout,
         ]) {
           await tester.ensureVisible(find.text(category));
@@ -401,6 +468,41 @@ void main() {
           await tester.tap(find.byTooltip(back).last);
           await settle(tester);
         }
+      });
+
+      testScaled('server QR code', (tester) async {
+        const server = ServerProfile(
+          id: 'test-server',
+          name: 'A server with a rather long name',
+          baseUrl: 'http://media.example.local:9999',
+          apiKey: 'a-long-api-key',
+        );
+        await pumpPage(tester, const ServerQrPage(server: server), at: at);
+        expectNoOverflow(at, 'QR code');
+        await tester.ensureVisible(find.byType(SwitchListTile));
+        await settle(tester);
+        await tester.tap(find.byType(SwitchListTile));
+        await settle(tester);
+        expectNoOverflow(at, 'QR code, API key warning');
+        await tester.tap(find.text(l.qrKeyInclude).last);
+        await settle(tester);
+        expectNoOverflow(at, 'QR code with the API key');
+      });
+
+      testScaled('settings import dialog', (tester) async {
+        const server = ServerProfile(id: 's', name: 'A server with a rather long name', baseUrl: 'http://nas');
+        await pumpPage(
+          tester,
+          const ImportDialog(
+            plan: ImportPlan(
+              settings: [SettingChange('auto_pip', true), SettingChange('seek_cumulative', null)],
+              servers: [ServerChange(server: server, watchLater: ['1'], added: 1, shorts: {})],
+              unknownServers: ['Another server with a long name'],
+            ),
+          ),
+          at: at,
+        );
+        expectNoOverflow(at, 'import dialog');
       });
 
       testScaled('login steps 1 and 2', (tester) async {

@@ -35,7 +35,7 @@ void main() {
     await pumpStats(tester);
     await tester.pumpAndSettle();
     expect(find.text('1,234'), findsOneWidget);
-    expect(find.text('2.0 GB • 10h 0m'), findsOneWidget);
+    expect(find.text('2.0 GB \u2022 10h 0m'), findsOneWidget);
     expect(find.text('Watching'), findsNothing);
   });
 
@@ -43,7 +43,7 @@ void main() {
     await pumpStats(tester);
     await tester.pumpAndSettle();
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('http://nas:9999\nStash v0.28.1 • API key: Set'), findsOneWidget);
+    expect(find.text('http://nas:9999\nStash v0.28.1 \u2022 API key: Set'), findsOneWidget);
   });
 
   testWidgets('shows activity when the server supports it', (tester) async {

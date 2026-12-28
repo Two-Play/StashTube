@@ -19,14 +19,16 @@ TINT = '3A8DFF'
 # The usage descriptions from ios/Runner/Info.plist; AltStore shows them
 # before installing and refuses an app whose permissions differ.
 PRIVACY = {
-    'NSFaceIDUsageDescription': 'Unlock Stash with Face ID.',
+    'NSCameraUsageDescription': 'Scan the QR code of a server to add it.',
+    'NSFaceIDUsageDescription': 'Unlock StashTube with Face ID.',
     'NSLocalNetworkUsageDescription':
-        'Stash connects to your media server and finds Chromecast devices '
-        'on the local network.',
+        'StashTube connects to your Stash server and finds Chromecast '
+        'devices on the local network.',
     'NSPhotoLibraryAddUsageDescription':
         'Save a frame of a video to your photos.',
     'NSPhotoLibraryUsageDescription':
-        'Choose photos to use as covers and images in Stash.',
+        (
+        'Choose photos to use as covers and images on your Stash server.'),
 }
 
 DESCRIPTION = (
@@ -34,8 +36,11 @@ DESCRIPTION = (
     'like a video app: a home feed, channels for performers and studios, '
     'search with filters, shorts, markers, galleries and a player with '
     'chapters, picture-in-picture and background playback.\n\n'
-    'It connects only to the server you enter and has no analytics. An '
-    'optional app lock with PIN or Face ID, a cover in the app switcher and '
+    'It has no account, ads or analytics of its own and sends your library '
+    'only to the server you enter. It includes Google\'s Cast SDK, which '
+    'sends Google a device ID, usage and diagnostic data, not linked to '
+    'your identity.\n\n'
+    'An optional app lock with PIN or Face ID, a cover in the app switcher and '
     'a disguised app icon keep it discreet.'
 )
 

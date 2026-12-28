@@ -35,6 +35,19 @@ Zurück beendet die Auswahl.
 
 Szenen, Bilder, Galerien, Darsteller, Studios, Tags und Gruppen lassen sich löschen. StashTube fragt immer vorher. Bei Szenen, Bildern und Galerien kannst du auch ihre **Dateien** auf dem Server löschen; dieses Häkchen ist standardmäßig aus.
 
+## Aufräum-Stapel
+
+Der **Aufräum-Stapel** auf der Seite *Du* geht die Szenen durch, die nicht als organisiert markiert sind, die neuesten zuerst, eine Karte nach der anderen:
+
+- Die Szene **läuft in der Karte**, stumm, je ein paar Sekunden alle 10 % (10, 20 … 90 %), sodass du einen groben Überblick bekommst. Die Zeitleiste zeigt diese Punkte; tippe oder ziehe darauf, um zu springen. Ein Tipp auf das Video pausiert es; die Knöpfe darauf schalten den Ton ein und öffnen die Szene im großen Player. Die Vorschau ändert weder deine Fortsetzungsposition noch den Wiedergabezähler. Sind animierte Vorschauen ausgeschaltet (oder auf WLAN beschränkt, während du mobil unterwegs bist), startet sie erst beim Tippen auf Abspielen.
+- **Wischen** (oder *Überspringen*) geht weiter. Zurückwischen holt die vorige Karte wieder.
+- Die Szene **bewerten** und ihr **Studio**, **Darsteller** und **Tags** setzen. Änderungen werden sofort gespeichert.
+- **Organisiert** speichert die Markierung und geht weiter.
+- **Löschen** merkt die Szene nur vor. Beim Durchgehen wird nichts gelöscht.
+- Der Papierkorb oben zeigt die vorgemerkten Szenen. Nimm Vormerkungen zurück oder lösche sie nach einer Bestätigung. Das Löschen der **Dateien** ist standardmäßig aus.
+
+Übersprungene Szenen sind beim nächsten Öffnen des Stapels wieder da. Vormerkungen bleiben, bis du die App schließt oder den Server wechselst.
+
 ## Duplikate und Zusammenführen
 
 - **Duplikate** auf der Seite *Du* findet Szenen, die sich ähneln (über den Wahrnehmungs-Hash von Stash), und markiert die beste Kopie.

@@ -201,7 +201,7 @@ void main() {
     expect(repo.markerQueries.last.includeSubStudios, isTrue);
     expect(find.byType(MarkerTile), findsNWidgets(2));
 
-    await tester.tap(find.text('A–Z'));
+    await tester.tap(find.text('A\u2013Z'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Include sub-studios'));
     await tester.pumpAndSettle();

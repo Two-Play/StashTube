@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stash_app_mobile/data/models/server_info.dart';
+import 'package:stash_app_mobile/data/models/server_task.dart';
 import 'package:stash_app_mobile/data/repositories/stash_repository.dart';
 import 'package:stash_app_mobile/features/server_tasks/server_admin.dart';
 import 'package:stash_app_mobile/widgets/connection_banner.dart';
@@ -12,6 +13,11 @@ import '../helpers.dart';
 class _Repository implements StashRepository {
   ServerStatus status = const ServerStatus(state: ServerState.ok, databaseSchema: 75, appSchema: 75);
   int migrations = 0;
+
+  /// Whether migrating is done at once.
+  bool migrates = true;
+  List<ServerJob> jobs = const [ServerJob(id: '1', state: JobState.running, description: 'Migrating')];
+  StashApiException? statusError;
   int backups = 0;
 
   @override
@@ -25,12 +31,15 @@ class _Repository implements StashRepository {
   Future<ServerStatus?> systemStatusQuietly() async => status;
 
   @override
-  Future<ServerStatus> systemStatus() async => status;
+  Future<ServerStatus> systemStatus() async => statusError == null ? status : throw statusError!;
+
+  @override
+  Future<List<ServerJob>> jobQueue() async => jobs;
 
   @override
   Future<String> migrateDatabase() async {
     migrations++;
-    status = const ServerStatus(state: ServerState.ok, databaseSchema: 76, appSchema: 76);
+    if (migrates) status = const ServerStatus(state: ServerState.ok, databaseSchema: 76, appSchema: 76);
     return '1';
   }
 
@@ -68,6 +77,21 @@ void main() {
       child: MaterialApp(home: Scaffold(body: child)),
     ));
     await tester.pumpAndSettle();
+  }
+
+  /// Starts a migration that doesn't end by itself.
+  Future<void> startMigration(WidgetTester tester) async {
+    await pump(tester, const ConnectionBannerScope(child: Text('tab content')));
+    repo
+      ..migrates = false
+      ..status = const ServerStatus(state: ServerState.needsMigration, databaseSchema: 75, appSchema: 76);
+    ProviderScope.containerOf(tester.element(find.text('tab content'))).invalidate(serverStatusProvider);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Migrate'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Migrate').last);
+    await tester.pump();
+    expect(find.text('Migrating the database\u2026'), findsOneWidget);
   }
 
   Widget tiles() => ListView(
@@ -131,11 +155,34 @@ void main() {
     await tester.pump();
     expect(repo.migrations, 1);
     // The dialog waits for the server to be ready again.
-    expect(find.text('Migrating the database…'), findsOneWidget);
+    expect(find.text('Migrating the database\u2026'), findsOneWidget);
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
     expect(find.text('Database migrated'), findsOneWidget);
     expect(find.text('The database needs migrating'), findsNothing);
+  });
+
+  testWidgets('a failed migration is reported instead of waiting forever', (tester) async {
+    await startMigration(tester);
+    repo.jobs = [const ServerJob(id: '1', state: JobState.failed, description: 'Migrating', error: 'disk full')];
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('Migrating the database\u2026'), findsNothing);
+    expect(find.textContaining('disk full'), findsOneWidget);
+  });
+
+  testWidgets('the migration dialog can be closed when the server stays away', (tester) async {
+    await startMigration(tester);
+    repo.statusError = const StashApiException('gone', isNetworkError: true);
+    await tester.pump(const Duration(seconds: 10));
+    expect(find.widgetWithText(TextButton, 'Close'), findsNothing);
+    await tester.pump(const Duration(seconds: 11));
+    await tester.tap(find.widgetWithText(TextButton, 'Close'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Migrating the database\u2026'), findsNothing);
+    expect(find.text('The migration may still be running on the server.'), findsOneWidget);
+    await tester.pumpAndSettle();
   });
 
   test('the quiet status check reports no error', () async {

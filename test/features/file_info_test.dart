@@ -19,13 +19,13 @@ void main() {
     await tester.pumpWidget(const MaterialApp(
       home: Scaffold(body: SingleChildScrollView(child: FileInfoCard(files: [_file]))),
     ));
-    expect(find.text('1440p · h264 · 1.2 GB · 8.5 Mbit/s'), findsOneWidget);
+    expect(find.text('1440p \u00B7 h264 \u00B7 1.2 GB \u00B7 8.5 Mbit/s'), findsOneWidget);
     expect(find.text('/data/videos/holiday.mp4'), findsNothing);
 
     await tester.tap(find.text('File info'));
     await tester.pump();
     expect(find.text('/data/videos/holiday.mp4'), findsOneWidget);
-    expect(find.text('2560 × 1440'), findsOneWidget);
+    expect(find.text('2560 \u00D7 1440'), findsOneWidget);
     expect(find.text('25 fps'), findsOneWidget);
     expect(find.text('Copy path'), findsOneWidget);
   });

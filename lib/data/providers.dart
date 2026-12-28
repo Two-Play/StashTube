@@ -56,6 +56,9 @@ class SceneListNotifier extends PagedNotifier<Scene, SceneQuery> {
   SceneListNotifier(super.arg);
 
   @override
+  String idOf(Scene item) => item.id;
+
+  @override
   Future<PagedState<Scene>> build() {
     ref.listen(deletedItemsProvider.select((d) => d.scenes), (_, ids) => removeWhere((s) => ids.contains(s.id)));
     return super.build();
@@ -75,6 +78,9 @@ class PerformerListNotifier extends PagedNotifier<Performer, PerformerQuery> {
   PerformerListNotifier(super.arg);
 
   @override
+  String idOf(Performer item) => item.id;
+
+  @override
   Future<PageResult<Performer>> fetchPage(PerformerQuery arg, int page, int perPage) =>
       ref.read(stashRepositoryProvider).findPerformers(arg, page: page, perPage: perPage);
 }
@@ -86,6 +92,9 @@ final performerListProvider = AsyncNotifierProvider.autoDispose
 
 class StudioListNotifier extends PagedNotifier<Studio, StudioQuery> {
   StudioListNotifier(super.arg);
+
+  @override
+  String idOf(Studio item) => item.id;
 
   @override
   Future<PageResult<Studio>> fetchPage(StudioQuery arg, int page, int perPage) =>
@@ -151,6 +160,9 @@ class ImageListNotifier extends PagedNotifier<ImageItem, ImageQuery> {
   ImageListNotifier(super.arg);
 
   @override
+  String idOf(ImageItem item) => item.id;
+
+  @override
   Future<PagedState<ImageItem>> build() {
     ref.listen(deletedItemsProvider.select((d) => d.images), (_, ids) => removeWhere((i) => ids.contains(i.id)));
     return super.build();
@@ -203,6 +215,9 @@ class GalleryListNotifier extends PagedNotifier<Gallery, GalleryQuery> {
   GalleryListNotifier(super.arg);
 
   @override
+  String idOf(Gallery item) => item.id;
+
+  @override
   Future<PageResult<Gallery>> fetchPage(GalleryQuery arg, int page, int perPage) =>
       ref.read(stashRepositoryProvider).findGalleries(arg, page: page, perPage: perPage);
 }
@@ -225,6 +240,9 @@ class TagListNotifier extends PagedNotifier<Tag, TagQuery> {
   TagListNotifier(super.arg);
 
   @override
+  String idOf(Tag item) => item.id;
+
+  @override
   Future<PageResult<Tag>> fetchPage(TagQuery arg, int page, int perPage) =>
       ref.read(stashRepositoryProvider).findTags(arg, page: page, perPage: perPage);
 }
@@ -242,6 +260,9 @@ final savedSceneFiltersProvider = FutureProvider.autoDispose<List<SavedFilter>>(
 
 class MarkerListNotifier extends PagedNotifier<Marker, MarkerQuery> {
   MarkerListNotifier(super.arg);
+
+  @override
+  String idOf(Marker item) => item.id;
 
   /// A deleted scene's markers go with it.
   @override
@@ -270,6 +291,9 @@ final markerCountProvider = FutureProvider.autoDispose.family<int, MarkerQuery>(
 
 class GroupListNotifier extends PagedNotifier<Group, GroupQuery> {
   GroupListNotifier(super.arg);
+
+  @override
+  String idOf(Group item) => item.id;
 
   @override
   Future<PageResult<Group>> fetchPage(GroupQuery arg, int page, int perPage) =>

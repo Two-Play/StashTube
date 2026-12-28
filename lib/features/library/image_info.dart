@@ -78,7 +78,7 @@ class _Details extends StatelessWidget {
       if (d.date != null) (l.fieldDate, _value(context, formatDate(d.date!))),
       if (d.photographer != null) (l.imagePhotographer, _value(context, d.photographer!)),
       if (file?.width != null && file?.height != null)
-        (l.imageDimensions, _value(context, '${file!.width} × ${file.height}')),
+        (l.imageDimensions, _value(context, '${file!.width} \u00D7 ${file.height}')),
       if (file?.size != null) (l.fileSize, _value(context, formatBytes(file!.size!.toDouble()))),
       if (file?.format != null) (l.fileFormat, _value(context, file!.format!.toUpperCase())),
       if (file != null) (l.fileName, SelectableText(file.name, style: theme.textTheme.bodyMedium)),

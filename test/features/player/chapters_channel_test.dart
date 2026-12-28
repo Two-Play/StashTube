@@ -197,7 +197,7 @@ void main() {
       expect(inChapters(find.byType(SpriteFrame)), findsNothing);
     });
 
-    testWidgets('thumbnail chapters fit with 2× text', (tester) async {
+    testWidgets('thumbnail chapters fit with 2\u00D7 text', (tester) async {
       await setUpContainer();
       await pumpDetails(tester, textScale: 2);
       expect(tester.takeException(), isNull, reason: 'no overflow');
@@ -208,7 +208,7 @@ void main() {
       expect(tester.getTopLeft(title).dy, greaterThanOrEqualTo(tester.getBottomLeft(image).dy));
     });
 
-    testWidgets('"Up next" still starts within the first screen on a 360×780 phone', (tester) async {
+    testWidgets('"Up next" still starts within the first screen on a 360\u00D7780 phone', (tester) async {
       await setUpContainer();
       await pumpDetails(tester, size: const Size(360, 780), videoHeight: 24 + 360 * 9 / 16);
       final header = find.text('More from Some Studio');

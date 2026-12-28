@@ -62,7 +62,7 @@ class StatsTab extends ConsumerWidget {
             icon: Icons.movie_outlined,
             label: l.statsScenes,
             value: formatNumber(s.sceneCount),
-            detail: '${formatBytes(s.scenesSize)} • ${formatLongDuration(s.scenesDuration)}',
+            detail: '${formatBytes(s.scenesSize)} \u2022 ${formatLongDuration(s.scenesDuration)}',
           ),
           _StatTile(
             icon: Icons.image_outlined,
@@ -85,7 +85,7 @@ class StatsTab extends ConsumerWidget {
           _StatTile(
             icon: Icons.timer_outlined,
             label: l.statsAverageScene,
-            value: s.sceneCount == 0 ? '–' : formatLongDuration(s.scenesDuration / s.sceneCount),
+            value: s.sceneCount == 0 ? '\u2013' : formatLongDuration(s.scenesDuration / s.sceneCount),
             detail: s.sceneCount == 0 ? null : formatBytes(s.scenesSize / s.sceneCount),
           ),
         ]),
@@ -130,7 +130,7 @@ class _ServerCard extends ConsumerWidget {
             leading: Icon(Icons.dns_outlined, color: statusColor),
             title: Text(server.name, maxLines: 1, overflow: TextOverflow.ellipsis),
             subtitle: Text(
-              '${server.config.displayUrl}\n$status • ${l.apiKey}: ${server.apiKey == null ? l.notSet : l.isSet}',
+              '${server.config.displayUrl}\n$status \u2022 ${l.apiKey}: ${server.apiKey == null ? l.notSet : l.isSet}',
             ),
             isThreeLine: true,
             trailing: const Icon(Icons.edit_outlined),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -175,7 +176,7 @@ void main() {
     // The tabs whose root page was built.
     late Set<AppTab> built;
 
-    Future<void> pumpShell(WidgetTester tester, Size size, {bool playing = false}) async {
+    Future<void> pumpShell(WidgetTester tester, Size size, {bool playing = false, bool selecting = false}) async {
       setSize(tester, size);
       built = {};
       final prefs = (await tester.runAsync(() async {
@@ -198,6 +199,7 @@ void main() {
             panelBuilder: (_) => const ColoredBox(key: Key('panel'), color: Colors.red),
             pageBuilder: (tab) {
               built.add(tab);
+              if (selecting) return const _SelectingPage();
               return Scaffold(
                 body: ListView(
                   children: [for (var i = 0; i < 100; i++) SizedBox(height: 50, child: Text('${tab.name} $i'))],
@@ -278,6 +280,26 @@ void main() {
       expect(find.byKey(const Key('panel')), findsOneWidget);
     });
 
+    testWidgets('back on a tab\'s root is offered to the page first', (tester) async {
+      final popped = <MethodCall>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'SystemNavigator.pop') popped.add(call);
+        return null;
+      });
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+      await pumpShell(tester, const Size(390, 844), selecting: true);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('selecting'), findsNothing, reason: 'back ended the selection');
+      expect(popped, isEmpty, reason: 'and did not leave the app');
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(popped, hasLength(1));
+    });
+
     testWidgets('only the shown tab animates, and not behind the open player', (tester) async {
       await pumpShell(tester, const Size(390, 844), playing: true);
       // The search tab is built once it was shown.
@@ -314,4 +336,25 @@ class _NothingPlaying extends NowPlayingNotifier {
 class _Playing extends NowPlayingNotifier {
   @override
   Scene? build() => const Scene(id: '1', title: 'A');
+}
+
+/// Like a list with a selection: back ends it before anything else.
+class _SelectingPage extends StatefulWidget {
+  const _SelectingPage();
+
+  @override
+  State<_SelectingPage> createState() => _SelectingPageState();
+}
+
+class _SelectingPageState extends State<_SelectingPage> {
+  bool _selecting = true;
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: !_selecting,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) setState(() => _selecting = false);
+    },
+    child: Scaffold(body: Text(_selecting ? 'selecting' : 'idle')),
+  );
 }

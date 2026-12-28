@@ -79,7 +79,7 @@ void main() {
   test('the message tells where to allow it', () {
     final l = lookupAppLocalizations(const Locale('en'));
     const error = StashApiException('x', isNetworkError: true, kind: StashErrorKind.localNetworkDenied);
-    expect(errorText(l, error), contains('Settings → Privacy & Security → Local Network → StashTube'));
+    expect(errorText(l, error), contains('Settings \u2192 Privacy & Security \u2192 Local Network \u2192 StashTube'));
     expect(errorText(lookupAppLocalizations(const Locale('de')), error), contains('Lokales Netzwerk'));
   });
 }

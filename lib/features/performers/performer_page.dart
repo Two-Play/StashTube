@@ -118,7 +118,7 @@ class _PerformerHeader extends StatelessWidget {
       subtitle: [
         context.l10n.scenesCount(p.sceneCount),
         if (age != null) context.l10n.ageYears(age),
-      ].join(' • '),
+      ].join(' \u2022 '),
       action: Wrap(
         spacing: AppSpacing.s,
         runSpacing: AppSpacing.xs,
@@ -175,7 +175,7 @@ List<Widget> performerFacts(AppLocalizations l, Performer p, PerformerProfile? p
     if (p.birthdate case final birthdate?)
       ChannelFact(
         label: l.fieldBirthdate,
-        value: [formatDate(birthdate), if (age != null && profile?.deathDate == null) l.ageYears(age)].join(' • '),
+        value: [formatDate(birthdate), if (age != null && profile?.deathDate == null) l.ageYears(age)].join(' \u2022 '),
       ),
     if (profile?.deathDate case final died?) ChannelFact(label: l.fieldDeathDate, value: formatDate(died)),
     if (p.country case final country?)

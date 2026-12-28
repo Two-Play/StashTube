@@ -80,7 +80,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
@@ -151,12 +151,23 @@ jobs:
       TAG: ${{ needs.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - run: flutter pub get --enforce-lockfile
+
+      # The CocoaPods specs of an earlier run, so that "pod install" downloads
+      # less from GitHub, which limits it. No restore-keys: CocoaPods doesn't
+      # refresh a cached version index, so it must match the lock files.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cocoapods/repos
+          key: cocoapods-${{ hashFiles('pubspec.lock', 'ios/Podfile.lock') }}
+
+      - name: Pods
+        run: tool/release/pod_install.sh --release
 
       # AltStore and SideStore sign the app with the user's Apple ID when
       # installing. They compare the app's version and build number with the

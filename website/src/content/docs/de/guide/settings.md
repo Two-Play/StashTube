@@ -23,6 +23,7 @@ Server wechseln, Adresse und Zugang ändern (*API-Schlüssel oder Login*), [Serv
 ## Wiedergabe
 
 - **Bevorzugte Qualität**: Original oder ein Transcode
+- **Markierte Stellen überspringen**: die Tags der Stellen, die der Player zum Überspringen anbietet, und ob er das selbst tut (pro Server)
 - **Spulen per Doppeltippen**, Sprungweite und ob sich Tipps aufaddieren
 - **Bild-in-Bild beim Verlassen der App**, **Hintergrundwiedergabe**, **Auf dem Sperrbildschirm anzeigen**
 - **Vor dem Abspielen vollständig puffern**, für langsame Verbindungen
@@ -39,6 +40,12 @@ Server wechseln, Adresse und Zugang ändern (*API-Schlüssel oder Login*), [Serv
 ## Privatsphäre & Sicherheit
 
 App-Sperre, Entsperren mit Face ID oder Fingerabdruck, *Im App-Umschalter verbergen*, das App-Symbol und Benachrichtigungen. Siehe [App-Sperre und Diskretion](../../privacy/app-lock/).
+
+## Sicherung
+
+**Einstellungen exportieren** speichert deine App-Einstellungen, die Listen *Später ansehen*, die Shorts-Einstellungen und die Überspringen-Tags in einer Datei und übergibt sie dem Teilen-Menü. **Einstellungen importieren** liest so eine Datei auf einem anderen Gerät: StashTube zeigt, was sich ändert, fragt vorher und ergänzt deine vorhandenen Listen um die Videos aus der Datei. Listen gehören über die Adresse zu einem Server, füge den Server also vor dem Import mit derselben Adresse hinzu.
+
+Die Datei enthält Namen und Adressen der Server, aber nie API-Schlüssel, Passwörter, Anmeldungen oder die PIN. App-Sperre, App-Symbol und Suchverlauf sind nicht enthalten.
 
 ## Über
 

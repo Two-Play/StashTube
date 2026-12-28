@@ -155,7 +155,7 @@ class _UrlDialogState extends State<_UrlDialog> {
           controller: _controller,
           autofocus: true,
           keyboardType: TextInputType.url,
-          decoration: const InputDecoration(hintText: 'https://…'),
+          decoration: const InputDecoration(hintText: 'https://\u2026'),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.cancel)),

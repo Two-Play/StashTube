@@ -14,6 +14,7 @@ import '../performers/performers_page.dart';
 import '../player/player_providers.dart';
 import '../player/player_view.dart';
 import '../player/sliding_panel.dart';
+import '../quick_actions/quick_actions.dart';
 import '../shorts/shorts_page.dart';
 import '../search/search_page.dart';
 import '../server_tasks/server_tasks_page.dart';
@@ -125,7 +126,7 @@ class _AppShellBodyState extends ConsumerState<_AppShellBody> {
 
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
+      onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         // In the open player back first returns to the video left there
         // (like YouTube), then collapses the player.
@@ -135,17 +136,19 @@ class _AppShellBodyState extends ConsumerState<_AppShellBody> {
           return;
         }
         final navigator = navigatorKeys[currentTab]!.currentState;
-        if (navigator != null && navigator.canPop()) {
-          // maybePop: a page may ask to stay (e.g. while it saves).
-          navigator.maybePop();
-        } else if (currentTab != tabs.first) {
+        // maybePop, also on the tab's root: a page may ask to stay (while it
+        // saves) or use back itself (ending a selection).
+        if (navigator != null && await navigator.maybePop()) return;
+        if (!context.mounted) return;
+        if (currentTab != tabs.first) {
           ref.read(currentTabProvider.notifier).select(tabs.first);
         } else {
           SystemNavigator.pop();
         }
       },
-      // The end of a visit (NOTIF-1) and finished server tasks.
-      child: LastVisitRecorder(
+      // The end of a visit (NOTIF-1), quick actions and finished server tasks.
+      child: QuickActionRunner(
+        child: LastVisitRecorder(
         child: JobFinishedListener(
           child: ShellLayout(
             destinations: [
@@ -200,6 +203,7 @@ class _AppShellBodyState extends ConsumerState<_AppShellBody> {
                         PlayerPanel(scene: scene, height: height, maxHeight: maxPlayerHeight),
                   ),
           ),
+        ),
         ),
       ),
     );

@@ -54,6 +54,8 @@ class FakeCastService implements CastService {
   @override
   Future<void> pause() async => commands.add('pause');
   @override
+  Future<void> stop() async => commands.add('stop');
+  @override
   Future<void> seek(Duration position) async => commands.add('seek ${position.inSeconds}');
 }
 
@@ -144,7 +146,7 @@ void main() {
     });
   });
 
-  group('player ↔ cast', () {
+  group('player \u2194 cast', () {
     late FakePlayer player;
     late FakeCastService cast;
     late ProviderContainer container;
@@ -236,6 +238,60 @@ void main() {
 
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle(); // let the providers settle
+    });
+
+    testWidgets('closing the player ends the scene on the TV', (tester) async {
+      await setUpCast(tester);
+      final nowPlaying = container.read(nowPlayingProvider.notifier);
+      nowPlaying.play(scene);
+      await cast.connect(const CastTarget(id: 'tv', name: 'TV'));
+      await tester.pumpAndSettle();
+      expect(cast.commands, isEmpty);
+
+      nowPlaying.close();
+      await tester.pumpAndSettle();
+      expect(cast.commands, ['stop']);
+    });
+
+    testWidgets('closing without casting sends the TV nothing', (tester) async {
+      await setUpCast(tester);
+      container.read(nowPlayingProvider.notifier)
+        ..play(scene)
+        ..close();
+      await tester.pumpAndSettle();
+      expect(cast.commands, isEmpty);
+    });
+
+    testWidgets('the queue goes on when the TV reaches the end', (tester) async {
+      await setUpCast(tester);
+      container.read(nowPlayingProvider.notifier).playQueue([scene, next], title: 'Group');
+      await cast.connect(const CastTarget(id: 'tv', name: 'TV'));
+      await tester.pumpAndSettle();
+      const playing = CastPlayback(playing: true, position: Duration(seconds: 90));
+      const ended = CastPlayback(position: Duration(seconds: 100), completed: true);
+
+      cast.playbackController.add(playing);
+      await tester.pump();
+      expect(container.read(autoplayCountdownProvider), isNull);
+      cast.playbackController.add(ended);
+      await tester.pump();
+      expect(container.read(autoplayCountdownProvider)?.next.id, next.id);
+
+      // Seeking back on the TV calls it off.
+      cast.playbackController.add(playing);
+      await tester.pump();
+      expect(container.read(autoplayCountdownProvider), isNull);
+
+      cast.playbackController.add(ended);
+      await tester.pump();
+      cast.playbackController.add(ended); // the TV repeats its status,
+      cast.playbackController.add(const CastPlayback()); // then reports nothing
+      await tester.pump();
+      expect(container.read(autoplayCountdownProvider), isNotNull);
+      await tester.pump(const Duration(seconds: AutoplayCountdownNotifier.delay));
+      await tester.pumpAndSettle();
+      expect(container.read(nowPlayingProvider)?.id, next.id);
+      expect(cast.loaded.last.title, next.title);
     });
 
     testWidgets('disconnecting continues locally where the TV was', (tester) async {

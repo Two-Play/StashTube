@@ -7,9 +7,9 @@ sidebar:
 
 ## Chromecast
 
-Tippe im Player auf den Streamen-Button und wähle ein Gerät. StashTube pausiert auf deinem Handy und spielt die Szene auf dem Fernseher an derselben Stelle weiter. Zeitleiste, Doppeltippen und Play/Pause steuern dann den Fernseher. Wenn du die Verbindung trennst, macht das Handy dort weiter, wo der Fernseher war.
+Tippe im Player auf den Streamen-Button und wähle ein Gerät. StashTube pausiert auf deinem Handy und spielt die Szene auf dem Fernseher an derselben Stelle weiter. Zeitleiste, Doppeltippen und Play/Pause steuern dann den Fernseher. Wenn du die Verbindung trennst, macht das Handy dort weiter, wo der Fernseher war. Schließt du den Player, endet das Video auch auf dem Fernseher. Bei einer Liste (Später ansehen, eine Gruppe) folgt das nächste Video auch dort.
 
-Cast-Geräte können keine Header senden, deshalb setzt StashTube für sie deinen **API-Schlüssel in die Stream-URL**, und zwar nur für die eigene Adresse deines Servers. Eine Anmeldung mit Benutzername und Passwort reicht zum Streamen nicht: Füge unter *Einstellungen → Server → API-Schlüssel oder Login* einen API-Schlüssel hinzu.
+Cast-Geräte können keine Header senden, deshalb setzt StashTube für sie deinen **API-Schlüssel in die Stream-URL**, und zwar nur für die eigene Adresse deines Servers. Eine Anmeldung mit Benutzername und Passwort reicht zum Streamen nicht: Füge unter *Einstellungen → Server → API-Schlüssel oder Login* einen API-Schlüssel hinzu. Benutzername und Passwort in der Adresse (`https://user:password@host`, für die eigene Anmeldung eines Proxys) lassen sich ebenfalls nicht an den Fernseher weitergeben; über einen solchen Proxy funktioniert das Streamen also nicht.
 
 Der `-foss`-Build für Android hat keine Chromecast-Unterstützung (sie braucht die Google Play-Dienste).
 

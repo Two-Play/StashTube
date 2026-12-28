@@ -50,7 +50,7 @@ void main() {
     expect([starsOf(null), starsOf(0), starsOf(20), starsOf(50), starsOf(100)], [0, 0, 1, 3, 5]);
   });
 
-  test('rating saves stars × 20; zero removes it', () async {
+  test('rating saves stars \u00D7 20; zero removes it', () async {
     final ratings = container.read(channelRatingsProvider.notifier);
     await ratings.rate(ChannelKind.performer, '1', 4, current: 2);
     await ratings.rate(ChannelKind.studio, '7', 0, current: 3);
