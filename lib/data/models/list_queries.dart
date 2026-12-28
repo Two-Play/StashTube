@@ -171,13 +171,7 @@ class SceneQuery {
     final criteria = filter.toCriteria();
     // The page's own criteria come on top of the filter's: the filter sheet
     // or a saved filter may use the same one (e.g. performers on a channel).
-    void require(String key, Object criterion) {
-      var target = criteria;
-      while (target.containsKey(key)) {
-        target = target.putIfAbsent('AND', () => <String, dynamic>{}) as Map<String, dynamic>;
-      }
-      target[key] = criterion;
-    }
+    void require(String key, Object criterion) => requireCriterion(criteria, key, criterion);
 
     if (performerId != null) require('performers', {'value': [performerId], 'modifier': 'INCLUDES'});
     if (studioId != null) {

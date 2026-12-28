@@ -12,6 +12,9 @@ class FakePlayer implements Player {
   final position = StreamController<Duration>.broadcast();
   final completed = StreamController<bool>.broadcast();
   final error = StreamController<String>.broadcast();
+  final playing = StreamController<bool>.broadcast();
+  final rate = StreamController<double>.broadcast();
+  final duration = StreamController<Duration>.broadcast();
   final playlist = StreamController<Playlist>.broadcast();
 
   @override
@@ -20,12 +23,12 @@ class FakePlayer implements Player {
   @override
   PlayerStream get stream => PlayerStream(
         playlist.stream,
-        const Stream.empty(), // playing
+        playing.stream,
         completed.stream,
         position.stream,
-        const Stream.empty(), // duration
+        duration.stream,
         const Stream.empty(), // volume
-        const Stream.empty(), // rate
+        rate.stream,
         const Stream.empty(), // pitch
         const Stream.empty(), // buffering
         const Stream.empty(), // bufferingPercentage
@@ -45,6 +48,13 @@ class FakePlayer implements Player {
         const Stream.empty(), // log
         error.stream,
       );
+
+  /// What mpv reports by itself, without a seek.
+  void report({Duration? position, bool? playing}) {
+    _state = _state.copyWith(position: position, playing: playing);
+    if (position != null) this.position.add(position);
+    if (playing != null) this.playing.add(playing);
+  }
 
   /// Like mpv right after a seek: the position stays where it was.
   bool lagging = false;
@@ -102,6 +112,11 @@ class FakePlayer implements Player {
 
   @override
   Future<void> dispose() async => disposed = true;
+
+  final subtitles = <SubtitleTrack>[];
+
+  @override
+  Future<void> setSubtitleTrack(SubtitleTrack track) async => subtitles.add(track);
 
   @override
   PlatformPlayer? get platform => null;

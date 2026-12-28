@@ -506,6 +506,12 @@ abstract class AppLocalizations {
   /// **'Open server tasks'**
   String get openServerTasks;
 
+  /// No description provided for @savedFilterConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: \"{name}\" already has its own setting for {criteria}, and a saved filter can only hold one. Remove yours, or change the filter in Stash.'**
+  String savedFilterConflict(String name, String criteria);
+
   /// No description provided for @savedFilterUnsupported.
   ///
   /// In en, this message translates to:
@@ -5018,6 +5024,18 @@ abstract class AppLocalizations {
   /// **'Remove tags'**
   String get bulkRemoveTags;
 
+  /// No description provided for @bulkRemoveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Remove} other{Remove {count}}}'**
+  String bulkRemoveCount(int count);
+
+  /// No description provided for @bulkNothingToRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected scenes have none.'**
+  String get bulkNothingToRemove;
+
   /// No description provided for @bulkAddPerformers.
   ///
   /// In en, this message translates to:
@@ -5407,6 +5425,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep Stash running. The app goes on once the server is ready.'**
   String get migrateRunningHint;
+
+  /// No description provided for @migrateLeaveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking a while. You can close this; the migration goes on on the server.'**
+  String get migrateLeaveHint;
+
+  /// No description provided for @migrateLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'The migration may still be running on the server.'**
+  String get migrateLeft;
 
   /// No description provided for @migrateDone.
   ///
@@ -6025,6 +6055,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.\nChoose Longest or Shortest in the sort bar above the videos.\nThe library opens on the view you picked last.\nSave the order with a filter to use it again in StashTube or Stash.\nSettings → About now links to the privacy policy.'**
   String get whatsNew10More;
+
+  /// No description provided for @whatsNew11Title.
+  ///
+  /// In en, this message translates to:
+  /// **'More reliable, also when casting'**
+  String get whatsNew11Title;
+
+  /// No description provided for @whatsNew11.
+  ///
+  /// In en, this message translates to:
+  /// **'More reliable: your place in a video, saved filters and groups are no longer lost, and slow servers get more time to answer.\nCasting: closing the player also ends the video on the TV, and a list goes on with the next video there.'**
+  String get whatsNew11;
+
+  /// No description provided for @whatsNew11More.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing tags or performers from several scenes: nothing is ticked at first, you pick what goes.\nMany fixes: subtitles stay on when you change the quality, back ends a selection instead of leaving the app, long lists no longer skip entries, and more works with a screen reader.\nEasier on slow servers: the app asks them less often, and previews stop when nobody can see them.'**
+  String get whatsNew11More;
 }
 
 class _AppLocalizationsDelegate

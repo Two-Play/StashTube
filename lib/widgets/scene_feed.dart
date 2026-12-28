@@ -119,6 +119,10 @@ class SceneFeedView extends ConsumerStatefulWidget {
 class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
   late SceneQuery _query = widget.initialQuery;
   String? _savedFilterId;
+
+  /// The sort as the saved filter set it; while it is unchanged, saving
+  /// keeps the filter's own, which the app may not know.
+  SceneSort? _savedFilterSort;
   final _selection = SceneSelection();
 
   @override
@@ -151,6 +155,7 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
         search: saved.search,
         clearSearch: saved.search == null,
       );
+      _savedFilterSort = _query.sort;
     });
     if (saved.unsupportedCriteria.isNotEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -176,7 +181,13 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
     try {
       final id = await ref
           .read(stashRepositoryProvider)
-          .saveSceneFilter(id: result.replace ? active?.id : null, name: result.name, query: _query);
+          .saveSceneFilter(
+            id: result.replace ? active?.id : null,
+            name: result.name,
+            query: _query,
+            base: active,
+            keepSort: active != null && _query.sort == _savedFilterSort,
+          );
       Haptics.medium();
       final filters = await ref.refresh(savedSceneFiltersProvider.future);
       final savedNow = filters.where((f) => f.id == id).firstOrNull;
@@ -188,6 +199,11 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
         _toggleSavedFilter(savedNow);
       }
       messenger.showSnackBar(SnackBar(content: Text(l.filterSaved(result.name))));
+    } on SavedFilterConflict catch (e) {
+      Haptics.error();
+      messenger.showSnackBar(
+        SnackBar(content: Text(l.savedFilterConflict(active?.name ?? result.name, e.criteria.join(', ')))),
+      );
     } catch (e) {
       Haptics.error();
       messenger.showSnackBar(SnackBar(content: Text(l.saveFailed(errorText(l, e)))));
@@ -293,11 +309,23 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
         ],
       );
 
+  bool get _showsSavedFilters =>
+      widget.showSavedFilters && (ref.watch(savedSceneFiltersProvider).value ?? const <SavedFilter>[]).isNotEmpty;
+
+  double get _pinnedChipsHeight =>
+      (hasSortRow ? ChipBar.height : 0.0) + (_showsSavedFilters ? _SavedFilterChips.height : 0.0);
+
+  /// Where pull-to-refresh's spinner starts: below the pinned chips (and the
+  /// space for an overlaid app bar, as on home), so it doesn't show inside
+  /// them. With header slivers (a channel's header) the list's top is the
+  /// header, and the spinner starts at the top.
+  double get _refreshEdgeOffset =>
+      widget.pinChips && widget.headerSlivers.isEmpty ? widget.chipsTopSpace + _pinnedChipsHeight : 0;
+
   /// The chips as a pinned header of a fixed height (a sliver header can't
   /// size itself to its content).
   Widget _pinnedChips(BuildContext context) {
-    final saved = widget.showSavedFilters &&
-        (ref.watch(savedSceneFiltersProvider).value ?? const <SavedFilter>[]).isNotEmpty;
+    final saved = _showsSavedFilters;
     final chips = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -305,7 +333,7 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
         if (saved) _SavedFilterChips(activeId: _savedFilterId, onSelected: _toggleSavedFilter, onLongPress: _savedFilterMenu),
       ],
     );
-    final height = (hasSortRow ? ChipBar.height : 0.0) + (saved ? _SavedFilterChips.height : 0.0);
+    final height = _pinnedChipsHeight;
     if (height == 0 && widget.chipsTopSpace == 0) return const SliverToBoxAdapter();
     return TweenAnimationBuilder<double>(
       tween: Tween(end: widget.keepChipsTopSpace ? widget.chipsTopSpace : 0.0),
@@ -406,7 +434,7 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
     );
     final feed = widget.refreshable
         ? RefreshIndicator(
-            edgeOffset: 80,
+            edgeOffset: _refreshEdgeOffset,
             onRefresh: () {
               widget.onRefresh?.call();
               return refreshFuture(ref, provider.future);

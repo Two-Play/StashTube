@@ -1,3 +1,4 @@
+import '../core/config/server_config.dart';
 import '../data/repositories/stash_repository.dart';
 import 'gen/app_localizations.dart';
 
@@ -13,7 +14,7 @@ String errorText(AppLocalizations l, Object error) => switch (error) {
       StashApiException(kind: StashErrorKind.notSaved) => l.errorNotSaved,
       // Validation errors of the forms carry a message meant for the user.
       StateError(:final message) => message,
-      _ => '$error',
+      _ => ServerConfig.redactUserInfo('$error'),
     };
 
 /// A short headline for [error] (STATE-2), e.g. "Can't reach the server".
@@ -49,7 +50,7 @@ String? errorDetails(Object error) {
   final text = switch (error) {
     StashApiException(:final message) => message,
     StateError() => null,
-    _ => '$error',
+    _ => ServerConfig.redactUserInfo('$error'),
   };
   return text == null || text.trim().isEmpty ? null : text.trim();
 }

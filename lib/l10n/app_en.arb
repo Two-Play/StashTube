@@ -226,6 +226,8 @@
   "homeEmptyTitle": "Your library is still empty",
   "homeEmptyHint": "Stash has to scan your media folders before scenes show up here. Start a scan in the server tasks.",
   "openServerTasks": "Open server tasks",
+  "savedFilterConflict": "Not saved: \"{name}\" already has its own setting for {criteria}, and a saved filter can only hold one. Remove yours, or change the filter in Stash.",
+  "@savedFilterConflict": {"placeholders": {"name": {"type": "String"}, "criteria": {"type": "String"}}},
   "savedFilterUnsupported": "\"{name}\": ignored unsupported criteria ({criteria})",
   "@savedFilterUnsupported": {
     "placeholders": {
@@ -1679,6 +1681,9 @@
   "selectAllLoaded": "Select all loaded",
   "bulkMoreActions": "More actions",
   "bulkRemoveTags": "Remove tags",
+  "bulkRemoveCount": "{count, plural, =0{Remove} other{Remove {count}}}",
+  "@bulkRemoveCount": {"placeholders": {"count": {"type": "int"}}},
+  "bulkNothingToRemove": "The selected scenes have none.",
   "bulkAddPerformers": "Add performers",
   "bulkRemovePerformers": "Remove performers",
   "bulkSetStudio": "Set studio",
@@ -1759,6 +1764,8 @@
   "migrateAction": "Migrate",
   "migrateRunning": "Migrating the database…",
   "migrateRunningHint": "Keep Stash running. The app goes on once the server is ready.",
+  "migrateLeaveHint": "This is taking a while. You can close this; the migration goes on on the server.",
+  "migrateLeft": "The migration may still be running on the server.",
   "migrateDone": "Database migrated",
   "migrateFailed": "The migration failed: {error}",
   "@migrateFailed": {"placeholders": {"error": {"type": "String"}}},
@@ -1870,5 +1877,8 @@
   "qrCameraUnavailable": "The camera can’t be opened.",
   "whatsNew10Title": "Clean up, skip and take along",
   "whatsNew10": "Filter scenes by unwatched, performers and studios\nClean-up stack on the You page: rate, tag and organize scenes one by one, with a preview that jumps through each scene\nPlay only a video's marked parts, one after another: Marker reel above its markers.\nSkip intros and more: pick the tags in Settings → Playback.\nTap the library’s title to switch between scenes, images, performers, tags, your history and more.\nBack up your settings and Watch later lists to a file and import them on another device (Settings → Backup).",
-  "whatsNew10More": "Add a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.\nChoose Longest or Shortest in the sort bar above the videos.\nThe library opens on the view you picked last.\nSave the order with a filter to use it again in StashTube or Stash.\nSettings → About now links to the privacy policy."
+  "whatsNew10More": "Add a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.\nChoose Longest or Shortest in the sort bar above the videos.\nThe library opens on the view you picked last.\nSave the order with a filter to use it again in StashTube or Stash.\nSettings → About now links to the privacy policy.",
+  "whatsNew11Title": "More reliable, also when casting",
+  "whatsNew11": "More reliable: your place in a video, saved filters and groups are no longer lost, and slow servers get more time to answer.\nCasting: closing the player also ends the video on the TV, and a list goes on with the next video there.",
+  "whatsNew11More": "Removing tags or performers from several scenes: nothing is ticked at first, you pick what goes.\nMany fixes: subtitles stay on when you change the quality, back ends a selection instead of leaving the app, long lists no longer skip entries, and more works with a screen reader.\nEasier on slow servers: the app asks them less often, and previews stop when nobody can see them."
 }

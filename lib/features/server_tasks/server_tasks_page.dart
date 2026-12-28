@@ -12,24 +12,53 @@ import '../notifications/notifications.dart';
 import '../settings/settings_button.dart';
 import 'server_admin.dart';
 
-/// Stash's task queue, polled while someone watches it.
+/// Stash's task queue, polled while someone watches it: every [interval]
+/// while the server tasks are open, every [backgroundInterval] while only
+/// [JobFinishedListener] waits for a started job, and in the background only
+/// when a system notification would report it. A poll is skipped while the
+/// previous one hasn't answered, so a slow server doesn't get them piled up.
 class JobQueueNotifier extends AsyncNotifier<List<ServerJob>> {
   static const interval = Duration(seconds: 2);
+  static const backgroundInterval = Duration(seconds: 10);
+
+  bool _polling = false;
+
+  /// Timer ticks ([interval]) since the last poll.
+  int _ticks = 0;
 
   @override
   Future<List<ServerJob>> build() {
-    final timer = Timer.periodic(interval, (_) => refresh());
+    final timer = Timer.periodic(interval, (_) => _tick());
     ref.onDispose(timer.cancel);
     return ref.watch(stashRepositoryProvider).jobQueue();
   }
 
+  void _tick() {
+    _ticks++;
+    if (_polling) return;
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    final visible =
+        lifecycle == null || lifecycle == AppLifecycleState.resumed || lifecycle == AppLifecycleState.inactive;
+    if (!visible) {
+      final service = ref.read(notificationServiceProvider);
+      if (!service.isSupported || !ref.read(notificationSettingsProvider).enabled) return;
+    }
+    final every = visible && ServerTasksPage.isOpen ? interval : backgroundInterval;
+    if (_ticks * interval.inMilliseconds < every.inMilliseconds) return;
+    unawaited(refresh());
+  }
+
   Future<void> refresh() async {
+    _polling = true;
+    _ticks = 0;
     try {
       final jobs = await ref.read(stashRepositoryProvider).jobQueue();
       if (ref.mounted) state = AsyncData(jobs);
     } catch (e, stack) {
       // A failed poll keeps the last list; the next one tries again.
       if (ref.mounted && !state.hasValue) state = AsyncError(e, stack);
+    } finally {
+      _polling = false;
     }
   }
 }
@@ -278,7 +307,7 @@ class _ServerTasksView extends ConsumerWidget {
                       } catch (_) {
                         // The queue shows whether they stopped.
                       }
-                      await ref.read(jobQueueProvider.notifier).refresh();
+                      if (context.mounted) await ref.read(jobQueueProvider.notifier).refresh();
                     },
                   )
                 : null,
@@ -301,15 +330,20 @@ Future<void> _start(
 ) async {
   final messenger = ScaffoldMessenger.of(context);
   final l = context.l10n;
+  // The page may be closed before the server answers: its `ref` is gone
+  // then, but the job's end should still be reported.
+  final container = ProviderScope.containerOf(context, listen: false);
   try {
-    final id = await task(ref.read(stashRepositoryProvider));
-    ref.read(startedJobsProvider.notifier).add(id, name);
+    final id = await task(container.read(stashRepositoryProvider));
+    container.read(startedJobsProvider.notifier).add(id, name);
     Haptics.medium();
+    // The page has a messenger of its own, gone with it.
+    if (!context.mounted) return;
     messenger.showSnackBar(SnackBar(content: Text(l.taskStarted)));
     await ref.read(jobQueueProvider.notifier).refresh();
   } catch (e) {
     Haptics.error();
-    messenger.showSnackBar(SnackBar(content: Text(errorText(l, e))));
+    if (context.mounted) messenger.showSnackBar(SnackBar(content: Text(errorText(l, e))));
   }
 }
 
@@ -493,7 +527,7 @@ class _JobTile extends ConsumerWidget {
                 } catch (_) {
                   // The queue shows whether it stopped.
                 }
-                await ref.read(jobQueueProvider.notifier).refresh();
+                if (context.mounted) await ref.read(jobQueueProvider.notifier).refresh();
               },
             )
           : null,

@@ -58,6 +58,7 @@ class AirPlayCastService implements CastService {
   Stream<CastPlayback> get playback => _state.map((state) => CastPlayback(
         playing: state['playing'] == true,
         loading: state['loading'] == true,
+        completed: state['completed'] == true,
         position: Duration(milliseconds: (state['positionMs'] as num?)?.toInt() ?? 0),
       ));
 
@@ -84,6 +85,9 @@ class AirPlayCastService implements CastService {
 
   @override
   Future<void> pause() => _methods.invokeMethod<void>('pause');
+
+  @override
+  Future<void> stop() => _methods.invokeMethod<void>('unload');
 
   @override
   Future<void> seek(Duration position) => _methods.invokeMethod<void>('seek', position.inMilliseconds);
@@ -146,6 +150,9 @@ class CombinedCastService implements CastService {
 
   @override
   Future<void> pause() => _active.pause();
+
+  @override
+  Future<void> stop() => _active.stop();
 
   @override
   Future<void> seek(Duration position) => _active.seek(position);

@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/cupertino.dart' show CupertinoSheetRoute;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,6 +27,23 @@ class FakeRepository implements StashRepository {
   @override
   Future<List<String>?> sceneUrls(String id) async => null;
 
+  /// Null: a server without a studio URL list.
+  List<String>? studioUrlList;
+  Object? studioUrlError;
+
+  @override
+  Future<List<String>?> studioUrls(String id) async =>
+      studioUrlError == null ? studioUrlList : throw studioUrlError!;
+
+  @override
+  Future<Studio> updateStudio(String id, Map<String, dynamic> changes) async {
+    calls['studio'] = changes;
+    return Studio(id: id, name: 'x');
+  }
+
+  /// Saving a tag waits for this, if set.
+  Completer<void>? tagGate;
+
   @override
   Future<List<String>?> performerUrls(String id) async => null;
 
@@ -36,6 +56,7 @@ class FakeRepository implements StashRepository {
   @override
   Future<Tag> updateTag(String id, Map<String, dynamic> changes) async {
     calls['tag'] = changes;
+    await tagGate?.future;
     return Tag(id: id, name: 'x');
   }
 
@@ -127,6 +148,38 @@ void main() {
       expect(find.text('Saved'), findsOneWidget);
     });
 
+    testWidgets('closing it while it saves leaves the page below open', (tester) async {
+      repo.tagGate = Completer();
+      await open(
+        tester,
+        Scaffold(
+          body: Consumer(
+            builder: (context, ref, _) => TextButton(
+              onPressed: () => openEditor(context, ref, const TagEditPage(tag: Tag(id: 't', name: 'Old'))),
+              child: const Text('edit'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('edit'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.widgetWithText(TextField, 'Old'), 'New');
+      await tester.tap(find.text('Save'));
+      await tester.pump();
+      final x = find.ancestor(of: find.byIcon(Icons.close), matching: find.byType(IconButton));
+      expect(tester.widget<IconButton>(x).onPressed, isNull);
+
+      // Swiped down; the save ends while the sheet still slides out.
+      CupertinoSheetRoute.popSheet(tester.element(find.byType(TagEditPage)));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      repo.tagGate!.complete();
+      await tester.pumpAndSettle();
+      expect(repo.calls['tag'], {'name': 'New'});
+      expect(find.byType(TagEditPage), findsNothing);
+      expect(find.text('edit'), findsOneWidget, reason: 'the page below stays');
+    });
+
     testWidgets('the X closes it without saving', (tester) async {
       await openSheet(tester, const SceneEditPage(scene: scene));
       await tester.enterText(find.widgetWithText(TextField, 'Old title'), 'New title');
@@ -134,6 +187,35 @@ void main() {
       await tester.pumpAndSettle();
       expect(repo.calls, isEmpty);
       expect(find.text('Save'), findsNothing);
+    });
+  });
+
+  group('studio URLs', () {
+    const studio = Studio(id: '7', name: 'Studio', url: 'http://one');
+
+    testWidgets('the whole list is edited, so the further ones stay', (tester) async {
+      repo.studioUrlList = ['http://one', 'http://two'];
+      await open(tester, const StudioEditPage(studio: studio));
+      expect(find.text('http://two'), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'Website'), findsNothing);
+      await tester.enterText(find.widgetWithText(TextField, 'Name'), 'New name');
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(repo.calls['studio'], {'name': 'New name'});
+    });
+
+    testWidgets('an older server gets the single one', (tester) async {
+      await open(tester, const StudioEditPage(studio: studio));
+      await tester.enterText(find.widgetWithText(TextField, 'Website'), 'http://new');
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(repo.calls['studio'], {'url': 'http://new'});
+    });
+
+    testWidgets('a failed load offers no field that would replace the list', (tester) async {
+      repo.studioUrlError = const StashApiException('gone', isNetworkError: true);
+      await open(tester, const StudioEditPage(studio: studio));
+      expect(find.widgetWithText(TextField, 'Website'), findsNothing);
     });
   });
 

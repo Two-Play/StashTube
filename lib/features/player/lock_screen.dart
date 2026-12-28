@@ -187,7 +187,7 @@ final lockScreenControlsProvider = Provider<void>((ref) {
     handler.commands = LockScreenCommands(
       play: player.play,
       pause: player.pause,
-      seek: player.seek,
+      seek: (position) => ref.read(nowPlayingProvider.notifier).seekTo(position.inMilliseconds / 1000),
       skipToNext: () => ref.read(nowPlayingProvider.notifier).playNext(),
       skipToPrevious: () => ref.read(nowPlayingProvider.notifier).playPrevious(),
       stop: () => ref.read(nowPlayingProvider.notifier).dismiss(),

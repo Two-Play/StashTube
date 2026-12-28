@@ -368,6 +368,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openServerTasks => 'Open server tasks';
 
   @override
+  String savedFilterConflict(String name, String criteria) {
+    return 'Not saved: \"$name\" already has its own setting for $criteria, and a saved filter can only hold one. Remove yours, or change the filter in Stash.';
+  }
+
+  @override
   String savedFilterUnsupported(String name, String criteria) {
     return '\"$name\": ignored unsupported criteria ($criteria)';
   }
@@ -3051,6 +3056,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulkRemoveTags => 'Remove tags';
 
   @override
+  String bulkRemoveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Remove $count',
+      zero: 'Remove',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulkNothingToRemove => 'The selected scenes have none.';
+
+  @override
   String get bulkAddPerformers => 'Add performers';
 
   @override
@@ -3311,6 +3330,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get migrateRunningHint =>
       'Keep Stash running. The app goes on once the server is ready.';
+
+  @override
+  String get migrateLeaveHint =>
+      'This is taking a while. You can close this; the migration goes on on the server.';
+
+  @override
+  String get migrateLeft => 'The migration may still be running on the server.';
 
   @override
   String get migrateDone => 'Database migrated';
@@ -3678,4 +3704,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsNew10More =>
       'Add a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.\nChoose Longest or Shortest in the sort bar above the videos.\nThe library opens on the view you picked last.\nSave the order with a filter to use it again in StashTube or Stash.\nSettings → About now links to the privacy policy.';
+
+  @override
+  String get whatsNew11Title => 'More reliable, also when casting';
+
+  @override
+  String get whatsNew11 =>
+      'More reliable: your place in a video, saved filters and groups are no longer lost, and slow servers get more time to answer.\nCasting: closing the player also ends the video on the TV, and a list goes on with the next video there.';
+
+  @override
+  String get whatsNew11More =>
+      'Removing tags or performers from several scenes: nothing is ticked at first, you pick what goes.\nMany fixes: subtitles stay on when you change the quality, back ends a selection instead of leaving the app, long lists no longer skip entries, and more works with a screen reader.\nEasier on slow servers: the app asks them less often, and previews stop when nobody can see them.';
 }

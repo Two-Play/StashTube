@@ -173,4 +173,38 @@ void main() {
     expect(sent.first.variables['performer_filter'], {'filter_favorites': true});
     expect(sent.last.variables['image_filter'], containsPair('galleries', {'value': ['3'], 'modifier': 'INCLUDES'}));
   });
+
+  test('replacing or renaming a saved filter keeps what the app does not show', () async {
+    final r = repo({
+      'SaveFilter': {'saveFilter': {'__typename': 'SavedFilter', 'id': 'f'}},
+    });
+    const base = SavedFilter(
+      id: 'f',
+      name: 'Old',
+      sceneFilter: {'organized': true},
+      sort: 'bitrate',
+      direction: 'DESC',
+      unsupportedCriteria: ['something_new'],
+      objectFilter: {
+        'organized': {'modifier': 'EQUALS', 'value': 'true'},
+        'something_new': {'modifier': 'EQUALS', 'value': {'weird': 1}},
+      },
+      uiOptions: {'display_mode': 2},
+    );
+    await r.saveSceneFilter(
+      id: 'f',
+      name: 'New',
+      query: SceneQuery(filter: SceneFilter(savedFilter: base.sceneFilter, minStars: 3)),
+      base: base,
+      keepSort: true,
+    );
+    await r.renameSavedFilter(base, 'Newer');
+    final [replaced, renamed] = [for (final q in sent) q.variables['input'] as Map<String, dynamic>];
+    expect((replaced['object_filter'] as Map).keys, ['organized', 'something_new', 'rating100']);
+    expect(renamed['object_filter'], base.objectFilter);
+    for (final input in [replaced, renamed]) {
+      expect(input['ui_options'], {'display_mode': 2});
+      expect((input['find_filter'] as Map)['sort'], 'bitrate');
+    }
+  });
 }

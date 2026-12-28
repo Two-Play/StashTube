@@ -8,6 +8,8 @@ import 'package:media_kit_video/media_kit_video.dart';
 import '../../core/config/theme.dart';
 
 import '../../core/utils/format.dart';
+import '../../core/pagination/paged_notifier.dart';
+import '../../core/pagination/paging_mode.dart';
 import '../../data/models/image_item.dart';
 import '../../data/models/list_queries.dart';
 import '../../l10n/l10n.dart';
@@ -45,13 +47,42 @@ class ImageViewerPage extends ConsumerStatefulWidget {
 }
 
 /// Opens the viewer on [query]'s image at [index] (0-based), loading the
-/// list's pages up to it first (a gallery chapter far down the list).
+/// list's pages up to it first (a gallery chapter far down the list), or
+/// with numbered pages going to its page.
 Future<void> openImageViewerAt(BuildContext context, WidgetRef ref, ImageQuery query, int index) async {
   final provider = imageListProvider(query);
-  var state = await ref.read(provider.future);
-  while (state.items.length <= index && state.hasMore) {
-    await ref.read(provider.notifier).loadMore(retry: true);
-    final next = ref.read(provider).value;
+  final container = ProviderScope.containerOf(context, listen: false);
+  final paged = container.read(pagingModeProvider) == PagingMode.pages;
+  // Keeps the list until the viewer shows it: the grid may show another one
+  // (filtered, sorted).
+  final list = container.listen(provider, (_, _) {});
+  try {
+    await _openImageViewerAt(context, container, query, index, paged: paged);
+  } finally {
+    list.close();
+  }
+}
+
+Future<void> _openImageViewerAt(
+  BuildContext context,
+  ProviderContainer container,
+  ImageQuery query,
+  int index, {
+  required bool paged,
+}) async {
+  final provider = imageListProvider(query);
+  var state = await container.read(provider.future);
+  if (paged) {
+    final page = index ~/ PagedNotifier.pageSize + 1;
+    await container.read(provider.notifier).goToPage(page);
+    state = container.read(provider).value ?? state;
+    // The page could not be loaded: not another image instead.
+    if (state.page != page) return;
+    index %= PagedNotifier.pageSize;
+  }
+  while (!paged && state.items.length <= index && state.hasMore) {
+    await container.read(provider.notifier).loadMore(retry: true);
+    final next = container.read(provider).value;
     if (next == null || next.items.length == state.items.length) break;
     state = next;
   }

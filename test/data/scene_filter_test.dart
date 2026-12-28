@@ -1,3 +1,5 @@
+import 'package:stash_app_mobile/core/api/stash_schema.graphql.dart';
+import 'package:stash_app_mobile/data/models/json.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stash_app_mobile/data/models/list_queries.dart';
 import 'package:stash_app_mobile/data/models/scene_filter.dart';
@@ -98,6 +100,24 @@ void main() {
     expect((and['performers'] as Map)['value'], ['9']);
     expect((and['studios'] as Map)['value'], ['4']);
     expect((and['play_count'] as Map)['modifier'], 'GREATER_THAN');
+  });
+
+  test("picked criteria don't replace the saved filter's", () {
+    const saved = {
+      'tags': {'value': ['5'], 'modifier': 'INCLUDES'},
+      'organized': true,
+    };
+    const filter = SceneFilter(tags: [Tag(id: '3', name: 'x')], minStars: 4, savedFilter: saved);
+    final criteria = filter.toCriteria();
+    expect(criteria['tags'], saved['tags']);
+    expect(criteria['organized'], true);
+    expect(criteria['rating100'], isNotNull);
+    expect(((criteria['AND'] as Map)['tags'] as Map)['value'], ['3']);
+    expect(saved, hasLength(2), reason: 'the saved filter itself is unchanged');
+    // With a page's own tag on top, all three count.
+    final page = SceneQuery(tagId: '9', filter: filter).toSceneFilter()!;
+    expect(fitsInput(page, Input$SceneFilterType.fromJson, (i) => i.toJson()), isTrue);
+    expect('$page', allOf(contains('[5]'), contains('[3]'), contains('[9]')));
   });
 
   test('unorganized only', () {

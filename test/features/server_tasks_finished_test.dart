@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,10 +12,21 @@ import '../helpers.dart';
 class _Repo implements StashRepository {
   var jobs = <ServerJob>[];
   var polls = 0;
+  Completer<String>? scan;
+
+  @override
+  Future<String> scanLibrary(Set<ScanOption> options) => (scan = Completer()).future;
+
+  @override
+  Future<PreviewCheck> checkPreviews({int sample = 5}) => Completer<PreviewCheck>().future;
+
+  /// When set, polls wait for it (a slow server).
+  Completer<void>? slow;
 
   @override
   Future<List<ServerJob>> jobQueue() async {
     polls++;
+    await slow?.future;
     return [...jobs];
   }
 
@@ -38,7 +51,7 @@ void main() {
   }
 
   Future<void> poll(WidgetTester tester) async {
-    await tester.pump(JobQueueNotifier.interval);
+    await tester.pump(JobQueueNotifier.backgroundInterval);
     await tester.pump();
   }
 
@@ -81,6 +94,34 @@ void main() {
     expect(find.text('Failed: Generate'), findsOneWidget);
   });
 
+  testWidgets('a task is reported although its page closed while it started', (tester) async {
+    await pumpApp(tester);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    navigator.push(MaterialPageRoute<void>(builder: (_) => const ServerTasksPage()));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.scrollUntilVisible(find.text('Scan library'), 100, scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Scan library'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(repo.scan, isNotNull);
+    navigator.pop();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    repo.jobs = [_job(JobState.running)];
+    repo.scan!.complete('7');
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(container.read(startedJobsProvider), {'7': 'Scan library'});
+    repo.jobs = [_job(JobState.finished)];
+    await poll(tester);
+    expect(container.read(startedJobsProvider), isEmpty);
+  });
+
   testWidgets('a stopped job is not reported', (tester) async {
     await pumpApp(tester);
     repo.jobs = [_job(JobState.cancelled)];
@@ -108,5 +149,27 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await poll(tester);
     expect(find.text('Finished: Scan library'), findsOneWidget);
+  });
+
+  testWidgets('waiting for a job polls every 10 s, and not again while a poll is unanswered', (tester) async {
+    await pumpApp(tester);
+    repo.jobs = [_job(JobState.running)];
+    container.read(startedJobsProvider.notifier).add('7', 'Scan library');
+    await tester.pump();
+    final first = repo.polls;
+    await tester.pump(JobQueueNotifier.interval * 4);
+    expect(repo.polls, first, reason: 'not every 2 s without the tasks page');
+    await tester.pump(JobQueueNotifier.interval);
+    expect(repo.polls, first + 1);
+
+    repo.slow = Completer();
+    await tester.pump(JobQueueNotifier.backgroundInterval);
+    final waiting = repo.polls;
+    await tester.pump(JobQueueNotifier.backgroundInterval * 3);
+    expect(repo.polls, waiting, reason: 'the last poll has not answered');
+    repo.slow!.complete();
+    await tester.pump();
+    await tester.pump(JobQueueNotifier.backgroundInterval);
+    expect(repo.polls, waiting + 1);
   });
 }

@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/config/haptics.dart';
 import '../../core/config/server_config.dart';
 import '../../core/config/theme.dart';
+import '../../core/pagination/paged_notifier.dart';
+import '../../core/pagination/paging_mode.dart';
 import '../../data/models/image_item.dart';
 import '../../data/models/list_queries.dart';
 import '../../data/providers.dart';
@@ -78,6 +80,9 @@ Future<void> showImageMenu(
       final error = Theme.of(sheetContext).colorScheme.error;
       final stars = effectiveImageStars(ref, image);
       final galleryId = query.galleryId;
+      // With numbered pages the list holds only the shown one.
+      final page = ref.read(pagingModeProvider) == PagingMode.pages ? ref.read(imageListProvider(query)).value?.page : null;
+      final listIndex = index + ((page ?? 1) - 1) * PagedNotifier.pageSize;
       void go(Future<void> Function() action) {
         Navigator.pop(sheetContext);
         action();
@@ -109,12 +114,13 @@ Future<void> showImageMenu(
                   title: Text(l.setGalleryCover),
                   onTap: () => go(() => _setGalleryCover(context, galleryId, image.id)),
                 ),
-                // Chapters count in file order, the gallery's own.
-                if (query.sort == ImageSort.path)
+                // Chapters count all of the gallery's images in file order:
+                // a searched or filtered list has other positions.
+                if (query == ImageQuery(sort: ImageSort.path, galleryId: galleryId))
                   ListTile(
                     leading: const Icon(Icons.bookmark_add_outlined),
                     title: Text(l.galleryChapterAddHere),
-                    onTap: () => go(() => editGalleryChapter(context, galleryId: galleryId, imageIndex: index + 1)),
+                    onTap: () => go(() => editGalleryChapter(context, galleryId: galleryId, imageIndex: listIndex + 1)),
                   ),
               ],
               ListTile(

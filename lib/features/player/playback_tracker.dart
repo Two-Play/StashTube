@@ -27,6 +27,9 @@ abstract interface class PlaybackActivityApi {
 ///   and no play is counted: jumping through the marked parts isn't watching
 ///   the scene. [unfreeze] keeps that position until something is actually
 ///   watched.
+/// * While a file opens ([opening] to [opened]) the player reports 0, or
+///   still the previous file's position: such positions don't count, else
+///   closing the player early would overwrite the resume position.
 class PlaybackTracker {
   PlaybackTracker({
     required this.api,
@@ -62,10 +65,37 @@ class PlaybackTracker {
   bool _releaseOnPlay = false;
   double? _frozenResume;
 
+  /// The file being opened (see [opening]); null once it is open.
+  Object? _opening;
+
+  /// Whether the open file still has to report its first position.
+  bool _awaitingPosition = false;
+
   Scene? get scene => _scene;
 
   /// The resume position held by a reel; null when positions count as usual.
   double? get frozenResume => _frozenResume;
+
+  /// Whether a file is being opened: the player's position isn't this
+  /// scene's yet.
+  bool get isOpening => _opening != null;
+
+  /// The scene's last known position, in seconds; until its file is open,
+  /// where that will start.
+  double get position => _position;
+
+  /// A file (another scene, quality, device) is being opened: until
+  /// [opened] gets the returned token, positions don't count. Opening
+  /// another one meanwhile makes the older token void.
+  Object opening() => _opening = Object();
+
+  /// The file is open: positions count from its first one after 0 on (0 is
+  /// what a player reports that hasn't loaded anything).
+  void opened(Object token) {
+    if (!identical(_opening, token)) return;
+    _opening = null;
+    _awaitingPosition = true;
+  }
 
   /// Keeps the resume position as it is now, until [unfreeze].
   void freeze() {
@@ -110,6 +140,8 @@ class PlaybackTracker {
     _reeling = false;
     _releaseOnPlay = false;
     _frozenResume = null;
+    _opening = null;
+    _awaitingPosition = false;
     _scene = null;
     await pending;
   }
@@ -129,6 +161,11 @@ class PlaybackTracker {
   }
 
   void onPosition(Duration position) {
+    if (_opening != null) return;
+    if (_awaitingPosition) {
+      if (position <= Duration.zero) return;
+      _awaitingPosition = false;
+    }
     final seconds = position.inMilliseconds / 1000;
     final delta = seconds - _position;
     _position = seconds;

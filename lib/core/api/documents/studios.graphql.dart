@@ -2392,6 +2392,390 @@ class Query$StudioFavorite$findStudio {
   }
 }
 
+class Variables$Query$StudioUrls {
+  factory Variables$Query$StudioUrls({required String id}) =>
+      Variables$Query$StudioUrls._({r'id': id});
+
+  Variables$Query$StudioUrls._(this._$data);
+
+  factory Variables$Query$StudioUrls.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$id = data['id'];
+    result$data['id'] = (l$id as String);
+    return Variables$Query$StudioUrls._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get id => (_$data['id'] as String);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$id = id;
+    result$data['id'] = l$id;
+    return result$data;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Query$StudioUrls ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([l$id]);
+  }
+}
+
+class Query$StudioUrls {
+  Query$StudioUrls({this.findStudio, this.$__typename = 'Query'});
+
+  factory Query$StudioUrls.fromJson(Map<String, dynamic> json) {
+    final l$findStudio = json['findStudio'];
+    final l$$__typename = json['__typename'];
+    return Query$StudioUrls(
+      findStudio: l$findStudio == null
+          ? null
+          : Query$StudioUrls$findStudio.fromJson(
+              (l$findStudio as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Query$StudioUrls$findStudio? findStudio;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$findStudio = findStudio;
+    _resultData['findStudio'] = l$findStudio?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$findStudio = findStudio;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$findStudio, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$StudioUrls || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$findStudio = findStudio;
+    final lOther$findStudio = other.findStudio;
+    if (l$findStudio != lOther$findStudio) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+const documentNodeQueryStudioUrls = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.query,
+      name: NameNode(value: 'StudioUrls'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'ID'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'findStudio'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'id'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'urls'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+Query$StudioUrls _parserFn$Query$StudioUrls(Map<String, dynamic> data) =>
+    Query$StudioUrls.fromJson(data);
+typedef OnQueryComplete$Query$StudioUrls = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$StudioUrls?,
+);
+
+class Options$Query$StudioUrls extends graphql.QueryOptions<Query$StudioUrls> {
+  Options$Query$StudioUrls({
+    String? operationName,
+    required Variables$Query$StudioUrls variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$StudioUrls? typedOptimisticResult,
+    Duration? pollInterval,
+    graphql.Context? context,
+    OnQueryComplete$Query$StudioUrls? onComplete,
+    graphql.OnQueryError? onError,
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'StudioUrls',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null ? null : _parserFn$Query$StudioUrls(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryStudioUrls,
+         parserFn: _parserFn$Query$StudioUrls,
+       );
+
+  final OnQueryComplete$Query$StudioUrls? onCompleteWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
+}
+
+class WatchOptions$Query$StudioUrls
+    extends graphql.WatchQueryOptions<Query$StudioUrls> {
+  WatchOptions$Query$StudioUrls({
+    String? operationName,
+    required Variables$Query$StudioUrls variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$StudioUrls? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables.toJson(),
+         operationName: operationName ?? 'StudioUrls',
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryStudioUrls,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$StudioUrls,
+       );
+}
+
+class FetchMoreOptions$Query$StudioUrls extends graphql.FetchMoreOptions {
+  FetchMoreOptions$Query$StudioUrls({
+    required graphql.UpdateQuery updateQuery,
+    required Variables$Query$StudioUrls variables,
+  }) : super(
+         updateQuery: updateQuery,
+         variables: variables.toJson(),
+         document: documentNodeQueryStudioUrls,
+       );
+}
+
+extension ClientExtension$Query$StudioUrls on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Query$StudioUrls>> query$StudioUrls(
+    Options$Query$StudioUrls options,
+  ) async => await this.query(options);
+
+  graphql.ObservableQuery<Query$StudioUrls> watchQuery$StudioUrls(
+    WatchOptions$Query$StudioUrls options,
+  ) => this.watchQuery(options);
+
+  void writeQuery$StudioUrls({
+    required Query$StudioUrls data,
+    required Variables$Query$StudioUrls variables,
+    bool broadcast = true,
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(document: documentNodeQueryStudioUrls),
+      variables: variables.toJson(),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Query$StudioUrls? readQuery$StudioUrls({
+    required Variables$Query$StudioUrls variables,
+    bool optimistic = true,
+  }) {
+    final result = this.readQuery(
+      graphql.Request(
+        operation: graphql.Operation(document: documentNodeQueryStudioUrls),
+        variables: variables.toJson(),
+      ),
+      optimistic: optimistic,
+    );
+    return result == null ? null : Query$StudioUrls.fromJson(result);
+  }
+}
+
+class Query$StudioUrls$findStudio {
+  Query$StudioUrls$findStudio({
+    required this.id,
+    required this.urls,
+    this.$__typename = 'Studio',
+  });
+
+  factory Query$StudioUrls$findStudio.fromJson(Map<String, dynamic> json) {
+    final l$id = json['id'];
+    final l$urls = json['urls'];
+    final l$$__typename = json['__typename'];
+    return Query$StudioUrls$findStudio(
+      id: (l$id as String),
+      urls: (l$urls as List<dynamic>).map((e) => (e as String)).toList(),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final List<String> urls;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$urls = urls;
+    _resultData['urls'] = l$urls.map((e) => e).toList();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$urls = urls;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$id,
+      Object.hashAll(l$urls.map((v) => v)),
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$StudioUrls$findStudio ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$urls = urls;
+    final lOther$urls = other.urls;
+    if (l$urls.length != lOther$urls.length) {
+      return false;
+    }
+    for (int i = 0; i < l$urls.length; i++) {
+      final l$urls$entry = l$urls[i];
+      final lOther$urls$entry = lOther$urls[i];
+      if (l$urls$entry != lOther$urls$entry) {
+        return false;
+      }
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
 class Variables$Mutation$StudioSetFavorite {
   factory Variables$Mutation$StudioSetFavorite({
     required String id,

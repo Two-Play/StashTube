@@ -370,6 +370,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get openServerTasks => 'Server-Aufgaben öffnen';
 
   @override
+  String savedFilterConflict(String name, String criteria) {
+    return 'Nicht gespeichert: „$name“ hat für $criteria schon eine eigene Einstellung, und ein gespeicherter Filter kann nur eine davon enthalten. Entferne deine oder ändere den Filter in Stash.';
+  }
+
+  @override
   String savedFilterUnsupported(String name, String criteria) {
     return '„$name“: nicht unterstützte Kriterien ignoriert ($criteria)';
   }
@@ -3062,6 +3067,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bulkRemoveTags => 'Tags entfernen';
 
   @override
+  String bulkRemoveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entfernen',
+      zero: 'Entfernen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulkNothingToRemove => 'Die ausgewählten Szenen haben keine.';
+
+  @override
   String get bulkAddPerformers => 'Performer hinzufügen';
 
   @override
@@ -3322,6 +3341,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get migrateRunningHint =>
       'Lass Stash laufen. Die App macht weiter, sobald der Server bereit ist.';
+
+  @override
+  String get migrateLeaveHint =>
+      'Das dauert gerade etwas. Du kannst das Fenster schließen; die Migration läuft auf dem Server weiter.';
+
+  @override
+  String get migrateLeft =>
+      'Die Migration läuft auf dem Server eventuell noch.';
 
   @override
   String get migrateDone => 'Datenbank migriert';
@@ -3690,4 +3717,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whatsNew10More =>
       'Füge einen Server hinzu, indem du seinen QR-Code scannst (Einstellungen → Server → QR-Code anzeigen).\nHalte das App-Symbol gedrückt für ein zufälliges Video, Shorts, Später ansehen oder die Suche.\nWähle in der Leiste über den Videos „Längste“ oder „Kürzeste“.\nDie Bibliothek öffnet sich mit der zuletzt gewählten Ansicht.\nSpeichere die Reihenfolge mit einem Filter, um sie in StashTube oder Stash wiederzuverwenden.\nUnter Einstellungen → Über die App steht jetzt ein Link zur Datenschutzerklärung.';
+
+  @override
+  String get whatsNew11Title => 'Zuverlässiger, auch beim Streamen';
+
+  @override
+  String get whatsNew11 =>
+      'Zuverlässiger: Deine Stelle im Video, gespeicherte Filter und Gruppen gehen nicht mehr verloren, und langsame Server haben mehr Zeit zu antworten.\nStreamen: Schließt du den Player, endet das Video auch auf dem Fernseher, und eine Liste läuft dort mit dem nächsten Video weiter.';
+
+  @override
+  String get whatsNew11More =>
+      'Tags oder Performer von mehreren Szenen entfernen: Anfangs ist nichts angehakt, du wählst, was weg soll.\nViele Korrekturen: Untertitel bleiben beim Wechsel der Qualität an, Zurück beendet eine Auswahl statt die App, lange Listen überspringen keine Einträge mehr, und mehr lässt sich mit dem Screenreader bedienen.\nSchont langsame Server: Die App fragt seltener an, und Vorschauen stoppen, wenn sie niemand sieht.';
 }

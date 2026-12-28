@@ -11,6 +11,7 @@ class PagedState<T> {
     required this.totalCount,
     required this.page,
     required this.perPage,
+    this.removed = 0,
     this.isLoadingMore = false,
     this.loadMoreError,
     this.refreshError,
@@ -23,6 +24,10 @@ class PagedState<T> {
   /// Last page that was loaded (1-based).
   final int page;
   final int perPage;
+
+  /// Loaded items that were deleted since the last page was loaded: the
+  /// server's list is that much shorter before the next one.
+  final int removed;
   final bool isLoadingMore;
   final Object? loadMoreError;
 
@@ -37,7 +42,14 @@ class PagedState<T> {
 
   // Based on pages, not items.length, because repositories may drop items
   // client-side (e.g. the currently playing scene).
-  bool get hasMore => page * perPage < totalCount;
+  bool get hasMore => _loaded < totalCount;
+
+  /// How far into the server's list the loaded pages reach.
+  int get _loaded => page * perPage - removed;
+
+  /// The page with the first item that isn't loaded yet; after a removal it
+  /// may start with loaded ones.
+  int get nextPage => _loaded ~/ perPage + 1;
 
   int get pageCount => totalCount <= 0 ? 1 : (totalCount + perPage - 1) ~/ perPage;
 
@@ -45,6 +57,7 @@ class PagedState<T> {
     List<T>? items,
     int? totalCount,
     int? page,
+    int? removed,
     bool? isLoadingMore,
     Object? loadMoreError,
   }) =>
@@ -53,6 +66,7 @@ class PagedState<T> {
         totalCount: totalCount ?? this.totalCount,
         page: page ?? this.page,
         perPage: perPage,
+        removed: removed ?? this.removed,
         isLoadingMore: isLoadingMore ?? this.isLoadingMore,
         loadMoreError: loadMoreError,
         origin: origin,
@@ -85,10 +99,20 @@ abstract class PagedNotifier<T, A> extends AsyncNotifier<PagedState<T>> {
 
   static const pageSize = 24;
 
+  /// The page being loaded, if any; a reload of the list drops it.
+  Object? _loading;
+
+  /// Counts the removals, to notice one while a page loads.
+  int _removals = 0;
+
   Future<PageResult<T>> fetchPage(A arg, int page, int perPage);
+
+  /// The item's id, unique in the list.
+  String idOf(T item);
 
   @override
   Future<PagedState<T>> build() async {
+    _loading = null;
     // Subclasses read the repository in fetchPage (also used by loadMore,
     // outside build), so watch the server here: switching servers reloads
     // every list, even ones the UI keeps subscribed during the switch.
@@ -110,6 +134,7 @@ abstract class PagedNotifier<T, A> extends AsyncNotifier<PagedState<T>> {
         totalCount: previous.totalCount,
         page: previous.page,
         perPage: previous.perPage,
+        removed: previous.removed,
         refreshError: e,
         origin: origin,
       );
@@ -123,23 +148,60 @@ abstract class PagedNotifier<T, A> extends AsyncNotifier<PagedState<T>> {
     final current = state.value;
     if (current == null || !current.hasMore || current.isLoadingMore || state.isLoading) return;
     if (current.loadMoreError != null && !retry) return;
+    await _load((s) => s.nextPage, (s, result, page) {
+      final loaded = {for (final item in s.items) idOf(item)};
+      return [
+        ...s.items,
+        for (final item in result.items)
+          if (loaded.add(idOf(item))) item,
+      ];
+    });
+  }
 
-    final loading = current.copyWith(isLoadingMore: true);
-    state = AsyncData(loading);
+  /// Fetches [pageOf] the current state and puts [merge]'s items into it.
+  ///
+  /// The list may change meanwhile ([updateItems], [removeWhere]): the page is
+  /// merged into it as it is then. After a removal the fetched page may start
+  /// in the wrong place, so it is fetched again.
+  Future<void> _load(
+    int Function(PagedState<T> state) pageOf,
+    List<T> Function(PagedState<T> state, PageResult<T> result, int page) merge,
+  ) async {
+    final load = _loading = Object();
+    // Disposed, or refreshed meanwhile so this page belongs to the old list.
+    bool gone() => !ref.mounted || !identical(_loading, load) || state.value == null;
+
+    state = AsyncData(state.requireValue.copyWith(isLoadingMore: true));
     try {
-      final next = current.page + 1;
-      final result = await fetchPage(_arg, next, pageSize);
-      // Disposed, or refreshed meanwhile so this page belongs to the old list.
-      if (!ref.mounted || !identical(state.value, loading)) return;
-      state = AsyncData(current.copyWith(
-        items: [...current.items, ...result.items],
-        totalCount: result.totalCount,
-        page: next,
-        isLoadingMore: false,
-      ));
+      while (true) {
+        final removals = _removals;
+        final before = state.requireValue;
+        final page = pageOf(before);
+        final result = await fetchPage(_arg, page, pageSize);
+        if (gone()) return;
+        if (removals != _removals) continue;
+        final now = state.requireValue;
+        final next = now.copyWith(
+          items: merge(now, result, page),
+          totalCount: result.totalCount,
+          page: page,
+          removed: 0,
+          isLoadingMore: false,
+        );
+        // Only items already there (the list moved on the server): go on,
+        // or scrolling would seem to end here.
+        if (page > before.page && next.items.length == now.items.length && next.hasMore && result.items.isNotEmpty) {
+          state = AsyncData(next.copyWith(isLoadingMore: true));
+          continue;
+        }
+        _loading = null;
+        state = AsyncData(next);
+        return;
+      }
     } catch (e) {
-      if (!ref.mounted || !identical(state.value, loading)) return;
-      state = AsyncData(current.copyWith(isLoadingMore: false, loadMoreError: e));
+      if (gone()) return;
+      _loading = null;
+      state = AsyncData(state.requireValue.copyWith(isLoadingMore: false, loadMoreError: e));
     }
   }
 
@@ -147,7 +209,10 @@ abstract class PagedNotifier<T, A> extends AsyncNotifier<PagedState<T>> {
   void updateItems(T Function(T item) update) {
     final current = state.value;
     if (current == null) return;
-    state = AsyncData(current.copyWith(items: [for (final item in current.items) update(item)]));
+    state = AsyncData(current.copyWith(
+      items: [for (final item in current.items) update(item)],
+      loadMoreError: current.loadMoreError,
+    ));
   }
 
   /// Drops loaded items that were deleted, without reloading (a reload would
@@ -161,7 +226,18 @@ abstract class PagedNotifier<T, A> extends AsyncNotifier<PagedState<T>> {
     ];
     final removed = current.items.length - items.length;
     if (removed == 0) return;
-    state = AsyncData(current.copyWith(items: items, totalCount: current.totalCount - removed));
+    _removals++;
+    final paged = ref.read(pagingModeProvider) == PagingMode.pages;
+    final left = current.copyWith(
+      items: items,
+      totalCount: current.totalCount - removed,
+      // The pages after the loaded ones moved up on the server.
+      removed: paged ? 0 : current.removed + removed,
+      loadMoreError: current.loadMoreError,
+    );
+    state = AsyncData(left);
+    // The last page is empty now: show the one that is last.
+    if (paged && items.isEmpty && left.page > left.pageCount) goToPage(left.pageCount);
   }
 
   /// Replaces the shown page with [page] ([PagingMode.pages]).
@@ -169,21 +245,6 @@ abstract class PagedNotifier<T, A> extends AsyncNotifier<PagedState<T>> {
     final current = state.value;
     if (current == null || current.isLoadingMore || state.isLoading) return;
     if (page < 1 || page > current.pageCount || page == current.page) return;
-
-    final loading = current.copyWith(isLoadingMore: true);
-    state = AsyncData(loading);
-    try {
-      final result = await fetchPage(_arg, page, pageSize);
-      if (!ref.mounted || !identical(state.value, loading)) return;
-      state = AsyncData(current.copyWith(
-        items: result.items,
-        totalCount: result.totalCount,
-        page: page,
-        isLoadingMore: false,
-      ));
-    } catch (e) {
-      if (!ref.mounted || !identical(state.value, loading)) return;
-      state = AsyncData(current.copyWith(isLoadingMore: false, loadMoreError: e));
-    }
+    await _load((s) => page.clamp(1, s.pageCount), (_, result, _) => result.items);
   }
 }
