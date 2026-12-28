@@ -90,5 +90,7 @@ void main() {
     expect(stashRetry(3, network), isNull);
     expect(stashRetry(0, const StashApiException('Not authorized')), isNull);
     expect(stashRetry(0, StateError('bug')), isNull);
+    // A failing or overloaded server (HTTP 5xx) isn't asked again right away.
+    expect(stashRetry(0, const StashApiException('HTTP 503', isNetworkError: true, serverBusy: true)), isNull);
   });
 }

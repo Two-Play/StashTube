@@ -128,7 +128,7 @@ void main() {
     }
 
     Future<void> poll(WidgetTester tester) async {
-      await tester.pump(JobQueueNotifier.interval);
+      await tester.pump(JobQueueNotifier.backgroundInterval);
       await tester.pump();
     }
 

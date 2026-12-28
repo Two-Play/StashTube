@@ -113,6 +113,14 @@ void main() {
     addTearDown(tester.view.reset);
   }
 
+  testWidgets('pull-to-refresh starts below the app bar and the pinned chips, not inside them', (tester) async {
+    await pumpHome(tester);
+    final indicator = tester.widget<RefreshIndicator>(find.byType(RefreshIndicator).first);
+    final chips = tester.getRect(find.byType(ChoiceChip).first);
+    final top = tester.getTopLeft(find.byType(CustomScrollView)).dy;
+    expect(top + indicator.edgeOffset, greaterThanOrEqualTo(chips.bottom));
+  });
+
   testWidgets('shows a row of four portrait shorts on a phone', (tester) async {
     phoneSize(tester);
     await pumpHome(tester);

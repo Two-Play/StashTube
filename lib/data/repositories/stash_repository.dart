@@ -67,6 +67,7 @@ class StashApiException implements Exception {
     this.message, {
     this.isNetworkError = false,
     this.isTimeout = false,
+    this.serverBusy = false,
     this.kind = StashErrorKind.server,
     this.detail,
   });
@@ -80,6 +81,11 @@ class StashApiException implements Exception {
   /// True when the server could not be reached (wrong URL, offline, ...),
   /// as opposed to the server rejecting the query.
   final bool isNetworkError;
+
+  /// The server (or a proxy in front of it) answered with HTTP 5xx: it is
+  /// there but failing or overloaded, so retrying right away only adds load
+  /// ([stashRetry] doesn't).
+  final bool serverBusy;
 
   /// True when the server took the request but didn't answer in time: it may
   /// still be working on it, so asking again only adds to its load.
@@ -180,11 +186,13 @@ bool _isLoopbackOrVpn(String host) {
 
 /// Retry policy for failed providers (Riverpod 3 retries by default, up to
 /// 10 times). Only retry when the server was unreachable, a few times with
-/// backoff; errors the server reports (bad query, wrong API key) and requests
-/// it didn't answer in time are shown right away instead of hammering it.
+/// backoff; errors the server reports (bad query, wrong API key), HTTP 5xx
+/// answers (a failing or overloaded server, [StashApiException.serverBusy])
+/// and requests it didn't answer in time ([StashApiException.isTimeout]) are
+/// shown right away instead of hammering it.
 Duration? stashRetry(int retryCount, Object error) {
   if (retryCount >= 3) return null;
-  if (error is! StashApiException || !error.isNetworkError || error.isTimeout) return null;
+  if (error is! StashApiException || !error.isNetworkError || error.serverBusy || error.isTimeout) return null;
   return Duration(milliseconds: 500 * (1 << retryCount));
 }
 
@@ -1533,6 +1541,7 @@ class StashRepository implements PlaybackActivityApi {
         throw StashApiException(
           'The server answered with HTTP $status.',
           isNetworkError: status >= 500,
+          serverBusy: status >= 500,
           kind: StashErrorKind.unreachable,
           detail: 'HTTP $status',
         );

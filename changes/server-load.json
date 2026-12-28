@@ -1,0 +1,6 @@
+{
+  "icon": "speed_outlined",
+  "highlight": false,
+  "en": "Easier on slow servers: the app asks them less often, and previews stop when nobody can see them.",
+  "de": "Schont langsame Server: Die App fragt seltener an, und Vorschauen stoppen, wenn sie niemand sieht."
+}
