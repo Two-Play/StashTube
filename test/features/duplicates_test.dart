@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +20,9 @@ class _Repository implements StashRepository {
   final deleted = <String>[];
   bool empty = false;
 
+  /// Merging waits for this, if set.
+  Completer<void>? mergeGate;
+
   @override
   Future<List<List<DuplicateScene>>> findDuplicateScenes({required int distance, double? durationDiff}) async {
     searches.add((distance, durationDiff));
@@ -37,7 +42,10 @@ class _Repository implements StashRepository {
   }
 
   @override
-  Future<void> mergeScenes(List<String> sources, String destination) async => merges.add((sources, destination));
+  Future<void> mergeScenes(List<String> sources, String destination) async {
+    merges.add((sources, destination));
+    await mergeGate?.future;
+  }
 
   @override
   Future<void> deleteScenes(List<String> ids, {required bool deleteFiles}) async => deleted.addAll(ids);
@@ -103,6 +111,25 @@ void main() {
     expect(repo.merges.single.$1, ['1']);
     expect(repo.merges.single.$2, '2');
     expect(find.text('Merged 1 into Copy large'), findsOneWidget);
+  });
+
+  testWidgets('a merge that ends after the page closed is reported as done', (tester) async {
+    await pump(tester);
+    repo.mergeGate = Completer();
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    await tester.tap(find.text('Merge into one scene'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Copy large')));
+    await tester.pumpAndSettle();
+    expect(repo.merges, hasLength(1));
+    navigator.pushReplacement(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('elsewhere'))));
+    await tester.pumpAndSettle();
+    expect(find.byType(DuplicatesPage), findsNothing);
+
+    repo.mergeGate!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Merged 1 into Copy large'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('deletes one copy after asking', (tester) async {

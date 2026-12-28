@@ -138,6 +138,29 @@ void main() {
       expect(container.read(nowPlayingProvider)?.id, 'c');
     });
 
+    testWidgets('seeking back after the end stops the countdown', (tester) async {
+      container.read(nowPlayingProvider.notifier).playQueue([_scene('a'), _scene('b')], title: 'Group');
+      await tester.pump();
+      player.completed.add(true);
+      await tester.pump();
+      expect(container.read(autoplayCountdownProvider), isNotNull);
+      player.completed.add(false);
+      await tester.pump();
+      expect(container.read(autoplayCountdownProvider), isNull);
+      await tester.pump(const Duration(seconds: 6));
+      expect(container.read(nowPlayingProvider)?.id, 'a');
+    });
+
+    testWidgets('deleting scenes keeps the place in the queue', (tester) async {
+      final notifier = container.read(nowPlayingProvider.notifier);
+      notifier.playQueue([for (final id in ['a', 'b', 'c', 'd', 'e']) _scene(id)], title: 'Group', start: 2);
+      await tester.pump();
+      notifier.forgetScenes({'a', 'c'});
+      await tester.pump();
+      expect(container.read(nowPlayingProvider)?.id, 'd', reason: 'the one after the deleted scene');
+      expect(container.read(playQueueProvider)?.index, 1);
+    });
+
     testWidgets('previous goes back in the queue, or restarts the scene after 3 s', (tester) async {
       final notifier = container.read(nowPlayingProvider.notifier);
       notifier.playQueue([_scene('a'), _scene('b'), _scene('c')], title: 'Group', start: 1);

@@ -120,13 +120,17 @@ final class DeviceOrientationStream: NSObject, FlutterStreamHandler {
 /// mpv can't send video over AirPlay, so while an AirPlay route is active the
 /// scene plays in an AVPlayer with external playback: the TV fetches and
 /// shows the video, the phone only controls it. Methods on `stash/airplay`:
-/// showPicker, load {url, title, startMs}, play, pause, seek (ms), stop.
-/// `stash/airplay/events` sends {route, engaged, playing, loading, positionMs}.
+/// showPicker, load {url, title, startMs}, play, pause, seek (ms), unload (ends
+/// the scene but keeps the route in use), stop (back to the phone).
+/// `stash/airplay/events` sends {route, engaged, playing, loading, completed, positionMs}.
 final class AirPlayController: NSObject, FlutterStreamHandler {
   private var events: FlutterEventSink?
   private var player: AVPlayer?
   private var timeObserver: Any?
   private var statusObservation: NSKeyValueObservation?
+  private var endObserver: NSObjectProtocol?
+  /// The scene played to its end; until it is seeked or replaced.
+  private var completed = false
   private let picker = AVRoutePickerView(frame: CGRect(x: 0, y: 0, width: 1, height: 1))
 
   /// Whether the app plays on the AirPlay route; false after `stop`, so the
@@ -173,7 +177,11 @@ final class AirPlayController: NSObject, FlutterStreamHandler {
       player?.pause()
     case "seek":
       let millis = (call.arguments as? NSNumber)?.int64Value ?? 0
+      completed = false
       player?.seek(to: CMTime(value: millis, timescale: 1000), toleranceBefore: .zero, toleranceAfter: .zero)
+    case "unload":
+      stopPlayer()
+      sendState()
     case "stop":
       stopPlayer()
       engaged = false
@@ -221,6 +229,12 @@ final class AirPlayController: NSObject, FlutterStreamHandler {
     statusObservation = player.observe(\.timeControlStatus) { [weak self] _, _ in
       DispatchQueue.main.async { self?.sendState() }
     }
+    endObserver = NotificationCenter.default.addObserver(
+      forName: AVPlayerItem.didPlayToEndTimeNotification, object: player.currentItem, queue: .main
+    ) { [weak self] _ in
+      self?.completed = true
+      self?.sendState()
+    }
     self.player = player
     player.play()
     sendState()
@@ -230,6 +244,9 @@ final class AirPlayController: NSObject, FlutterStreamHandler {
     if let observer = timeObserver { player?.removeTimeObserver(observer) }
     timeObserver = nil
     statusObservation = nil
+    if let observer = endObserver { NotificationCenter.default.removeObserver(observer) }
+    endObserver = nil
+    completed = false
     player?.pause()
     player = nil
   }
@@ -259,6 +276,7 @@ final class AirPlayController: NSObject, FlutterStreamHandler {
       "engaged": engaged,
       "playing": status == .playing,
       "loading": status == .waitingToPlayAtSpecifiedRate,
+      "completed": completed,
       "positionMs": position.isFinite ? Int(position * 1000) : 0
     ])
   }
@@ -410,6 +428,8 @@ final class PictureInPictureController: NSObject, AVPictureInPictureControllerDe
       if pip?.isPictureInPictureActive == true {
         pip?.stopPictureInPicture()
       } else {
+        // Still starting: Dart waits for the answer.
+        finishStart(false)
         cleanUp()
       }
       result(nil)
@@ -461,12 +481,14 @@ final class PictureInPictureController: NSObject, AVPictureInPictureControllerDe
 
     statusObservation = item.observe(\.status) { [weak self] item, _ in
       DispatchQueue.main.async {
+        // An earlier start's item must not end this one.
+        guard let self = self, self.player?.currentItem === item else { return }
         guard item.status == .failed else {
-          self?.startWhenReady()
+          self.startWhenReady()
           return
         }
-        self?.finishStart(false)
-        self?.cleanUp()
+        self.finishStart(false)
+        self.cleanUp()
       }
     }
     // The real size (with the track's rotation), known once the item loaded.
@@ -484,8 +506,9 @@ final class PictureInPictureController: NSObject, AVPictureInPictureControllerDe
     }
     player.play()
     // Streams the AVPlayer can't open never get "possible".
-    DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in
-      guard let self = self, self.pendingStart != nil else { return }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self, weak pip] in
+      // Only this start's: another one may be waiting by now.
+      guard let self = self, self.pendingStart != nil, let pip = pip, self.pip === pip else { return }
       self.finishStart(false)
       self.cleanUp()
     }

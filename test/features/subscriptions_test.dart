@@ -1,3 +1,5 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -95,6 +97,25 @@ void main() {
     expect(find.byKey(const ValueKey('new-p1')), findsOneWidget);
     expect(find.byKey(const ValueKey('new-p2')), findsNothing);
     expect(find.bySemanticsLabel('Anna, new scenes'), findsOneWidget);
+  });
+
+  testWidgets('a screen reader can tap the avatars', (tester) async {
+    final handle = tester.ensureSemantics();
+    final repo = _Repo();
+    await pumpPage(tester, repo);
+    for (final (label, performerId) in [('Bea', 'p2'), ('All favorites', null)]) {
+      final node = find.semantics.byPredicate((n) => n.label == label && n.flagsCollection.isButton);
+      tester.semantics.tap(node);
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      final selected = find.semantics.byPredicate(
+        (n) => n.label == label && n.flagsCollection.isSelected == Tristate.isTrue,
+      );
+      expect(selected, findsOne, reason: label);
+      if (performerId != null) expect(repo.sceneQueries.last.performerId, performerId);
+    }
+    handle.dispose();
   });
 
   testWidgets('an avatar shows only that performer, "All" and a second tap go back', (tester) async {

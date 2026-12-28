@@ -33,6 +33,16 @@ enum ResolutionFilter {
   Map<String, dynamic>? toCriterion() => _above == null ? null : {'value': _above, 'modifier': 'GREATER_THAN'};
 }
 
+/// Adds [criterion] to [criteria] (`SceneFilterType` form) without replacing
+/// one with the same [key]: it then goes under `AND`.
+void requireCriterion(Map<String, dynamic> criteria, String key, Object criterion) {
+  var target = criteria;
+  while (target.containsKey(key)) {
+    target = target.putIfAbsent('AND', () => <String, dynamic>{}) as Map<String, dynamic>;
+  }
+  target[key] = criterion;
+}
+
 /// User-chosen scene filters (5.4) and tag pages (8.1), mapped to Stash's
 /// `SceneFilterType`. Value equality, as it is part of provider keys.
 @immutable
@@ -106,8 +116,18 @@ class SceneFilter {
       (duration == DurationFilter.any ? 0 : 1) +
       (resolution == ResolutionFilter.any ? 0 : 1);
 
-  Map<String, dynamic> toCriteria() => {
-        ...?savedFilter,
+  /// The [savedFilter] and the picked criteria together. A criterion in both
+  /// must hold twice: the picked one then goes under `AND`.
+  Map<String, dynamic> toCriteria() {
+    final criteria = <String, dynamic>{...?savedFilter};
+    for (final MapEntry(:key, :value) in toOwnCriteria().entries) {
+      requireCriterion(criteria, key, value as Object);
+    }
+    return criteria;
+  }
+
+  /// The criteria picked in the app, without the [savedFilter]'s.
+  Map<String, dynamic> toOwnCriteria() => {
         if (tags.isNotEmpty)
           'tags': {
             'value': [for (final t in tags) t.id],

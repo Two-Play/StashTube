@@ -43,6 +43,8 @@ class _FakeCast implements CastService {
   @override
   Future<void> play() async {}
   @override
+  Future<void> stop() async {}
+  @override
   Future<void> pause() async {}
   @override
   Future<void> seek(Duration position) async => seeks.add(position);

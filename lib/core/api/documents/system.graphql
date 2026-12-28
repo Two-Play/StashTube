@@ -39,6 +39,7 @@ query SavedSceneFilters {
     name
     find_filter { q sort direction }
     object_filter
+    ui_options
   }
 }
 

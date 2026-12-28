@@ -368,6 +368,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openServerTasks => 'Open server tasks';
 
   @override
+  String savedFilterConflict(String name, String criteria) {
+    return 'Not saved: \"$name\" already has its own setting for $criteria, and a saved filter can only hold one. Remove yours, or change the filter in Stash.';
+  }
+
+  @override
   String savedFilterUnsupported(String name, String criteria) {
     return '\"$name\": ignored unsupported criteria ($criteria)';
   }
@@ -3051,6 +3056,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulkRemoveTags => 'Remove tags';
 
   @override
+  String bulkRemoveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Remove $count',
+      zero: 'Remove',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulkNothingToRemove => 'The selected scenes have none.';
+
+  @override
   String get bulkAddPerformers => 'Add performers';
 
   @override
@@ -3311,6 +3330,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get migrateRunningHint =>
       'Keep Stash running. The app goes on once the server is ready.';
+
+  @override
+  String get migrateLeaveHint =>
+      'This is taking a while. You can close this; the migration goes on on the server.';
+
+  @override
+  String get migrateLeft => 'The migration may still be running on the server.';
 
   @override
   String get migrateDone => 'Database migrated';

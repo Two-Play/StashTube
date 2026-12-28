@@ -644,6 +644,7 @@ class _CompletionRow extends StatelessWidget {
             selected: highlighted,
             label: l.searchFor(text),
             excludeSemantics: true,
+            onTap: onSearch,
             child: InkWell(
               onTap: onSearch,
               onLongPress: onRemove,

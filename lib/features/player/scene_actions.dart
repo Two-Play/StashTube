@@ -810,7 +810,8 @@ Future<void> _setCoverFromFrame(BuildContext context, WidgetRef ref, Scene scene
   final l = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   final container = ProviderScope.containerOf(context, listen: false);
-  final seconds = container.read(playerProvider).state.position.inMilliseconds / 1000;
+  // While casting, the frame on the TV: the local file waits elsewhere.
+  final seconds = container.read(nowPlayingProvider.notifier).currentPosition().inMilliseconds / 1000;
   try {
     final job = await container.read(stashRepositoryProvider).generateSceneCover(scene.id, seconds);
     container.read(startedJobsProvider.notifier).add(job, l.setCoverJob);

@@ -506,6 +506,12 @@ abstract class AppLocalizations {
   /// **'Open server tasks'**
   String get openServerTasks;
 
+  /// No description provided for @savedFilterConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: \"{name}\" already has its own setting for {criteria}, and a saved filter can only hold one. Remove yours, or change the filter in Stash.'**
+  String savedFilterConflict(String name, String criteria);
+
   /// No description provided for @savedFilterUnsupported.
   ///
   /// In en, this message translates to:
@@ -5018,6 +5024,18 @@ abstract class AppLocalizations {
   /// **'Remove tags'**
   String get bulkRemoveTags;
 
+  /// No description provided for @bulkRemoveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Remove} other{Remove {count}}}'**
+  String bulkRemoveCount(int count);
+
+  /// No description provided for @bulkNothingToRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected scenes have none.'**
+  String get bulkNothingToRemove;
+
   /// No description provided for @bulkAddPerformers.
   ///
   /// In en, this message translates to:
@@ -5407,6 +5425,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep Stash running. The app goes on once the server is ready.'**
   String get migrateRunningHint;
+
+  /// No description provided for @migrateLeaveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking a while. You can close this; the migration goes on on the server.'**
+  String get migrateLeaveHint;
+
+  /// No description provided for @migrateLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'The migration may still be running on the server.'**
+  String get migrateLeft;
 
   /// No description provided for @migrateDone.
   ///

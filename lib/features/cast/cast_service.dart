@@ -19,11 +19,19 @@ class CastConnection {
 }
 
 class CastPlayback {
-  const CastPlayback({this.playing = false, this.position = Duration.zero, this.loading = false});
+  const CastPlayback({
+    this.playing = false,
+    this.position = Duration.zero,
+    this.loading = false,
+    this.completed = false,
+  });
 
   final bool playing;
   final bool loading;
   final Duration position;
+
+  /// The media played to its end (not stopped or replaced).
+  final bool completed;
 }
 
 /// Chromecast access, behind an interface so the app logic can be tested
@@ -48,6 +56,10 @@ abstract interface class CastService {
   Future<void> load(CastMedia media);
   Future<void> play();
   Future<void> pause();
+
+  /// Ends the media on the device but stays connected, so the next scene
+  /// plays there again.
+  Future<void> stop();
   Future<void> seek(Duration position);
 }
 
@@ -77,6 +89,8 @@ class UnsupportedCastService implements CastService {
   Future<void> play() async {}
   @override
   Future<void> pause() async {}
+  @override
+  Future<void> stop() async {}
   @override
   Future<void> seek(Duration position) async {}
 }

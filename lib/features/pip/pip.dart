@@ -139,6 +139,10 @@ class PipNotifier extends Notifier<bool> {
   /// iOS: the scene the native player took over; null when it isn't playing.
   String? _nativeSceneId;
 
+  /// iOS: the scene the native player is starting with; its sound plays
+  /// before the window opens.
+  String? _startingSceneId;
+
   /// When picture-in-picture last ended; closing the window also hides the
   /// app, which shouldn't count as "playing in the background".
   DateTime? _endedAt;
@@ -166,7 +170,8 @@ class PipNotifier extends Notifier<bool> {
     // Another scene, a closed player or playing in the app again ends the
     // native picture-in-picture.
     ref.listen(nowPlayingProvider, (_, scene) {
-      if (_nativeSceneId != null && scene?.id != _nativeSceneId) _stopNative();
+      final native = _nativeSceneId ?? _startingSceneId;
+      if (native != null && scene?.id != native) _stopNative();
     });
     if (service.isSupported && !service.canAutoEnter) {
       ref.listen(_mainPlayingProvider, (_, playing) {
@@ -195,7 +200,7 @@ class PipNotifier extends Notifier<bool> {
   }
 
   void _stopNative() {
-    _nativeSceneId = null;
+    _nativeSceneId = _startingSceneId = null;
     unawaited(ref.read(pipServiceProvider).stopNative());
   }
 
@@ -223,6 +228,8 @@ class PipNotifier extends Notifier<bool> {
       final start = player.state.position;
       // Pause first, so both don't play while the native player starts.
       await player.pause();
+      if (!ref.mounted || ref.read(nowPlayingProvider)?.id != scene.id) return false;
+      _startingSceneId = scene.id;
       final started = await service.startNative(
         url: withApiKey(stream.url, ref.read(serverConfigProvider)),
         headers: ref.read(authHeadersProvider).forUrl(stream.url),
@@ -231,6 +238,12 @@ class PipNotifier extends Notifier<bool> {
         aspect: videoAspect(player.state, scene, sceneFirst: true),
       );
       if (!ref.mounted) return started;
+      if (ref.read(nowPlayingProvider)?.id != scene.id) {
+        // Another scene plays in the app by now: not both.
+        if (started) _stopNative();
+        return false;
+      }
+      _startingSceneId = null;
       if (started) {
         _nativeSceneId = scene.id;
         state = true;
@@ -256,6 +269,21 @@ final backgroundPlaybackProvider = Provider<void>((ref) {
   Duration? hiddenAt;
   DateTime? hiddenSince;
   var keptPlaying = false;
+  // What the expected position is based on; once any of it changed while
+  // hidden (paused, another speed or scene, a seek), only the player knows.
+  String? hiddenScene;
+  var hiddenSeeks = 0;
+  var changed = false;
+  final watched = <StreamSubscription<Object?>>[];
+
+  void unwatch() {
+    for (final s in watched) {
+      s.cancel();
+    }
+    watched.clear();
+  }
+
+  ref.onDispose(unwatch);
 
   Future<void> setVideo(bool on) async {
     final platform = ref.read(playerProvider).platform;
@@ -271,9 +299,12 @@ final backgroundPlaybackProvider = Provider<void>((ref) {
     final since = hiddenSince;
     final at = hiddenAt;
     hiddenSince = hiddenAt = null;
+    unwatch();
+    final nowPlaying = ref.read(nowPlayingProvider.notifier);
+    final trusted = changed || ref.read(nowPlayingProvider)?.id != hiddenScene || nowPlaying.seekCount() != hiddenSeeks;
     var position = player.state.position;
-    if (at != null && since != null) {
-      final expected = keptPlaying ? at + DateTime.now().difference(since) : at;
+    if (at != null && since != null && !trusted) {
+      final expected = keptPlaying ? at + DateTime.now().difference(since) * player.state.rate : at;
       // The player's own position is trusted unless it jumped.
       if ((position - expected).abs() > const Duration(seconds: 3)) position = expected;
     }
@@ -291,6 +322,14 @@ final backgroundPlaybackProvider = Provider<void>((ref) {
       if (!player.state.playing) return;
       hiddenAt = player.state.position;
       hiddenSince = DateTime.now();
+      hiddenScene = ref.read(nowPlayingProvider)?.id;
+      hiddenSeeks = ref.read(nowPlayingProvider.notifier).seekCount();
+      changed = false;
+      unwatch();
+      watched.addAll([
+        player.stream.playing.listen((playing) => changed = changed || playing != keptPlaying),
+        player.stream.rate.listen((_) => changed = true),
+      ]);
       if (ref.read(playbackModesProvider).background && !pip.endedJustNow()) {
         keptPlaying = true;
         unawaited(setVideo(false));
@@ -301,6 +340,8 @@ final backgroundPlaybackProvider = Provider<void>((ref) {
     },
     onShow: () {
       if (hiddenSince == null || ref.read(nowPlayingProvider) == null || ref.read(isCastingProvider)) {
+        hiddenSince = hiddenAt = null;
+        unwatch();
         if (videoOff) unawaited(setVideo(true));
         return;
       }

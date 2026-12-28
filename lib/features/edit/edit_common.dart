@@ -40,14 +40,20 @@ Future<bool> openEditor(BuildContext context, WidgetRef ref, Widget form) async 
       ),
     );
   } finally {
+    result.closed = true;
     covered.set(false);
   }
   return result.deleted;
 }
 
-/// Whether the form in [openEditor]'s sheet deleted its object.
+/// How the form in [openEditor]'s sheet ended.
 class _EditorResult {
+  /// It deleted its object.
   bool deleted = false;
+
+  /// The sheet is gone or on its way out (its form is still mounted while
+  /// it slides down): closing it once more would close the page below.
+  bool closed = false;
 }
 
 class _EditorResultScope extends InheritedWidget {
@@ -101,9 +107,10 @@ class _EditScaffoldState extends State<EditScaffold> {
     final navigator = Navigator.of(context);
     final l = context.l10n;
     final inSheet = CupertinoSheetRoute.hasParentSheet(context);
+    final result = context.getInheritedWidgetOfExactType<_EditorResultScope>()?.result;
     try {
       final saved = await widget.onSave();
-      if (!mounted) return;
+      if (!mounted || (result?.closed ?? false)) return;
       inSheet ? CupertinoSheetRoute.popSheet(context) : navigator.pop();
       if (saved) messenger.showSnackBar(SnackBar(content: Text(l.saved)));
     } catch (e) {
@@ -125,6 +132,7 @@ class _EditScaffoldState extends State<EditScaffold> {
     setState(() => _deleting = false);
     if (!deleted) return;
     result?.deleted = true;
+    if (result?.closed ?? false) return;
     inSheet ? CupertinoSheetRoute.popSheet(context) : navigator.pop();
   }
 
@@ -142,7 +150,8 @@ class _EditScaffoldState extends State<EditScaffold> {
               ? IconButton(
                   tooltip: context.l10n.close,
                   icon: const Icon(Icons.close),
-                  onPressed: () => CupertinoSheetRoute.popSheet(context),
+                  // Stays until a save or delete is through, like back.
+                  onPressed: _saving || _deleting ? null : () => CupertinoSheetRoute.popSheet(context),
                 )
               : null,
           title: Text(widget.title, maxLines: 1, overflow: TextOverflow.ellipsis),

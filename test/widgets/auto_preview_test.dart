@@ -105,6 +105,39 @@ void main() {
     expect(playing(tester), ['http://s/1.webp']);
   });
 
+  testWidgets('a thumbnail that gets another scene plays that one, or stops', (tester) async {
+    Future<void> show(String? url) => tester.pumpWidget(ProviderScope(
+      overrides: [
+        ...testServer,
+        feedPreviewsProvider.overrideWithBuild((ref, notifier) => true),
+        previewSourceProvider.overrideWithBuild((ref, notifier) => PreviewSource.animatedImage),
+      ],
+      child: MaterialApp(
+        home: AutoPreviewScope(
+          child: ListView(children: [SizedBox(height: 200, child: AutoPreview(url: url, child: const Text('still')))]),
+        ),
+      ),
+    ));
+
+    // Without a preview at first: it takes part once it has one.
+    await show(null);
+    await tester.pump(const Duration(seconds: 1));
+    await show('http://s/a.webp');
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(playing(tester), ['http://s/a.webp']);
+    await show('http://s/b.webp');
+    await tester.pump();
+    expect(playing(tester), ['http://s/b.webp']);
+    await show(null);
+    await tester.pump();
+    expect(playing(tester), isEmpty);
+    await show('http://s/c.webp');
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(playing(tester), ['http://s/c.webp']);
+  });
+
   testWidgets('nothing plays with previews switched off', (tester) async {
     await pumpList(tester, previews: false);
     await tester.pump(const Duration(seconds: 3));

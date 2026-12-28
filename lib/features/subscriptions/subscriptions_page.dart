@@ -306,6 +306,7 @@ class _AllAvatar extends StatelessWidget {
       selected: selected,
       label: l.subscriptionsAllLabel,
       excludeSemantics: true,
+      onTap: onTap,
       child: InkWell(
         key: const ValueKey('favorites-all'),
         borderRadius: AppRadius.cardBorder,
@@ -379,6 +380,7 @@ class _Avatar extends ConsumerWidget {
       label: hasNew ? l.performerHasNewScenes(performer.name) : performer.name,
       hint: select == null ? null : l.subscriptionsSelectHint,
       excludeSemantics: true,
+      onTap: select ?? openChannel,
       onLongPress: select == null ? null : openChannel,
       child: InkWell(
         borderRadius: AppRadius.cardBorder,

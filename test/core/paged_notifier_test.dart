@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,9 +14,13 @@ import 'package:stash_app_mobile/data/repositories/stash_repository.dart';
 import '../helpers.dart';
 
 class FakeRepository implements StashRepository {
-  FakeRepository(this.total);
+  FakeRepository(int total) : ids = [for (var i = 0; i < total; i++) '$i'];
 
-  final int total;
+  /// The server's list.
+  final List<String> ids;
+
+  /// Holds answers back while set; the page was already read then.
+  Completer<void>? gate;
   final requestedPages = <int>[];
   bool failNext = false;
 
@@ -29,12 +35,12 @@ class FakeRepository implements StashRepository {
       failNext = false;
       throw const StashApiException('boom');
     }
-    final start = (page - 1) * perPage;
-    final end = (start + perPage).clamp(0, total);
-    return PageResult(
-      items: [for (var i = start; i < end; i++) Scene(id: '$i', title: 'Scene $i')],
-      totalCount: total,
+    final result = PageResult(
+      items: [for (final id in ids.skip((page - 1) * perPage).take(perPage)) Scene(id: id, title: 'Scene $id')],
+      totalCount: ids.length,
     );
+    await gate?.future;
+    return result;
   }
 
   @override
@@ -69,6 +75,62 @@ void main() {
 
     await notifier.loadMore();
     expect(repo.requestedPages, [1, 2, 3], reason: 'no request past the last page');
+  });
+
+  /// Deletes [ids] on the server, then in the loaded list, like the app does.
+  void delete(Set<String> ids) {
+    repo.ids.removeWhere(ids.contains);
+    container.read(deletedItemsProvider.notifier).scenes(ids);
+  }
+
+  Future<List<String>> loadAll() async {
+    final notifier = container.read(sceneListProvider(query).notifier);
+    for (var i = 0; i < 10 && container.read(sceneListProvider(query)).requireValue.hasMore; i++) {
+      await notifier.loadMore();
+    }
+    return [for (final s in container.read(sceneListProvider(query)).requireValue.items) s.id];
+  }
+
+  test('an item changed or deleted while the next page loads does not stop the list', () async {
+    final notifier = container.read(sceneListProvider(query).notifier);
+    await container.read(sceneListProvider(query).future);
+    repo.gate = Completer();
+    final loading = notifier.loadMore();
+    notifier.updateItems((s) => s.id == '1' ? const Scene(id: '1', title: 'Renamed') : s);
+    delete({'3', '30'});
+    repo.gate!.complete();
+    await loading;
+
+    final state = container.read(sceneListProvider(query)).requireValue;
+    expect(state.isLoadingMore, isFalse);
+    expect(state.items[1].title, 'Renamed');
+    expect(await loadAll(), repo.ids);
+  });
+
+  test('deleting loaded items skips none of the following ones', () async {
+    await container.read(sceneListProvider(query).future);
+    delete({'0', '5', '23'});
+    expect(await loadAll(), repo.ids);
+  });
+
+  test('deleting more than a page, also at the end of the list, skips none', () async {
+    final notifier = container.read(sceneListProvider(query).notifier);
+    await container.read(sceneListProvider(query).future);
+    await notifier.loadMore();
+    delete({for (var i = 0; i < 30; i++) '$i'});
+    expect(await loadAll(), repo.ids);
+
+    final requests = repo.requestedPages.length;
+    delete({'40'});
+    await notifier.loadMore();
+    expect(repo.requestedPages, hasLength(requests), reason: 'everything is loaded');
+  });
+
+  test('items that moved down on the server neither repeat nor end the list', () async {
+    await container.read(sceneListProvider(query).future);
+    repo.ids.insertAll(0, [for (var i = 0; i < 24; i++) 'new$i']);
+    final loaded = await loadAll();
+    expect(loaded, [for (var i = 0; i < 50; i++) '$i']);
   });
 
   test('changes and drops loaded items in place, without reloading', () async {
@@ -201,6 +263,17 @@ void main() {
       await notifier.goToPage(4); // past the end
       expect(pages.read(sceneListProvider(query)).requireValue.page, 3);
       expect(repo.requestedPages, [1, 3]);
+    });
+
+    test('deleting the last page shows the one before', () async {
+      await pages.read(sceneListProvider(query).future);
+      await pages.read(sceneListProvider(query).notifier).goToPage(3);
+      repo.ids.removeRange(48, 50);
+      pages.read(deletedItemsProvider.notifier).scenes({'48', '49'});
+      await pumpEventQueue();
+      final state = pages.read(sceneListProvider(query)).requireValue;
+      expect(state.page, 2);
+      expect(state.items.first.id, '24');
     });
 
     test('switching back to infinite scrolling starts over on page 1', () async {

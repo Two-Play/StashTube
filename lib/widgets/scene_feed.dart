@@ -119,6 +119,10 @@ class SceneFeedView extends ConsumerStatefulWidget {
 class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
   late SceneQuery _query = widget.initialQuery;
   String? _savedFilterId;
+
+  /// The sort as the saved filter set it; while it is unchanged, saving
+  /// keeps the filter's own, which the app may not know.
+  SceneSort? _savedFilterSort;
   final _selection = SceneSelection();
 
   @override
@@ -151,6 +155,7 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
         search: saved.search,
         clearSearch: saved.search == null,
       );
+      _savedFilterSort = _query.sort;
     });
     if (saved.unsupportedCriteria.isNotEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -176,7 +181,13 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
     try {
       final id = await ref
           .read(stashRepositoryProvider)
-          .saveSceneFilter(id: result.replace ? active?.id : null, name: result.name, query: _query);
+          .saveSceneFilter(
+            id: result.replace ? active?.id : null,
+            name: result.name,
+            query: _query,
+            base: active,
+            keepSort: active != null && _query.sort == _savedFilterSort,
+          );
       Haptics.medium();
       final filters = await ref.refresh(savedSceneFiltersProvider.future);
       final savedNow = filters.where((f) => f.id == id).firstOrNull;
@@ -188,6 +199,11 @@ class _SceneFeedViewState extends ConsumerState<SceneFeedView> {
         _toggleSavedFilter(savedNow);
       }
       messenger.showSnackBar(SnackBar(content: Text(l.filterSaved(result.name))));
+    } on SavedFilterConflict catch (e) {
+      Haptics.error();
+      messenger.showSnackBar(
+        SnackBar(content: Text(l.savedFilterConflict(active?.name ?? result.name, e.criteria.join(', ')))),
+      );
     } catch (e) {
       Haptics.error();
       messenger.showSnackBar(SnackBar(content: Text(l.saveFailed(errorText(l, e)))));

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../../core/api/documents/system.graphql.dart';
 import '../../core/api/stash_schema.graphql.dart';
 import 'json.dart';
@@ -13,6 +15,7 @@ class SavedFilter {
     this.direction,
     this.unsupportedCriteria = const [],
     this.objectFilter = const {},
+    this.uiOptions,
   });
 
   final String id;
@@ -28,8 +31,13 @@ class SavedFilter {
   final List<String> unsupportedCriteria;
 
   /// The criteria as saved (the web UI's format), sent back unchanged when
-  /// the filter is renamed.
+  /// the filter is renamed and extended by [extendSavedFilter] when it is
+  /// replaced.
   final Map<String, dynamic> objectFilter;
+
+  /// How the web UI shows the filter's results (list or grid, zoom); only
+  /// sent back, since Stash drops what an update leaves out.
+  final Map<String, dynamic>? uiOptions;
 
   factory SavedFilter.fromGraphql(Query$SavedSceneFilters$findSavedFilters f) {
     final find = f.find_filter;
@@ -44,6 +52,7 @@ class SavedFilter {
       direction: direction == null ? null : toJson$Enum$SortDirectionEnum(direction),
       unsupportedCriteria: converted.unsupported,
       objectFilter: f.object_filter ?? const {},
+      uiOptions: f.ui_options,
     );
   }
 }
@@ -173,5 +182,72 @@ Map<String, dynamic> toSavedSceneFilter(
         },
         _ => criterion,
       },
+  };
+}
+
+/// A picked criterion that can't be saved together with the one a saved
+/// filter already has for the same thing: its format holds only one each.
+class SavedFilterConflict implements Exception {
+  const SavedFilterConflict(this.criteria);
+
+  final List<String> criteria;
+
+  @override
+  String toString() => 'Criteria already in the saved filter: ${criteria.join(', ')}';
+}
+
+/// The saved filter [base] with the criteria [added] on top, both in the
+/// web UI's format. Everything in [base] stays, also what the app doesn't
+/// know. A criterion in both is combined when one can say exactly what both
+/// say, else this throws a [SavedFilterConflict].
+Map<String, dynamic> extendSavedFilter(Map<String, dynamic> base, Map<String, dynamic> added) {
+  final conflicts = <String>[];
+  final result = {...base};
+  for (final MapEntry(:key, :value) in added.entries) {
+    if (!base.containsKey(key)) {
+      result[key] = value;
+      continue;
+    }
+    final both = _both(key, base[key], value);
+    if (both == null) {
+      conflicts.add(key);
+    } else {
+      result[key] = both;
+    }
+  }
+  if (conflicts.isNotEmpty) throw SavedFilterConflict(conflicts);
+  return result;
+}
+
+/// One criterion for [saved] and [added], or null when there is none.
+Object? _both(String key, Object? saved, Object? added) {
+  Object? converted(Object? criterion) => convertSavedSceneFilter({key: criterion}).filter[key];
+  final a = converted(saved), b = converted(added);
+  if (a != null && jsonEncode(a) == jsonEncode(b)) return saved;
+
+  // Tags and performers: "all of" these and "all of" those is all of them.
+  if (key != 'tags' && key != 'performers') return null;
+  if (saved is! Map || added is! Map) return null;
+  final savedValue = saved['value'], addedValue = added['value'];
+  if (savedValue is! Map || addedValue is! Map) return null;
+  final savedItems = savedValue['items'], addedItems = addedValue['items'];
+  if (savedItems is! List || addedItems is! List) return null;
+  bool wantsAll(Map<Object?, Object?> criterion, List<Object?> items) =>
+      criterion['modifier'] == 'INCLUDES_ALL' || (criterion['modifier'] == 'INCLUDES' && items.length == 1);
+  if (!wantsAll(saved, savedItems) || !wantsAll(added, addedItems)) return null;
+  if ((savedValue['depth'] ?? 0) != (addedValue['depth'] ?? 0)) return null;
+  String? id(Object? item) => item is Map ? '${item['id']}' : null;
+  final known = {for (final i in savedItems) id(i)};
+  return {
+    ...saved,
+    'modifier': 'INCLUDES_ALL',
+    'value': {
+      ...savedValue,
+      'items': [
+        ...savedItems,
+        for (final i in addedItems)
+          if (!known.contains(id(i))) i,
+      ],
+    },
   };
 }
