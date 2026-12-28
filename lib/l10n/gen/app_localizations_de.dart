@@ -3717,4 +3717,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get whatsNew10More =>
       'Füge einen Server hinzu, indem du seinen QR-Code scannst (Einstellungen → Server → QR-Code anzeigen).\nHalte das App-Symbol gedrückt für ein zufälliges Video, Shorts, Später ansehen oder die Suche.\nWähle in der Leiste über den Videos „Längste“ oder „Kürzeste“.\nDie Bibliothek öffnet sich mit der zuletzt gewählten Ansicht.\nSpeichere die Reihenfolge mit einem Filter, um sie in StashTube oder Stash wiederzuverwenden.\nUnter Einstellungen → Über die App steht jetzt ein Link zur Datenschutzerklärung.';
+
+  @override
+  String get whatsNew11Title => 'Zuverlässiger, auch beim Streamen';
+
+  @override
+  String get whatsNew11 =>
+      'Zuverlässiger: Deine Stelle im Video, gespeicherte Filter und Gruppen gehen nicht mehr verloren, und langsame Server haben mehr Zeit zu antworten.\nStreamen: Schließt du den Player, endet das Video auch auf dem Fernseher, und eine Liste läuft dort mit dem nächsten Video weiter.';
+
+  @override
+  String get whatsNew11More =>
+      'Tags oder Performer von mehreren Szenen entfernen: Anfangs ist nichts angehakt, du wählst, was weg soll.\nViele Korrekturen: Untertitel bleiben beim Wechsel der Qualität an, Zurück beendet eine Auswahl statt die App, lange Listen überspringen keine Einträge mehr, und mehr lässt sich mit dem Screenreader bedienen.\nSchont langsame Server: Die App fragt seltener an, und Vorschauen stoppen, wenn sie niemand sieht.';
 }

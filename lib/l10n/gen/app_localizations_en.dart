@@ -3704,4 +3704,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsNew10More =>
       'Add a server by scanning its QR code (Settings → Server → Show QR code).\nHold the app icon for a random video, shorts, watch later or search.\nChoose Longest or Shortest in the sort bar above the videos.\nThe library opens on the view you picked last.\nSave the order with a filter to use it again in StashTube or Stash.\nSettings → About now links to the privacy policy.';
+
+  @override
+  String get whatsNew11Title => 'More reliable, also when casting';
+
+  @override
+  String get whatsNew11 =>
+      'More reliable: your place in a video, saved filters and groups are no longer lost, and slow servers get more time to answer.\nCasting: closing the player also ends the video on the TV, and a list goes on with the next video there.';
+
+  @override
+  String get whatsNew11More =>
+      'Removing tags or performers from several scenes: nothing is ticked at first, you pick what goes.\nMany fixes: subtitles stay on when you change the quality, back ends a selection instead of leaving the app, long lists no longer skip entries, and more works with a screen reader.\nEasier on slow servers: the app asks them less often, and previews stop when nobody can see them.';
 }

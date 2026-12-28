@@ -20,6 +20,19 @@ typedef ChangelogItem = ({IconData icon, String text});
 /// which the pipeline picks when it releases.
 List<ChangelogEntry> changelog(AppLocalizations l) => [
       (
+        id: 11,
+        title: l.whatsNew11Title,
+        items: _items(l.whatsNew11, const [
+          Icons.build_circle_outlined,
+          Icons.cast_outlined,
+        ]),
+        more: _items(l.whatsNew11More, const [
+          Icons.label_off_outlined,
+          Icons.bug_report_outlined,
+          Icons.speed_outlined,
+        ]),
+      ),
+      (
         id: 10,
         title: l.whatsNew10Title,
         items: _items(l.whatsNew10, const [
