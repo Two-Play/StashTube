@@ -9,6 +9,7 @@ import '../library/library_page.dart';
 import '../performers/performer_page.dart';
 import '../player/player_providers.dart';
 import '../search/search_page.dart';
+import '../shorts/shorts_page.dart';
 import '../studios/studio_page.dart';
 import '../tags/tag_page.dart';
 import '../tags/tags_page.dart';
@@ -128,8 +129,30 @@ void reselectTab(NavigatorState? navigator, ScrollController controller) {
 void openPage(WidgetRef ref, Widget page) {
   if (ref.read(nowPlayingProvider) != null) ref.read(nowPlayingProvider.notifier).collapse();
   final navigator = ref.read(tabNavigatorKeysProvider)[ref.read(currentTabProvider)]!.currentState;
-  navigator?.push(MaterialPageRoute(builder: (_) => page));
+  navigator?.push(_TabPageRoute(builder: (_) => page));
 }
+
+/// A page can be current in its own navigator even under the player or in
+/// another tab. Don't let it claim Android's predictive back gesture there:
+/// committing the gesture would pop the page directly, bypassing AppShell.
+class _TabPageRoute extends MaterialPageRoute<void> {
+  _TabPageRoute({required super.builder});
+
+  @override
+  bool get popGestureEnabled {
+    if (!super.popGestureEnabled) return false;
+    final container = ProviderScope.containerOf(navigator!.context, listen: false);
+    final tab = container.read(currentTabProvider);
+    return container.read(tabNavigatorKeysProvider)[tab]!.currentState == navigator &&
+        !playerHandlesBack(container);
+  }
+}
+
+/// Read the height when back starts, without rebuilding on every animation frame.
+bool playerHandlesBack(ProviderContainer container) =>
+    container.read(nowPlayingProvider) != null &&
+    !container.read(shortsActiveProvider) &&
+    container.read(miniplayerHeightProvider).value > kMiniPlayerHeight;
 
 void openPerformer(WidgetRef ref, String id) => openPage(ref, PerformerPage(performerId: id));
 

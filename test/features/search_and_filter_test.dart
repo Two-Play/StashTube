@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,8 +15,11 @@ import 'package:stash_app_mobile/data/models/scene_filter.dart';
 import 'package:stash_app_mobile/data/models/studio.dart';
 import 'package:stash_app_mobile/data/models/tag.dart';
 import 'package:stash_app_mobile/data/repositories/stash_repository.dart';
+import 'package:stash_app_mobile/features/player/player_providers.dart';
 import 'package:stash_app_mobile/features/search/search_history.dart';
 import 'package:stash_app_mobile/features/search/search_page.dart';
+import 'package:stash_app_mobile/features/shell/app_shell.dart';
+import 'package:stash_app_mobile/features/shell/navigation.dart';
 import 'package:stash_app_mobile/widgets/scene_feed.dart';
 import 'package:stash_app_mobile/widgets/scene_filter_sheet.dart';
 
@@ -71,6 +75,18 @@ class FakeRepository implements StashRepository {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+/// Open the real panel without starting a native media player.
+class _TestPlayer extends NowPlayingNotifier {
+  @override
+  Scene? build() => null;
+
+  @override
+  void play(Scene scene, {double? at, bool remember = true}) {
+    state = scene;
+    WidgetsBinding.instance.addPostFrameCallback((_) => expand());
+  }
+}
+
 void main() {
   late FakeRepository repo;
   late SharedPreferences prefs;
@@ -81,11 +97,12 @@ void main() {
     repo = FakeRepository();
   });
 
-  ProviderContainer container() {
+  ProviderContainer container({bool withPlayer = false}) {
     final c = ProviderContainer(overrides: [
       ...testServer,
       sharedPreferencesProvider.overrideWithValue(prefs),
       stashRepositoryProvider.overrideWithValue(repo),
+      if (withPlayer) nowPlayingProvider.overrideWith(_TestPlayer.new),
     ]);
     addTearDown(c.dispose);
     return c;
@@ -140,6 +157,72 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
     }
+
+    testWidgets('Android back gesture collapses the player before leaving search results', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      repo.scenes = [sceneFrom({'title': 'Evening sky'})];
+      final c = container(withPlayer: true);
+      await tester.pumpWidget(UncontrolledProviderScope(
+        container: c,
+        child: MaterialApp(
+          home: AppShell(
+            pageBuilder: (_) => Consumer(
+              builder: (_, ref, _) => TextButton(onPressed: () => openSearch(ref), child: const Text('Find')),
+            ),
+            panelBuilder: (_) => const ColoredBox(color: Colors.black),
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Find'));
+      await tester.pumpAndSettle();
+      await type(tester, 'sky');
+      await tester.tap(find.text('Evening sky'));
+      await tester.pumpAndSettle();
+      final height = c.read(miniplayerHeightProvider);
+      expect(height.value, 844);
+
+      // handlePopRoute alone skips Android's predictive page transitions.
+      Future<void> send(MethodCall call) async {
+        const channel = SystemChannels.backGesture;
+        await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+          channel.name, channel.codec.encodeMethodCall(call), (_) {},
+        );
+        await tester.pumpAndSettle();
+      }
+
+      const start = MethodCall('startBackGesture', {
+        'touchOffset': <double>[5, 300],
+        'progress': 0.0,
+        'swipeEdge': 0,
+      });
+      await send(start);
+      await send(const MethodCall('cancelBackGesture'));
+      expect(height.value, 844);
+
+      await send(start);
+      await send(const MethodCall('commitBackGesture'));
+      final home = c.read(tabNavigatorKeysProvider)[AppTab.home]!.currentState!;
+      expect((home.canPop(), height.value), (true, kMiniPlayerHeight));
+      expect(find.text('sky'), findsOneWidget);
+      expect(find.text('Evening sky'), findsOneWidget);
+
+      // Back from a different tab must not pop the search hidden behind it.
+      c.read(currentTabProvider.notifier).select(AppTab.you);
+      await tester.pumpAndSettle();
+      await send(start);
+      await send(const MethodCall('commitBackGesture'));
+      expect(c.read(currentTabProvider), AppTab.home);
+      expect(find.text('sky'), findsOneWidget);
+
+      await send(start);
+      await send(const MethodCall('commitBackGesture'));
+      expect(find.text('Find'), findsOneWidget);
+      expect(c.read(nowPlayingProvider)?.title, 'Evening sky');
+    });
 
     testWidgets('one field searches scenes, images, galleries and studios', (tester) async {
       final c = container();

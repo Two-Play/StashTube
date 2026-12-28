@@ -130,7 +130,7 @@ class _AppShellBodyState extends ConsumerState<_AppShellBody> {
         if (didPop) return;
         // In the open player back first returns to the video left there
         // (like YouTube), then collapses the player.
-        if (scene != null && !hidePlayer && playerHeight.value > kMiniPlayerHeight) {
+        if (playerHandlesBack(ProviderScope.containerOf(context, listen: false))) {
           final nowPlaying = ref.read(nowPlayingProvider.notifier);
           if (!nowPlaying.goBack()) nowPlaying.collapse();
           return;
